@@ -5,16 +5,16 @@ import { InquiryClose } from "@/components/sections/InquiryClose";
 import { Plate } from "@/components/ui/Plate";
 import { Cta } from "@/components/ui/Cta";
 import { cn } from "@/lib/utils";
-import { demoPage } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { Composer } from "@/components/sections/Composer";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
-export const metadata: Metadata = demoPage({
+export const metadata: Metadata = pageMeta({
   title: "Experiences — Private Dining, Yachts, Islands & Classes",
   description:
     "Private dinners at home, yacht and private-island dining, cooking classes and celebrations: what each includes, what it costs as a guide, and what the venue needs.",
   alternates: { canonical: "/experiences" },
-  openGraph: { title: "The Experiences — Chef Eric Jokl", url: "/experiences" },
+  openGraph: { title: "The Experiences — Chef Ray Gennaro", url: "/experiences" },
 });
 
 export default function ExperiencesPage() {

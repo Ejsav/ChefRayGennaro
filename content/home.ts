@@ -15,8 +15,8 @@ export const home = {
   // Why a private table at all.
   premise: {
     words:
-      "The best seat in any city is not in a restaurant. It is at a private table, in a house with the candles lit and nobody else waiting for it. Eric Jokl cooks for that table, wherever it happens to be.",
-    emphasis: ["private", "table,", "Eric", "Jokl"],
+      "The best seat in any city is not in a restaurant. It is at a private table, in a house with the candles lit and nobody else waiting for it. Ray Gennaro cooks for that table, wherever it happens to be.",
+    emphasis: ["private", "table,", "Ray", "Gennaro"],
     lead:
       "No packages and no set menus. You bring the guests and the reason; the chef brings the kitchen team, the shopping, the service and the clean-up.",
   },
@@ -37,7 +37,7 @@ export const home = {
   chef: {
     lines: ["Precise in the kitchen.", "Invisible in the room."] as [string, string],
     body: [
-      "Eric Jokl cooks modern coastal and Italian food led by the season: raw fish and citrus, pasta rolled by hand, whole fish and meat over fire.",
+      "Ray Gennaro cooks modern coastal and Italian food led by the season: raw fish and citrus, pasta rolled by hand, whole fish and meat over fire.",
       "The cooking is exact and the hospitality is warm. A small team serves without hovering, and the evening moves at the pace of the table, not the kitchen.",
     ],
     ledger: [

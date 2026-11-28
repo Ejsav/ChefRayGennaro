@@ -1,5 +1,5 @@
 {
-  "name": "chef-eric-jokl-template",
+  "name": "chef-ray-gennaro",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,10 +10,12 @@
     "type-check": "tsc --noEmit",
     "test:e2e": "playwright test",
     "check": "npm run guard && npm run type-check && npm run lint && npm run build",
-    "media": "node scripts/media-status.mjs",
-    "media:guide": "node --no-warnings scripts/media-guide.mjs",
+    "media": "node --no-warnings scripts/media/status.mjs",
     "guard": "node scripts/guard.mjs",
-    "cursor:build": "node scripts/cursor.mjs"
+    "cursor:build": "node scripts/cursor.mjs",
+    "media:ingest": "node --no-warnings scripts/media/ingest.mjs",
+    "media:derive": "node --no-warnings scripts/media/derive.mjs",
+    "media:shots": "node scripts/media/shots.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -37,6 +39,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.27",
     "postcss": "^8.5.29",
+    "sharp": "^0.35.5",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3"
   },

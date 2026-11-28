@@ -1,6 +1,6 @@
 import type { PlateFallback, PlateTone } from "@/components/ui/Plate";
 
-// Where Chef Jokl cooks: one page per place, for the people searching
+// Where Chef Ray cooks: one page per place, for the people searching
 // "private chef in …". Each page is written for its place
 // (logistics, seasons, questions people there actually ask); none is a
 // template with the town name swapped. New York is home in the demo;
@@ -34,12 +34,12 @@ export const places: Place[] = [
     lines: ["A private chef", "in Manhattan."],
     metaTitle: "Private Chef in New York City & Manhattan",
     metaDescription:
-      "Private dinners in Manhattan apartments, townhouses and lofts with New York private chef Eric Jokl: a menu written for your guests, cooked in your kitchen, served without a single stranger in the room.",
+      "Private dinners in Manhattan apartments, townhouses and lofts with New York private chef Ray Gennaro: a menu written for your guests, cooked in your kitchen, served without a single stranger in the room.",
     summary: "Apartments, townhouses and lofts: the building handled, the cooking finished in your kitchen.",
     setting: "penthouse",
     menu: "after-midnight",
     plate: {
-      tone: "smoke", label: "Above the avenue", alt: "Chef Eric Jokl beside a set table before tall windows, the city lit beyond.", slot: "room-penthouse",
+      tone: "smoke", label: "Above the avenue", alt: "Chef Ray Gennaro beside a set table before tall windows, the city lit beyond.", slot: "room-penthouse",
       fallback: { slot: "chapter-room", label: "The dining room, an hour early", alt: "A round table for eight set by candlelight in a dark wood-panelled dining room." },
     },
     intro: [
@@ -71,7 +71,7 @@ export const places: Place[] = [
     lines: ["A private chef", "on the East End."],
     metaTitle: "Private Chef in the Hamptons",
     metaDescription:
-      "Long tables on the lawn, beach lunches and full summer weekends in the Hamptons with private chef Eric Jokl, cooked from the East End's farm stands and day boats.",
+      "Long tables on the lawn, beach lunches and full summer weekends in the Hamptons with private chef Ray Gennaro, cooked from the East End's farm stands and day boats.",
     summary: "Lawn dinners, beach lunches and whole summer weekends, cooked from the East End's farms and boats.",
     setting: "estate",
     menu: "late-summer-outdoors",
@@ -105,7 +105,7 @@ export const places: Place[] = [
     lines: ["A private chef", "in Palm Beach."],
     metaTitle: "Private Chef in Palm Beach & South Florida",
     metaDescription:
-      "Terrace dinners on the water and season-long engagements in Palm Beach, Jupiter and Miami with private chef Eric Jokl, travelling from New York by arrangement.",
+      "Terrace dinners on the water and season-long engagements in Palm Beach, Jupiter and Miami with private chef Ray Gennaro, travelling from New York by arrangement.",
     summary: "Terraces and waterfront homes in the season, menus written for the heat.",
     setting: "waterfront",
     menu: "at-anchor",
@@ -139,11 +139,11 @@ export const places: Place[] = [
     lines: ["A private chef", "at sea."],
     metaTitle: "Private Yacht Chef for Owners & Charters",
     metaDescription:
-      "Yacht chef Eric Jokl cooks for owners and charter guests: menus written for the galley, provisioning planned in full, and service run alongside your captain and crew.",
+      "Yacht chef Ray Gennaro cooks for owners and charter guests: menus written for the galley, provisioning planned in full, and service run alongside your captain and crew.",
     summary: "Dinner at anchor or a week aboard, planned with the captain around the galley.",
     setting: "yacht",
     menu: "at-anchor",
-    plate: { tone: "tide", label: "Blue hour, on deck", alt: "Chef Eric Jokl at the rail of a yacht at dusk, a table set behind him.", slot: "chapter-distance" },
+    plate: { tone: "tide", label: "Blue hour, on deck", alt: "Chef Ray Gennaro at the rail of a yacht at dusk, a table set behind him.", slot: "chapter-distance" },
     intro: [
       "Cooking on a yacht means a small galley, limited storage and a kitchen that sometimes moves. Every dish is chosen with that in mind before a single ingredient is bought.",
       "The chef cooks for owners and charter guests, for one dinner at anchor or a week of meals at sea, as part of the crew rather than a guest in the galley.",
@@ -172,7 +172,7 @@ export const places: Place[] = [
     lines: ["A private chef", "for private islands."],
     metaTitle: "Private Island Chef",
     metaDescription:
-      "Island dinners and full island stays with private chef Eric Jokl: every ingredient, tool and spare planned before the crossing, so nothing at the table shows how far it came.",
+      "Island dinners and full island stays with private chef Ray Gennaro: every ingredient, tool and spare planned before the crossing, so nothing at the table shows how far it came.",
     summary: "Every ingredient, tool and spare packed before the crossing.",
     setting: "island",
     menu: "at-anchor",
@@ -205,7 +205,7 @@ export const places: Place[] = [
     lines: ["A private chef", "beneath the wing."],
     metaTitle: "Private Chef for Hangar Dinners & Aviation Events",
     metaDescription:
-      "Candlelit dinners in private hangars and terminals with private chef Eric Jokl: a field kitchen built for the space, power and access agreed with the FBO, service timed around arrivals.",
+      "Candlelit dinners in private hangars and terminals with private chef Ray Gennaro: a field kitchen built for the space, power and access agreed with the FBO, service timed around arrivals.",
     summary: "A long table in the hangar, or dinner waiting on arrival.",
     setting: "hangar",
     menu: "after-midnight",

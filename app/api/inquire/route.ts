@@ -2,17 +2,14 @@ import { NextResponse } from "next/server";
 import { officeEmail, summarize } from "@/lib/inquiry";
 import { inquirySchema } from "@/lib/inquiry-schema";
 import { verifyInvite } from "@/lib/invite";
-import { deliver, originLines, reference, remember, remembered } from "@/lib/leads";
+import { deliver, looksLikeSpam, originLines, reference, remember, remembered } from "@/lib/leads";
 import { clientIp, limited } from "@/lib/rate-limit";
 import { site } from "@/lib/site";
 
 // The request for an evening. Every request is validated against the same
-// rules the conversation uses and given a reference.
-//  - On the demo (site.demo) that is all: nothing is stored, logged or sent,
-//    because nobody is booking a real chef. The visitor is shown the email a
-//    chef using this site would receive.
-//  - On a customer's site it is delivered to the office (lib/leads.ts), and
-//    the visitor is told it arrived only once a channel has accepted it.
+// rules the conversation uses, given a reference, and delivered to the office
+// (lib/leads.ts). The visitor is told it arrived only once a channel that a
+// person reads has accepted it.
 
 export async function POST(req: Request) {
   if (limited(`inquire:${clientIp(req)}`)) {
@@ -34,10 +31,8 @@ export async function POST(req: Request) {
   }
 
   const data = parsed.data;
-  const ref = reference("EJ");
-  if (data.company) return NextResponse.json({ ok: true, ref, demo: site.demo }); // honeypot: accept quietly
-
-  if (site.demo) return NextResponse.json({ ok: true, ref, demo: true });
+  const ref = reference("RG");
+  if (data.company) return NextResponse.json({ ok: true, ref }); // honeypot: accept quietly
 
   const submissionId = data.submissionId || ref;
   const again = remembered(submissionId);
@@ -50,6 +45,8 @@ export async function POST(req: Request) {
     ...(data.invite && !invite?.ok ? [`Invitation token present but ${invite?.reason}`] : []),
   ];
   const mail = officeEmail(data, ref, origin);
+  // Link-stuffed free text is flagged for the office, never dropped.
+  if (looksLikeSpam(data.atmosphere, data.project, data.dietary, data.location)) mail.subject = `[Possible spam] ${mail.subject}`;
   const first = data.name.split(" ")[0];
 
   const result = await deliver({

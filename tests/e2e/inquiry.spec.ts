@@ -13,9 +13,9 @@ test("the planner hands a composed evening to the request", async ({ page }) => 
   await expect(page.getByText(/You composed:.*aboard a yacht/)).toBeVisible();
 });
 
-test("the chef request says it is a demonstration, follows the yacht branch and shows what a chef would receive", async ({ page }) => {
+test("the request follows the yacht branch and is delivered with a reference", async ({ page }) => {
   await page.goto("/inquire?setting=yacht&occasion=celebration&scale=gathering");
-  await expect(page.getByText("Nothing is booked, stored or sent to a chef")).toBeVisible();
+  await expect(page.getByText(/Demonstration|Get this website/)).toHaveCount(0);
   await page.getByText("For a client", { exact: true }).click(); // auto-advances
   await expect(heading(page)).toHaveText("What is your client imagining?");
   await next(page);
@@ -42,11 +42,10 @@ test("the chef request says it is a demonstration, follows the yacht branch and 
   await expect(page.locator("p.font-display.italic").first()).toContainText("aboard a yacht in Newport, RI, in late June");
   await page.getByRole("button", { name: "Send the request" }).click();
   const done = page.getByRole("status");
-  await expect(done).toContainText(/Demonstration complete · EJ-[A-Z0-9]{6}/);
-  await expect(done).toContainText("Nothing was booked");
-  await expect(done.getByText("What the chef receives")).toBeVisible();
-  await expect(done.locator("pre")).toContainText("Location: Newport, RI");
-  await expect(done.getByRole("link", { name: "Get this website" })).toHaveAttribute("href", "/your-site");
+  // Locally and in CI no channel is configured, so lib/leads.ts logs the
+  // lead and reports success; on production it would fail loudly instead.
+  await expect(done).toContainText(/Received · RG-[A-Z0-9]{6}/);
+  await expect(done).toContainText("Your request is with Chef Ray.");
 });
 
 test("a class offers class-sized groups only", async ({ page }) => {
@@ -94,10 +93,4 @@ test("the API refuses a class for sixty", async ({ request }) => {
   });
   expect(res.status()).toBe(422);
   expect((await res.json()).errors.guests).toContain("twelve");
-});
-
-test("old website links land on the website request", async ({ page }) => {
-  await page.goto("/inquire?about=website&name=Sofia%20Marchetti");
-  await expect(page).toHaveURL(/\/your-site\/start\?.*name=Sofia/);
-  await expect(page.locator("#f-name")).toHaveValue("Sofia Marchetti");
 });

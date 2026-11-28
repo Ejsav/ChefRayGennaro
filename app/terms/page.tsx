@@ -1,70 +1,50 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { builder, site } from "@/lib/site";
-import { money, offer, say, terms } from "@/content/offer";
+import { site } from "@/lib/site";
 
-// Terms for the website plan and for this demonstration site, in plain
-// language. CONFIRM: have counsel review before the first customer signs.
-// The signed proposal governs a plan; these terms fill in what it does not.
+// Terms of use for this website, in plain language. A booked evening is
+// governed by its own written proposal; these terms cover the site itself.
+// CONFIRM: have counsel review before launch.
 export const metadata: Metadata = {
   title: "Terms",
-  description: `Terms for the ${money(offer.monthly)}-a-month website plan by ${builder.name} — fees, billing, cancellation, ownership, leaving — and for this demonstration site.`,
+  description: `Terms of use for the website of Chef ${site.name}: what a request is and is not, the content and photography on this site, and liability.`,
   alternates: { canonical: "/terms" },
 };
 
-const UPDATED = "October 2026";
-const contact = site.email ? <a href={`mailto:${site.email}`} className="link-underline text-fg">{site.email}</a> : <Link href="/your-site/start" className="link-underline text-fg">the website request form</Link>;
+const UPDATED = "November 2026";
+const contact = site.email ? <a href={`mailto:${site.email}`} className="link-underline text-fg">{site.email}</a> : <Link href="/inquire" className="link-underline text-fg">the request form</Link>;
 
 const sections: { h: string; body: React.ReactNode }[] = [
   {
     h: "Who these terms are between",
+    // CONFIRM: the legal name of Chef Ray's business, once known.
+    body: <p>This website is offered by the office of Chef {site.name} (&ldquo;we&rdquo;). &ldquo;You&rdquo; means anyone using it.</p>,
+  },
+  {
+    h: "A request is not a booking",
     body: (
       <>
-        <p>This website and the website plan are offered by {builder.name} (&ldquo;we&rdquo;). &ldquo;You&rdquo; means the person or business using this site or buying a plan.</p>
-        <p>A plan begins with a written proposal. Where the proposal and these terms differ, the proposal you signed wins.</p>
+        <p>Sending a request tells us about the evening you have in mind. It does not reserve a date or create a contract. An evening is booked only when we have agreed a written proposal with you and any deposit it asks for has been received.</p>
+        <p>Where a proposal and these terms differ, the proposal you signed wins.</p>
       </>
     ),
   },
   {
-    h: "This demonstration site",
-    body: (
-      <>
-        <p>&ldquo;Chef Eric Jokl&rdquo; is a fictional persona used to demonstrate the template. The menus, prices, policies, testimonials and invitations shown for the chef are examples. Nothing on the chef pages can be booked, and the chef request form never creates a reservation.</p>
-        <p>The photography of the persona was created with AI from Eric Jokl&rsquo;s likeness. The site&rsquo;s design, code, words and images may not be copied without permission.</p>
-      </>
-    ),
+    h: "Menus, prices and policies",
+    body: <p>Menus on this site are samples of the cooking, not fixed offers: every evening is written for its table and depends on the season and the market. Any prices or policies shown are a guide; the proposal for your evening states the ones that apply.</p>,
   },
   {
-    h: "What the plan includes",
-    body: (
-      <p>
-        The plan and the one-time setup cover what is listed under <Link href="/your-site#plan" className="link-underline text-fg">the plan</Link>: hosting and HTTPS, your domain connected, the request form delivered to your inbox, analytics, maintenance and security updates, backups in version control, {say(offer.editsPerMonth)} small edit requests a month, and email support with a reply within {offer.supportReply}. Anything else is quoted in writing before work starts.
-      </p>
-    ),
-  },
-  ...terms.map((t) => ({ h: t.q, body: <p>{t.a}</p> })),
-  {
-    h: "Your material",
-    body: (
-      <p>You supply your words, photographs, logos and prices, and confirm you own them or have the right to use them on your site. You are responsible for the accuracy of your prices, policies, allergen information and any claims about your work. We may decline to publish material that is unlawful or infringes someone else&rsquo;s rights.</p>
-    ),
-  },
-  {
-    h: "Availability and support",
-    body: (
-      <p>Sites are hosted on a global network and monitored. We respond to outages as quickly as we reasonably can, but no uptime figure is guaranteed unless your proposal states one. Support is by email, during business days.</p>
-    ),
+    h: "Photography and content",
+    body: <p>The photographs on this site are authentic photographs of {site.shortName}&rsquo;s work and remain the property of their photographers and of Chef {site.name}. The site&rsquo;s words, photographs and design may not be copied or reused without written permission.</p>,
   },
   {
     h: "Liability",
-    body: (
-      <p>We are not liable for indirect losses such as lost bookings or profits. Our total liability for any claim is limited to the fees you paid in the three months before it arose. Nothing in these terms limits liability that cannot be limited by law.</p>
-    ),
+    body: <p>We take care that the information on this site is accurate, but it is offered as it is. We are not liable for indirect losses arising from its use. Nothing in these terms limits liability that cannot be limited by law.</p>,
   },
   {
     h: "Changes to these terms",
-    body: <p>If these terms change, active customers are told by email at least thirty days before the change applies. The version in force is always on this page.</p>,
+    body: <p>These terms may change; the version in force is always on this page, with the date it was updated.</p>,
   },
   {
     h: "Contact",
@@ -82,7 +62,7 @@ export default function TermsPage() {
             <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
               <p className="text-eyebrow">Updated {UPDATED}</p>
               <h1 id="terms-title" className="text-h1 mt-6">Terms, <span className="italic text-accent">plainly.</span></h1>
-              <p className="mt-6 text-fg-muted">For the website plan, and for this demonstration site. Short on purpose.</p>
+              <p className="mt-6 text-fg-muted">For this website and the requests sent through it. Short on purpose.</p>
             </div>
           </header>
           <div className="space-y-12 md:col-span-7 md:col-start-6">

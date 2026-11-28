@@ -74,7 +74,14 @@ test.describe("fork cursor", () => {
   });
 
   test("rest, hover, press and the system cursors land where they belong", async ({ page }) => {
-    await page.goto("/your-site/start");
+    await page.goto("/privacy", { waitUntil: "networkidle" });
+    // A probe form, added once the page has hydrated, so the site's own
+    // cursor rules are measured on every kind of control.
+    await page.evaluate(() => {
+      const form = document.createElement("form");
+      form.innerHTML = '<input id="f-name" type="text"><textarea id="f-notes"></textarea><label><input type="radio" name="probe"> A</label><button type="button">Send the request</button>';
+      document.body.appendChild(form);
+    });
     expect(await cursorOf(page, "main p")).toMatch(/fork\.png.*4 4, auto/);
     expect(await cursorOf(page, "header a[href='/']")).toMatch(/fork-hover\.png.*4 4, pointer/);
     expect(await cursorOf(page, "header a[href='/'] svg")).toMatch(/fork-hover\.png/); // inside a link too
@@ -150,14 +157,17 @@ test.describe("fork cursor", () => {
   });
 
   test("over photographs the fork carries a label beside the handle", async ({ page }) => {
-    await page.goto("/gallery");
+    await page.goto("/"); // the experience cards carry the label whether or not their photograph is in
     const frame = page.locator("[data-cursor-label]").first();
-    await frame.hover();
+    await frame.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const box = (await frame.boundingBox())!;
+    const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    await page.mouse.move(centre.x, centre.y);
     const label = page.locator(".fork-label");
     await expect(label).toHaveAttribute("data-on", "true");
     await expect(label).toHaveText("View");
-    const box = (await frame.boundingBox())!;
-    near(await placedAt(page, ".fork-label"), { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+    near(await placedAt(page, ".fork-label"), centre);
     await page.mouse.move(5, 5);
     await expect(label).toHaveAttribute("data-on", "false");
   });

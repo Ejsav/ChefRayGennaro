@@ -1,6 +1,6 @@
 // The questions serious clients ask before they inquire, answered with
-// specifics. These are the demo persona's policies; each customer version
-// states its own (prices, deposit, cancellation, staffing).
+// specifics. PENDING: every policy here (prices, deposit, cancellation,
+// staffing) is a template placeholder until Ray confirms his own.
 
 export const faqGroups: { title: string; faqs: { q: string; a: string }[] }[] = [
   {

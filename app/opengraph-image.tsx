@@ -2,27 +2,32 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { ogFonts } from "@/lib/og";
+import { site } from "@/lib/site";
+import { slotImage } from "@/lib/media";
 
 // 1200×630 share card rendered at build time: the name in Instrument Serif under a
 // warm candle pool, the same scene as the hero. When the portrait slot is
-// filled (public/media/portrait.jpg or .png) it takes the right of the card.
-export const alt = "Chef Eric Jokl — a private-chef website, live demo";
+// slot has an asset (content/media.ts) it takes the right of the card.
+export const alt = `Chef ${site.name} — ${site.house}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // The share renderer reads JPEG and PNG only.
 function portrait(): string | null {
-  for (const [ext, mime] of [["jpg", "image/jpeg"], ["jpeg", "image/jpeg"], ["png", "image/png"]] as const) {
-    try {
-      const buf = readFileSync(join(process.cwd(), "public", "media", `portrait.${ext}`));
-      return `data:${mime};base64,${buf.toString("base64")}`;
-    } catch {}
+  const a = slotImage("portrait")?.image;
+  const mime = a?.src.match(/\.jpe?g$/i) ? "image/jpeg" : a?.src.match(/\.png$/i) ? "image/png" : null;
+  if (!a || !mime) return null;
+  try {
+    const buf = readFileSync(join(process.cwd(), "public", a.src));
+    return `data:${mime};base64,${buf.toString("base64")}`;
+  } catch {
+    return null;
   }
-  return null;
 }
 
 export default async function OG() {
-  const fonts = await ogFonts("Eric", "Chef Jokl Private dinners, for one table at a time.");
+  const [first = "", ...rest] = site.name.split(" ");
+  const fonts = await ogFonts(first, `Chef ${rest.join(" ")} Private dinners, for one table at a time.`);
   const face = portrait();
 
   return new ImageResponse(
@@ -47,11 +52,11 @@ export default async function OG() {
         <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "72px 80px", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 18, letterSpacing: 6, color: "#a89b8c", fontFamily: "sans-serif" }}>
             <div style={{ width: 48, height: 1, background: "#be9c68" }} />
-            PRIVATE CHEF · LIVE WEBSITE DEMO
+            {site.house.toUpperCase()}
           </div>
           <div style={{ display: "flex", alignItems: "baseline", marginTop: 28, fontSize: 150, lineHeight: 0.95, letterSpacing: -3 }}>
             <span style={{ fontSize: 34, fontStyle: "italic", color: "#be9c68", marginRight: 18 }}>Chef</span>
-            Eric&nbsp;<span style={{ fontStyle: "italic" }}>Jokl</span>
+            {first}&nbsp;<span style={{ fontStyle: "italic" }}>{rest.join(" ")}</span>
           </div>
           <div style={{ marginTop: 34, fontSize: 30, color: "rgba(237,229,214,0.82)", fontStyle: "italic" }}>
             Private dinners, for one table at a time.

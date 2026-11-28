@@ -17,7 +17,7 @@ export { originLines } from "@/lib/attribution";
 // success that nobody will ever read.
 
 export type Lead = {
-  kind: "website" | "evening";
+  kind: "evening";
   ref: string;
   /** client-generated id for this submission; the same id is never delivered twice */
   submissionId: string;
@@ -40,7 +40,7 @@ const env = () => ({
   hookSecret: process.env.LEADS_WEBHOOK_SECRET,
 });
 
-/** A short, unguessable reference such as EW-7K2QXM. */
+/** A short, unguessable reference such as RG-7K2QXM. */
 export function reference(prefix: string) {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes = randomBytes(6);

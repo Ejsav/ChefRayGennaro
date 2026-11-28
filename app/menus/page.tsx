@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Plate } from "@/components/ui/Plate";
 import type { PlateTone } from "@/components/ui/Plate";
 import { mediaImage } from "@/lib/media";
-import { demoPage } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 // From the market to the plate: the food photographs under "How your menu is
@@ -15,17 +15,17 @@ import { cn } from "@/lib/utils";
 // photograph with a placeholder; with one frame it stands alone.
 const sequence: { slot: string; label: string; alt: string; tone: PlateTone }[] = [
   { slot: "food-market", label: "The market, that morning", tone: "linen", alt: "A chef's hands choosing day-boat fish and heirloom tomatoes at an early-morning market." },
-  { slot: "food-pass", label: "The pass", tone: "ember", alt: "Chef Eric Jokl at the pass under copper lamps, wiping the rim of a plated course." },
+  { slot: "food-pass", label: "The pass", tone: "ember", alt: "Chef Ray Gennaro at the pass under copper lamps, wiping the rim of a plated course." },
   { slot: "food-table", label: "Served", tone: "smoke", alt: "A plated course set on ivory linen by candlelight, a guest's hand lifting a glass." },
 ];
 const shown = sequence.filter((s) => mediaImage(s.slot));
 
-export const metadata: Metadata = demoPage({
+export const metadata: Metadata = pageMeta({
   title: "Sample Menus — Private Dining",
   description:
     "Four sample menus — after midnight, late summer outdoors, at anchor, by the fire — with allergens and dietary adaptations. Every real menu is written for one table.",
   alternates: { canonical: "/menus" },
-  openGraph: { title: "Sample menus — Chef Eric Jokl", url: "/menus" },
+  openGraph: { title: "Sample menus — Chef Ray Gennaro", url: "/menus" },
 });
 
 const how = [

@@ -2,9 +2,8 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { places } from "@/content/places";
 
-// While the site is a demo, the sitemap lists only the pages that should be
-// found in search: the live demo's front door, the offer, and the legal pages
-// (see lib/seo.ts). A customer version lists every page.
+// Before launch the sitemap is empty: nothing should be found in search until
+// Ray has approved the content (see lib/seo.ts). After launch it lists every page.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const page = (path: string, priority: number, changeFrequency: "monthly" | "yearly" = "monthly") => ({
@@ -13,15 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency,
     priority,
   });
-  if (site.demo) {
-    return [
-      page("/", 1),
-      page("/your-site", 0.9),
-      page("/your-site/start", 0.7, "yearly"),
-      page("/terms", 0.2, "yearly"),
-      page("/privacy", 0.2, "yearly"),
-    ];
-  }
+  if (site.prelaunch) return [];
   return [
     page("/", 1),
     page("/experiences", 0.9),
@@ -33,5 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/questions", 0.7),
     page("/inquire", 0.9, "yearly"),
     page("/privacy", 0.2, "yearly"),
+    page("/terms", 0.2, "yearly"),
   ];
 }

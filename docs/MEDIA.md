@@ -1,0 +1,101 @@
+# Media: from originals to the page
+
+Photography and film are the heart of this site, and Ray is a real person, so every frame is authentic and every frame is traceable from the page back to the original file.
+
+```
+originals (outside git, untouched)
+   │  npm run media:ingest      catalogue: checksums, sizes, duplicates, damage, contact sheets
+   ▼
+media-work/  (git-ignored)      manifest.json/.csv, duplicates.csv, skipped.csv, sheets/
+docs/media/RIGHTS_REGISTER.csv  one row per unique photograph: credit, rights, approval (committed)
+   │  choose: register an asset in content/media.ts (source, alt, crop, focal, credit, rights)
+   │  npm run media:derive      crop, orient, sRGB, strip metadata, ≤2400 px master
+   ▼
+public/media/<asset-id>.jpg     production derivative (committed)
+content/media.generated.json    its file, size and source checksum (written by derive)
+   │  next/image                responsive AVIF/WebP at every width, lazy below the fold
+   ▼
+the page                        slots in content/media.ts → lib/media.ts → components
+```
+
+## The rules
+
+- **Authentic only.** Permitted: precise background removal, restrained light correction, cropping, ordinary optimisation. Each edit applied to an original is recorded in the asset's `edits`. Never generate, extend, in-paint or alter Ray's face, body, clothing, hands, food, or the composition. AI-generated images (such as Drive's "Chef Site Images") are not used.
+- **Originals never enter git** and are never modified. The repository holds only production derivatives.
+- **Rights and approval gate publication.** An asset may render on the live site only with `approval: "approved"` and `rights: "owned"` or `"licensed"`. Before launch (`site.prelaunch`), pending assets render so compositions can be judged on the real page. Rejected assets and refused rights never render.
+- **The hero is approved by Eric only after reviewing the rendered desktop and phone compositions** (`npm run media:shots`).
+
+## Getting the originals in
+
+The originals cannot come through the Google Drive connector: it refuses any file over 10 MB, and nearly every original is 14–86 MB. Use one of these instead:
+
+1. **Run the ingest on your Mac** (fastest; nothing uploaded anywhere). Download the Drive folders "Paradyse Drop" and "Jokl x Chef Ray x Paradyse" with Google Drive for desktop or a browser zip, keep the folder names, then from this repository:
+
+   ```bash
+   npm ci
+   ```
+
+   ```bash
+   npm run media:ingest -- "$HOME/Ray/Paradyse Drop=paradyse-drop" "$HOME/Ray/Jokl x Chef Ray x Paradyse=paradyse-shared"
+   ```
+
+   Commit `docs/media/RIGHTS_REGISTER.csv` and share the contact sheets in `media-work/sheets/` for selection.
+
+2. **Connect your Mac to a Claude Code session** with Remote Control (Claude desktop app → Settings → Claude Code → Remote Control, share the folder holding the media), so the session can run the ingest and derive on the files directly.
+
+3. **Export web-size copies under 10 MB** (long edge 4000 px, JPEG quality 90) into a new Drive folder, if the work must happen in the cloud. Keep the full originals for derivation of the final hero.
+
+Expected folder layout (any depth is fine; `._*`, `.DS_Store` and `__MACOSX` are skipped automatically):
+
+```
+Ray/
+  Paradyse Drop/                    → collection "paradyse-drop"
+  Jokl x Chef Ray x Paradyse/       → collection "paradyse-shared"
+  Video/                            → collection "video" (the 18 originals)
+```
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `npm run media:ingest -- "<dir>=<collection>" …` | Catalogue originals: sha256, format, size, upright width/height, orientation, EXIF orientation, alpha, perceptual hash; video duration, codec, fps, audio; damaged and unsupported files; exact and near (resized) duplicates across all collections; labelled contact sheets (48 frames a page); the rights register (decisions already recorded are never overwritten) |
+| `npm run media:derive [-- <asset-id> …]` | Write production derivatives for registered assets from the manifest: EXIF orientation, crop, sRGB, metadata stripped (GPS and camera serials never ship), long edge ≤ 2400 px, JPEG (photos) or PNG (cutouts); films to silent H.264 MP4 and VP9 WebM ≤ 1920 px. Refuses an original whose checksum no longer matches the registry |
+| `npm run media [-- --launch]` | Status of every slot; with `--launch`, fails if launch would show an unapproved asset or leave a priority-1 slot empty |
+| `npm run media:shots [-- /path …]` | Screenshots of the running site at phone, tablet and desktop (2×) into `media-work/shots/`, for reviewing compositions |
+
+## Registering an asset
+
+In `content/media.ts`, add an entry to `assets` and point a slot at it:
+
+```ts
+{
+  id: "ray-hero-desktop",
+  kind: "image",
+  source: { collection: "paradyse-drop", filename: "Paradyse - 2601491CR-Headshot_Website.jpg", sha256: "…from the manifest…" },
+  alt: "Chef Ray Gennaro in his whites, arms folded, in a dark kitchen.",
+  focal: { x: 62, y: 28 },                                   // percent of the derivative
+  crop: { x: 0.08, y: 0.04, width: 0.9, height: 0.6 },      // fractions of the upright original
+  credit: "Stealth Paradyse Studios",                        // CONFIRM
+  rights: "unknown",
+  approval: "pending",
+  intended: "Home hero, desktop",
+}
+```
+
+Then `npm run media:derive -- ray-hero-desktop`, build, and look at it with `npm run media:shots`.
+
+### The hero
+
+- Two assets from the same original (or two originals): `ray-hero-desktop` and `ray-hero-mobile`, each with its own deliberate `crop` and `focal`. Never rely on automatic centre-cropping.
+- Desktop full-bleed: keep Ray right of centre; the name sits on the left third over a dark scrim.
+- Phone: the photograph fills the top of the screen and fades to dark; the name sits below his face. Crop so his head and shoulders sit in the top half.
+- `treatment: "cutout"` (transparent PNG, background removed precisely) stands Ray beside the name instead of behind it.
+- Both breakpoints are preloaded in `<head>` with media queries, so each device fetches only its own composition.
+
+### Films
+
+Register a video asset with `video: { poster: "<image asset id>", trim: { start, duration } }`. The poster is a frame from the same clip (export it from the contact sheet's frame or with ffmpeg) and is what phones, slow connections and reduced-motion visitors always see; the film itself loads only on tablet-width-and-up, full-capability devices, and the poster stays if it fails.
+
+## Credits and rights
+
+The professional set is delivered by Stealth Paradyse Studios (file prefixes `Paradyse -` and `StealthParadyse_`; the shared folder is theirs). Until a written licence for website use is confirmed, every asset stays `rights: "unknown"` and the site stays pre-launch. Record the licence (who, what, where, how long) in `rightsNote` and in the rights register.
