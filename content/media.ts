@@ -26,6 +26,7 @@ export type Collection =
   | "paradyse-drop" // Drive: "Paradyse Drop" (Eric's Drive, uploaded 2026-11-28)
   | "paradyse-shared" // Drive: the shared professional set from Stealth Paradyse Studios (docs/RESOURCES.md)
   | "video-frames" // stills extracted from Ray's own video
+  | "upload" // supplied directly by Eric (in conversation or by hand)
   | "other";
 
 export type Rights =
@@ -108,16 +109,59 @@ const headshot145 = {
 const headshotAlt =
   "Chef Ray Gennaro in a black cap and black chef's jacket embroidered with his name, smiling slightly toward the camera against a dark background.";
 
+const cutout1491 = {
+  collection: "upload",
+  filename: "Ray_2601491CR_Hero_Transparent_Lighting.png",
+  sha256: "5f4175b3a51fb72a665e0bd204b53fd7144dff9dd32646459e53f950c7f7a8b2",
+} as const;
+const cutoutAlt =
+  "Chef Ray Gennaro in his black chef's jacket, embroidered with his name, looking into the camera and holding a finished plate topped with fresh cheese and basil."; // PENDING: name the dish once Ray confirms it
+// The cutout was made in an earlier workflow from 2601491CR: background
+// removed, warm grade, downscaled to 1365×2048. It looks authentic (face,
+// embroidery, arms and dish show no generative artifacts), but its grade has
+// not been checked against the untouched original, which is 17.9 MB and could
+// not be downloaded here. Check before approval, and re-derive from the
+// original at full resolution if possible.
+const cutoutEdits = ["background removed (earlier workflow)", "warm grade (earlier workflow; to verify against the original)", "downscaled to 1365×2048 (earlier workflow)"];
+
 export const assets: MediaAsset[] = [
-  // Interim hero: 260145CR is the only headshot small enough (7.6 MB) to reach
-  // this environment through the Drive connector. Compare it with the three
-  // named candidates below before choosing.
+  // Hero: 2601491CR, candidate 1 of the brief, as the transparent cutout
+  // supplied by Eric. Ray with a finished dish: identity and work at once.
   {
     id: "ray-hero-desktop",
     kind: "image",
+    source: cutout1491,
+    alt: cutoutAlt,
+    treatment: "cutout",
+    focal: { x: 50, y: 100 },
+    edits: cutoutEdits,
+    credit: "Stealth Paradyse Studios", // CONFIRM
+    rights: "unknown",
+    approval: "pending",
+    intended: "Home hero, desktop and tablet: Ray standing to the right of the name, the dish at the foot of the frame.",
+  },
+  {
+    id: "ray-hero-mobile",
+    kind: "image",
+    source: cutout1491,
+    alt: cutoutAlt,
+    treatment: "cutout",
+    // Cap to the embroidered name: his face reads at phone size.
+    crop: { x: 0.04, y: 0, width: 0.92, height: 0.6 },
+    focal: { x: 50, y: 100 },
+    edits: cutoutEdits,
+    credit: "Stealth Paradyse Studios", // CONFIRM
+    rights: "unknown",
+    approval: "pending",
+    intended: "Home hero, phones: above the name, a deliberate cap-to-chest crop of the same cutout.",
+  },
+  // Alternative hero: 260145CR, a low-key studio headshot (the only headshot
+  // small enough, at 7.6 MB, to reach this environment). Not placed.
+  {
+    id: "ray-headshot-145-desktop",
+    kind: "image",
     source: headshot145,
     alt: headshotAlt,
-    // Cap to the embroidered name: the whole person, not just a face.
     crop: { x: 0, y: 0, width: 1, height: 0.76 },
     // Left of his face: narrower panels trim the dark ground on the right,
     // never his cheek.
@@ -126,21 +170,20 @@ export const assets: MediaAsset[] = [
     credit: "Stealth Paradyse Studios", // CONFIRM
     rights: "unknown",
     approval: "pending",
-    intended: "Home hero, desktop and tablet: a dark-ground portrait standing to the right of the name.",
+    intended: "Alternative hero, desktop: a dark-ground portrait standing to the right of the name.",
   },
   {
-    id: "ray-hero-mobile",
+    id: "ray-headshot-145-mobile",
     kind: "image",
     source: headshot145,
     alt: headshotAlt,
-    // Head and shoulders, tighter, so his face reads at phone size.
     crop: { x: 0, y: 0, width: 1, height: 0.6 },
     focal: { x: 40, y: 42 },
     treatment: "panel",
     credit: "Stealth Paradyse Studios", // CONFIRM
     rights: "unknown",
     approval: "pending",
-    intended: "Home hero, phones: above the name, a deliberate head-and-shoulders crop of the same frame.",
+    intended: "Alternative hero, phones: head and shoulders above the name.",
   },
   // The three candidates named in the brief. Not yet seen: each original is
   // 17–20 MB, over the connector's 10 MB limit (docs/MEDIA.md).

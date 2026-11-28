@@ -103,3 +103,10 @@ Introduced by this work and fixed before commit: none outstanding. Pre-existing 
 - **Public repository.** `Ejsav/ChefRayGennaro` is public, so derivatives are git-ignored and the guard fails on any committed photograph without cleared rights. The hero renders locally and in review screenshots, not on any deployment, until the licence is recorded.
 - **Content-hashed derivative names** after a stale `next/image` cache served an old test image under a reused URL.
 - **Guard gap fixed.** The previous push carried the shared folder's name (which contains "Jokl") in a script comment; the guard had only checked tracked files before the commit. Fixed, and the guard now runs clean on every tracked file.
+
+## 8. Hero candidate 2601491CR (same day)
+
+- Eric supplied `Ray_2601491CR_Hero_Transparent_Lighting.png`: a cutout of candidate 1 with a warm grade, 1365×2048, metadata stripped. Inspected before use: clean alpha mask, no halos, no generative artifacts in the face, embroidery, arms or dish. Its grade cannot yet be compared with the untouched original. Recorded as `edits` on the asset and in the rights register.
+- It is now the hero (cutout treatment), shown as delivered: the CSS filter that dimmed cutouts was removed. Only the frame's own cuts (foot and sides) are softened, never the face. The figure stands clear of the hero's foot so the dish stays in view; phones get a separate cap-to-chest crop.
+- 260145CR remains registered as the alternative.
+- CI: the dependency audit failed on critical Next.js and high Zod advisories (patched: next 15.5.29, zod 4.6.7). The next run reached every step up to the browser install, which failed because `ubuntu-latest` moved to Ubuntu 26.04, unsupported by Playwright 1.56; the runner is pinned to `ubuntu-24.04`.

@@ -75,8 +75,14 @@ All three are registered in `content/media.ts` as pending candidates. They have 
 
 - The 18 original video files: there is no video in Paradyse Drop or the shared folder; the only video in Drive is the AI-generated Gemini clip.
 - The 274 extracted frames, the 51 shortlisted website frames, contact sheets and optimised derivatives.
-- The named derivatives `Ray_2601491CR_Original_FullRes_Hero.png`, `…_Original_Hero_Web.webp`, `…_Hero_Transparent_Lighting.png/.webp`, `Ray_2601492CR_Original_FullRes_Quality.jpg`.
+- The named derivatives `Ray_2601491CR_Original_FullRes_Hero.png`, `…_Original_Hero_Web.webp`, `…_Hero_Transparent_Lighting.webp`, `Ray_2601492CR_Original_FullRes_Quality.jpg`. (`Ray_2601491CR_Hero_Transparent_Lighting.png` was supplied by Eric directly; see below.)
 - Original social-media screenshots, edited social photographs, enhanced video treatments, logo references.
+
+## Supplied directly
+
+| File | What it is | Status |
+|---|---|---|
+| `Ray_2601491CR_Hero_Transparent_Lighting.png` (sha256 `5f4175b3…`) | A derivative of hero candidate 2601491CR made in an earlier workflow: background removed (clean mask, 33% of pixels transparent), warm contrasty grade, downscaled to 1365×2048 (about a third of the original's resolution), metadata stripped | **Current hero candidate**, cutout treatment, shown as delivered. Face, embroidery, arms and dish look authentic. To check before approval: the grade against the untouched original (17.9 MB), and ideally a re-cut from the original at full resolution for large screens |
 
 ## Outdated or conflicting instructions
 

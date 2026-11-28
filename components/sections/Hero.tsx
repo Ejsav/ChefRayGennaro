@@ -50,11 +50,14 @@ export function Hero() {
         {figure ? (
           <div
             className={cn(
-              "hero-fade pointer-events-none relative -mb-6 md:absolute md:bottom-0 md:top-[calc(var(--header-h)-0.5rem)] md:-z-[5] md:mb-0 md:h-auto",
-              // A panel is a whole photograph, so it is given more room than a cutout.
+              "hero-fade pointer-events-none relative md:absolute md:top-[calc(var(--header-h)-0.5rem)] md:-z-[5] md:mb-0 md:h-auto",
+              // A panel is a whole photograph, so it is given more room than a
+              // cutout. A cutout stands clear of the hero's foot, so what Ray
+              // holds at the bottom of the frame stays in view; on phones it
+              // keeps its distance from the name.
               figure.image.treatment === "panel"
-                ? "-mx-[var(--gutter)] h-[min(56svh,30rem)] md:right-0 md:mx-0 md:w-[46%] lg:w-[42%]"
-                : "h-[min(46svh,26rem)] md:right-[1%] md:w-[42%] lg:right-[4%] lg:w-[36%]",
+                ? "-mx-[var(--gutter)] -mb-6 h-[min(56svh,30rem)] md:bottom-0 md:right-0 md:mx-0 md:w-[46%] lg:w-[42%]"
+                : "mb-6 h-[min(46svh,26rem)] md:bottom-[6.5rem] md:right-[1%] md:w-[42%] lg:right-[4%] lg:w-[36%]",
             )}
             style={d(150)}
           >
