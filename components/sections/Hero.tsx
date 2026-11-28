@@ -57,7 +57,7 @@ export function Hero() {
               // keeps its distance from the name.
               figure.image.treatment === "panel"
                 ? "-mx-[var(--gutter)] -mb-6 h-[min(56svh,30rem)] md:bottom-0 md:right-0 md:mx-0 md:w-[46%] lg:w-[42%]"
-                : "mb-6 h-[min(46svh,26rem)] md:bottom-[6.5rem] md:right-[1%] md:w-[42%] lg:right-[4%] lg:w-[36%]",
+                : "mb-6 h-[min(62svh,36rem)] md:bottom-[6.5rem] md:right-[1%] md:w-[42%] lg:right-[4%] lg:w-[36%]",
             )}
             style={d(150)}
           >

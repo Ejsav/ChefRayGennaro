@@ -125,35 +125,24 @@ const cutoutAlt =
 const cutoutEdits = ["background removed (earlier workflow)", "warm grade (earlier workflow; to verify against the original)", "downscaled to 1365×2048 (earlier workflow)"];
 
 export const assets: MediaAsset[] = [
-  // Hero: 2601491CR, candidate 1 of the brief, as the transparent cutout
-  // supplied by Eric. Ray with a finished dish: identity and work at once.
+  // Hero, chosen by Eric (2026-11-28): 2601491CR as the transparent cutout he
+  // supplied. Ray with a finished dish: identity and work at once. His whole
+  // figure, exactly as photographed (the frame ends at his waist, with the
+  // plate), on every screen: no art-directed crop. The crop below trims only
+  // the empty transparent margin (68 px right, 58 px foot) so he sits flush.
   {
-    id: "ray-hero-desktop",
+    id: "ray-hero",
     kind: "image",
     source: cutout1491,
     alt: cutoutAlt,
     treatment: "cutout",
+    crop: { x: 0, y: 0, width: 1297 / 1365, height: 1990 / 2048 },
     focal: { x: 50, y: 100 },
     edits: cutoutEdits,
     credit: "Stealth Paradyse Studios", // CONFIRM
     rights: "unknown",
     approval: "pending",
-    intended: "Home hero, desktop and tablet: Ray standing to the right of the name, the dish at the foot of the frame.",
-  },
-  {
-    id: "ray-hero-mobile",
-    kind: "image",
-    source: cutout1491,
-    alt: cutoutAlt,
-    treatment: "cutout",
-    // Cap to the embroidered name: his face reads at phone size.
-    crop: { x: 0.04, y: 0, width: 0.92, height: 0.6 },
-    focal: { x: 50, y: 100 },
-    edits: cutoutEdits,
-    credit: "Stealth Paradyse Studios", // CONFIRM
-    rights: "unknown",
-    approval: "pending",
-    intended: "Home hero, phones: above the name, a deliberate cap-to-chest crop of the same cutout.",
+    intended: "Home hero on every screen: Ray's whole figure as photographed, beside the name (above it on phones).",
   },
   // Alternative hero: 260145CR, a low-key studio headshot (the only headshot
   // small enough, at 7.6 MB, to reach this environment). Not placed.
@@ -224,7 +213,7 @@ export const slots: MediaSlot[] = [
   // Home: hero
   { id: "hero", kind: "image", where: "Home hero: the first image anyone sees", ratio: "desktop 3:2 or wider · phone 4:5", priority: 1,
     brief: "Ray, unmistakably. Face and presence must read at a glance on both a laptop and a phone. Composed separately for each, never auto-cropped.",
-    asset: "ray-hero-desktop", mobile: "ray-hero-mobile" },
+    asset: "ray-hero" },
   { id: "hero-film", kind: "film", where: "Home hero, behind the name (optional; desktop only, never autoplayed on phones)", ratio: "16:9, 10–15 s silent loop, under 3 MB", priority: 3,
     brief: "Ray's own footage: fire, a pan, hands at work. Needs a poster frame from the same clip." },
 

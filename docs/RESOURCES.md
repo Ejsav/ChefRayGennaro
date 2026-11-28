@@ -82,7 +82,7 @@ All three are registered in `content/media.ts` as pending candidates. They have 
 
 | File | What it is | Status |
 |---|---|---|
-| `Ray_2601491CR_Hero_Transparent_Lighting.png` (sha256 `5f4175b3…`) | A derivative of hero candidate 2601491CR made in an earlier workflow: background removed (clean mask, 33% of pixels transparent), warm contrasty grade, downscaled to 1365×2048 (about a third of the original's resolution), metadata stripped | **Current hero candidate**, cutout treatment, shown as delivered. Face, embroidery, arms and dish look authentic. To check before approval: the grade against the untouched original (17.9 MB), and ideally a re-cut from the original at full resolution for large screens |
+| `Ray_2601491CR_Hero_Transparent_Lighting.png` (sha256 `5f4175b3…`) | A derivative of hero candidate 2601491CR made in an earlier workflow: background removed (clean mask, 33% of pixels transparent), warm contrasty grade, downscaled to 1365×2048 (about a third of the original's resolution), metadata stripped | **The hero, chosen by Eric**: cutout treatment, his whole figure on every screen, shown as delivered. Face, embroidery, arms and dish look authentic. To check before approval: the grade against the untouched original (17.9 MB), and ideally a re-cut from the original at full resolution for large screens |
 
 ## Outdated or conflicting instructions
 

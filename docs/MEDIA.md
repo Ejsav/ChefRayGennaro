@@ -88,7 +88,7 @@ Then `npm run media:derive -- ray-hero-desktop`, build, and look at it with `npm
 
 ### The hero
 
-Current candidate: 2601491CR as the transparent cutout Eric supplied (`ray-hero-desktop`, `ray-hero-mobile`); 260145CR is registered as the alternative (`ray-headshot-145-*`). Neither is approved.
+Chosen by Eric: 2601491CR as the transparent cutout he supplied (`ray-hero`), his whole figure as photographed on every screen, uncropped and unfaded (the photograph ends at his waist, with the plate; nothing below the frame is ever generated). 260145CR stays registered as the alternative (`ray-headshot-145-*`). Approval and rights are still pending.
 
 - Two assets from the same original (or two originals): `ray-hero-desktop` and `ray-hero-mobile`, each with its own deliberate `crop` and `focal`. Never rely on automatic centre-cropping.
 - Desktop full-bleed: keep Ray right of centre; the name sits on the left third over a dark scrim.

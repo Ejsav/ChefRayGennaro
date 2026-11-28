@@ -1,22 +1,6 @@
 {
   "note": "Written by `npm run media:derive`. Technical facts about each production derivative in public/media/. Do not edit by hand; editorial fields live in content/media.ts.",
   "assets": {
-    "ray-hero-desktop": {
-      "file": "ray-hero-desktop.fd8ed7f1.png",
-      "width": 1365,
-      "height": 2048,
-      "bytes": 1129152,
-      "sourceSha256": "5f4175b3a51fb72a665e0bd204b53fd7144dff9dd32646459e53f950c7f7a8b2",
-      "derivedAt": "2026-11-28T08:53:17.579Z"
-    },
-    "ray-hero-mobile": {
-      "file": "ray-hero-mobile.b2caf1a4.png",
-      "width": 1256,
-      "height": 1229,
-      "bytes": 661186,
-      "sourceSha256": "5f4175b3a51fb72a665e0bd204b53fd7144dff9dd32646459e53f950c7f7a8b2",
-      "derivedAt": "2026-11-28T08:53:17.738Z"
-    },
     "ray-headshot-145-desktop": {
       "file": "ray-headshot-145-desktop.f4e2473a.jpg",
       "width": 2105,
@@ -32,6 +16,14 @@
       "bytes": 281040,
       "sourceSha256": "cc24d07aa155987b427d719c0c02a5e93d200e3b47701ccacf019ab186760505",
       "derivedAt": "2026-11-28T08:53:19.681Z"
+    },
+    "ray-hero": {
+      "file": "ray-hero.65e4c5de.png",
+      "width": 1297,
+      "height": 1990,
+      "bytes": 1065805,
+      "sourceSha256": "5f4175b3a51fb72a665e0bd204b53fd7144dff9dd32646459e53f950c7f7a8b2",
+      "derivedAt": "2026-11-28T09:00:19.325Z"
     }
   }
 }

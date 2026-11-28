@@ -54,10 +54,8 @@ export function HeroPortrait({ image, mobile }: Props) {
         style={{ ...img.style, ...position }}
         className={cn(
           cutout
-            ? // As delivered: no filter. Only where the photograph's own frame
-              // cuts the figure (the foot and the sides) does it soften into
-              // the page; the face is never touched and the dish stays.
-              "object-contain object-bottom [mask-composite:intersect] [-webkit-mask-composite:source-in] [mask-image:linear-gradient(to_top,transparent_0%,black_6%),linear-gradient(to_right,transparent_0%,black_4%),linear-gradient(to_left,transparent_0%,black_4%)]"
+            ? // As delivered and whole: no filter, no mask, nothing of him faded.
+              "object-contain object-bottom"
             : "object-cover [object-position:var(--pos-sm)] md:[object-position:var(--pos)]",
           // Feather only the frame's edges, never the subject: phones (edge to
           // edge) fade top and foot; wider screens also fade the left edge
