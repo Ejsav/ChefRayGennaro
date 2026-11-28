@@ -6,7 +6,7 @@ When the approved copy deck (`01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md`) and fact 
 
 | # | Claim on the site | Where | Status |
 |---|---|---|---|
-| 1 | Name styled "Chef Ray Gennaro"; short form "Chef Ray" | `lib/site.ts` | Confirm preferred styling |
+| 1 | Name styled "Chef Ray Gennaro"; short form "Chef Ray" | `lib/site.ts` | Spelling evidenced: his jacket in photograph 260145CR is embroidered "Chef Ray Gennaro". Confirm the short form |
 | 2 | Based in New York | `lib/site.ts` `region`; footer; hero eyebrow "New York & Beyond" (`content/home.ts`) | **Unconfirmed**; earlier project notes suggest Connecticut ties: confirm |
 | 3 | Service area: New York, the Hamptons, Palm Beach, yachts, private islands, private aviation | `lib/site.ts` `serviceArea`; `content/places.ts` (six place pages); planner rooms | **Unconfirmed.** The place pages should exist only for places Ray actually serves |
 | 4 | "Modern coastal and Italian cooking" | hero lead, premise (`content/home.ts`) | **Unconfirmed** cuisine description |
@@ -22,3 +22,7 @@ When the approved copy deck (`01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md`) and fact 
 | 14 | Contact email and Instagram | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_INSTAGRAM` | Not set; hidden until provided |
 | 15 | Legal entity named in privacy and terms ("the office of Chef Ray Gennaro") | `app/privacy`, `app/terms` | Confirm the business name; counsel review |
 | 16 | Ambient kitchen music behind the Sound button | `lib/site.ts` `ambience` | Confirm the licence covers commercial use, or remove |
+
+## Not on the site, and not to be added until confirmed
+
+Photograph file names suggest collaborations and appearances: Consiglio's, Kitchen Company, Flavors of Sicily, MORE Pasta / More Pasta Lab, Olivia Oil, Abdou Toure, and a shoot dated 21 March 2026. A file name is not a fact: none of these may appear in copy, captions or alt text until Ray confirms what each was and that it may be named.

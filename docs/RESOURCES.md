@@ -32,13 +32,34 @@ What the project's master resources are, which of them this repository's work co
 
 **To unblock:** put the handoff zip (or its unzipped folder) somewhere this repository's work can read it: commit the Markdown and CSV files (not the media) to `docs/handoff/` on this branch, or upload them to Drive with their exact names. The copy deck and the fact register matter most.
 
-## Media collections in Google Drive
+## Media collections in Google Drive (verified inventory)
 
-| Collection | Drive | What is there | Status |
+Counted from complete Drive listings on 28 November 2026. The historical figures reconcile exactly.
+
+| Collection | Drive | Contents | Status |
 |---|---|---|---|
-| **Paradyse Drop** | `1SE5nQcngcbVXyi-VDjX1zD4IZFqWlPvj` (Eric's Drive; uploaded 2026-11-28) | Real JPEGs plus `._*` macOS AppleDouble stubs (4 KB each, no image data). Series seen: `Paradyse - 2601xxCR_Website.jpg` (the professional set, 46–86 MB), `Paradyse - 260145CR…2601493CR-Headshot_Website.jpg` (7.6–19.8 MB), `Paradyse - 2601493CR…2601505CR-ActionShot_Website.jpg` (14–27 MB), `Chef Ray Cooking Class 1–33.jpg`, `StealthParadyse_ Chef Ray x Abdou Toure 1–9.jpg`, `… x Olivia Oil 1–3.jpg`, `… x MORE Pasta 2/3/5.jpg` | **Listed, not downloaded.** The connector refuses files over 10 MB; every original seen except one is larger. The historical figures (≈514 files, 12.28 GB, 289 photographs, 225 metadata files) were **not** re-counted: an exact count needs the ingest run on the files themselves |
-| **Jokl x Chef Ray x Paradyse** | `10jd1wmmIsiCu9L_j-YfddEVOtd2kH3Ot` (owned by Stealth Paradyse Studios, shared 2026-11-02) | `Paradyse - 2601xxCR_Website.jpg`, 20–86 MB each (e.g. 260100CR, 260125CR–260143CR) | **Listed, not downloaded** (same limit). Likely the source of the "71 professional photographs"; several appear duplicated in Paradyse Drop with identical sizes |
-| **Chef Site Images** | `1_p__sXDQVtfOD_mIScKjpbHyBXUoIxql` (2026-10-17) | 41 AI-generated PNGs (`candlelit_…`, `golden_hour_…`, `a_cinematic_warm_…`) and one `gemini_generated_video_….mp4` | **Rejected for this site:** generated imagery, not authentic photography of Ray |
+| **Paradyse Drop** | `1SE5nQcngcbVXyi-VDjX1zD4IZFqWlPvj` (Eric's Drive, uploaded 2026-11-28) | **514 entries = 289 JPEG photographs + 225 `._*` macOS AppleDouble stubs (4 KB, no image data); 12.28 GB; one flat folder, no subfolders, no video** | 71 of the 289 are the shared professional set (identical name and size); **218 are additional** |
+| **Jokl x Chef Ray x Paradyse** | `10jd1wmmIsiCu9L_j-YfddEVOtd2kH3Ot` (owned by Stealth Paradyse Studios, shared 2026-11-02) | **71 JPEG photographs, 3.11 GB** (`Paradyse - 2601xxCR_Website.jpg`) | Every file also in Paradyse Drop |
+| **Chef Site Images** | `1_p__sXDQVtfOD_mIScKjpbHyBXUoIxql` (2026-10-17) | 41 AI-generated PNGs, one Gemini-generated MP4 | **Rejected:** generated imagery |
+
+### Paradyse Drop by series
+
+| Photographs | Series (file name) | Size | Notes |
+|---|---|---|---|
+| 44 | `Paradyse - 2601xxCR_Website` | 12–87 MB | The professional set (includes the 71 shared, with the headshots and action shots below) |
+| 9 | `Paradyse - 26014xCR-Headshot_Website` | 7.6–19.8 MB | Hero candidates, including 2601491CR, 2601492CR, 260146CR |
+| 13 | `Paradyse - 26014xxCR-ActionShot_Website` | 15–27 MB | Ray at work |
+| 34 | `Chef Ray Cooking Class 1–33` (+ 6.1) | 10–21 MB | Classes |
+| 27 + 1 | `StealthParadyse_ Chef Ray x Consiglio's` | 27–83 MB | Collaboration (confirm before naming on the site) |
+| 22 + about 20 | `… x Kitchen Company` / `Kitchen Co.` | 27–96 MB | Collaboration |
+| 12 | `… x Flavors of Sicily` | 41–75 MB | Collaboration |
+| 9 | `… x Abdou Toure` | 8–53 MB | At least one frame carries a visible "© Stealth Paradyse" watermark |
+| 5 + 7 | `… x MORE Pasta` / `More Pasta Lab` | 28–80 MB | Collaboration |
+| 3 | `… x Olivia Oil` | 29–56 MB | Collaboration |
+| 12 | `StealthParadyse_ Chef Ray 03.21.2026` | 14–49 MB | A dated shoot |
+| about 72 | `Paradyse - 2611011_Nash-*` | 9–95 MB | **Probably not Ray:** the one frame seen (Nash-69BW) is a bass player on stage. Confirm and exclude |
+
+Only three photographs are under the connector's 10 MB download limit: `260145CR-Headshot` (7.6 MB), `Nash-69BW` (8.6 MB) and `Abdou Toure 6` (8.4 MB). All three were downloaded and catalogued (`docs/media/RIGHTS_REGISTER.csv`). **260145CR is now the interim hero.** The other two are recommended for exclusion.
 
 ### Hero candidates located
 
@@ -48,11 +69,11 @@ What the project's master resources are, which of them this repository's work co
 | 2601492CR | `Paradyse - 2601492CR-Headshot_Website.jpg` | 17.9 MB | `1PS9st3ofHOTRMIZIRe_esInFh8UebkHK` |
 | 260146CR | `Paradyse - 260146CR-Headshot_Website.jpg` | 19.8 MB | `1sq6ey2FHmHzzUxQIL7vD7Wnf1oCn-vDY` |
 
-All three are registered in `content/media.ts` as pending candidates. They have not been seen, so no ranking or art-direction judgement has been made about them.
+All three are registered in `content/media.ts` as pending candidates. They have not been seen (each is over 10 MB), so no ranking has been made between them; 260145CR stands in until they can be compared.
 
 ### Not found anywhere reachable
 
-- The 18 original video files: the only video in Drive is the AI-generated Gemini clip.
+- The 18 original video files: there is no video in Paradyse Drop or the shared folder; the only video in Drive is the AI-generated Gemini clip.
 - The 274 extracted frames, the 51 shortlisted website frames, contact sheets and optimised derivatives.
 - The named derivatives `Ray_2601491CR_Original_FullRes_Hero.png`, `…_Original_Hero_Web.webp`, `…_Hero_Transparent_Lighting.png/.webp`, `Ray_2601492CR_Original_FullRes_Quality.jpg`.
 - Original social-media screenshots, edited social photographs, enhanced video treatments, logo references.

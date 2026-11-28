@@ -11,7 +11,7 @@
     "test:e2e": "playwright test",
     "check": "npm run guard && npm run type-check && npm run lint && npm run build",
     "media": "node --no-warnings scripts/media/status.mjs",
-    "guard": "node scripts/guard.mjs",
+    "guard": "node --no-warnings scripts/guard.mjs",
     "cursor:build": "node scripts/cursor.mjs",
     "media:ingest": "node --no-warnings scripts/media/ingest.mjs",
     "media:derive": "node --no-warnings scripts/media/derive.mjs",

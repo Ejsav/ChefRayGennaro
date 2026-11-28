@@ -37,7 +37,7 @@ export type ResolvedImage = {
   alt: string;
   /** CSS object-position from the focal point, e.g. "50% 30%" */
   position: string;
-  treatment: "photo" | "cutout";
+  treatment: "photo" | "cutout" | "panel";
   credit?: string;
 };
 

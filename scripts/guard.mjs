@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Identity guard. This repository is Chef Ray Gennaro's site; it began as a
-// copy of the ChefEric template, whose demo persona must never reappear.
+// Identity and rights guard. This repository is Chef Ray Gennaro's site; it
+// began as a copy of the ChefEric template, whose demo persona must never
+// reappear. It is also public, so no photograph without cleared rights may
+// be committed.
 // Fails (exit 1) if any tracked text file matches a term below outside the
 // files allowed to name it. Runs first in `npm run check` and in CI.
 //   node scripts/guard.mjs
@@ -41,9 +43,26 @@ for (const file of files) {
   });
 }
 
+// This repository is public: a committed photograph is a published one. Every
+// tracked file in public/media/ must belong to an asset whose rights are
+// owned or licensed (content/media.ts, content/media.generated.json).
+const { assets } = await import(new URL("../content/media.ts", import.meta.url).href);
+const derived = JSON.parse(readFileSync(new URL("../content/media.generated.json", import.meta.url), "utf8")).assets;
+const fileOwner = new Map();
+for (const a of assets) {
+  const d = derived[a.id];
+  for (const f of [a.file, d?.file, d?.webm].filter(Boolean)) fileOwner.set(f, a);
+}
+for (const file of files.filter((f) => f.startsWith("public/media/") && !f.endsWith(".gitkeep"))) {
+  const name = file.slice("public/media/".length);
+  const a = fileOwner.get(name);
+  if (!a) hits.push(`${file}  photograph not registered in content/media.ts`);
+  else if (a.rights !== "owned" && a.rights !== "licensed") hits.push(`${file}  rights are "${a.rights}": derivatives stay out of this public repository until a licence is recorded`);
+}
+
 if (hits.length) {
   console.error(`Identity guard failed (${hits.length}):\n${hits.join("\n")}`);
-  console.error("\nThe ChefEric persona must not appear on Chef Ray Gennaro's site. Remove the material above.");
+  console.error("\nRemove the material above: no ChefEric persona, and no photograph without cleared rights.");
   process.exit(1);
 }
 console.log(`Identity guard holds (${files.length} files checked).`);

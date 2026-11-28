@@ -61,8 +61,10 @@ export type MediaAsset = {
   focal: { x: number; y: number };
   /** Region of the original kept by `media:derive`, as fractions (0–1) of its width and height. */
   crop?: { x: number; y: number; width: number; height: number };
-  /** "cutout" = transparent background, laid over the hero's own light. */
-  treatment?: "photo" | "cutout";
+  /** How the hero shows it: "photo" full-bleed behind the name; "cutout" a
+   *  transparent figure beside it; "panel" a photograph on a dark ground,
+   *  standing beside the name with its edges feathered into the page. */
+  treatment?: "photo" | "cutout" | "panel";
   /** every permitted edit applied to the original, in order */
   edits?: string[];
   credit?: string;
@@ -92,31 +94,65 @@ export type MediaSlot = {
 };
 
 // ── Assets ────────────────────────────────────────────────────────────────
-// Candidates identified in Drive. None has a derivative yet: the originals are
-// 14–86 MB and could not be downloaded in the session that built this registry
-// (docs/MEDIA.md). Credit and rights are unconfirmed; the files are prefixed
-// "Paradyse" / "StealthParadyse", and the shared folder is owned by Stealth
-// Paradyse Studios.
+// Credit and rights are unconfirmed for every asset: the files are prefixed
+// "Paradyse" / "StealthParadyse", a watermark on one frame reads
+// "(c) Stealth Paradyse", and the shared folder is owned by Stealth Paradyse
+// Studios. This repository is public, so derivatives stay out of git until a
+// licence is recorded (scripts/guard.mjs enforces it).
+const headshot145 = {
+  collection: "paradyse-drop",
+  filename: "Paradyse - 260145CR-Headshot_Website.jpg",
+  driveId: "1EStKBS3AsPtoPJy9qsTVdrPA5Zi_Zb0V",
+  sha256: "cc24d07aa155987b427d719c0c02a5e93d200e3b47701ccacf019ab186760505",
+} as const;
+const headshotAlt =
+  "Chef Ray Gennaro in a black cap and black chef's jacket embroidered with his name, smiling slightly toward the camera against a dark background.";
+
 export const assets: MediaAsset[] = [
+  // Interim hero: 260145CR is the only headshot small enough (7.6 MB) to reach
+  // this environment through the Drive connector. Compare it with the three
+  // named candidates below before choosing.
   {
     id: "ray-hero-desktop",
     kind: "image",
-    source: { collection: "paradyse-drop", filename: "Paradyse - 2601491CR-Headshot_Website.jpg", driveId: "1B8mQ7Be7bd1ZMGZuW7rOMxlInQ25-AvM" },
-    alt: "Chef Ray Gennaro.", // PENDING: describe the photograph once it has been seen
-    focal: { x: 50, y: 30 },
+    source: headshot145,
+    alt: headshotAlt,
+    // Cap to the embroidered name: the whole person, not just a face.
+    crop: { x: 0, y: 0, width: 1, height: 0.76 },
+    // Left of his face: narrower panels trim the dark ground on the right,
+    // never his cheek.
+    focal: { x: 25, y: 34 },
+    treatment: "panel",
+    credit: "Stealth Paradyse Studios", // CONFIRM
     rights: "unknown",
     approval: "pending",
-    intended: "Home hero, desktop composition (candidate 1 of 3: 2601491CR, 2601492CR, 260146CR).",
+    intended: "Home hero, desktop and tablet: a dark-ground portrait standing to the right of the name.",
   },
   {
     id: "ray-hero-mobile",
     kind: "image",
+    source: headshot145,
+    alt: headshotAlt,
+    // Head and shoulders, tighter, so his face reads at phone size.
+    crop: { x: 0, y: 0, width: 1, height: 0.6 },
+    focal: { x: 40, y: 42 },
+    treatment: "panel",
+    credit: "Stealth Paradyse Studios", // CONFIRM
+    rights: "unknown",
+    approval: "pending",
+    intended: "Home hero, phones: above the name, a deliberate head-and-shoulders crop of the same frame.",
+  },
+  // The three candidates named in the brief. Not yet seen: each original is
+  // 17–20 MB, over the connector's 10 MB limit (docs/MEDIA.md).
+  {
+    id: "ray-headshot-2601491",
+    kind: "image",
     source: { collection: "paradyse-drop", filename: "Paradyse - 2601491CR-Headshot_Website.jpg", driveId: "1B8mQ7Be7bd1ZMGZuW7rOMxlInQ25-AvM" },
-    alt: "Chef Ray Gennaro.", // PENDING
+    alt: "Chef Ray Gennaro.", // PENDING: describe once seen
     focal: { x: 50, y: 30 },
     rights: "unknown",
     approval: "pending",
-    intended: "Home hero, phone composition: a deliberate portrait crop of the same frame, not an automatic centre crop.",
+    intended: "Hero candidate 1 of the brief.",
   },
   {
     id: "ray-portrait-2601492",

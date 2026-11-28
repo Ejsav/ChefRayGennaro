@@ -4,7 +4,7 @@
 //   npm run media:ingest -- "<dir>=<collection>" ["<dir>=<collection>" ...] [--out <dir>] [--register <csv>]
 //
 //   e.g. npm run media:ingest -- "$HOME/Ray/Paradyse Drop=paradyse-drop" \
-//                                "$HOME/Ray/Jokl x Chef Ray x Paradyse=paradyse-shared"
+//                                "$HOME/Ray/Shared professional set=paradyse-shared"
 //
 // Originals are only ever read. Nothing is copied into the repository except
 // the rights register (text). Everything else goes to the work folder

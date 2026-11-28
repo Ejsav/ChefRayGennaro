@@ -7,12 +7,16 @@ import { cn } from "@/lib/utils";
 // on any screen. Art-directed, never auto-cropped: phones (below 768px) get
 // their own composition (the slot's `mobile` asset) when there is one.
 //
-// Two treatments, set per asset in content/media.ts:
+// Three treatments, set per asset in content/media.ts:
 //   photo   full-bleed behind the name, positioned by its focal point, with
 //           scrims that keep the name legible (dark left on desktop, dark
 //           foot on phones).
 //   cutout  a transparent figure standing to the right of the name (above it
 //           on phones), lit by the hero's own candle light.
+//   panel   a photograph shot on a dark ground, in the same place as a
+//           cutout, its frame edges (never the subject) feathered into the
+//           page so the frame disappears. Pixels are shown as photographed:
+//           no filter.
 //
 // It is the page's LCP element: each breakpoint's source is preloaded in
 // <head> at high priority, limited by media query, so the browser fetches
@@ -24,8 +28,10 @@ type Props = { image: ResolvedImage; mobile?: ResolvedImage };
 
 export function HeroPortrait({ image, mobile }: Props) {
   const cutout = image.treatment === "cutout";
-  const sizes = cutout ? "(min-width: 1024px) 36vw, (min-width: 768px) 42vw, 70vw" : "100vw";
-  const phoneSizes = cutout ? "70vw" : "100vw";
+  const panel = image.treatment === "panel";
+  const beside = cutout || panel;
+  const sizes = beside ? "(min-width: 1024px) 40vw, (min-width: 768px) 46vw, 100vw" : "100vw";
+  const phoneSizes = "100vw";
 
   const desktop = getImageProps({ src: image.src, alt: image.alt, fill: true, sizes, priority: true, quality: 82 }).props;
   const phone = mobile ? getImageProps({ src: mobile.src, alt: mobile.alt, fill: true, sizes: phoneSizes, priority: true, quality: 80 }).props : null;
@@ -49,6 +55,12 @@ export function HeroPortrait({ image, mobile }: Props) {
           cutout
             ? "object-contain object-bottom [filter:brightness(0.86)_contrast(1.05)_saturate(0.94)] [mask-image:linear-gradient(to_top,transparent_0%,black_28%)]"
             : "object-cover [object-position:var(--pos-sm)] md:[object-position:var(--pos)]",
+          // Feather only the frame's edges, never the subject: phones (edge to
+          // edge) fade top and foot; wider screens also fade the left edge
+          // into the page, and the right edge too, since on wide screens the
+          // container stops short of the window.
+          panel &&
+            "[mask-composite:intersect] [-webkit-mask-composite:source-in] [mask-image:linear-gradient(to_bottom,transparent,black_7%),linear-gradient(to_top,transparent,black_24%)] md:[mask-image:linear-gradient(to_bottom,transparent,black_7%),linear-gradient(to_top,transparent,black_24%),linear-gradient(to_right,transparent,black_9%),linear-gradient(to_left,transparent,black_6%)]",
         )}
       />
     </picture>

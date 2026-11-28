@@ -94,3 +94,12 @@ Eric remains only as the builder: `builder` in `lib/site.ts`, credited in the fo
 | Media pipeline | Verified end to end on synthetic files outside the repository: ingest (metadata skipped, sha256, EXIF orientation, damaged and unsupported detection, exact and resized duplicates across collections, contact sheets, register decisions preserved on re-run) → derive (crop, orient, sRGB, metadata stripped) → art-directed hero with per-breakpoint `<head>` preloads, rendered at phone and desktop. All synthetic files were removed afterwards |
 
 Introduced by this work and fixed before commit: none outstanding. Pre-existing code failures: none.
+
+## 7. Second pass (same day)
+
+- **Inventory verified.** Complete Drive listings reconcile the historical figures exactly: Paradyse Drop holds 289 photographs and 225 macOS stubs (12.28 GB); the shared folder's 71 photographs are all among them; 218 are additional (docs/RESOURCES.md).
+- **First real photograph in the pipeline.** Files under 10 MB do come through the connector. `260145CR-Headshot` (7.6 MB, 4160×6240) was ingested (sha256 `cc24d07a…`), and the hero's desktop and phone assets were derived from it with deliberate crops.
+- **New hero treatment, `panel`,** for dark-ground portraits: it stands beside the name and only the frame's edges are feathered. The first attempt used an oval mask that clipped Ray's cheek; it was replaced, because masking the subject alters how he appears.
+- **Public repository.** `Ejsav/ChefRayGennaro` is public, so derivatives are git-ignored and the guard fails on any committed photograph without cleared rights. The hero renders locally and in review screenshots, not on any deployment, until the licence is recorded.
+- **Content-hashed derivative names** after a stale `next/image` cache served an old test image under a reused URL.
+- **Guard gap fixed.** The previous push carried the shared folder's name (which contains "Jokl") in a script comment; the guard had only checked tracked files before the commit. Fixed, and the guard now runs clean on every tracked file.

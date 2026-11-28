@@ -1,4 +1,21 @@
 {
   "note": "Written by `npm run media:derive`. Technical facts about each production derivative in public/media/. Do not edit by hand; editorial fields live in content/media.ts.",
-  "assets": {}
+  "assets": {
+    "ray-hero-desktop": {
+      "file": "ray-hero-desktop.f4e2473a.jpg",
+      "width": 2105,
+      "height": 2400,
+      "bytes": 254191,
+      "sourceSha256": "cc24d07aa155987b427d719c0c02a5e93d200e3b47701ccacf019ab186760505",
+      "derivedAt": "2026-11-28T08:38:37.977Z"
+    },
+    "ray-hero-mobile": {
+      "file": "ray-hero-mobile.98b7129a.jpg",
+      "width": 2400,
+      "height": 2160,
+      "bytes": 281040,
+      "sourceSha256": "cc24d07aa155987b427d719c0c02a5e93d200e3b47701ccacf019ab186760505",
+      "derivedAt": "2026-11-28T08:38:39.078Z"
+    }
+  }
 }

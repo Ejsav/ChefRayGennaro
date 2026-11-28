@@ -18,8 +18,9 @@ export function Hero() {
   const [first = "", ...rest] = site.name.split(" ");
   const last = rest.join(" ");
   const portrait = slotImage("hero");
-  // A cutout stands beside the name; a photograph fills the room behind it.
-  const figure = portrait?.image.treatment === "cutout" ? portrait : undefined;
+  // A cutout or a dark-ground panel stands beside the name; a photograph
+  // fills the room behind it.
+  const figure = portrait && portrait.image.treatment !== "photo" ? portrait : undefined;
   const backdrop = portrait && !figure ? portrait : undefined;
   return (
     <section id="hero" aria-labelledby="hero-title" className="tone-dark grain relative isolate flex min-h-[max(100svh,640px)] flex-col overflow-hidden">
@@ -48,7 +49,13 @@ export function Hero() {
       <div className={cn("container-x relative flex flex-1 flex-col justify-end pb-10 md:pb-14 md:pt-[calc(var(--header-h)+3rem)]", figure ? "pt-[calc(var(--header-h)+0.5rem)]" : "pt-[calc(var(--header-h)+3rem)]")}>
         {figure ? (
           <div
-            className="hero-fade pointer-events-none relative -mb-6 h-[min(46svh,26rem)] md:absolute md:bottom-0 md:right-[1%] md:top-[calc(var(--header-h)-0.5rem)] md:-z-[5] md:mb-0 md:h-auto md:w-[42%] lg:right-[4%] lg:w-[36%]"
+            className={cn(
+              "hero-fade pointer-events-none relative -mb-6 md:absolute md:bottom-0 md:top-[calc(var(--header-h)-0.5rem)] md:-z-[5] md:mb-0 md:h-auto",
+              // A panel is a whole photograph, so it is given more room than a cutout.
+              figure.image.treatment === "panel"
+                ? "-mx-[var(--gutter)] h-[min(56svh,30rem)] md:right-0 md:mx-0 md:w-[46%] lg:w-[42%]"
+                : "h-[min(46svh,26rem)] md:right-[1%] md:w-[42%] lg:right-[4%] lg:w-[36%]",
+            )}
             style={d(150)}
           >
             <HeroPortrait image={figure.image} mobile={figure.mobile} />
