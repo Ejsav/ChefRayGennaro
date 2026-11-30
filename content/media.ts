@@ -71,6 +71,10 @@ export type MediaAsset = {
   credit?: string;
   rights: Rights;
   rightsNote?: string;
+  /** Eric's recorded decision to commit this derivative to the public
+   *  repository before its licence is confirmed: who, when and why. The
+   *  rights stay as they are; this only lets the guard accept the file. */
+  publishBeforeLicence?: string;
   approval: Approval;
   /** who approved and when, e.g. "Eric, 2026-12-02" */
   approvedBy?: string;
@@ -136,6 +140,8 @@ export const assets: MediaAsset[] = [
     source: cutout1491,
     alt: cutoutAlt,
     treatment: "cutout",
+    publishBeforeLicence:
+      "Eric, 2026-11-30: commit to the public repository so the Vercel deployments show the hero, accepting the risk until Stealth Paradyse Studios confirms the website licence.",
     crop: { x: 0, y: 0, width: 1297 / 1365, height: 1990 / 2048 },
     focal: { x: 50, y: 100 },
     edits: cutoutEdits,

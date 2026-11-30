@@ -15,7 +15,8 @@ This repository, **`Ejsav/ChefRayGennaro`**, is the flagship website of Chef Ray
 - `site.prelaunch` in `lib/site.ts` stays `true` until Eric confirms launch. While true, every page is noindexed, no structured data describes Ray or his business (breadcrumbs only), and the preview bar says the content awaits approval.
 - Testimonials stay labelled *Sample* until real, attributed, approved quotes replace them.
 - Imagery is authentic photography only. Permitted edits: precise background removal, restrained lighting correction, cropping, ordinary optimisation. Never generate, extend, reconstruct or alter Ray's face, body, clothing, hands, food or the composition. No AI-generated imagery stands in for Ray's work.
-- A photograph goes live only with `rights` and `approval` both set in `content/media.ts`. The hero is never marked approved until Eric has reviewed the rendered compositions.
+- A photograph goes live (after launch) only with `rights` and `approval` both set in `content/media.ts`. The hero is never marked approved until Eric has reviewed the rendered compositions.
+- This repository is public: committing a photograph publishes it. Derivatives in `public/media/` are git-ignored; one is committed only when its rights are owned or licensed, or when Eric has decided otherwise and that decision is recorded in the asset's `publishBeforeLicence`. Never record such a decision on his behalf.
 
 ## The inquiry is real business
 

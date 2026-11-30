@@ -45,7 +45,9 @@ for (const file of files) {
 
 // This repository is public: a committed photograph is a published one. Every
 // tracked file in public/media/ must belong to an asset whose rights are
-// owned or licensed (content/media.ts, content/media.generated.json).
+// owned or licensed, or for which Eric has recorded a decision to publish it
+// before the licence (`publishBeforeLicence`) (content/media.ts,
+// content/media.generated.json).
 const { assets } = await import(new URL("../content/media.ts", import.meta.url).href);
 const derived = JSON.parse(readFileSync(new URL("../content/media.generated.json", import.meta.url), "utf8")).assets;
 const fileOwner = new Map();
@@ -57,7 +59,7 @@ for (const file of files.filter((f) => f.startsWith("public/media/") && !f.endsW
   const name = file.slice("public/media/".length);
   const a = fileOwner.get(name);
   if (!a) hits.push(`${file}  photograph not registered in content/media.ts`);
-  else if (a.rights !== "owned" && a.rights !== "licensed") hits.push(`${file}  rights are "${a.rights}": derivatives stay out of this public repository until a licence is recorded`);
+  else if (a.rights !== "owned" && a.rights !== "licensed" && !a.publishBeforeLicence?.trim()) hits.push(`${file}  rights are "${a.rights}": derivatives stay out of this public repository until a licence is recorded`);
 }
 
 if (hits.length) {

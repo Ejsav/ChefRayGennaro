@@ -111,3 +111,10 @@ Introduced by this work and fixed before commit: none outstanding. Pre-existing 
 - 260145CR remains registered as the alternative.
 - CI: the dependency audit failed on critical Next.js and high Zod advisories (patched: next 15.5.29, zod 4.6.7). The next run reached every step up to the browser install, which failed because `ubuntu-latest` moved to Ubuntu 26.04, unsupported by Playwright 1.56; the runner is pinned to `ubuntu-24.04`.
 - Eric chose this image as the home-page hero, with his whole figure seen. Now one asset (`ray-hero`) on every screen: no phone crop, no fades. Only the empty transparent margin is trimmed. The photograph ends at his waist; nothing beyond the frame is generated. Phones give the full figure most of the first screen, with the name just below it.
+
+## 9. Deployment (30 November)
+
+- Vercel project `chefraygennaro` (team `ericjokl32-4410s-projects`) was connected to this repository by Eric on 30 November. Its first production deployment built `main` at `3869093`, the untouched ChefEric copy. Every `*.vercel.app` URL is protected by Vercel login. The October project `chef-ray-gennaro` and the empty `chef-ray-gennaro-mixr` were not touched.
+- A preview of this branch was deployed (`dpl_FbS5bgKDxmKfkUsvwZmMrLa2w5ky`, READY).
+- At Eric's direction the hero photograph (`ray-hero`) is committed to the public repository before its licence is confirmed; the decision is recorded in `publishBeforeLicence` and the guard accepts that one file. Its rights stay `unknown`. The 260145CR alternatives stay out of git.
+- At Eric's direction the branch goes to production through a pull request into `main`. Production remains pre-launch: noindexed, preview bar, login-protected.

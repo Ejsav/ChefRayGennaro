@@ -27,7 +27,7 @@ for (const s of slots) {
   if (live.length) filled++;
   const state = !ids.length ? "— empty" : list.map((a) => a ? `${a.id} [${present(a) ? "file" : "no file"} · ${a.rights} · ${a.approval}]` : "?").join("  +  phone ");
   console.log(`${live.length ? "●" : "○"} P${s.priority} ${s.id.padEnd(26)} ${state}`);
-  for (const a of live) if (!cleared(a)) problems.push(`${s.id}: ${a.id} is ${a.approval} with rights ${a.rights}; it shows in preview but not after launch`);
+  for (const a of live) if (!cleared(a)) problems.push(`${s.id}: ${a.id} is ${a.approval} with rights ${a.rights}; it shows in preview but not after launch${a.publishBeforeLicence ? " (committed before its licence by Eric's decision)" : ""}`);
   if (s.priority === 1 && !live.length) problems.push(`${s.id}: priority-1 slot is empty`);
 }
 const unused = assets.filter((a) => !slots.some((s) => s.asset === a.id || s.mobile === a.id) && !assets.some((b) => b.video?.poster === a.id));
