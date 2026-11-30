@@ -67,13 +67,6 @@ const config: NextConfig = {
       { source: "/api/(.*)", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
-  async redirects() {
-    return [
-      // Website requests used to travel through the chef's inquiry; they now
-      // have their own form. Old links (and the query they carry) still land.
-      { source: "/inquire", has: [{ type: "query", key: "about", value: "website" }], destination: "/your-site/start", permanent: false },
-    ];
-  },
 };
 
 export default config;

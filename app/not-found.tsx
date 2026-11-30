@@ -8,7 +8,7 @@ const ways = [
   { href: "/experiences", label: "The experiences" },
   { href: "/menus", label: "Sample menus" },
   { href: "/gallery", label: "The gallery" },
-  { href: "/your-site", label: "Get this website" },
+  { href: "/inquire", label: "Request an evening" },
 ] as const;
 
 export default function NotFound() {

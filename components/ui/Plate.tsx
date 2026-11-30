@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { mediaImage } from "@/lib/media";
+import { slotImage } from "@/lib/media";
+import { site } from "@/lib/site";
 
 // A "plate" is a photograph slot. Give it a `slot` id (content/media.ts) and
-// it renders public/media/<slot>.* through next/image as soon as that file
-// exists. Until then it renders a lit, grained tonal study in the same
-// mood — never a stock photo, never a grey box. See docs/AI_IMAGERY.md.
+// it renders the slot's registered asset through next/image, with the
+// asset's own alt text and focal point. Until a slot has an asset it renders
+// a lit, grained tonal study in the same mood (never a stock photo, never a
+// grey box), hidden from assistive technology because it depicts nothing.
 
 export type PlateTone = "ember" | "linen" | "tide" | "smoke" | "portrait";
 
@@ -72,7 +74,7 @@ type Props = {
   alt: string;
   label?: string;
   src?: string;
-  /** media slot id; resolves to public/media/<slot>.* when present */
+  /** media slot id (content/media.ts) */
   slot?: string;
   /** shown, with its own alt and label, while `slot` has no asset */
   fallback?: PlateFallback;
@@ -81,24 +83,26 @@ type Props = {
   className?: string;
   /** aspect ratio utility, e.g. "aspect-[4/5]" */
   ratio?: string;
-  /** object-position utility for crops, e.g. "object-[50%_30%]" */
+  /** object-position utility, used only when the asset has no focal point (a raw `src`) */
   focus?: string;
   reveal?: boolean;
   /** word the cursor carries over this plate, e.g. "View" */
   cursorLabel?: string;
 };
 
-/** Which picture a plate will actually show: its own asset, the fallback, or none. */
-export function resolvePlate({ src, slot, alt, label, fallback }: Pick<Props, "src" | "slot" | "alt" | "label" | "fallback">) {
-  const own = src ?? mediaImage(slot);
-  if (own) return { src: own, alt, label };
-  const stand = fallback ? mediaImage(fallback.slot) : undefined;
-  if (stand && fallback) return { src: stand, alt: fallback.alt, label: fallback.label ?? label };
+/** Which picture a plate will actually show: its own asset, the fallback, or none.
+ *  A registered asset brings its own alt text and focal point. */
+export function resolvePlate({ src, slot, alt, label, fallback }: Pick<Props, "src" | "slot" | "alt" | "label" | "fallback">): { src?: string; alt: string; label?: string; position?: string } {
+  if (src) return { src, alt, label };
+  const own = slotImage(slot)?.image;
+  if (own) return { src: own.src, alt: own.alt, label, position: own.position };
+  const stand = fallback ? slotImage(fallback.slot)?.image : undefined;
+  if (stand && fallback) return { src: stand.src, alt: stand.alt, label: fallback.label ?? label, position: stand.position };
   return { src: undefined, alt, label };
 }
 
 export function Plate({ tone, sizes = "(min-width: 1024px) 50vw, 100vw", priority, className, ratio = "aspect-[4/5]", focus, reveal = true, cursorLabel, ...picture }: Props) {
-  const { src, alt, label } = resolvePlate(picture);
+  const { src, alt, label, position } = resolvePlate(picture);
   return (
     <figure
       className={cn("group/plate relative overflow-hidden bg-bg-elevated", ratio, className)}
@@ -110,9 +114,9 @@ export function Plate({ tone, sizes = "(min-width: 1024px) 50vw, 100vw", priorit
       <div className="parallax absolute inset-x-0 -inset-y-[5%]">
         <div className="absolute inset-0 scale-[1.06] transition-transform duration-[2400ms] ease-out-expo group-[.is-in]/plate:scale-100">
           {src ? (
-            <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn("object-cover", focus)} />
+            <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn("object-cover", !position && focus)} style={position ? { objectPosition: position } : undefined} />
           ) : (
-            <div role="img" aria-label={alt} className="grain absolute inset-0" style={{ backgroundImage: studies[tone] }} />
+            <div aria-hidden className="grain absolute inset-0" style={{ backgroundImage: studies[tone] }} />
           )}
         </div>
       </div>
@@ -124,7 +128,7 @@ export function Plate({ tone, sizes = "(min-width: 1024px) 50vw, 100vw", priorit
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-[linear-gradient(0deg,rgba(10,7,5,0.72),rgba(10,7,5,0.28)_55%,transparent)]" />
           <figcaption className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-[0.66rem] uppercase leading-relaxed tracking-[0.24em] text-[rgba(237,229,214,0.9)] md:bottom-7 md:left-7 md:right-7">
             <span>{label}</span>
-            <span aria-hidden className="font-display text-sm normal-case italic tracking-normal text-[rgba(237,229,214,0.7)]">EJ</span>
+            <span aria-hidden className="font-display text-sm normal-case italic tracking-normal text-[rgba(237,229,214,0.7)]">{site.initials.join("")}</span>
           </figcaption>
         </>
       ) : null}

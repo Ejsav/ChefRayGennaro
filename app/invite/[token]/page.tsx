@@ -4,7 +4,7 @@ import { Monogram } from "@/components/ui/Monogram";
 import { Cta } from "@/components/ui/Cta";
 import { InviteSeen } from "@/components/system/InviteSeen";
 
-// A private invitation. Reached only by a signed link sent by Eric Jokl's
+// A private invitation. Reached only by a signed link sent by Ray Gennaro's
 // office; never indexed. Valid links greet the guest by name and open the
 // request already addressed to them. Expired or altered links close politely.
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
           <span className="hero-rise line-mask"><span style={d(540)} className="italic text-accent">{name}</span></span>
         </h1>
         <p className="hero-fade text-lead mx-auto mt-10 max-w-lg" style={d(900)}>
-          You have been invited to book a private evening with Chef Eric Jokl. Share a date, a
+          You have been invited to book a private evening with Chef Ray Gennaro. Share a date, a
           place and who will be at the table, and he will be in touch personally.
         </p>
         {note ? (

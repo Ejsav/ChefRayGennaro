@@ -1,6 +1,7 @@
 // Single source of truth for brand facts used in UI, metadata and JSON-LD.
-// This site is a template shown under a demo persona, "Chef Eric Jokl". Every
-// customer version replaces these facts with their own and sets demo: false.
+// Chef Ray Gennaro is a real person: every fact below marked PENDING is a
+// placeholder carried over from the template and must be confirmed by Ray
+// before launch. The full list lives in docs/FACTS_PENDING.md.
 
 // The canonical origin. Explicit env wins; on Vercel we fall back to the
 // project's live production address so canonical URLs, the sitemap and
@@ -12,30 +13,33 @@ const origin =
 
 export const site = {
   /**
-   * The demonstration switch. While true:
-   *  - the chef pages are a showcase: the notice bar, the colophon and the
-   *    inquiry say so, and the chef inquiry is never delivered as a booking;
-   *  - search engines index only the real pages (home, the offer, terms,
-   *    privacy), never the persona's service pages;
-   *  - structured data describes the template, not a chef's business.
-   * A customer version sets this to false.
+   * The pre-launch switch. While true:
+   *  - every page is noindexed and the sitemap is empty;
+   *  - no structured data describing Ray or his business is published
+   *    (breadcrumbs, which describe only navigation, still are);
+   *  - a quiet bar above the navigation says the site is a preview whose
+   *    content awaits Chef Ray's approval.
+   * The inquiry is real either way (lib/leads.ts). Set to false only when
+   * Eric confirms launch and docs/FACTS_PENDING.md is empty.
    */
-  demo: true,
-  name: "Eric Jokl",
-  shortName: "Eric Jokl",
+  prelaunch: true,
+  name: "Ray Gennaro",
+  /** How the copy refers to him after first mention. */
+  shortName: "Chef Ray",
+  /** Two letters for the seal (components/ui/Monogram). */
+  initials: ["R", "G"] as const,
   house: "Private Chef",
   url: origin.replace(/\/$/, ""),
   // CONFIRM: set NEXT_PUBLIC_CONTACT_EMAIL once the inbox exists. Until then
   // no address is shown anywhere; every "write to us" becomes a request link.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
+  // PENDING: home base and service area are template placeholders.
   region: "New York",
   serviceArea: ["New York", "The Hamptons", "Palm Beach", "Yachts", "Private islands", "Private aviation, by arrangement"],
-  responseNote: "Every inquiry is read by Chef Jokl's office and answered personally.",
+  responseNote: "Every inquiry is read by Chef Ray's office and answered personally.",
+  // PENDING: the description is a placeholder until the approved copy deck lands.
   description:
-    "Chef Eric Jokl — private chef based in New York. Private dinners for one table, yacht and private-island dining, cooking classes and celebrations, by arrangement.",
-  // Shown in the footer. This is a demo, and its photography is AI-generated
-  // from Eric's likeness; saying so plainly is part of the standard.
-  imageryNote: "Demo site · imagery created with AI",
+    "Chef Ray Gennaro — private chef. Private dinners for one table, cooking classes and celebrations, by arrangement.",
   // The optional music behind the Sound button (components/system/Ambience).
   // Off until a visitor asks; streamed only then.
   // CONFIRM: the licence for this recording covers use on a commercial site.
@@ -45,14 +49,11 @@ export const site = {
   },
 } as const;
 
-/** The real person behind the template: the builder who sells it. */
+/** The builder of the site, credited quietly in the footer. */
 export const builder = {
   name: "Eric Jokl",
-  role: "Designer & full-stack developer",
-  // CONFIRM: the builder's own site. Used for attribution and structured data.
+  // CONFIRM: the builder's own site. Used for the footer credit only.
   url: process.env.NEXT_PUBLIC_BUILDER_URL || "https://ericjokl.com",
-  // Optional: a scheduling link (Cal.com, Calendly) for a twenty-minute call.
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || null,
 } as const;
 
 export const nav = [

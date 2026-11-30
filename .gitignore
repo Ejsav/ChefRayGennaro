@@ -8,3 +8,9 @@ next-env.d.ts
 .vercel
 test-results
 playwright-report
+media-work
+# Production photographs are published the moment they are committed (public
+# repository). Add one with `git add -f` only once its rights are recorded;
+# scripts/guard.mjs checks.
+public/media/*
+!public/media/.gitkeep

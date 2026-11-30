@@ -5,13 +5,8 @@ const ROUTES = [
   "/", "/experiences", "/menus", "/chef", "/gallery", "/private-dining",
   "/private-dining/new-york-city", "/private-dining/the-hamptons", "/private-dining/palm-beach",
   "/private-dining/yachts", "/private-dining/private-islands", "/private-dining/private-aviation",
-  "/questions", "/inquire", "/privacy", "/terms", "/your-site", "/your-site/start",
+  "/questions", "/inquire", "/privacy", "/terms",
 ];
-
-// Pages that exist to demonstrate the persona: kept out of search results.
-const DEMO_ONLY = ["/experiences", "/menus", "/chef", "/gallery", "/private-dining", "/private-dining/yachts", "/questions", "/inquire"];
-// Pages that should be found.
-const INDEXED = ["/", "/your-site", "/your-site/start", "/terms", "/privacy"];
 
 for (const route of ROUTES) {
   test(`${route} renders cleanly`, async ({ page }) => {
@@ -30,48 +25,47 @@ for (const route of ROUTES) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
 
-    // Nothing of the client project, and no production tooling, in the page.
+    // Ray's site, with nothing of the ChefEric persona or its sales funnel
+    // (see scripts/guard.mjs). Eric appears only in the footer credit.
     const html = await page.content();
-    expect(html).not.toMatch(new RegExp(["genn", "aro"].join(""), "i")); // see scripts/guard.mjs
-    expect(html).not.toMatch(/\bRay\b/);
+    expect(html).toContain("Ray Gennaro");
+    expect(html).not.toMatch(/chef\s+eric|chef\s+jokl|your-site|get this website|fictional persona|live demo|EJ-[A-Z0-9]{6}/i);
+    // Eric is named only in the visible footer credit.
+    const text = await page.locator("body").innerText();
+    expect(text.replace(/Site by Eric Jokl/gi, "")).not.toMatch(/jokl/i);
     expect(html).not.toMatch(/public\/media\/|Production notes|Awaiting photograph|>Delivered</);
     expect(html).not.toMatch(/lorem ipsum|TODO|FIXME|undefined<|>null</i);
     expect(errors).toEqual([]);
   });
 }
 
-test("demo pages stay out of search; real pages are indexable", async ({ page }) => {
-  for (const route of DEMO_ONLY) {
+// Before launch (site.prelaunch) nothing about a real person's business is
+// published to search engines: every page is noindexed, the sitemap is empty
+// and no structured data describes Ray or his business (breadcrumbs, which
+// only describe navigation, are fine). The preview bar says why.
+test("before launch, every page stays out of search and says it is a preview", async ({ page }) => {
+  for (const route of ROUTES) {
     await page.goto(route);
     await expect(page.locator('meta[name="robots"]'), route).toHaveAttribute("content", /noindex/);
-  }
-  for (const route of INDEXED) {
-    await page.goto(route);
-    const robots = await page.locator('meta[name="robots"]').getAttribute("content");
-    expect(robots ?? "", route).not.toMatch(/noindex/);
-  }
-});
-
-test("structured data never presents the persona as a business", async ({ page }) => {
-  for (const route of ["/", "/private-dining/yachts", "/questions"]) {
-    await page.goto(route);
     const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
-    expect(blocks, route).not.toContain('"ProfessionalService"');
-    expect(blocks, route).not.toContain('"FAQPage"');
+    expect(blocks, route).not.toMatch(/"(Person|ProfessionalService|Service|FAQPage|Organization)"/);
   }
-  await page.goto("/your-site");
-  const offer = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
-  expect(offer).toContain('"FAQPage"');
-  expect(offer).toContain('"UnitPriceSpecification"');
+  await page.goto("/");
+  await expect(page.locator("#site-header")).toContainText("Preview");
+  await expect(page.locator("#site-header")).toContainText("awaiting Chef Ray");
 });
 
-test("sitemap lists only the pages meant to be found", async ({ request }) => {
+test("before launch, the sitemap is empty and robots keeps out the API", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const path of ["/your-site", "/terms", "/privacy"]) expect(xml).toContain(path);
-  expect(xml).not.toContain("/private-dining");
-  expect(xml).not.toContain("/experiences");
+  expect(xml).not.toContain("<url>");
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toMatch(/Disallow: \/api\//);
+});
+
+test("empty photograph slots are decorative, never described", async ({ page }) => {
+  await page.goto("/");
+  // No asset is derived yet: tonal studies must not announce a photograph.
+  expect(await page.locator('figure [role="img"][aria-label]').count()).toBe(0);
 });
 
 test("every internal link resolves", async ({ page, request }) => {

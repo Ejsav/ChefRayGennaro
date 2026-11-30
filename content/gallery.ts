@@ -1,5 +1,5 @@
 import type { PlateTone } from "@/components/ui/Plate";
-import { mediaImage } from "@/lib/media";
+import { slotImage } from "@/lib/media";
 
 // The gallery: one evening, in order. From the counter and the fire, through
 // the first plate and the pass, to the table, the toasts and the last
@@ -25,7 +25,7 @@ export const gallery: Shot[] = [
   { slot: "gallery-04", label: "Hand-cut tagliatelle", tone: "linen", ratio: 1, alt: "Nests of hand-cut tagliatelle dusted with semolina on a wooden board.", caption: "Tagliatelle cut by hand and rested in nests until the water boils." },
   { slot: "gallery-08", label: "Fire", tone: "ember", ratio: 1, alt: "A whole fish in a grill basket over glowing coals, a burnt lemon beside it.", caption: "A whole fish over the coals, turned once, with a lemon burnt for the plate." },
   { slot: "gallery-01", label: "Crudo, blood orange", tone: "smoke", ratio: 1122 / 1402, alt: "Raw fluke with blood orange, shaved fennel and pistachio on a dark ceramic plate.", caption: "The first plate of the night: fluke, blood orange, fennel and pistachio." },
-  { slot: "gallery-03", label: "At the pass", tone: "ember", ratio: 1086 / 1448, alt: "Chef Eric Jokl at the pass, wiping the rim of a plate.", caption: "At the pass, where the rim of every plate is wiped before it leaves the kitchen." },
+  { slot: "gallery-03", label: "At the pass", tone: "ember", ratio: 1086 / 1448, alt: "Chef Ray Gennaro at the pass, wiping the rim of a plate.", caption: "At the pass, where the rim of every plate is wiped before it leaves the kitchen." },
   { slot: "gallery-02", label: "Before the guests", tone: "ember", ratio: 4 / 3, alt: "A long candlelit table set with ivory linen and brass, the room empty.", caption: "The table an hour before anyone arrives." },
   { slot: "gallery-09", label: "Menu cards", tone: "linen", ratio: 1122 / 1402, alt: "Printed menu cards with a gold EJ monogram beside a candle and a sprig of rosemary.", caption: "The printed menu, one at every place, for guests to take home." },
   { slot: "gallery-05", label: "Second course, at anchor", tone: "tide", ratio: 4 / 5, alt: "A plated course on a yacht's teak table at sunset.", caption: "The second course at anchor, as the light goes." },
@@ -56,10 +56,13 @@ export function packRows<T extends { ratio: number }>(shots: T[], target = 2.4):
   return rows;
 }
 
-/** The delivered frames, in sequence, with their image paths. */
+/** The delivered frames, in sequence. A registered asset supplies the image
+ *  path, its own alt text and its true shape (content/media.ts). */
 export function deliveredShots(): (Shot & { src: string })[] {
   return gallery.flatMap((s) => {
-    const src = mediaImage(s.slot);
-    return src ? [{ ...s, src }] : [];
+    const a = slotImage(s.slot)?.image;
+    if (!a) return [];
+    const ratio = a.width && a.height ? a.width / a.height : s.ratio;
+    return [{ ...s, src: a.src, alt: a.alt, ratio }];
   });
 }

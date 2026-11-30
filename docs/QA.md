@@ -4,33 +4,18 @@
 
 | Gate | Command |
 |---|---|
-| Repository boundary | `npm run guard` |
-| Photography guide matches the manifest | `npm run media:guide -- --check` |
+| Identity guard (no ChefEric persona) | `npm run guard` |
 | Types, lint, production build | `npm run type-check`, `npm run lint`, `npm run build` |
 | Known vulnerabilities in production dependencies | `npm audit --omit=dev --audit-level=high` |
-| 162 end-to-end checks | `npm run test:e2e` |
+| End-to-end checks | `npm run test:e2e` |
 
 The end-to-end suite runs every route at 1440px (desktop), a Pixel 7 (phone), **320px** (the smallest phones) and **1024px landscape** (tablet). See the README for the full list of what it asserts, including axe WCAG 2.2 AA on every route.
 
-## Measured (October 2026, production build, local)
+## Measured
 
-Lighthouse 12.8, mobile profile with simulated slow 4G and 4× CPU throttling, unless noted. Simulated figures are a pessimistic lab estimate; field data from Speed Insights after launch is the measure that counts.
+The October 2026 Lighthouse figures belonged to the ChefEric demo and its imagery; they no longer describe this site. Re-measure once Ray's photography is derived (the hero image dominates LCP). Field data from Speed Insights after launch is the measure that counts.
 
-| Page | Performance | Accessibility | Best practices | SEO | LCP (simulated) | CLS | TBT |
-|---|---|---|---|---|---|---|---|
-| `/` | 92–94 | 100 | 100 | 100 | 2.9 s | 0 | 120–220 ms |
-| `/` (desktop profile) | 100 | | | | 0.6 s | 0 | 0 ms |
-| `/your-site` | 96–98 | 100 | 100 | 100 | 2.3–2.5 s | 0 | 0–140 ms |
-| `/your-site/start` | 95–96 | 100 | 100 | 100 | 2.5 s | 0 | 120 ms |
-| `/experiences` | 95–98 | 100 | 100 | 69* | 2.4–2.8 s | 0 | 0–120 ms |
-| `/menus` | 96 | 100 | 100 | 69* | 2.6 s | 0 | 90 ms |
-| `/gallery` | 94 | 100 | 100 | 69* | 3.1 s | 0 | 40 ms |
-| `/chef` | 94–96 | 100 | 100 | 69* | 2.7–3.0 s | 0 | 0–110 ms |
-| `/inquire` | 96 | 100 | 100 | 66* | 2.7 s | 0 | 80 ms |
-
-\* SEO is lower on purpose: these demo-persona pages are `noindex` (see `lib/seo.ts`).
-
-Observed (unthrottled) LCP on the same runs was 0.15–0.36 s. Scores vary by a few points between identical runs.
+Before launch every page is `noindex` on purpose (`site.prelaunch`), so Lighthouse's SEO score will read low until launch.
 
 ## Manual pass before a release
 
@@ -38,9 +23,11 @@ Automated tests do not replace eyes and real devices. Before promoting to produc
 
 - [ ] Safari on an iPhone, Chrome on an Android phone, Safari and Firefox on a Mac, Edge or Chrome on Windows.
 - [ ] Phone landscape on the home page and the request form.
-- [ ] Keyboard only: tab through the home page, open the menu, use the planner with arrows, open and close the lightbox, complete both forms.
+- [ ] Keyboard only: tab through the home page, open the menu, use the planner with arrows, open and close the lightbox, complete the request.
 - [ ] VoiceOver (iOS) on the planner and the chef request: changes are announced.
 - [ ] The fork cursor on a Retina Mac (Safari, Chrome, Firefox) and on Windows at 100% and 150% scaling: sharp, tines exactly on the click point (click the edge of a small link), I-beam in the form fields, grip on the notes box.
 - [ ] Reduced motion on: no prelude, no parallax, content fully visible.
-- [ ] One real website request reaches the inbox (and the webhook, if set), and the acknowledgment arrives.
-- [ ] Share `/` and `/your-site` in a messaging app: the share cards render.
+- [ ] One real request for an evening reaches the inbox (and the webhook, if set), and the acknowledgment arrives.
+- [ ] Share `/` in a messaging app: the share card renders with Ray's name (and portrait once approved).
+- [ ] Hero reviewed by Eric on a real phone and a laptop before its asset is marked approved.
+- [ ] `npm run media -- --launch` passes and `docs/FACTS_PENDING.md` is empty before `site.prelaunch` is set to false.

@@ -13,7 +13,7 @@ export function ChefIntro({ index = "IV" }: { index?: string }) {
       <div className="container-x grid gap-14 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
-            <Plate tone="portrait" slot="portrait" alt="Chef Eric Jokl in a black chef's jacket, arms folded, copper pans behind him." label="Chef Eric Jokl" focus="object-[50%_30%]" sizes="(min-width: 768px) 40vw, 100vw" />
+            <Plate tone="portrait" slot="portrait" alt="Chef Ray Gennaro in a black chef's jacket, arms folded, copper pans behind him." label="Chef Ray Gennaro" focus="object-[50%_30%]" sizes="(min-width: 768px) 40vw, 100vw" />
           </div>
         </div>
 

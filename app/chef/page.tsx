@@ -5,14 +5,15 @@ import { Archive } from "@/components/sections/Archive";
 import { Standards } from "@/components/sections/Standards";
 import { Discretion } from "@/components/sections/Discretion";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { demoPage } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = demoPage({
+export const metadata: Metadata = pageMeta({
   title: "The Chef",
   description:
-    "How private chef Eric Jokl works: six chapters of the craft, from slow cooking and live fire to the room, the water and the table, and the rules of the house.",
+    "How private chef Ray Gennaro works: six chapters of the craft, from slow cooking and live fire to the room, the water and the table, and the rules of the house.",
   alternates: { canonical: "/chef" },
-  openGraph: { title: "The Chef — Eric Jokl", url: "/chef" },
+  openGraph: { title: "The Chef — Ray Gennaro", url: "/chef" },
 });
 
 export default function ChefPage() {
@@ -22,7 +23,7 @@ export default function ChefPage() {
       <PageIntro
         id="chef-page-title"
         eyebrow="The Chef"
-        lines={["Eric", "Jokl"]}
+        lines={[site.name.split(" ")[0]!, site.name.split(" ").slice(1).join(" ")]}
         lead={
           <p>
             Private dinners for people who could book any restaurant and would rather not. What

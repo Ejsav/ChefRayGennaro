@@ -13,7 +13,7 @@ export function PullQuote({ index = 0 }: { index?: number }) {
       <figure className="container-x mx-auto max-w-5xl text-center" data-reveal>
         <span aria-hidden className="font-display text-[5rem] leading-none text-accent">&ldquo;</span>
         <blockquote className="text-h1 -mt-6 italic">{q.text}</blockquote>
-        <figcaption className="text-eyebrow mt-10">Eric Jokl{q.context ? ` · ${q.context}` : ""}</figcaption>
+        <figcaption className="text-eyebrow mt-10">Ray Gennaro{q.context ? ` · ${q.context}` : ""}</figcaption>
       </figure>
     </section>
   );

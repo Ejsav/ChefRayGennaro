@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
 import { cn } from "@/lib/utils";
 import { Monogram } from "@/components/ui/Monogram";
 import { Ambience } from "@/components/system/Ambience";
-import { TemplateNotice } from "@/components/layout/TemplateNotice";
+import { PreviewNotice } from "@/components/layout/PreviewNotice";
 
 // The header behaves like good front-of-house staff: present when you need
 // it, gone when you are reading. Transparent over the hero, a smoked-glass
@@ -18,13 +18,11 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const last = useRef(0);
-  // On the offer and its legal pages, the standing action is the offer's own.
-  const offerSide = ["/your-site", "/terms", "/privacy"].some((p) => pathname.startsWith(p));
   // Pages that open on paper (linen) need the smoked bar from the start, or
   // ivory navigation would sit on an ivory page.
   const paper = ["/terms", "/privacy"].includes(pathname);
   const solid = scrolled || paper;
-  const action = offerSide ? { href: "/your-site/start", label: "Start your website", track: "cta:header-start" } : { href: "/inquire", label: "Request an evening", track: "cta:header" };
+  const action = { href: "/inquire", label: "Request an evening", track: "cta:header" };
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -82,12 +80,12 @@ export function Header() {
             : "border-b border-transparent",
         )}
       >
-        <TemplateNotice />
+        <PreviewNotice />
         <div className="container-x flex h-[var(--nav-h)] items-center justify-between text-[rgb(var(--ivory))]">
           <Link href="/" className="group flex items-center gap-3">
             <Monogram className="h-10 w-10 text-[rgb(var(--brass))] transition-transform duration-1000 ease-out-expo group-hover:rotate-[-8deg]" title="" />
             <span className="sr-only whitespace-nowrap font-display text-[1.15rem] tracking-[0.02em] sm:not-sr-only lg:sr-only xl:not-sr-only">
-              Eric Jokl
+              {site.name}
             </span>
           </Link>
 
@@ -159,7 +157,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="container-x pb-10 text-eyebrow">Private Chef · New York · By arrangement</div>
+        <div className="container-x pb-10 text-eyebrow">{site.house} · By arrangement</div>
         <style>{`@keyframes menu-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}`}</style>
       </div>
     </>

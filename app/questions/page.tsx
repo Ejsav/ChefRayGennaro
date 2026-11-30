@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { faqGroups } from "@/content/faq";
 import { site } from "@/lib/site";
-import { demoPage } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { InquiryClose } from "@/components/sections/InquiryClose";
 import { Faq } from "@/components/ui/Faq";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-export const metadata: Metadata = demoPage({
+export const metadata: Metadata = pageMeta({
   title: "Questions — Booking a Private Chef",
   description:
     "Pricing, deposits, cancellations, guest counts, staffing, allergies and diets, travel, planning and privacy, answered plainly.",
   alternates: { canonical: "/questions" },
-  openGraph: { title: "Questions — Chef Eric Jokl", url: "/questions" },
+  openGraph: { title: "Questions — Chef Ray Gennaro", url: "/questions" },
 });
 
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^-|-$)/g, "");
@@ -22,9 +22,8 @@ export default function QuestionsPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Questions", path: "/questions" }]} />
-      {/* FAQ structured data only for a real business; a demo persona's
-          policies are not search results. */}
-      {site.demo ? null : <FaqJsonLd faqs={faqGroups.flatMap((g) => g.faqs)} />}
+      {/* FAQ structured data only once Ray has confirmed the policies. */}
+      {site.prelaunch ? null : <FaqJsonLd faqs={faqGroups.flatMap((g) => g.faqs)} />}
       <PageIntro
         id="questions-title"
         eyebrow="Questions"
@@ -32,7 +31,7 @@ export default function QuestionsPage() {
         lead={
           <p>
             Cost, deposits, cancellations, guests, staffing, diets, travel and privacy, answered plainly.
-            {site.demo ? " These are the demo persona's policies; a live site states its own." : ""}
+            {site.prelaunch ? " Preview: these policies are placeholders until Chef Ray confirms his own." : ""}
           </p>
         }
       >

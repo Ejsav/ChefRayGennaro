@@ -11,7 +11,9 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.56 cannot
+    # install browsers on. Move forward deliberately, with Playwright.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -20,12 +22,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Repository boundary
+      - name: Identity guard (no ChefEric persona)
         run: npm run guard
       - name: Known vulnerabilities in production dependencies
         run: npm audit --omit=dev --audit-level=high
-      - name: Photography guide matches the manifest
-        run: npm run media:guide -- --check
+      - name: Media registry status
+        run: npm run media
       - name: Typecheck
         run: npm run type-check
       - name: Lint

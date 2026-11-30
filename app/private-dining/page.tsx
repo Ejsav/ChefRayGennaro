@@ -5,14 +5,14 @@ import { PageIntro } from "@/components/sections/PageIntro";
 import { InquiryClose } from "@/components/sections/InquiryClose";
 import { Arrow } from "@/components/ui/Cta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { demoPage } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = demoPage({
+export const metadata: Metadata = pageMeta({
   title: "Where He Cooks — Private Chef by Location",
   description:
-    "Private chef Eric Jokl cooks in Manhattan, the Hamptons and Palm Beach, aboard yachts, on private islands and in private hangars. See what an evening looks like where you are.",
+    "Private chef Ray Gennaro cooks in Manhattan, the Hamptons and Palm Beach, aboard yachts, on private islands and in private hangars. See what an evening looks like where you are.",
   alternates: { canonical: "/private-dining" },
-  openGraph: { title: "Where he cooks — Chef Eric Jokl", url: "/private-dining" },
+  openGraph: { title: "Where he cooks — Chef Ray Gennaro", url: "/private-dining" },
 });
 
 export default function PlacesIndex() {

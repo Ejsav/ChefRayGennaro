@@ -4,14 +4,14 @@ import { InquiryClose } from "@/components/sections/InquiryClose";
 import { GalleryGrid } from "@/components/sections/Gallery";
 import { deliveredShots } from "@/content/gallery";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { demoPage } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = demoPage({
+export const metadata: Metadata = pageMeta({
   title: "Gallery — Private Dinners, Yachts & Islands",
   description: "Dishes, tables and the work behind them, in one evening's order: from the counter and the fire to the last espresso.",
   alternates: { canonical: "/gallery" },
-  openGraph: { title: "Gallery — Chef Eric Jokl", url: "/gallery" },
+  openGraph: { title: "Gallery — Chef Ray Gennaro", url: "/gallery" },
 });
 
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -35,9 +35,8 @@ export default function GalleryPage() {
               <p className="text-sm text-fg-muted">
                 <span className="text-eyebrow block">About these photographs</span>
                 <span className="mt-3 block">
-                  {site.demo
-                    ? "Every frame on this demo was created with AI from Eric Jokl's likeness and graded as one shoot. A live site uses the chef's own photography."
-                    : "Every frame is from a real evening, shown with the host's permission."}
+                  Authentic photography of {site.shortName} and his food, never generated or
+                  retouched beyond light and crop. Photographers are credited with each image.
                 </span>
               </p>
             }

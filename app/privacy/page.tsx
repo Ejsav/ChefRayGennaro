@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { builder, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 // Plain-language privacy notice describing exactly what this site does:
@@ -13,30 +13,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "October 2026";
+const UPDATED = "November 2026";
 const plausible = !!process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
-const contact = site.email ? <a href={`mailto:${site.email}`} className="link-underline text-fg">{site.email}</a> : <Link href="/your-site/start" className="link-underline text-fg">the website request form</Link>;
+const contact = site.email ? <a href={`mailto:${site.email}`} className="link-underline text-fg">{site.email}</a> : <Link href="/inquire" className="link-underline text-fg">the request form</Link>;
 
 const sections: { h: string; body: React.ReactNode }[] = [
   {
     h: "Who is responsible",
-    body: <p>This site is run by {builder.name}, who decides what is collected and why. Questions go to {contact}.</p>,
+    // CONFIRM: the legal name of Chef Ray's business, once known.
+    body: <p>This site is run by the office of Chef {site.name}, which decides what is collected and why. Questions go to {contact}.</p>,
   },
   {
-    h: "The website request form",
+    h: "The request for an evening",
     body: (
       <>
-        <p>When you ask for a website at <Link href="/your-site/start" className="link-underline text-fg">/your-site/start</Link>, we receive what you type: your name, email, telephone if given, business name, current website, your choices (design, features, timing, budget) and any notes.</p>
-        <p>With it, the site sends how you found us (the first page you landed on, the referring website and any campaign tags in the link) and when you started the form, which helps screen out automated spam. It is used only to reply to you and prepare a proposal. A confirmation is emailed to the address you give.</p>
+        <p>When you request an evening at <Link href="/inquire" className="link-underline text-fg">/inquire</Link>, we receive what you choose to tell us: your name, email, telephone if given, and the details of the evening (the occasion, the place, the date, the guests, dietary needs and any notes).</p>
+        <p>With it, the site sends how you found us (the first page you landed on, the referring website and any campaign tags in the link). It is used only to reply to you and plan your evening. A confirmation is emailed to the address you give.</p>
       </>
-    ),
-  },
-  {
-    h: site.demo ? "The demonstration chef request" : "The request for an evening",
-    body: site.demo ? (
-      <p>The chef request at <Link href="/inquire" className="link-underline text-fg">/inquire</Link> is a demonstration. Your answers are checked by the server so the page can show you the result, then discarded: they are not stored, logged, emailed or passed to anyone.</p>
-    ) : (
-      <p>When you request an evening, we receive what you choose to tell us (name, email, telephone if given and the details of the evening) and how you found the site, and use it only to reply and plan your engagement.</p>
     ),
   },
   {
@@ -45,7 +38,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
       <>
         <p>This site sets no cookies. It keeps a few small notes in your own browser so you never retype anything:</p>
         <ul className="list-disc space-y-1 pl-5">
-          <li>an unfinished chef request, for up to fourteen days, and an unfinished website request, until it is sent;</li>
+          <li>an unfinished request, for up to fourteen days;</li>
           <li>the first page you visited and where you came from, for thirty days, sent only with a request;</li>
           <li>for this visit only: where it began, and whether the opening animation has played.</li>
         </ul>
@@ -72,7 +65,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
   },
   {
     h: "How long it is kept",
-    body: <p>Website requests are kept for up to two years after our last contact, unless you become a customer, in which case they are kept for as long as your plan runs and as long afterwards as tax and accounting rules require. You can ask for earlier deletion at any time.</p>,
+    body: <p>Requests are kept for up to two years after our last contact, unless you book an evening, in which case they are kept as long as tax and accounting rules require. You can ask for earlier deletion at any time.</p>,
   },
   {
     h: "Your choices",
@@ -80,7 +73,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
   },
   {
     h: "Security",
-    body: <p>Every page is served over HTTPS with security headers. Requests are validated on the server, rate-limited and screened for spam, and only {builder.name} can read them.</p>,
+    body: <p>Every page is served over HTTPS with security headers. Requests are validated on the server, rate-limited and screened for spam, and only Chef {site.name}&rsquo;s office can read them.</p>,
   },
 ];
 

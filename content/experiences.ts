@@ -1,4 +1,4 @@
-// The four ways to have Chef Jokl cook for you. Demo content: every
+// The four ways to have Chef Ray cook for you. Demo content: every
 // customer version sets its own services, scales, notice and price guides.
 
 import type { PlateTone } from "@/components/ui/Plate";
@@ -53,7 +53,7 @@ export const experiences: Experience[] = [
       "Access for the team about three hours before guests arrive",
       "Plates, glasses and linen, or they are brought in",
     ],
-    plate: { label: "The first course", tone: "ember", alt: "Chef Eric Jokl plating the first course in a private home kitchen.", slot: "exp-private-table" },
+    plate: { label: "The first course", tone: "ember", alt: "Chef Ray Gennaro plating the first course in a private home kitchen.", slot: "exp-private-table" },
   },
   {
     slug: "the-island-and-the-water",
@@ -83,7 +83,7 @@ export const experiences: Experience[] = [
       "Cold storage sized to the stay, confirmed with the captain or house manager",
       "A berth or room for the team on stays longer than a day",
     ],
-    plate: { label: "Late service, open water", tone: "tide", alt: "Chef Eric Jokl at a grill on a private island beach at dusk, lanterns along the dock.", slot: "exp-island-water" },
+    plate: { label: "Late service, open water", tone: "tide", alt: "Chef Ray Gennaro at a grill on a private island beach at dusk, lanterns along the dock.", slot: "exp-island-water" },
   },
   {
     slug: "the-kitchen-lessons",
@@ -112,7 +112,7 @@ export const experiences: Experience[] = [
       "A stove and an oven; a pasta table or machine is brought in",
       "No more than twelve cooks, so everyone actually cooks",
     ],
-    plate: { label: "Flour, eggs, hands", tone: "linen", alt: "Chef Eric Jokl guiding a guest's hands shaping fresh pasta at a marble counter.", slot: "exp-kitchen-lessons" },
+    plate: { label: "Flour, eggs, hands", tone: "linen", alt: "Chef Ray Gennaro guiding a guest's hands shaping fresh pasta at a marble counter.", slot: "exp-kitchen-lessons" },
   },
   {
     slug: "the-occasion",
@@ -141,6 +141,6 @@ export const experiences: Experience[] = [
       "Room for the service team to work out of sight",
       "A site visit or a floor plan at least three weeks ahead",
     ],
-    plate: { label: "Toasts, third course", tone: "smoke", alt: "A long celebration table with glasses raised, Chef Eric Jokl at the pass beyond.", slot: "exp-occasion" },
+    plate: { label: "Toasts, third course", tone: "smoke", alt: "A long celebration table with glasses raised, Chef Ray Gennaro at the pass beyond.", slot: "exp-occasion" },
   },
 ];

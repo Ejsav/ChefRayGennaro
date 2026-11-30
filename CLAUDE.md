@@ -1,37 +1,38 @@
-# ChefEric: working rules
+# Chef Ray Gennaro: working rules
 
-This repository is **the Chef Eric Jokl luxury private-chef website template**: Eric Jokl's own demonstration site, shown to prospective clients as the standard their finished site will meet. It is not a client site.
+This repository, **`Ejsav/ChefRayGennaro`**, is the flagship website of Chef Ray Gennaro, built and run by Eric Jokl. It began as a duplicate of the ChefEric template (`Ejsav/ChefEric`); that template is the technical starting point only, never the creative direction or the identity.
 
-## The boundary (read before changing anything)
+## Boundaries
 
-- A real client's private-chef site lives in a **separate repository, `Ejsav/Chef`**, with its own Vercel project. That project and that repository are never to be read from, copied from, written to, or deployed from this repository.
-- Never bring the client's name, story, copy, menus, places, photography, domain, reference numbers or deployment settings into this repository. `npm run guard` (and CI) fails on known traces; passing the guard is the minimum, not the goal. Write new material instead.
-- Never configure, deploy to, rename or attach domains to the client's Vercel project from work in this repository. This repository's Vercel project is **`eric-jokl`**, and `chef.ericjokl.com` belongs to it.
-- If a task seems to need anything from the client project, stop and ask Eric.
+- Never read from, write to, deploy from or reconfigure `Ejsav/ChefEric`, its branches, its Vercel project (`eric-jokl`) or its domain (`chef.ericjokl.com`).
+- An earlier Ray repository, `Ejsav/Chef`, and any deployment it has are historical. Do not modify them from here. If a task seems to need them, ask Eric.
+- No production deployment, domain change or Vercel configuration without Eric's explicit go-ahead in the conversation.
+- The ChefEric persona must not appear: no "Chef Eric Jokl", no `EJ` monogram, no Eric-likeness imagery, no website sales funnel. `npm run guard` (and CI) fails on known traces. Eric appears only as the site's builder, through `builder` in `lib/site.ts`.
 
-## Honesty rules for the demo
+## Honesty rules (Ray is a real person)
 
-- "Chef Eric Jokl" is a demo persona. The notice bar, footer and `/your-site` say so; keep them.
-- Never invent credentials, employers, awards, press, years of experience or past clients. The chef page describes how the work is done, not a history.
-- Testimonials stay labelled *Sample*. Prices are demo guides.
-- The demo imagery is created from Eric's likeness and the footer says so.
+- Never invent biography, credentials, employers, awards, press, years of experience, clients, places or prices. Every factual claim needs Ray's approval; claims still awaiting it are listed in `docs/FACTS_PENDING.md`.
+- `site.prelaunch` in `lib/site.ts` stays `true` until Eric confirms launch. While true, every page is noindexed, no structured data describes Ray or his business (breadcrumbs only), and the preview bar says the content awaits approval.
+- Testimonials stay labelled *Sample* until real, attributed, approved quotes replace them.
+- Imagery is authentic photography only. Permitted edits: precise background removal, restrained lighting correction, cropping, ordinary optimisation. Never generate, extend, reconstruct or alter Ray's face, body, clothing, hands, food or the composition. No AI-generated imagery stands in for Ray's work.
+- A photograph goes live (after launch) only with `rights` and `approval` both set in `content/media.ts`. The hero is never marked approved until Eric has reviewed the rendered compositions.
+- This repository is public: committing a photograph publishes it. Derivatives in `public/media/` are git-ignored; one is committed only when its rights are owned or licensed, or when Eric has decided otherwise and that decision is recorded in the asset's `publishBeforeLicence`. Never record such a decision on his behalf.
 
-## The demo switch and the offer
+## The inquiry is real business
 
-- `site.demo` in `lib/site.ts` decides what is a showcase (notice bar, colophon, chef request that never delivers, noindex on persona pages). Keep it `true` here.
-- The commercial offer (prices, inclusions, terms) lives only in `content/offer.ts`. Its figures are proposed until Eric confirms them; never change a price or a term without being asked.
-- The website request (`/your-site/start`) is real business: never weaken its delivery guarantees in `lib/leads.ts` (no "success" without a channel that a person reads).
+`/inquire` delivers through `lib/leads.ts`. Never weaken its guarantees: no "success" without a channel a person reads.
 
 ## Where things live
 
-- Brand facts: `lib/site.ts`. Copy: `content/` (home page words in `content/home.ts`). Media slots: `content/media.ts`.
-- Operations, customization and QA: `docs/OPERATIONS.md`, `docs/CUSTOMIZING.md`, `docs/QA.md`.
-- Images: `public/media/<slot>.<ext>`; the build picks them up. `npm run media` shows status, `docs/DEMO_IMAGES.md` maps the supplied demo images to slots.
-- The professional shoot brief, `docs/PHOTOGRAPHY_GUIDE.md`, is generated: edit `content/media.ts`, then `npm run media:guide`.
+- Brand facts: `lib/site.ts`. Copy: `content/`. Media registry: `content/media.ts` (resolved by `lib/media.ts`).
+- Original photography and video stay **outside** the repository. Ingest them with `npm run media:ingest -- <source-dir>`; production derivatives are written to `public/media/` by `npm run media:derive`. See `docs/MEDIA.md`.
+- Audit and state of the project: `docs/AUDIT.md`, `docs/RESOURCES.md`, `docs/FACTS_PENDING.md`. Operations and QA: `docs/OPERATIONS.md`, `docs/QA.md`.
 
 ## Before pushing
 
 ```bash
 npm run check        # guard, type-check, lint, build
-npm run test:e2e     # Playwright, desktop and phone
+npm run test:e2e     # Playwright, desktop, tablet and phone
 ```
+
+In a sandbox whose Chromium differs from the pinned Playwright, set `PW_CHROMIUM_PATH` to the installed browser.

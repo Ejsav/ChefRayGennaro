@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ──────────────────────────────────────────────────────────────
-   Eric Jokl — design tokens.
+   Chef Ray Gennaro — design tokens.
    Palette: deep espresso, walnut, ivory linen, aged brass.
    Oxblood exists, but appears perhaps twice on the whole site.
    Colors are stored as RGB triplets so Tailwind can apply alpha.
@@ -37,7 +37,7 @@
   --section-y: clamp(5rem, 11vw, 10rem);
   --container: 88rem;
   --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
-  /* The header is the template notice bar plus the navigation row. */
+  /* The header is the preview bar (before launch) plus the navigation row. */
   --notice-h: 2.25rem;
   --nav-h: 5rem;
   --header-h: calc(var(--nav-h) + var(--notice-h));
@@ -49,6 +49,10 @@
   --text-lead: clamp(1.125rem, 1.45vw, 1.35rem);
   --text-body: clamp(1rem, 1.05vw, 1.0625rem);
   --text-meta: 0.72rem;
+}
+/* After launch there is no preview bar, so it takes no height. */
+html:not([data-prelaunch]) {
+  --notice-h: 0px;
 }
 
 /* Tones — applied per section. Every component reads the same variables. */

@@ -1,8 +1,10 @@
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
 
-// The house mark: E and J set in the display serif inside a double ring — the
-// shape of a wax seal or the crest on a menu card.
-export function Monogram({ className, title = "Eric Jokl" }: { className?: string; title?: string }) {
+// The house mark: the chef's initials set in the display serif inside a double
+// ring — the shape of a wax seal or the crest on a menu card.
+// PENDING: a placeholder seal until Ray's own mark is supplied or approved.
+export function Monogram({ className, title = site.name }: { className?: string; title?: string }) {
   return (
     <svg
       viewBox="0 0 64 64"
@@ -18,7 +20,7 @@ export function Monogram({ className, title = "Eric Jokl" }: { className?: strin
         fill="currentColor"
         style={{ fontFamily: "var(--font-display), Didot, serif", fontSize: "21px", letterSpacing: "-0.5px" }}
       >
-        E<tspan fontStyle="italic" dx="2.2">J</tspan>
+        {site.initials[0]}<tspan fontStyle="italic" dx="2.2">{site.initials[1]}</tspan>
       </text>
     </svg>
   );

@@ -11,7 +11,7 @@ import { Cta } from "@/components/ui/Cta";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Faq } from "@/components/ui/Faq";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { demoPage } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
 type Props = { params: Promise<{ place: string }> };
@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { place } = await params;
   const p = places.find((x) => x.slug === place);
   if (!p) return {};
-  return demoPage({
+  return pageMeta({
     title: p.metaTitle,
     description: p.metaDescription,
     alternates: { canonical: `/private-dining/${p.slug}` },
-    openGraph: { title: `${p.metaTitle} — Chef Eric Jokl`, description: p.metaDescription, url: `/private-dining/${p.slug}` },
+    openGraph: { title: `${p.metaTitle} — Chef Ray Gennaro`, description: p.metaDescription, url: `/private-dining/${p.slug}` },
   });
 }
 
@@ -55,9 +55,9 @@ export default async function PlacePage({ params }: Props) {
   return (
     <>
       <Breadcrumbs items={[{ name: "Where he cooks", path: "/private-dining" }, { name: p.name, path: `/private-dining/${p.slug}` }]} />
-      {/* Service and FAQ structured data describe a real business, so they
-          are published only when the site is not a demo. */}
-      {site.demo ? null : (
+      {/* Service and FAQ structured data are factual claims, so they are
+          published only after launch, once Ray has approved them. */}
+      {site.prelaunch ? null : (
         <>
           <FaqJsonLd faqs={p.faqs} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
