@@ -15,7 +15,8 @@
     "cursor:build": "node scripts/cursor.mjs",
     "media:ingest": "node --no-warnings scripts/media/ingest.mjs",
     "media:derive": "node --no-warnings scripts/media/derive.mjs",
-    "media:shots": "node scripts/media/shots.mjs"
+    "media:shots": "node scripts/media/shots.mjs",
+    "media:shrink": "node --no-warnings scripts/media/shrink.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

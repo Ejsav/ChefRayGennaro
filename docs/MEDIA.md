@@ -45,7 +45,13 @@ The originals mostly cannot come through the Google Drive connector: it refuses 
 
 2. **Connect your Mac to a Claude Code session** with Remote Control (Claude desktop app → Settings → Claude Code → Remote Control, share the folder holding the media), so the session can run the ingest and derive on the files directly.
 
-3. **Export web-size copies under 10 MB** (long edge 4000 px, JPEG quality 90) into a new Drive folder, if the work must happen in the cloud. Keep the full originals for derivation of the final hero.
+3. **Upload small copies instead of the originals.** The connector only needs files under 10 MB, and the site never needs more than about 3000 px. On a Mac with this repository:
+
+   ```bash
+   npm run media:shrink -- "$HOME/Ray/Paradyse Drop" "$HOME/Desktop/Ray web" --skip Nash
+   ```
+
+   It writes upright, metadata-free copies with the original file names (long edge 3000 px, each under 9.5 MB, typically 0.2–2 MB), skips macOS `._` files and, with `--skip Nash`, the music shoot. Upload the output folder to Drive and say where it is. The originals stay where they are; keep them for any re-cut at full resolution.
 
 Expected folder layout (any depth is fine; `._*`, `.DS_Store` and `__MACOSX` are skipped automatically):
 
