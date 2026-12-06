@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Gallery — Private Dinners, Yachts & Islands",
+  title: "Gallery — Chef Ray Gennaro at Work",
   description: "Dishes, tables and the work behind them, in one evening's order: from the counter and the fire to the last espresso.",
   alternates: { canonical: "/gallery" },
   openGraph: { title: "Gallery — Chef Ray Gennaro", url: "/gallery" },

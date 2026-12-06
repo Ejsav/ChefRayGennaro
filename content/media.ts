@@ -180,13 +180,13 @@ export const assets: MediaAsset[] = [
     approval: "pending",
     intended: "Alternative hero, phones: head and shoulders above the name.",
   },
-  // The three candidates named in the brief. Not yet seen: each original is
-  // 17–20 MB, over the connector's 10 MB limit (docs/MEDIA.md).
+  // The three headshots named in the brief, now seen in full (originals
+  // downloaded 2026-12-06).
   {
     id: "ray-headshot-2601491",
     kind: "image",
-    source: { collection: "paradyse-drop", filename: "Paradyse - 2601491CR-Headshot_Website.jpg", driveId: "1B8mQ7Be7bd1ZMGZuW7rOMxlInQ25-AvM" },
-    alt: "Chef Ray Gennaro.", // PENDING: describe once seen
+    source: { collection: "paradyse-drop", filename: "Paradyse - 2601491CR-Headshot_Website.jpg", driveId: "1B8mQ7Be7bd1ZMGZuW7rOMxlInQ25-AvM", sha256: "4c99f9590455364c103acfca5d97f2b05a58a68f6ec39b084c294c19420a8632" },
+    alt: "Chef Ray Gennaro in a black cap and chef's jacket, looking into the camera and holding a finished plate, in a dark kitchen.",
     focal: { x: 50, y: 30 },
     rights: "unknown",
     approval: "pending",
@@ -195,9 +195,10 @@ export const assets: MediaAsset[] = [
   {
     id: "ray-portrait-2601492",
     kind: "image",
-    source: { collection: "paradyse-drop", filename: "Paradyse - 2601492CR-Headshot_Website.jpg", driveId: "1PS9st3ofHOTRMIZIRe_esInFh8UebkHK" },
-    alt: "Chef Ray Gennaro.", // PENDING
-    focal: { x: 50, y: 30 },
+    source: { collection: "paradyse-drop", filename: "Paradyse - 2601492CR-Headshot_Website.jpg", driveId: "1PS9st3ofHOTRMIZIRe_esInFh8UebkHK", sha256: "91c409e5e162811cc3d721a37031ba9ccb865610e79a0eedf8e5f4ccbc3e7260" },
+    alt: "Chef Ray Gennaro in a black cap and chef's jacket embroidered with his name, smiling toward the camera in a dark kitchen, a finished plate in his hand.",
+    focal: { x: 55, y: 30 },
+    credit: "Stealth Paradyse Studios", // CONFIRM
     rights: "unknown",
     approval: "pending",
     intended: "Chef portrait (home, The Chef section) and share card; hero candidate 2.",
@@ -205,14 +206,80 @@ export const assets: MediaAsset[] = [
   {
     id: "ray-portrait-260146",
     kind: "image",
-    source: { collection: "paradyse-drop", filename: "Paradyse - 260146CR-Headshot_Website.jpg", driveId: "1sq6ey2FHmHzzUxQIL7vD7Wnf1oCn-vDY" },
-    alt: "Chef Ray Gennaro.", // PENDING
+    source: { collection: "paradyse-drop", filename: "Paradyse - 260146CR-Headshot_Website.jpg", driveId: "1sq6ey2FHmHzzUxQIL7vD7Wnf1oCn-vDY", sha256: "54e1ece86cdc2756a921758f13bd5870dafa4f5326f54b213620b59137c0ba32" },
+    alt: "Chef Ray Gennaro in a black cap and chef's jacket, smiling in low light.",
     focal: { x: 50, y: 30 },
     rights: "unknown",
     approval: "pending",
     intended: "Hero candidate 3; alternate chef portrait.",
   },
+
+  // Chosen 2026-12-06 from the full Paradyse Drop originals (downloaded from
+  // Drive by link). Only the unwatermarked "_Website" deliverables are used:
+  // the "StealthParadyse_" and "Chef Ray Cooking Class" frames carry a
+  // visible "(c) Stealth Paradyse" mark, and a copyright notice is never
+  // cropped or retouched away. Guests are never the subject; descriptions say
+  // only what the frame shows (no dish names, places or collaborations).
+  { id: "ray-piping-1498", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 2601498CR-ActionShot_Website.jpg", sha256: "63033c9304468d8ef549e8e156e1844c9a782be216bebf45bb86256fc3923eef" },
+    alt: "Chef Ray Gennaro's gloved hand piping a white crown over two seared meatballs in tomato sauce, a basil leaf on top.", focal: { x: 55, y: 55 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Experience I card" },
+  { id: "class-stove-105", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260105CR_Website.jpg", sha256: "f54ad6d12c9e94d54e990c0ce69f88bffab3d22c7d1d739b3721a2411a65be02" },
+    alt: "Chef Ray Gennaro cooking at a marble counter during a class, guests watching from their stools.", focal: { x: 55, y: 55 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Experience III card" },
+  { id: "tent-night-112", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260112CR_Website.jpg", sha256: "4cfacc96e5352d19961bb7962468d26fa8db6410fff59be3fbc9c28781472c10" },
+    alt: "Chef Ray Gennaro serving from chafing dishes under a lit tent at an evening event, guests waiting beyond.", focal: { x: 40, y: 72 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/chef: the room" },
+  { id: "ray-piping-1499", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 2601499CR-ActionShot_Website.jpg", sha256: "fc7dce7096e2bbe16eb5fec98a2b2dc36d1cb7dea5af4bdbda75dc97ce7a9ae4" },
+    alt: "Close on a gloved hand piping a white topping beside a basil leaf on meatballs in tomato sauce.", focal: { x: 60, y: 55 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 1" },
+  { id: "ray-laughing-100", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260100CR_Website.jpg", sha256: "6ae2ac7d65999843b1a524a13fd91be4a7ab35003e5b24de57c800deb7dbc725" },
+    alt: "Chef Ray Gennaro in a black cap, laughing in a doorway.", focal: { x: 40, y: 40 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 2" },
+  { id: "dish-rice-ball-129", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260129CR_Website.jpg", sha256: "d4df9e023580f3f4045a469f9cc9748d08b1bf6ace298cfd47bba3fea9221515" },
+    alt: "A golden fried rice ball on tomato sauce in a square white bowl, topped with grated cheese and a basil leaf.", focal: { x: 50, y: 55 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 3" },
+  { id: "class-reach-107", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260107CR_Website.jpg", sha256: "2d85361f2fc4c86d4b67d65cb494a8f1ed81bc5d9e14fba4e6231d553d4531d2" },
+    alt: "Chef Ray Gennaro reaching across the counter mid-class, steam rising from the pans.", focal: { x: 45, y: 60 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 4" },
+  { id: "ray-basil-1503", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 2601503CR-ActionShot_Website.jpg", sha256: "1b7a4a6420be29a5fe9705902215468a7d304903e550eb41366e5b24815aef58" },
+    alt: "Two gloved hands setting a basil leaf on a piped white topping over meatballs in tomato sauce.", focal: { x: 50, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 5" },
+  { id: "ray-firehouse-108", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260108CR_Website.jpg", sha256: "6d463d6e221baf0fffd479b75ecb9ca52f7cc6c6971048c164faf0ea402bf9a8" },
+    alt: "Chef Ray Gennaro, in a black cap and T-shirt, speaking in front of a fire engine.", focal: { x: 55, y: 40 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 6" },
+  { id: "dish-rice-ball-136", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260136CR_Website.jpg", sha256: "007998261992b96452d9353d44cf8d03571a8fd288e351c54d4d8066d3dfe98d" },
+    alt: "From above: a fried rice ball on tomato sauce in a white bowl, grated cheese, herbs and a basil leaf.", focal: { x: 50, y: 50 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 7" },
+  { id: "ray-portrait-147", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260147CR-Headshot_Website.jpg", sha256: "ee6f91b3444d43fd0d6c179ec998e7e79dbc4dc61d259d8502dd4c0d3fe50571" },
+    alt: "Chef Ray Gennaro in a black cap and chef's jacket, looking down at his work in low light.", focal: { x: 45, y: 35 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 8" },
+  { id: "class-teaching-119", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260119CR_Website.jpg", sha256: "1f4e595711821526e16a67a845f84e82089b7607590f7ae7f8d12edeaf549a08" },
+    alt: "Chef Ray Gennaro talking a class through the next step from behind the counter.", focal: { x: 55, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 9" },
+  { id: "ray-oil-1505", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 2601505CR-ActionShot_Website.jpg", sha256: "b02933d4a64870390838c9810fe4c637214fdb863affea98a0d66311277939ae" },
+    alt: "Olive oil falling in a thin line onto a piped white topping over meatballs in tomato sauce.", focal: { x: 55, y: 60 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 10" },
+  { id: "ray-interview-110", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260110CR_Website.jpg", sha256: "92995f0891e5959d1b7dd91cf97c4c972e775d25b98d8d1351123f607d584c69" },
+    alt: "Chef Ray Gennaro being filmed on a phone outside a brick building.", focal: { x: 55, y: 55 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 11" },
+  { id: "tent-day-113", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260113CR_Website.jpg", sha256: "f1e8680cc69bed0c9a2e051e0c48210f7c100a3341da3201f45d285a6b1b3241" },
+    alt: "Chef Ray Gennaro serving from a row of chafing dishes under a tent, a sunlit lawn behind him.", focal: { x: 35, y: 60 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Experience II card" },
+  { id: "prep-bread-102", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260102CR_Website.jpg", sha256: "90070ab781c61768e31160919af53b168a6e7e9432b8fc429d3c5c81a480db15" },
+    alt: "A gloved hand arranging toasted bread with herbs on a small plate at a marble counter.", focal: { x: 45, y: 55 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/menus: how a menu is made (preparation)" },
+  { id: "plating-board-104", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260104CR_Website.jpg", sha256: "b01d2c3b8257e8f139c79606618acdf54f8cb9560428e211edaddbae22fed9d4" },
+    alt: "Chef Ray Gennaro drizzling olive oil over chopped tomatoes on a wooden board.", focal: { x: 50, y: 50 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/menus: how a menu is made (the pass)" },
+  { id: "dish-linguine-115", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260115CR_Website.jpg", sha256: "731d35bc397619113c0962a62d8d1a559debc2a39523e4ba182b6e15edfdf2ec" },
+    alt: "Linguine with shrimp in a square white bowl on a white tablecloth.", focal: { x: 50, y: 65 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/menus: how a menu is made (the table)" },
+  { id: "dish-skillet-1493", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 2601493CR-ActionShot_Website.jpg", sha256: "c1e1205fcee591a17b1fcfbf6bb5f22ab0824b14de0c3f882e22b3fef0167842" },
+    alt: "Meatballs in tomato sauce in a black skillet, crowned with a piped white topping and basil, against darkness.", focal: { x: 55, y: 55 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/chef: patience" },
+  { id: "pan-117", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260117CR_Website.jpg", sha256: "ad5d25e7514681b6b99c70486b0ac5db3879072beefee7da829374d9e3fdcf22" },
+    alt: "Two shrimp searing in a steel pan on the stove.", focal: { x: 45, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/chef: fire" },
+  { id: "class-table-121", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260121CR_Website.jpg", sha256: "aa17d1c7876d744211eb329e3c581d9139a813f1b21aa0edc40cf38a0c76190d" },
+    alt: "Guests seated along a long marble counter during one of Chef Ray Gennaro's classes.", focal: { x: 55, y: 50 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Experience IV card" },
+  { id: "ray-outdoors-124", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260124CR_Website.jpg", sha256: "4c8b922b217099ab95acd0c322ebcfad4099ecfeafcab6590ccd63128347c1d5" },
+    alt: "Chef Ray Gennaro speaking outdoors against tall evergreens, framed by a steel lid in the foreground.", focal: { x: 60, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/chef: distance" },
+  { id: "ray-doorway-109", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260109CR_Website.jpg", sha256: "a0e053e04e547809dc9c46299dcdcbda89901d3859bc720956942a9bbe37dd9e" },
+    alt: "Chef Ray Gennaro in a black cap, mid-sentence, standing in an open doorway with trees and a flag behind him.", focal: { x: 40, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 12" },
+  { id: "ray-hands-1501", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 2601501CR-ActionShot_Website.jpg", sha256: "ed98869c7d47d1cc5843ee248000cd9b2fa458b2b4fccda5b350811ab77252ce" },
+    alt: "Gloved hands placing basil on a piped white topping over meatballs in tomato sauce.", focal: { x: 50, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/chef: hands" },
 ];
+
+// Sequence chosen 2026-12-06: the first six also run on the home page.
+const galleryPicks = [
+  "ray-piping-1499", "ray-laughing-100", "dish-rice-ball-129", "class-reach-107", "ray-basil-1503", "ray-firehouse-108",
+  "dish-rice-ball-136", "ray-portrait-147", "class-teaching-119", "ray-oil-1505", "ray-interview-110", "ray-doorway-109",
+];
+// "Tonight" stays empty: the frames that would carry it show guests' faces.
+const chapterPicks: Record<string, string | undefined> = {
+  "chapter-patience": "dish-skillet-1493", "chapter-fire": "pan-117", "chapter-room": "tent-night-112",
+  "chapter-distance": "ray-outdoors-124", "chapter-hands": "ray-hands-1501",
+};
 
 // ── Slots ─────────────────────────────────────────────────────────────────
 export const slots: MediaSlot[] = [
@@ -228,10 +295,10 @@ export const slots: MediaSlot[] = [
     brief: "The strongest portrait after the hero: Ray at work or at ease, looking like himself.", asset: "ray-portrait-2601492" },
 
   // The four experiences (home cards and /experiences)
-  { id: "exp-private-table", kind: "image", where: "Experience I: the private table", ratio: "4:5", priority: 1, brief: "Ray plating or serving for a private table." },
-  { id: "exp-island-water", kind: "image", where: "Experience II: away from home (waterfront, travel)", ratio: "4:5", priority: 2, brief: "Ray cooking away from a home kitchen. PENDING: only if this is a service Ray offers." },
-  { id: "exp-kitchen-lessons", kind: "image", where: "Experience III: cooking classes", ratio: "4:5", priority: 1, brief: "A real class: the 'Chef Ray Cooking Class' series in Paradyse Drop." },
-  { id: "exp-occasion", kind: "image", where: "Experience IV: the occasion", ratio: "4:5", priority: 1, brief: "A table mid-celebration; guests unidentifiable unless they have consented." },
+  { id: "exp-private-table", kind: "image", where: "Experience I: the private table", ratio: "4:5", priority: 1, brief: "Ray plating or serving for a private table.", asset: "ray-piping-1498" },
+  { id: "exp-island-water", kind: "image", where: "Experience II: on location (outdoors, events, venues without a kitchen)", ratio: "4:5", priority: 2, brief: "Ray cooking away from a kitchen: tents, lawns, event venues.", asset: "tent-day-113" },
+  { id: "exp-kitchen-lessons", kind: "image", where: "Experience III: cooking classes", ratio: "4:5", priority: 1, brief: "A real class: the 'Chef Ray Cooking Class' series in Paradyse Drop.", asset: "class-stove-105" },
+  { id: "exp-occasion", kind: "image", where: "Experience IV: the occasion", ratio: "4:5", priority: 1, brief: "A table mid-celebration; guests unidentifiable unless they have consented.", asset: "class-table-121" },
 
   // Signature dishes (home menus and /menus)
   { id: "menu-after-midnight", kind: "image", where: "Beside sample menu I", ratio: "4:5 (phones crop to 16:11; dish centred)", priority: 1, brief: "A real dish of Ray's that belongs with this menu." },
@@ -247,12 +314,13 @@ export const slots: MediaSlot[] = [
     ratio: "any: laid out at the photograph's own shape",
     priority: (i < 6 ? 2 : 3) as 2 | 3,
     brief: "Editorial sequence of real evenings: fire, hands, plates, the table.",
+    asset: galleryPicks[i],
   })),
 
   // Market to table (/menus)
-  { id: "food-market", kind: "image", where: "/menus · how a menu is made (1 of 3)", ratio: "4:5", priority: 2, brief: "Ingredients, sourcing or preparation." },
-  { id: "food-pass", kind: "image", where: "/menus · how a menu is made (2 of 3)", ratio: "4:5", priority: 2, brief: "Ray finishing a plate." },
-  { id: "food-table", kind: "image", where: "/menus · how a menu is made (3 of 3)", ratio: "4:5", priority: 2, brief: "The plate served at the table." },
+  { id: "food-market", kind: "image", where: "/menus · how a menu is made (1 of 3)", ratio: "4:5", priority: 2, brief: "Ingredients, sourcing or preparation.", asset: "prep-bread-102" },
+  { id: "food-pass", kind: "image", where: "/menus · how a menu is made (2 of 3)", ratio: "4:5", priority: 2, brief: "Ray finishing a plate.", asset: "plating-board-104" },
+  { id: "food-table", kind: "image", where: "/menus · how a menu is made (3 of 3)", ratio: "4:5", priority: 2, brief: "The plate served at the table.", asset: "dish-linguine-115" },
 
   // Plan your evening (rooms), also used on the place pages
   ...(["room-residence", "room-penthouse", "room-estate", "room-waterfront", "room-yacht", "room-island", "room-hangar", "room-abroad"] as const).map((id) => ({
@@ -272,5 +340,6 @@ export const slots: MediaSlot[] = [
     ratio: "4:5",
     priority: (id === "chapter-fire" || id === "chapter-hands" ? 2 : 3) as 2 | 3,
     brief: "A real frame from Ray's work that carries this chapter.",
+    asset: chapterPicks[id],
   })),
 ];

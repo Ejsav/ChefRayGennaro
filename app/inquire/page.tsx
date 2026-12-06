@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Inquire — Request a Private Evening",
   description:
-    "The request for a private dinner, a yacht or island evening, a celebration or a cooking class: one question at a time, read back before it is sent.",
+    "The request for a private dinner, an event on location, a celebration or a cooking class: one question at a time, read back before it is sent.",
   alternates: { canonical: "/inquire" },
   openGraph: { title: "Request an evening — Chef Ray Gennaro", url: "/inquire" },
 });

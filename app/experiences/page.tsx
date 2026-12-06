@@ -10,9 +10,9 @@ import { Composer } from "@/components/sections/Composer";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Experiences — Private Dining, Yachts, Islands & Classes",
+  title: "Experiences — Private Dinners, Classes & Events",
   description:
-    "Private dinners at home, yacht and private-island dining, cooking classes and celebrations: what each includes, what it costs as a guide, and what the venue needs.",
+    "Private dinners at home, events on location, hands-on cooking classes and celebrations: what each includes, how it is priced, and what the venue needs.",
   alternates: { canonical: "/experiences" },
   openGraph: { title: "The Experiences — Chef Ray Gennaro", url: "/experiences" },
 });

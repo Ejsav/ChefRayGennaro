@@ -232,7 +232,8 @@ export function prefillFromParams(q: URLSearchParams): Partial<Answers> {
   const exp = q.get("experience");
   const formByExperience: Record<string, Answers["form"]> = {
     "the-private-table": "dinner",
-    "the-island-and-the-water": "destination",
+    "on-location": "occasion",
+    "the-island-and-the-water": "destination", // old link
     "the-kitchen-lessons": "lesson",
     "the-occasion": "occasion",
   };

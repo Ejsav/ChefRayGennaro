@@ -42,9 +42,9 @@ export const faqGroups: { title: string; faqs: { q: string; a: string }[] }[] = 
   {
     title: "Travel and settings",
     faqs: [
-      { q: "Where do you cook?", a: "Home is New York, and most dinners are in the city and on the East End. Palm Beach, yachts, private islands, hangars and destinations abroad are all by arrangement." },
+      { q: "Where do you cook?", a: "In homes, at event venues, under tents and anywhere else the guests are. Tell us where in the request; travel further afield is by arrangement." },
       { q: "What do we need to have?", a: "A working stove and oven is usually enough. Anything missing, from burners to platters to glassware, is brought in. Without a kitchen, a temporary one is built." },
-      { q: "Do you cook on yachts and islands?", a: "Yes. On a yacht the menu is planned with the captain around the galley and storage. For an island, everything is packed and planned before departure, with spares for anything critical." },
+      { q: "Can you cook outdoors, or somewhere without a kitchen?", a: "Yes. Outdoor parties and venues without a kitchen are planned around what the site has: cover, power and space for a cooking line. Burners, chafing dishes and anything else missing are brought in, with spares for anything critical." },
       { q: "How is travel billed?", a: "Flights, lodging and transport for the team appear as separate lines in the proposal, at cost, so the total is clear before you agree to anything." },
     ],
   },

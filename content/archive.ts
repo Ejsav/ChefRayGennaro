@@ -1,10 +1,10 @@
 import type { PlateTone } from "@/components/ui/Plate";
 
 // The Chapters: six parts of the craft, each with the principle behind it.
-// Demo content for the persona "Chef Ray Gennaro", written as how the work is
-// done rather than as a life story: no dates, employers, awards, mentors or
-// past clients are claimed. A customer version replaces these with its own
-// verified history (years and real places fit the same layout).
+// Written as how the work is done rather than as a life story: no dates,
+// employers, awards, mentors or past clients are claimed. PENDING: carried
+// over from the template until Ray gives his own account
+// (docs/FACTS_PENDING.md #9). Photographs are his, from Paradyse Drop.
 
 export type Era = {
   id: string;
@@ -27,7 +27,7 @@ export const archive: Era[] = [
     place: "The stove, since morning",
     body: "The dishes people remember are rarely the quick ones. A braise, a stock, a sauce reduced over hours: the best part of the evening is often already cooking when the host wakes up.",
     lesson: "Start the slow things first.",
-    plate: { tone: "linen", label: "Since early morning", alt: "A large pot of sauce simmering on an old stove, a long table set beyond.", slot: "chapter-patience" },
+    plate: { tone: "linen", label: "Ready when it is ready", alt: "", slot: "chapter-patience" },
   },
   {
     id: "fire",
@@ -37,7 +37,7 @@ export const archive: Era[] = [
     place: "Over the flame",
     body: "Fire is the one ingredient that cannot be faked or rushed. Knowing exactly when a pan is ready, when to pull a fish off the embers, when to let something rest: that is most of cooking, and none of it can be read from a recipe.",
     lesson: "Watch the heat, not the clock.",
-    plate: { tone: "ember", label: "Full flame", alt: "Chef Ray Gennaro tossing a pan over a high flame in a busy kitchen.", slot: "chapter-fire" },
+    plate: { tone: "ember", label: "Into the pan", alt: "", slot: "chapter-fire" },
   },
   {
     id: "the-room",
@@ -47,17 +47,17 @@ export const archive: Era[] = [
     place: "The dining room, an hour early",
     body: "Linen pressed, glasses polished, candles trimmed to the same height, chairs a hand's width from the table. Guests do not notice any of it. They only notice when it is missing.",
     lesson: "A room is ready when it looks untouched.",
-    plate: { tone: "smoke", label: "An hour before", alt: "A round table for eight set by candlelight in a dark wood-panelled dining room.", slot: "chapter-room" },
+    plate: { tone: "smoke", label: "Under canvas", alt: "", slot: "chapter-room" },
   },
   {
     id: "distance",
     numeral: "IV",
     era: "Distance",
     title: "Far from the market",
-    place: "Decks, docks & islands",
-    body: "At sea or on an island the kitchen is only what was packed. Planning becomes part of the cooking: lists, spares, storage, a second plan for every first one, so the table never learns how far the food came.",
+    place: "Tents, lawns & venues without a kitchen",
+    body: "Away from a kitchen, the kitchen is only what was packed. Planning becomes part of the cooking: lists, spares, burners, a second plan for every first one, so the table never learns how far the food came.",
     lesson: "Pack twice. Serve once.",
-    plate: { tone: "tide", label: "Blue hour, on deck", alt: "Chef Ray Gennaro at the rail of a yacht at dusk, a table set behind him.", slot: "chapter-distance" },
+    plate: { tone: "tide", label: "Outside", alt: "", slot: "chapter-distance" },
   },
   {
     id: "hands",
@@ -67,7 +67,7 @@ export const archive: Era[] = [
     place: "A floured counter",
     body: "Pasta rolled and cut, ravioli sealed one at a time, bread shaped rather than bought. Machines are faster. Hands are the reason it tastes like someone made it for you.",
     lesson: "If it can be made by hand, make it by hand.",
-    plate: { tone: "linen", label: "By hand", alt: "Hands sealing ravioli on a floured wooden board.", slot: "chapter-hands" },
+    plate: { tone: "linen", label: "By hand", alt: "", slot: "chapter-hands" },
   },
   {
     id: "tonight",
@@ -75,7 +75,7 @@ export const archive: Era[] = [
     era: "Tonight",
     title: "One table, one night",
     place: "New York, and wherever you are",
-    body: "All of it comes down to one evening at one table: an apartment above the avenue, a lawn on the East End, a deck at anchor, a dock at the edge of an island. The menu is written for it and will not be cooked again.",
+    body: "All of it comes down to one evening at one table: a dining room, a lawn under a tent, a counter full of students, a firehouse bay. The menu is written for it and will not be cooked again.",
     lesson: "Every menu is written once.",
     plate: { tone: "ember", label: "The table, tonight", alt: "Chef Ray Gennaro at the door of a candlelit dining room, looking back.", slot: "chapter-tonight" },
   },

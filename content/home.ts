@@ -6,10 +6,10 @@ export const home = {
   hero: {
     eyebrow: "Private Chef",
     eyebrowMore: " · New York & Beyond",
-    lead: "Modern coastal and Italian cooking for one table at a time: in your home, aboard your yacht, on your island.",
+    lead: "Italian cooking, made in front of you: private dinners at your table, hands-on classes at your counter, and events wherever your guests gather.",
     primary: { href: "/inquire", label: "Request an evening" },
     secondary: { href: "/menus", label: "See sample menus" },
-    foot: "Dinners · Yachts · Islands · Classes",
+    foot: "Dinners · Classes · Events",
   },
 
   // Why a private table at all.
@@ -24,25 +24,25 @@ export const home = {
   // What is on offer: the four forms (content/experiences.ts).
   experiences: {
     lines: ["Four ways", "to the table."] as [string, string],
-    lead: "In your home, on the water, at your own counter or for a celebration. Every evening is quoted on its own, in writing, before anything is agreed.",
+    lead: "At your table, on location, at your own counter or for a celebration. Every evening is quoted on its own, in writing, before anything is agreed.",
   },
 
   // The food (content/menus.ts).
   table: {
     lines: ["The menus,", "by example."] as [string, string],
-    lead: "Coastal, fire-led and Italian in spirit, shaped by the week's market and the room it is served in. Four samples, to show the range.",
+    lead: "Italian at heart, shaped by the week's market and the room it is served in. Four samples, to show the range; every real menu is written for its table.",
   },
 
   // Who cooks, and how.
   chef: {
-    lines: ["Precise in the kitchen.", "Invisible in the room."] as [string, string],
+    lines: ["Precise at the stove.", "Generous at the table."] as [string, string],
     body: [
-      "Ray Gennaro cooks modern coastal and Italian food led by the season: raw fish and citrus, pasta rolled by hand, whole fish and meat over fire.",
-      "The cooking is exact and the hospitality is warm. A small team serves without hovering, and the evening moves at the pace of the table, not the kitchen.",
+      "Ray Gennaro cooks Italian food the way it is meant to be eaten: generous, made in front of you, finished at the last second. Meatballs crowned at the stove, rice balls fried to order, pasta tossed in the pan.",
+      "He cooks out in the open, at the counter, under a tent or in your kitchen, and talks while he does it. The cooking is exact and the hospitality is warm, and the evening moves at the pace of the table, not the kitchen.",
     ],
     ledger: [
-      ["Cuisine", "Modern coastal and Italian, led by the season"],
-      ["Service", "Private dinners, yachts, islands and classes"],
+      ["Cuisine", "Italian, led by the season"],
+      ["Service", "Private dinners, classes and events"],
       ["Based", "New York, travelling by arrangement"],
       ["The table", "From two guests to eighty"],
       ["The team", "A sous chef and servers, sized to the guest list"],

@@ -3,8 +3,8 @@ import type { PlateFallback, PlateTone } from "@/components/ui/Plate";
 // Where Chef Ray cooks: one page per place, for the people searching
 // "private chef in …". Each page is written for its place
 // (logistics, seasons, questions people there actually ask); none is a
-// template with the town name swapped. New York is home in the demo;
-// everywhere else is by arrangement. Photographs reuse the composer's room
+// template with the town name swapped. PENDING: every place here is carried over from
+// the template until Ray confirms where he cooks (docs/FACTS_PENDING.md #3). Photographs reuse the composer's room
 // slots, so one shoot covers both.
 
 export type Place = {

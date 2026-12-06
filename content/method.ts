@@ -2,7 +2,7 @@ export const method = [
   {
     n: "01",
     title: "One call",
-    body: "Twenty minutes about the people, the place and the reason for the evening. Allergies, dislikes, the guest who only eats steak: all of it, up front.",
+    body: "A short conversation about the people, the place and the reason for the evening. Allergies, dislikes, the guest who only eats steak: all of it, up front.",
   },
   {
     n: "02",
