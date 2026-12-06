@@ -24,7 +24,7 @@ export const home = {
   // What is on offer: the four forms (content/experiences.ts).
   experiences: {
     lines: ["Four ways", "to the table."] as [string, string],
-    lead: "In your home, on the water, at your own counter or for a celebration. A guide price is where an evening starts; your proposal prices it exactly.",
+    lead: "In your home, on the water, at your own counter or for a celebration. Every evening is quoted on its own, in writing, before anything is agreed.",
   },
 
   // The food (content/menus.ts).

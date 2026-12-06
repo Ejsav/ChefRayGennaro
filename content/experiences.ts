@@ -1,5 +1,6 @@
-// The four ways to have Chef Ray cook for you. Demo content: every
-// customer version sets its own services, scales, notice and price guides.
+// The four ways to have Chef Ray cook for you. PENDING: services, scales and
+// notice periods are carried over from the template until Ray confirms them;
+// no price is published until he sets his own.
 
 import type { PlateTone } from "@/components/ui/Plate";
 
@@ -15,9 +16,10 @@ export type Experience = {
   includes: string[];
   scale: string;
   notice: string;
-  /** price guide shown with the details; the proposal gives the full cost */
+  /** how this experience is priced. PENDING: no figure is published until
+   * Ray sets his own prices (docs/FACTS_PENDING.md #6). */
   from: string;
-  /** what the guide covers, and what the proposal adds */
+  /** what the written proposal covers */
   priceNote: string;
   /** what the place needs to have, in plain terms */
   venue: string[];
@@ -46,8 +48,8 @@ export const experiences: Experience[] = [
     ],
     scale: "Two to twenty-four guests",
     notice: "Two to three weeks",
-    from: "From $250 per guest",
-    priceNote: "Covers the menu, ingredients, cooking, service and clean-up for a seated dinner. Wine, rentals and extra staff are priced separately in the proposal.",
+    from: "Quoted per evening",
+    priceNote: "The written proposal prices the menu, ingredients, cooking, service and clean-up, with wine, rentals and extra staff as separate lines.",
     venue: [
       "A working stove and oven, and a little counter space",
       "Access for the team about three hours before guests arrive",
@@ -76,8 +78,8 @@ export const experiences: Experience[] = [
     ],
     scale: "By arrangement",
     notice: "Six weeks or more",
-    from: "By proposal",
-    priceNote: "Priced as a whole stay: menus, provisioning, the travelling team, their travel and lodging, and any equipment that has to make the crossing.",
+    from: "Quoted per stay",
+    priceNote: "Priced as one whole stay: menus, provisioning, the travelling team, their travel and lodging, and any equipment that has to make the crossing.",
     venue: [
       "A galley or kitchen, even a compact one; without one, a field kitchen is planned",
       "Cold storage sized to the stay, confirmed with the captain or house manager",
@@ -105,8 +107,8 @@ export const experiences: Experience[] = [
     ],
     scale: "One to twelve participants",
     notice: "Two weeks",
-    from: "From $1,500 per class",
-    priceNote: "Covers a three-hour class for up to six, all ingredients and tools, and the dinner at the end. Larger groups and wine are added in the proposal.",
+    from: "Quoted per class",
+    priceNote: "The written proposal prices the class, every ingredient and tool, and the dinner at the end, with wine and larger groups as separate lines.",
     venue: [
       "A counter long enough for everyone to stand at",
       "A stove and an oven; a pasta table or machine is brought in",
@@ -134,8 +136,8 @@ export const experiences: Experience[] = [
     ],
     scale: "Up to eighty guests",
     notice: "Four weeks or more",
-    from: "From $300 per guest",
-    priceNote: "Covers the menu, kitchen team and service staff for a seated dinner. Rentals, tenting, bar service and a menu tasting are itemised in the proposal.",
+    from: "Quoted per event",
+    priceNote: "The written proposal prices the menu, kitchen team and service staff, with rentals, tenting, bar service and a menu tasting itemised.",
     venue: [
       "A kitchen, or space and power for a temporary one",
       "Room for the service team to work out of sight",

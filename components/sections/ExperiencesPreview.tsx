@@ -39,7 +39,7 @@ export function ExperiencesPreview({ index = "II" }: { index?: string }) {
                 <h3 className="mt-4 font-display text-[1.65rem] leading-tight">{e.name}</h3>
                 <p className="mt-3 flex-1 text-fg-muted">{e.teaser}</p>
                 <p className="mt-5 flex items-center justify-between border-t border-line pt-4 text-[0.7rem] uppercase tracking-[0.22em]">
-                  <span className="text-fg/85">{e.from}</span>
+                  <span className="text-fg/85">{e.kicker}</span>
                   <Arrow className="text-fg-muted transition-all duration-700 ease-out-expo group-hover:translate-x-1 group-hover:text-accent" />
                 </p>
               </Link>

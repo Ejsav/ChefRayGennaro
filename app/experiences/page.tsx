@@ -99,7 +99,7 @@ export default function ExperiencesPage() {
 
                 <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-line py-6 sm:grid-cols-3" data-reveal>
                   <div>
-                    <dt className="text-eyebrow">Guide price</dt>
+                    <dt className="text-eyebrow">Pricing</dt>
                     <dd className="mt-2 font-display text-lg">{exp.from}</dd>
                   </div>
                   <div>
@@ -112,7 +112,7 @@ export default function ExperiencesPage() {
                   </div>
                 </dl>
                 <p className="mt-5 max-w-[34rem] text-sm text-fg-muted" data-reveal>
-                  {exp.priceNote} A guide price is a starting point, not a quote: the written proposal prices the evening line by line before anything is agreed.
+                  {exp.priceNote} Nothing is agreed, and nothing is charged, until you have seen every line.
                 </p>
 
                 <div className="mt-10" data-reveal>

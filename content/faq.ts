@@ -1,12 +1,13 @@
 // The questions serious clients ask before they inquire, answered with
-// specifics. PENDING: every policy here (prices, deposit, cancellation,
-// staffing) is a template placeholder until Ray confirms his own.
+// specifics. PENDING: no price, deposit or cancellation figure is published
+// until Ray sets his own; staffing, notice and travel answers are template
+// placeholders until he confirms them (docs/FACTS_PENDING.md #6, #7).
 
 export const faqGroups: { title: string; faqs: { q: string; a: string }[] }[] = [
   {
     title: "Booking and availability",
     faqs: [
-      { q: "How do I book?", a: "Send a request with the date, the place and roughly how many guests. You hear back personally within one business day to set up a short call. After the call you receive a written proposal with the menu, the team and the full cost. The date is held once the proposal is signed and the deposit is paid." },
+      { q: "How do I book?", a: "Send a request with the date, the place and roughly how many guests. You hear back personally to set up a short call. After the call you receive a written proposal with the menu, the team and the full cost. The date is held once the proposal is signed and the deposit is paid." },
       { q: "How much notice do you need?", a: "Two to three weeks for a dinner at home; four to six for celebrations, yachts, islands and travel. Holidays and summer weekends book first, often two months out. If your date is next week, ask anyway: weeknights are often open." },
       { q: "How far ahead can I book?", a: "Up to a year ahead. Dates are held in the order signed proposals arrive, never by a request alone." },
       { q: "Can I give an evening as a gift?", a: "Yes. Choose “An evening as a gift” in the request. The date and details are arranged quietly with you; the person receiving it only has to show up." },
@@ -15,10 +16,10 @@ export const faqGroups: { title: string; faqs: { q: string; a: string }[] }[] = 
   {
     title: "Cost and commitments",
     faqs: [
-      { q: "What does an evening cost?", a: "As a guide, private dinners start from $250 per guest, celebrations from $300 per guest and classes from $1,500. Those are starting points, not quotes. The proposal prices your evening line by line before you commit: menu and ingredients, the team, rentals, wine and any travel." },
-      { q: "What is in the price, and what is extra?", a: "The guide covers the menu, ingredients, cooking, service for a seated dinner and the clean-up. Paired wines, rentals, additional staff, tenting and travel are separate lines in the proposal, so nothing appears on the invoice that you did not see first." },
-      { q: "Is there a deposit?", a: "Half the total holds the date once the proposal is signed. The balance is due seven days before the evening, when the final guest count is confirmed." },
-      { q: "What if we need to cancel or move the date?", a: "Cancel thirty days or more ahead and the deposit is refunded in full. Between thirty and eight days, half the deposit is kept. Within seven days, costs already committed (ingredients, staff, rentals) are kept and the rest refunded. Moving the date once is free if the new date is available." },
+      { q: "What does an evening cost?", a: "It depends on the guests, the place and the menu, so every evening is quoted on its own. After a short call you receive a written proposal that prices it line by line before you commit: menu and ingredients, the team, rentals, wine and any travel." },
+      { q: "What is in the price, and what is extra?", a: "The proposal covers the menu, ingredients, cooking, service and the clean-up. Paired wines, rentals, additional staff, tenting and travel are separate lines, so nothing appears on the invoice that you did not see first." },
+      { q: "Is there a deposit?", a: "Yes. A deposit holds the date once the proposal is signed; the amount and when the balance falls due are written into the proposal, so you know both before you agree." },
+      { q: "What if we need to cancel or move the date?", a: "The cancellation and rescheduling terms are set out in the proposal before you sign. Ask about them on the call: they are written to be fair to both sides." },
       { q: "Do we tip?", a: "Service is included in the proposal. Gratuity is never expected; if you want to thank the team, it goes to them in full." },
     ],
   },
@@ -50,7 +51,7 @@ export const faqGroups: { title: string; faqs: { q: string; a: string }[] }[] = 
   {
     title: "Planning",
     faqs: [
-      { q: "What happens after I send a request?", a: "A reply within one business day, then a twenty-minute call about the guests, the place and the reason. The written proposal follows within two business days of the call." },
+      { q: "What happens after I send a request?", a: "A personal reply, then a short call about the guests, the place and the reason. The written proposal follows the call: the menu, the team and the full cost, in one document." },
       { q: "How involved do I need to be?", a: "As much or as little as you like. Most hosts take the call, approve the menu and then simply arrive at their own dinner." },
       { q: "Do you do brand work, events or appearances?", a: "Occasionally. Choose “A collaboration or appearance” in the request and describe the project. Every serious enquiry gets a reply." },
     ],
