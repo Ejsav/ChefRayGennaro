@@ -22,4 +22,14 @@ index,id,claim_or_asset,status,required_action,section
 18,testimonial,Approval to quote past host testimonials,not provided,Hide testimonial section until provided,GLOBAL
 19,press-rights,Rights to display press/TV claims,not verified,Text links only with proper attribution,CHEF
 20,production-domain,Production domain / DNS,not provided,Use verified domain; avoid indexing preview accidentally,SEO
-21,final-signoff,Final owner release approval,pending,Do not deploy production or spend without consent,LAUNCH
+21,final-signoff,Final owner release approval,pending,Do not deploy production or spend without consent,LAUNCH22,heritage-family,"Family restaurants by name (R-01 to R-04, R-08); archival photograph",requires Ray approval,"Reconcile names and ages; never caption the archival photo as a person or year without Ray; site.confirmed.heritage",CHEF
+23,education,"Johnson & Wales graduate (Courant); North Miami, 1996, associate's in Culinary Arts (Ray's post)",requires Ray approval,"Confirm exact credential; documentary support preferred; site.confirmed.education",CHEF
+24,press-courant,"Hartford Courant print feature, Pam McLoughlin, 2025-12-14",not verified online,"Find URL; cite as text with attribution; no scans; site.confirmed.press",CHEF
+25,press-iheart,"iHeartRadio Hartford studio visit with @allisonannedemers, 2025-12-09",requires Ray approval,"Find episode link; name no show or station until known; photo rights; site.confirmed.press",CHEF
+26,venues,"Classes at Consiglio's (New Haven) and The Kitchen Company (North Haven)",evidenced; requires Ray approval,"Confirm both may be named and the current relationship; site.confirmed.venues",EXPERIENCES
+27,community,"Share Your Skills mentoring (ConnCAT, Michelina's); firefighter meals",requires Ray approval,"Confirm programme, organisation, dates and role; no participant photos; site.confirmed.community",CHEF
+28,catering-delivery,"Catering, holiday trays and statewide Connecticut delivery",advertised historically,"Confirm coverage, menu, ordering, minimums; site.confirmed.catering",EXPERIENCES
+29,gift-certificates,Gift certificates,advertised historically,"Confirm terms, payment, validity, redemption, legal requirements; site.confirmed.giftCertificates",EXPERIENCES
+30,food-truck,Food truck service,lead only,"Confirm it is active; site.confirmed.foodTruck",EXPERIENCES
+31,research-photos,"51 Instagram screenshot crops: 50 photographs and one collage reference (Drive collection 1rTJo4fIcApnhpClG1RwiQGz956dkzUgl)",private review only,"Rights per photo; originals from Ray's camera roll for anything larger than ~700 px; guest releases",MEDIA
+32,historical-prices,"Prices and capacities in 2024-2025 posts and the Courant (R-25 to R-29)",historical,"Never publish as current; site publishes no prices",INQUIRE
