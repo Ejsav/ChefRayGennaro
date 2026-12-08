@@ -28,9 +28,9 @@ The site stays pre-launch until every row marked **Open** below is resolved. Pre
 
 | Item | Register id | Status |
 |---|---|---|
-| Hero (2601491CR cutout) | hero-photo | Provisional. Eric must review the rendered desktop and phone compositions. The cutout's grade still has to be checked against the 63 MB original. |
-| Licence and credit for the professional set (Stealth Paradyse Studios) | photo-license | **Open.** No derivative is committed to the public repository until one is recorded. |
-| Recognizable guests | guest-permission | `class-table-121` is flagged. The home film is trimmed before guests appear. |
+| Hero (2601491CR photograph, cutout as fallback) | hero-photo | **Approved by Eric, 2026-12-08.** |
+| Licence and credit for the professional set (Stealth Paradyse Studios) | photo-license | **Recorded by Eric, 2026-12-08:** Ray holds website rights. The 31 placed photographs are committed. Keep the written licence on file. |
+| Recognizable guests | guest-permission | No placed photograph shows an identifiable guest (`docs/media/REJECTIONS.md`). The home film is not published. |
 | Soundtracks in social clips | music-license | Every web film is derived with no audio. |
 | Instagram clips (`snapgram.io_*`) | (none) | Who filmed them and who holds the rights are unconfirmed (`docs/media/RECONCILIATION.md`). |
 

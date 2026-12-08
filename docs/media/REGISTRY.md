@@ -26,7 +26,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | cutout |
 | Alt text | Chef Ray Gennaro in his black chef's jacket, embroidered with his name, looking into the camera and holding a finished plate topped with fresh cheese and basil. |
 | Authenticity | Authentic photograph; edits: background removed (earlier workflow); warm grade (earlier workflow; to verify against the original); downscaled to 1365×2048 (earlier workflow). Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending. Committed by recorded decision: Eric, 2026-11-30: commit to the public repository so the Vercel deployments show the hero, accepting the risk until Stealth Paradyse Studios confirms the website licence. |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.). Committed by recorded decision: Eric, 2026-11-30: commit to the public repository so the Vercel deployments show the hero, accepting the risk until Stealth Paradyse Studios confirms the website licence. |
 
 ### `ray-hero-1491`
 
@@ -44,7 +44,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | panel |
 | Alt text | Chef Ray Gennaro in a black cap and black chef's jacket embroidered with his name, looking into the camera and holding a finished plate, in a dark kitchen. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-hero-1491-mobile`
 
@@ -62,7 +62,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | panel |
 | Alt text | Chef Ray Gennaro in a black cap and black chef's jacket embroidered with his name, looking into the camera, in a dark kitchen. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-laughing-100`
 
@@ -80,7 +80,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro in a black cap, laughing in an open doorway in daylight. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `class-counter-126`
 
@@ -98,7 +98,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro at the stove during a cooking class, tongs in hand, talking to the room. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `class-gathered-134`
 
@@ -116,7 +116,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro cooking behind a marble counter while guests, seen from behind, gather on the other side. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-portrait-2601492`
 
@@ -134,7 +134,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro in a black cap and chef's jacket embroidered with his name, smiling toward the camera in a dark kitchen. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `class-reach-107`
 
@@ -152,7 +152,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro reaching across the stove mid-class, steam rising from the pans. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-hands-1501`
 
@@ -170,7 +170,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Gloved hands placing basil on a piped white topping over meatballs in tomato sauce. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `class-knife-106`
 
@@ -188,7 +188,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro facing a cooking class from behind the counter, a knife in his hand, a guest watching in the foreground. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-firehouse-108`
 
@@ -206,7 +206,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro, in a black cap and T-shirt, speaking in front of a fire engine. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-doorway-109`
 
@@ -224,7 +224,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro in a black cap, mid-sentence, standing in an open doorway with trees and a flag behind him. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `prep-bread-102`
 
@@ -242,7 +242,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | A gloved hand arranging toasted bread with herbs on a small plate at a marble counter. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-oil-1505`
 
@@ -260,7 +260,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Olive oil falling in a thin line onto a piped white topping over meatballs in tomato sauce. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `dish-rice-ball-129`
 
@@ -278,7 +278,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | A golden fried rice ball on tomato sauce in a square white bowl, topped with grated cheese and a basil leaf. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-piping-1498`
 
@@ -296,7 +296,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro's gloved hand piping a white crown over two seared meatballs in tomato sauce, a basil leaf on top. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `dish-skillet-1493`
 
@@ -314,7 +314,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Meatballs in tomato sauce in a black skillet, crowned with a piped white topping and basil, against darkness. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `dish-rice-ball-136`
 
@@ -332,7 +332,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | From above: a fried rice ball on tomato sauce in a white bowl, grated cheese, herbs and a basil leaf. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `dish-linguine-115`
 
@@ -350,7 +350,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Linguine with shrimp in a square white bowl on a white tablecloth. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-headshot-1488`
 
@@ -368,7 +368,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro in a black cap and chef's jacket, looking down at his work in low light. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-portrait-260146`
 
@@ -386,7 +386,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro in a black cap and chef's jacket, smiling in low light. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-headshot-1490`
 
@@ -404,7 +404,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro, head down, finishing a plate in a dark kitchen. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-oil-1504`
 
@@ -422,7 +422,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | A thin stream of olive oil falling onto meatballs crowned with a white topping. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `dish-skillet-1494`
 
@@ -440,7 +440,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Meatballs in tomato sauce in a black skillet, finished with a white topping and basil. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `class-stove-105`
 
@@ -458,7 +458,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro cooking at a marble counter during a class, guests watching from their stools. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `tent-day-113`
 
@@ -476,7 +476,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro serving from a row of chafing dishes under a tent, a sunlit lawn behind him. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-piping-1499`
 
@@ -494,7 +494,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Close on a gloved hand piping a white topping beside a basil leaf on meatballs in tomato sauce. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-basil-1503`
 
@@ -512,7 +512,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Two gloved hands setting a basil leaf on a piped white topping over meatballs in tomato sauce. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `pan-117`
 
@@ -530,7 +530,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Two shrimp searing in a steel pan on the stove. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-interview-110`
 
@@ -548,7 +548,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro being filmed on a phone outside a brick building. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-outdoors-124`
 
@@ -566,7 +566,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro speaking outdoors against tall evergreens, framed by a steel lid in the foreground. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `film-kitchen-as3dd`
 

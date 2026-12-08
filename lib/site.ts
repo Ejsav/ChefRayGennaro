@@ -22,7 +22,8 @@ export const site = {
    * The inquiry is real either way (lib/leads.ts). Set to false only when
    * Eric confirms launch and docs/FACTS_PENDING.md is empty.
    */
-  prelaunch: true,
+  // Launched by Eric, 2026-12-08, with the facts in docs/FACTS_PENDING.md still open.
+  prelaunch: false,
   name: "Ray Gennaro",
   /** How the copy refers to him after first mention. */
   shortName: "Chef Ray",

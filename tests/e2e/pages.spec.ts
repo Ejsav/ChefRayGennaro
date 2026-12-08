@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { site } from "../../lib/site";
 
 const ROUTES = [
   "/", "/experiences", "/menus", "/chef", "/gallery", "/private-chef", "/private-chef/connecticut",
@@ -37,28 +38,52 @@ for (const route of ROUTES) {
   });
 }
 
-// Before launch (site.prelaunch) nothing about a real person's business is
-// published to search engines: every page is noindexed, the sitemap is empty
-// and no structured data describes Ray or his business (breadcrumbs, which
-// only describe navigation, are fine). The preview bar says why.
-test("before launch, every page stays out of search and says it is a preview", async ({ page }) => {
-  for (const route of ROUTES) {
-    await page.goto(route);
-    await expect(page.locator('meta[name="robots"]'), route).toHaveAttribute("content", /noindex/);
-    const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
-    expect(blocks, route).not.toMatch(/"(Person|ProfessionalService|Service|FAQPage|Organization)"/);
-  }
-  await page.goto("/");
-  await expect(page.locator("#site-header")).toContainText("Preview");
-  await expect(page.locator("#site-header")).toContainText("awaiting Chef Ray");
-});
+// Search, honestly. Before launch (site.prelaunch) nothing about a real
+// person's business is published to search engines: every page is noindexed,
+// the sitemap is empty, no structured data describes Ray and the preview bar
+// says why. After launch every page is indexable, the sitemap lists them and
+// the structured data carries only facts, never ratings or reviews.
+if (site.prelaunch) {
+  test("before launch, every page stays out of search and says it is a preview", async ({ page }) => {
+    for (const route of ROUTES) {
+      await page.goto(route);
+      await expect(page.locator('meta[name="robots"]'), route).toHaveAttribute("content", /noindex/);
+      const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+      expect(blocks, route).not.toMatch(/"(Person|ProfessionalService|Service|FAQPage|Organization)"/);
+    }
+    await page.goto("/");
+    await expect(page.locator("#site-header")).toContainText("Preview");
+    await expect(page.locator("#site-header")).toContainText("awaiting Chef Ray");
+  });
 
-test("before launch, the sitemap is empty and robots keeps out the API", async ({ request }) => {
-  const xml = await (await request.get("/sitemap.xml")).text();
-  expect(xml).not.toContain("<url>");
-  const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toMatch(/Disallow: \/api\//);
-});
+  test("before launch, the sitemap is empty and robots keeps out the API", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).not.toContain("<url>");
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toMatch(/Disallow: \/api\//);
+  });
+} else {
+  test("after launch, every page is indexable and describes Ray without ratings", async ({ page }) => {
+    for (const route of ROUTES) {
+      await page.goto(route);
+      const robots = page.locator('meta[name="robots"]');
+      if (await robots.count()) await expect(robots, route).not.toHaveAttribute("content", /noindex/);
+      const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+      expect(blocks, route).not.toMatch(/"(AggregateRating|Review)"/);
+    }
+    await page.goto("/");
+    const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+    expect(blocks).toContain('"ProfessionalService"');
+    await expect(page.locator("#site-header")).not.toContainText("awaiting Chef Ray");
+  });
+
+  test("after launch, the sitemap lists the pages and robots keeps out the API", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("<url>");
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toMatch(/Disallow: \/api\//);
+  });
+}
 
 test("empty photograph slots are decorative, never described", async ({ page }) => {
   await page.goto("/");
