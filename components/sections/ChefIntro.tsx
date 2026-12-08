@@ -8,7 +8,7 @@ import { home } from "@/content/home";
 export function ChefIntro({ index = "V" }: { index?: string }) {
   const { story } = home;
   return (
-    <section aria-labelledby="story-title" className="tone-linen section defer-render relative overflow-hidden">
+    <section aria-labelledby="story-title" className="tone-dark section defer-render relative overflow-hidden">
       <div className="container-x grid gap-14 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">

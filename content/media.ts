@@ -277,8 +277,8 @@ export const assets: MediaAsset[] = [
   { id: "film-kitchen-as3dd", kind: "video", source: { collection: "primary-master", path: "01_Original_Videos_All_Uploads_18/snapgram.io_as3ddctf5nf1.mp4", filename: "snapgram.io_as3ddctf5nf1.mp4", sha256: "18e5cb8b2bd65815f8a1b7b3391b39e955b59d97658b93a004983dab337a5f56" },
     alt: "Chef Ray Gennaro cooking in a home kitchen: bruschetta, a skillet, a finished plate.", focal: { x: 40, y: 45 }, credit: "Unconfirmed (clip saved from Instagram)", rights: "unknown", approval: "pending", intended: "Home › Chef in motion",
     video: { poster: "film-kitchen-as3dd-poster", trim: { start: 0, duration: 16 } } },
-  { id: "film-kitchen-as3dd-poster", kind: "image", source: { collection: "primary-master", path: "09_Poster_Frames/as3ddctf5nf1_poster_0.5s.jpg", filename: "as3ddctf5nf1_poster_0.5s.jpg" },
-    alt: "Chef Ray Gennaro in a black T-shirt and black gloves, at work in a home kitchen.", focal: { x: 30, y: 40 }, credit: "Frame from the same clip (0.5 s)", rights: "unknown", approval: "pending", intended: "Poster for film-kitchen-as3dd" },
+  { id: "film-kitchen-as3dd-poster", kind: "image", source: { collection: "primary-master", path: "09_Poster_Frames/as3ddctf5nf1_poster_0.3s.jpg", filename: "as3ddctf5nf1_poster_0.3s.jpg" },
+    alt: "Chef Ray Gennaro in a black T-shirt and black gloves, at work in a home kitchen.", focal: { x: 30, y: 40 }, credit: "Frame from the same clip (0.3 s)", rights: "unknown", approval: "pending", intended: "Poster for film-kitchen-as3dd" },
 ];
 
 // Sequence chosen 2026-12-06: the first six also run on the home page.

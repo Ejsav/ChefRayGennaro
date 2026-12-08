@@ -12,7 +12,7 @@ export function ChefInMotion() {
   const { motion } = home;
   const film = mediaVideo("chef-in-motion");
   return (
-    <section aria-labelledby="motion-title" className="tone-dark section defer-render relative overflow-hidden">
+    <section aria-labelledby="motion-title" className="tone-walnut section defer-render relative overflow-hidden">
       <div className="container-x grid items-center gap-14 md:grid-cols-12 md:gap-10">
         <div className="relative mx-auto w-full max-w-[24rem] md:col-span-5 md:max-w-none" data-reveal="fade">
           {film?.poster ? (
