@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { assets } from "../../content/media";
 import { semanticFor } from "../../content/media-semantics";
 
@@ -16,7 +16,7 @@ for (const a of assets) {
 }
 
 /** The asset ids of every photograph rendered in <main>, in page order. */
-async function rendered(page: import("@playwright/test").Page, path: string) {
+async function rendered(page: import("./fixtures").Page, path: string) {
   await page.goto(path, { waitUntil: "networkidle" });
   const srcs = await page.locator("main img").evaluateAll((imgs) =>
     imgs

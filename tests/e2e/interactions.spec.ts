@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // The gallery lightbox and the menu tabs: every interaction must
 // work by pointer, by keyboard, and from a shared link.
@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 // The lightbox needs photographs: frames without a derived asset are not
 // shown at all (content/gallery.ts). Until at least four of Ray's photographs
 // are derived these skip, saying why; they run unchanged once assets exist.
-const needFrames = async (page: import("@playwright/test").Page) => {
+const needFrames = async (page: import("./fixtures").Page) => {
   await page.goto("/gallery");
   const frames = await page.getByRole("button", { name: /Enlarge photograph/ }).count();
   test.skip(frames < 4, `gallery has ${frames} derived photographs; the lightbox tests need at least 4`);

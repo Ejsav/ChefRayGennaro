@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 // The inquiry follows the copy deck's exact prompt order (13. INQUIRE).
 const next = (page: Page) => page.getByRole("button", { name: "Continue" }).click();

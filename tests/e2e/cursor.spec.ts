@@ -1,4 +1,4 @@
-import { devices, expect, test, type Page } from "@playwright/test";
+import { devices, directImages, expect, test, type Page } from "./fixtures";
 
 // The fork cursor: artwork, calibration, states and companions.
 // The fork is the native cursor, so these tests read the cursor the browser
@@ -130,6 +130,7 @@ test.describe("fork cursor", () => {
 
   test("a press leaves four tine marks at the point of contact, then clears", async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+    await directImages(context);
     const page = await context.newPage();
     await page.goto("/menus");
     const tab = page.getByRole("tab").nth(1);
@@ -199,6 +200,7 @@ test.describe("fork cursor", () => {
 
 test("touch devices keep their own behaviour", async ({ browser }) => {
   const context = await browser.newContext({ ...devices["Pixel 7"] });
+  await directImages(context);
   const page = await context.newPage();
   await page.goto("/");
   expect(await page.locator("main p").first().evaluate((el) => getComputedStyle(el).cursor)).toBe("auto");
@@ -213,6 +215,7 @@ test("touch devices keep their own behaviour", async ({ browser }) => {
 
 test("high-contrast settings keep the system cursor", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, contrast: "more" });
+  await directImages(context);
   const page = await context.newPage();
   await page.goto("/");
   expect(await page.locator("main p").first().evaluate((el) => getComputedStyle(el).cursor)).toBe("auto");
