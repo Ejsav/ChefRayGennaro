@@ -74,3 +74,21 @@ Hero (2601491 portrait, §12): reviewed at all eight widths; unchanged, as direc
 | Chef in motion film | Derived and ready, but its rights are unconfirmed; the still photograph stands in |
 | Facts still open (family restaurant, restaurant history, current availability, privacy review, music licence, the logo's own words) | `docs/FACTS_PENDING.md` |
 | Footer line "Travel considered by arrangement." | Kept from the approved deck. It invites a request and claims no service; travel pages stay gated |
+
+## Steering update of 2026-12-08: research collection and gated content
+
+The new Drive collection (`docs/media/RESEARCH_COLLECTION.md`) and its twelve research documents were reconciled before the media and content architecture was treated as complete.
+
+| Check | Result |
+|---|---|
+| Higher-resolution originals for the twelve priority crops | None in Drive. ORB matching against every photograph in the master folders found no equivalent: originals must come from Ray's phone |
+| Crops registered | 13 (12 priority, plus B006-04 fried burrata), all `rights: "unknown"`, `approval: "pending"`; ingest 269 → 282 records, none lost; sha256 of every file matches its batch registry |
+| Screenshot crops in large-format slots | None. `npm run media:dupes` rule 8 forbids it; measured in the review build, the largest rendered crop is 578 CSS px (portfolio) against about 700 px of source |
+| Lightbox | Never enlarges a photograph beyond its own pixels |
+| Proposed art direction (4 slots) | Checked as if live: no repeated photograph or subject on any page |
+| Gated copy and sections | Built (`docs/RESEARCH_GATES.md`), all eight switches off |
+| Deployable build | Shows none of it: `tests/e2e/research-gates.spec.ts` checks the switches, 15 phrases on /chef, /experiences and /gallery, and every image on six pages against approval and rights |
+| Review build | `NEXT_PUBLIC_REVIEW=1`, local only (refused on Vercel and in CI), noindexed, *Review build · Not for publication* bar, pending photographs tagged |
+| Defect found in review and fixed | The chapter caption overlaid the archival print's own lettering: assets can now be marked `uncaptioned` |
+| `npm run check` | Pass |
+| Playwright (desktop, phone, small phone, tablet) | 109 / 109 |

@@ -7,6 +7,7 @@ import { Cta } from "@/components/ui/Cta";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { Teaching, AlsoByArrangement } from "@/components/sections/ResearchServices";
 
 const page = experiencesPage;
 
@@ -104,6 +105,9 @@ export default function ExperiencesPage() {
           </section>
         );
       })}
+
+      <Teaching />
+      <AlsoByArrangement />
 
       <InquiryClose close={{ lines: page.end.lines, body: page.end.body, primary: { href: "/inquire", label: page.end.cta } }} track="cta:experiences-end" />
     </>

@@ -11,6 +11,15 @@ const origin =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000");
 
+/**
+ * A local review build (`NEXT_PUBLIC_REVIEW=1 npm run build`), for Eric and
+ * Ray to see what the switches above and the pending photographs would
+ * release. It shows every gated section and every photograph not rejected,
+ * each marked as unapproved, under a banner, and noindexed. next.config.ts
+ * refuses to build it on Vercel, so it can never be deployed.
+ */
+export const reviewBuild = process.env.NEXT_PUBLIC_REVIEW === "1";
+
 export const site = {
   /**
    * The pre-launch switch. While true:
@@ -23,7 +32,9 @@ export const site = {
    * Eric confirms launch and docs/FACTS_PENDING.md is empty.
    */
   // Launched by Eric, 2026-12-08, with the facts in docs/FACTS_PENDING.md still open.
-  prelaunch: false,
+  // A local review build (below) behaves as a preview: noindexed, no
+  // structured data, and the notice bar says it is not for publication.
+  prelaunch: reviewBuild,
   name: "Ray Gennaro",
   /** How the copy refers to him after first mention. */
   shortName: "Chef Ray",
@@ -56,6 +67,24 @@ export const site = {
     hamptons: false,
     /** Florida as a service area */
     florida: false,
+    // Research of 2026-12-08 (docs/FACTS_PENDING.md, rows R-01 to R-29). Each
+    // releases copy and photographs already built (docs/RESEARCH_GATES.md).
+    /** the family restaurants by name, and the archival photograph (R-01–R-04, R-08) */
+    heritage: false,
+    /** the Johnson & Wales credential (R-05, R-06) */
+    education: false,
+    /** In print and on air: the Hartford Courant feature and the radio visit (R-09, R-11) */
+    press: false,
+    /** naming Consiglio's and The Kitchen Company as places Ray teaches (row 6, R-12, R-13) */
+    venues: false,
+    /** mentoring and meals for firefighters (R-14, R-15, R-24) */
+    community: false,
+    /** catering, holiday trays and Connecticut delivery (R-19) */
+    catering: false,
+    /** gift certificates (R-20) */
+    giftCertificates: false,
+    /** food truck service (R-23) */
+    foodTruck: false,
   },
   /** The announcement line above the navigation (copy deck, global). */
   announcement: "Based in Connecticut · Available by arrangement",
@@ -106,3 +135,10 @@ export const footerNav = {
     { href: "/inquire", label: "Contact by Inquiry" },
   ],
 } as const;
+
+
+/** Whether a research switch is on (always, in a review build). */
+export function isConfirmed(key: keyof typeof site.confirmed): boolean {
+  return reviewBuild || site.confirmed[key];
+}
+

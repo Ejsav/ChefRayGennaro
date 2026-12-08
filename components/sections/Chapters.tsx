@@ -1,5 +1,7 @@
 import { Plate } from "@/components/ui/Plate";
 import { chapters } from "@/content/chef";
+import { chapterAdditions } from "@/content/research";
+import { isConfirmed } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 // The chef's story in five chapters, read top to bottom. A contents rail
@@ -22,6 +24,8 @@ export function Chapters() {
       </nav>
       {chapters.map((c, i) => {
         const flip = i % 2 === 1;
+        // Research findings join a chapter only once Ray confirms them.
+        const body = [...c.body, ...(chapterAdditions[c.id] ?? []).filter((a) => isConfirmed(a.gate)).map((a) => a.paragraph)];
         return (
           <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className={cn("section scroll-mt-[var(--header-h)]", i % 2 === 0 ? "tone-dark" : "tone-linen")}>
             <div className="container-x grid items-center gap-12 md:grid-cols-12 md:gap-10">
@@ -36,7 +40,7 @@ export function Chapters() {
                 </p>
                 <h2 id={`${c.id}-title`} className="text-h1 mt-8 max-w-[15ch] [text-wrap:balance]" data-reveal>{c.heading}</h2>
                 <div className="mt-8 max-w-[34rem] space-y-5" data-reveal>
-                  {c.body.map((p, j) => <p key={j} className={j === 0 ? "text-lead" : "text-fg-muted"}>{p}</p>)}
+                  {body.map((p, j) => <p key={j} className={j === 0 ? "text-lead" : "text-fg-muted"}>{p}</p>)}
                 </div>
               </div>
             </div>

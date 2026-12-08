@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { InquiryClose } from "@/components/sections/InquiryClose";
 import { Chapters } from "@/components/sections/Chapters";
+import { PressRecord } from "@/components/sections/Record";
 import { Cta } from "@/components/ui/Cta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { chefPage } from "@/content/chef";
@@ -29,6 +30,7 @@ export default function ChefPage() {
         </div>
       </PageIntro>
       <Chapters />
+      <PressRecord />
       {page.press.length ? (
         <aside aria-label="Press" className="tone-dark border-t border-line">
           <ul className="container-x flex flex-wrap gap-x-10 gap-y-3 py-10">
