@@ -8,7 +8,6 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { bootScript } from "@/lib/boot";
-import { Prelude } from "@/components/system/Prelude";
 import { Transitions } from "@/components/system/Transitions";
 import { Cursor } from "@/components/system/Cursor";
 import { Telemetry } from "@/components/system/Telemetry";
@@ -17,15 +16,15 @@ import { MobileBar } from "@/components/system/MobileBar";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Chef ${site.name} — ${site.house}`,
-    template: `%s — Chef ${site.name}`,
+    default: "Chef Ray Gennaro | Private Chef & Dining in Connecticut",
+    template: "%s",
   },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: `Chef ${site.name}`,
-    title: `Chef ${site.name} — Private tables, by arrangement`,
+    siteName: site.publicName,
+    title: "Chef Ray Gennaro | A table worth gathering around.",
     description: site.description,
     url: "/",
     locale: "en_US",
@@ -46,13 +45,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${serif.variable} ${instrument.variable}`} data-prelaunch={site.prelaunch ? "" : undefined} suppressHydrationWarning>
       <head>
-        {/* Capability tier, pointer type and prelude decided before first paint. */}
+        {/* Capability tier and pointer type decided before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <JsonLd />
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        <Prelude />
         <SmoothScroll />
         <RevealObserver />
         <Transitions />

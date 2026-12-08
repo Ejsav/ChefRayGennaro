@@ -20,7 +20,7 @@ const present = (a) => { const f = derived[a.id]?.file ?? a.file; return f && ex
 const problems = [];
 let filled = 0;
 for (const s of slots) {
-  const ids = [s.asset, s.mobile].filter(Boolean);
+  const ids = [s.asset, s.mobile, s.fallback].filter(Boolean);
   const list = ids.map((id) => byId.get(id));
   if (list.some((a) => !a)) problems.push(`${s.id}: points at an asset that is not registered (${ids.join(", ")})`);
   const live = list.filter((a) => a && present(a));
@@ -30,7 +30,7 @@ for (const s of slots) {
   for (const a of live) if (!cleared(a)) problems.push(`${s.id}: ${a.id} is ${a.approval} with rights ${a.rights}; it shows in preview but not after launch${a.publishBeforeLicence ? " (committed before its licence by Eric's decision)" : ""}`);
   if (s.priority === 1 && !live.length) problems.push(`${s.id}: priority-1 slot is empty`);
 }
-const unused = assets.filter((a) => !slots.some((s) => s.asset === a.id || s.mobile === a.id) && !assets.some((b) => b.video?.poster === a.id));
+const unused = assets.filter((a) => !slots.some((s) => s.asset === a.id || s.mobile === a.id || s.fallback === a.id) && !assets.some((b) => b.video?.poster === a.id));
 console.log(`\n${filled}/${slots.length} slots have a file. ${assets.length} assets registered${unused.length ? `, ${unused.length} not placed (${unused.map((a) => a.id).join(", ")})` : ""}.`);
 if (problems.length) console.log(`\nBefore launch:\n  · ${problems.join("\n  · ")}`);
 if (launch && problems.length) process.exit(1);

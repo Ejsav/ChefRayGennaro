@@ -79,7 +79,7 @@ test.describe("fork cursor", () => {
     // cursor rules are measured on every kind of control.
     await page.evaluate(() => {
       const form = document.createElement("form");
-      form.innerHTML = '<input id="f-name" type="text"><textarea id="f-notes"></textarea><label><input type="radio" name="probe"> A</label><button type="button">Send the request</button>';
+      form.innerHTML = '<input id="f-name" type="text"><textarea id="f-notes"></textarea><label><input type="radio" name="probe"> A</label><button type="button">Send my inquiry</button>';
       document.body.appendChild(form);
     });
     expect(await cursorOf(page, "main p")).toMatch(/fork\.png.*4 4, auto/);
@@ -90,7 +90,7 @@ test.describe("fork cursor", () => {
     expect(await cursorOf(page, "label:has(input[type=radio])")).toMatch(/fork-hover\.png/);
 
     // Press: the foreshortened fork while the button is held.
-    const send = page.getByRole("button", { name: "Send the request" });
+    const send = page.getByRole("button", { name: "Send my inquiry" });
     await send.hover();
     await page.mouse.down();
     expect(await send.evaluate((el) => getComputedStyle(el).cursor)).toMatch(/fork-press\.png/);
@@ -202,9 +202,11 @@ test("touch devices keep their own behaviour", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("/");
   expect(await page.locator("main p").first().evaluate((el) => getComputedStyle(el).cursor)).toBe("auto");
-  await page.locator("#possibilities").scrollIntoViewIfNeeded();
-  await page.locator('#possibilities label:has(input[value="estate"])').tap();
-  await expect(page.locator('#possibilities input[value="estate"]')).toBeChecked();
+  await page.goto("/menus");
+  const tab = page.getByRole("tab").nth(1);
+  await tab.scrollIntoViewIfNeeded();
+  await tab.tap();
+  await expect(tab).toHaveAttribute("aria-selected", "true");
   await expect(page.locator(".fork-contact")).toHaveCount(0);
   await context.close();
 });

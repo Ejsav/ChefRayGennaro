@@ -32,7 +32,7 @@ export function JsonLd() {
           name: "Private dining experiences",
           itemListElement: experiences.map((e) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: e.name, description: e.summary, url: `${site.url}/experiences#${e.slug}` },
+            itemOffered: { "@type": "Service", name: e.name, description: e.lead, url: `${site.url}/experiences#${e.slug}` },
           })),
         },
       },

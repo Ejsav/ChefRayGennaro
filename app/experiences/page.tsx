@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { experiences } from "@/content/experiences";
+import { experiences, experiencesPage } from "@/content/experiences";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { InquiryClose } from "@/components/sections/InquiryClose";
 import { Plate } from "@/components/ui/Plate";
 import { Cta } from "@/components/ui/Cta";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
-import { Composer } from "@/components/sections/Composer";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
+const page = experiencesPage;
+
 export const metadata: Metadata = pageMeta({
-  title: "Experiences — Private Dining, Yachts, Islands & Classes",
-  description:
-    "Private dinners at home, yacht and private-island dining, cooking classes and celebrations: what each includes, what it costs as a guide, and what the venue needs.",
+  title: page.seo.title,
+  description: page.seo.description,
   alternates: { canonical: "/experiences" },
-  openGraph: { title: "The Experiences — Chef Ray Gennaro", url: "/experiences" },
+  openGraph: { title: page.seo.title, description: page.seo.description, url: "/experiences" },
 });
 
 export default function ExperiencesPage() {
@@ -23,13 +23,12 @@ export default function ExperiencesPage() {
       <Breadcrumbs items={[{ name: "Experiences", path: "/experiences" }]} />
       <PageIntro
         id="experiences-title"
-        eyebrow="The Experiences"
-        lines={["Begin with", "the room."]}
-        lead={<p>The place, the people and the reason decide the evening. Here are the four forms it usually takes, what each includes and what the venue needs, and a planner to sketch your own.</p>}
+        eyebrow={page.eyebrow}
+        lines={page.lines}
+        lead={<><p>{page.intro}</p><p className="mt-5 text-fg-muted">{page.intro2}</p></>}
       >
-        {/* Jump list: four anchors, so the page reads like a menu's contents. */}
-        <nav aria-label="The four experiences" className="mt-14 border-t border-line pt-6 md:mt-20">
-          <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+        <nav aria-label="Experiences on this page" className="mt-14 border-t border-line pt-6 md:mt-20">
+          <ol className={cn("grid gap-x-8 gap-y-3 sm:grid-cols-2", experiences.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
             {experiences.map((e) => (
               <li key={e.slug}>
                 <a href={`#${e.slug}`} className="group flex items-baseline gap-3 py-1">
@@ -59,64 +58,35 @@ export default function ExperiencesPage() {
               </div>
 
               <div className={cn("md:col-span-6", flip ? "md:order-1 md:col-start-1" : "md:col-start-7")}>
-                <p className="flex items-center gap-4" data-reveal>
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-2" data-reveal>
                   <span className="font-display text-xl italic text-accent">{exp.numeral}</span>
                   <span aria-hidden className="h-px w-10 bg-accent/60" />
-                  <span className="text-eyebrow">{exp.kicker}</span>
+                  <span className="text-eyebrow">{exp.name}</span>
+                  <span aria-hidden className="text-fg-muted">·</span>
+                  <span className="text-eyebrow text-fg-muted">{exp.eyebrow}</span>
                 </p>
-                <h2 id={`${exp.slug}-title`} className="text-h1 mt-8" data-reveal-group>
-                  <span className="line-mask"><span>{exp.name}</span></span>
+                <h2 id={`${exp.slug}-title`} className="text-h1 mt-8 max-w-[16ch] [text-wrap:balance]" data-reveal>
+                  {exp.headline}
                 </h2>
-                <p className="text-lead mt-8 max-w-[34rem]" data-reveal>{exp.summary}</p>
+                <p className="text-lead mt-8 max-w-[34rem]" data-reveal>{exp.lead}</p>
                 <div className="mt-8 max-w-[34rem] space-y-5 text-fg-muted" data-reveal>
                   {exp.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
                 </div>
 
-                <div className="mt-12 grid gap-10 border-t border-line pt-8 sm:grid-cols-2" data-reveal>
-                  <div>
-                    <h3 className="text-eyebrow">Included</h3>
-                    <ul className="mt-5 space-y-3">
-                      {exp.includes.map((item) => (
-                        <li key={item} className="flex gap-4">
-                          <span aria-hidden className="mt-[0.8em] h-px w-4 shrink-0 bg-accent" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="text-eyebrow">What the venue needs</h3>
-                    <ul className="mt-5 space-y-3">
-                      {exp.venue.map((item) => (
-                        <li key={item} className="flex gap-4">
-                          <span aria-hidden className="mt-[0.8em] h-px w-4 shrink-0 bg-accent/60" />
-                          <span className="text-fg-muted">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div className="mt-12 max-w-[34rem] border-t border-line pt-8" data-reveal>
+                  <h3 className="text-eyebrow">{exp.detailsHeading}</h3>
+                  <ul className="mt-5 space-y-3">
+                    {exp.details.map((item) => (
+                      <li key={item} className="flex gap-4">
+                        <span aria-hidden className="mt-[0.8em] h-px w-4 shrink-0 bg-accent" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-line py-6 sm:grid-cols-3" data-reveal>
-                  <div>
-                    <dt className="text-eyebrow">Guide price</dt>
-                    <dd className="mt-2 font-display text-lg">{exp.from}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-eyebrow">Guests</dt>
-                    <dd className="mt-2 font-display text-lg">{exp.scale}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-eyebrow">Notice</dt>
-                    <dd className="mt-2 font-display text-lg">{exp.notice}</dd>
-                  </div>
-                </dl>
-                <p className="mt-5 max-w-[34rem] text-sm text-fg-muted" data-reveal>
-                  {exp.priceNote} A guide price is a starting point, not a quote: the written proposal prices the evening line by line before anything is agreed.
-                </p>
-
-                <div className="mt-10" data-reveal>
-                  <Cta href={`/inquire?experience=${exp.slug}`} variant="quiet" track={`cta:experience-${exp.slug}`}>Inquire about {exp.name}</Cta>
+                <div className="mt-12" data-reveal>
+                  <Cta href={`/inquire?experience=${exp.slug}`} variant="quiet" track={`cta:experience-${exp.slug}`}>{exp.cta}</Cta>
                 </div>
               </div>
             </div>
@@ -124,8 +94,7 @@ export default function ExperiencesPage() {
         );
       })}
 
-      <Composer index="V" />
-      <InquiryClose title={["None of these", "quite right?"]} lead="Describe the evening you have in mind. If it can be cooked, it can be planned." />
+      <InquiryClose close={{ lines: page.end.lines, body: page.end.body, primary: { href: "/inquire", label: page.end.cta } }} track="cta:experiences-end" />
     </>
   );
 }

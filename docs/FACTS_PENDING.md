@@ -1,28 +1,39 @@
 # Facts awaiting Ray's approval
 
-Every factual claim the site currently makes about Chef Ray Gennaro, his business or his work. All of it was inherited from the template and written for a fictional persona; none of it has been confirmed by Ray. The site stays pre-launch (noindexed, no structured data, preview bar) until this list is empty.
+The site now carries the approved copy deck word for word (`docs/ray-master/01_WEBSITE_BLUEPRINT/01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md`). The deck's wording is approved as copy. The facts inside it still need Ray's confirmation, as recorded in `docs/ray-master/04_RESEARCH_AND_APPROVAL/FACT_APPROVAL_REGISTER.csv`.
 
-When the approved copy deck (`01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md`) and fact register (`FACT_APPROVAL_REGISTER.csv`) are supplied, they replace this file: approved claims go into the code; everything else is removed.
+The site stays pre-launch until every row marked **Open** below is resolved. Pre-launch means: noindexed, no structured data about Ray or the business, and the preview bar showing. Last aligned: 2026-12-08.
 
-| # | Claim on the site | Where | Status |
-|---|---|---|---|
-| 1 | Name styled "Chef Ray Gennaro"; short form "Chef Ray" | `lib/site.ts` | Spelling evidenced: his jacket in photograph 260145CR is embroidered "Chef Ray Gennaro". Confirm the short form |
-| 2 | Based in New York | `lib/site.ts` `region`; footer; hero eyebrow "New York & Beyond" (`content/home.ts`) | **Unconfirmed**; earlier project notes suggest Connecticut ties: confirm |
-| 3 | Service area: New York, the Hamptons, Palm Beach, yachts, private islands, private aviation | `lib/site.ts` `serviceArea`; `content/places.ts` (six place pages); planner rooms | **Unconfirmed.** The place pages should exist only for places Ray actually serves |
-| 4 | "Modern coastal and Italian cooking" | hero lead, premise (`content/home.ts`) | **Unconfirmed** cuisine description |
-| 5 | Four services: private dinners, island and water, cooking classes, celebrations | `content/experiences.ts`, home cards | Classes are evidenced by the "Chef Ray Cooking Class" photographs; the others are unconfirmed |
-| 6 | Prices: private dinners from $250 per guest, celebrations from $300 per guest, classes from a set fee | `content/experiences.ts`, `content/faq.ts` | **Template figures.** Remove or replace with Ray's own |
-| 7 | Policies: 50% deposit, balance seven days before, cancellation terms, staffing, travel | `content/faq.ts` | **Template policies** |
-| 8 | Four sample menus ("After midnight", "Late summer, outdoors", "At anchor", "By the fire") and their dishes | `content/menus.ts` | **Template menus**, not Ray's dishes |
-| 9 | Six "chapters" of the craft (patience, fire, the room, distance, hands, tonight) | `content/archive.ts`, `/chef` | Template description of how a chef works; needs Ray's own account |
-| 10 | Three sample testimonials | `content/voice.ts` | Labelled *Sample*; replace with real, attributed, approved quotes or remove |
-| 11 | "Answered personally within one business day" / responses by the chef's office | `lib/site.ts` `responseNote`, `content/faq.ts`, inquiry confirmation | Confirm Ray can keep this promise and who reads requests |
-| 12 | Seal with initials R·G | `components/ui/Monogram.tsx` | Placeholder mark; use Ray's own logo if one exists |
-| 13 | Photographer credit for the professional set: Stealth Paradyse Studios | `docs/MEDIA.md`, future asset credits | Confirm the credit line and the website licence |
-| 14 | Contact email and Instagram | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_INSTAGRAM` | Not set; hidden until provided |
-| 15 | Legal entity named in privacy and terms ("the office of Chef Ray Gennaro") | `app/privacy`, `app/terms` | Confirm the business name; counsel review |
-| 16 | Ambient kitchen music behind the Sound button | `lib/site.ts` `ambience` | Confirm the licence covers commercial use, or remove |
+## Claims the published copy makes
+
+| # | Claim | Where | Register id | Status |
+|---|---|---|---|---|
+| 1 | Name styled "Chef Ray Gennaro"; short form "Chef Ray" | `lib/site.ts` | (none) | The spelling is evidenced: his jacket in 260145CR is embroidered "Chef Ray Gennaro". |
+| 2 | Based in Connecticut, rooted in New Haven | `lib/site.ts` `region`, home hero, Connecticut page | chef-bio | **Open** |
+| 3 | Started cooking young in his family's New Haven restaurant | home › Meet Ray; /chef › Where it started | chef-bio | **Open:** confirm the business and the years |
+| 4 | Restaurants "in the New Haven area and beyond" | /chef › The kitchen | restaurant-history | **Open:** no employers, roles or years are named, and none may be |
+| 5 | Private-island dining experience, reported by Connecticut media in 2021 | /chef › The private table; Experience IV (unpublished); private-islands page (unpublished) | private-island | **Open:** /chef says "reported"; the conditional pages stay off |
+| 6 | Italian cooking demonstrations at Consiglio's Restaurant, New Haven | /chef › The teacher; Experience III | classes | **Open:** Consiglio's is named by the deck. Confirm it with Ray before launch |
+| 7 | Current private dining, celebrations and lessons | /experiences I–III, home cards | private-dining, classes | **Open:** current availability and format |
+| 8 | Travel and unusual settings | Experience IV, NYC, Hamptons, Florida, water and islands pages | yacht-travel, destination-travel | **Gated:** not published (404, no links, no sitemap) until switched on in `site.confirmed` |
+| 9 | Four sample menus | /menus | menu-dishes | Concept examples under a permanent disclaimer. Ray to verify or replace each dish |
+| 10 | No prices, minimums, deposits or cancellation terms | everywhere | pricing | None are published, and the FAQ says costs are set out in a proposal |
+| 11 | Inquiry delivery and confirmation | /inquire, `lib/leads.ts` | inquiry-email, inquiry-db | **Open:** set and test the production channels (`docs/OPERATIONS.md`) |
+| 12 | Privacy notice | /privacy | data-privacy | Deck draft. Legal-review notes are shown in preview. **Open:** counsel, retention schedule, privacy contact |
+| 13 | Public contact email and Instagram | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_INSTAGRAM` | contact-email | Not set, and hidden until provided |
+| 14 | Seal with initials R·G | `components/ui/Monogram.tsx` | (none) | A placeholder mark. Use Ray's own logo if he has one |
+| 15 | Ambient kitchen music behind the Sound button | `lib/site.ts` `ambience` | music-license | **Open:** confirm a commercial licence, or remove the track |
+
+## Media
+
+| Item | Register id | Status |
+|---|---|---|
+| Hero (2601491CR photograph, cutout as fallback) | hero-photo | **Approved by Eric, 2026-12-08.** |
+| Licence and credit for the professional set (Stealth Paradyse Studios) | photo-license | **Recorded by Eric, 2026-12-08:** Ray holds website rights. The 31 placed photographs are committed. Keep the written licence on file. |
+| Recognizable guests | guest-permission | No placed photograph shows an identifiable guest (`docs/media/REJECTIONS.md`). The home film is not published. |
+| Soundtracks in social clips | music-license | Every web film is derived with no audio. |
+| Instagram clips (`snapgram.io_*`) | (none) | Who filmed them and who holds the rights are unconfirmed (`docs/media/RECONCILIATION.md`). |
 
 ## Not on the site, and not to be added until confirmed
 
-Photograph file names suggest collaborations and appearances: Consiglio's, Kitchen Company, Flavors of Sicily, MORE Pasta / More Pasta Lab, Olivia Oil, Abdou Toure, and a shoot dated 21 March 2026. A file name is not a fact: none of these may appear in copy, captions or alt text until Ray confirms what each was and that it may be named.
+Photograph file names suggest collaborations and appearances: Kitchen Company, Flavors of Sicily, MORE Pasta / More Pasta Lab, Olivia Oil, Abdou Toure, and a shoot dated 21 March 2026. A file name is not a fact. None of these may appear in copy, captions or alt text until Ray confirms what each was and that it may be named. Consiglio's appears only because the approved deck names it (row 6).

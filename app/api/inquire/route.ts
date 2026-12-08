@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   ];
   const mail = officeEmail(data, ref, origin);
   // Link-stuffed free text is flagged for the office, never dropped.
-  if (looksLikeSpam(data.atmosphere, data.project, data.dietary, data.location)) mail.subject = `[Possible spam] ${mail.subject}`;
+  if (looksLikeSpam(data.occasion, data.notes, data.project, data.dietary, data.location)) mail.subject = `[Possible spam] ${mail.subject}`;
   const first = data.name.split(" ")[0];
 
   const result = await deliver({
@@ -59,14 +59,14 @@ export async function POST(req: Request) {
     data: { name: data.name, email: data.email, phone: data.phone || null, summary: summarize(data), answers: { ...data, attribution: undefined, company: undefined } },
     ack: {
       to: data.email,
-      subject: `Your request — ${ref}`,
-      text: [`Dear ${first},`, "", "Thank you. Your request has arrived and will be read personally.", "", `“${summarize(data)}”`, "", `Your reference is ${ref}. To add anything, reply to this email.`, "", site.name].join("\n"),
+      subject: `Your inquiry is in · ${ref}`,
+      text: [`Dear ${first},`, "", "Thank you for telling us about your gathering.", "", `“${summarize(data)}”`, "", `Keep this reference number for your records: ${ref}.`, "", "Submitting an inquiry does not confirm availability or a booking. We'll respond using the details you provided.", "", site.publicName].join("\n"),
     },
   });
 
   if (!result.ok) {
     return NextResponse.json(
-      { ok: false, error: `Your request could not be delivered just now. Your answers are kept on this device; please try again in a few minutes${site.email ? `, or write to ${site.email}` : ""}.` },
+      { ok: false, error: "Your inquiry wasn't confirmed. Please try again. We haven't made any booking or held your date." },
       { status: 503 },
     );
   }

@@ -1,10 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { site } from "../../lib/site";
 
 const ROUTES = [
-  "/", "/experiences", "/menus", "/chef", "/gallery", "/private-dining",
-  "/private-dining/new-york-city", "/private-dining/the-hamptons", "/private-dining/palm-beach",
-  "/private-dining/yachts", "/private-dining/private-islands", "/private-dining/private-aviation",
+  "/", "/experiences", "/menus", "/chef", "/gallery", "/private-chef", "/private-chef/connecticut",
   "/questions", "/inquire", "/privacy", "/terms",
 ];
 
@@ -39,28 +38,52 @@ for (const route of ROUTES) {
   });
 }
 
-// Before launch (site.prelaunch) nothing about a real person's business is
-// published to search engines: every page is noindexed, the sitemap is empty
-// and no structured data describes Ray or his business (breadcrumbs, which
-// only describe navigation, are fine). The preview bar says why.
-test("before launch, every page stays out of search and says it is a preview", async ({ page }) => {
-  for (const route of ROUTES) {
-    await page.goto(route);
-    await expect(page.locator('meta[name="robots"]'), route).toHaveAttribute("content", /noindex/);
-    const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
-    expect(blocks, route).not.toMatch(/"(Person|ProfessionalService|Service|FAQPage|Organization)"/);
-  }
-  await page.goto("/");
-  await expect(page.locator("#site-header")).toContainText("Preview");
-  await expect(page.locator("#site-header")).toContainText("awaiting Chef Ray");
-});
+// Search, honestly. Before launch (site.prelaunch) nothing about a real
+// person's business is published to search engines: every page is noindexed,
+// the sitemap is empty, no structured data describes Ray and the preview bar
+// says why. After launch every page is indexable, the sitemap lists them and
+// the structured data carries only facts, never ratings or reviews.
+if (site.prelaunch) {
+  test("before launch, every page stays out of search and says it is a preview", async ({ page }) => {
+    for (const route of ROUTES) {
+      await page.goto(route);
+      await expect(page.locator('meta[name="robots"]'), route).toHaveAttribute("content", /noindex/);
+      const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+      expect(blocks, route).not.toMatch(/"(Person|ProfessionalService|Service|FAQPage|Organization)"/);
+    }
+    await page.goto("/");
+    await expect(page.locator("#site-header")).toContainText("Preview");
+    await expect(page.locator("#site-header")).toContainText("awaiting Chef Ray");
+  });
 
-test("before launch, the sitemap is empty and robots keeps out the API", async ({ request }) => {
-  const xml = await (await request.get("/sitemap.xml")).text();
-  expect(xml).not.toContain("<url>");
-  const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toMatch(/Disallow: \/api\//);
-});
+  test("before launch, the sitemap is empty and robots keeps out the API", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).not.toContain("<url>");
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toMatch(/Disallow: \/api\//);
+  });
+} else {
+  test("after launch, every page is indexable and describes Ray without ratings", async ({ page }) => {
+    for (const route of ROUTES) {
+      await page.goto(route);
+      const robots = page.locator('meta[name="robots"]');
+      if (await robots.count()) await expect(robots, route).not.toHaveAttribute("content", /noindex/);
+      const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+      expect(blocks, route).not.toMatch(/"(AggregateRating|Review)"/);
+    }
+    await page.goto("/");
+    const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
+    expect(blocks).toContain('"ProfessionalService"');
+    await expect(page.locator("#site-header")).not.toContainText("awaiting Chef Ray");
+  });
+
+  test("after launch, the sitemap lists the pages and robots keeps out the API", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("<url>");
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toMatch(/Disallow: \/api\//);
+  });
+}
 
 test("empty photograph slots are decorative, never described", async ({ page }) => {
   await page.goto("/");
@@ -95,8 +118,33 @@ test("security headers are sent", async ({ request }) => {
 test("unknown pages answer 404 with a way back", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
-  await expect(page.locator("h1")).toContainText("isn’t set");
-  await expect(page.getByRole("link", { name: "Back to the home page" })).toBeVisible();
+  await expect(page.locator("h1")).toContainText("This table isn’t set.");
+  await expect(page.getByRole("link", { name: "Return home" })).toBeVisible();
+});
+
+// Conditional places (copy deck: Ray has not confirmed these service areas)
+// are not published: they answer 404, stay out of every link, and the old
+// /private-dining addresses redirect to /private-chef.
+test("unconfirmed places are not published, and old addresses redirect", async ({ page, request }) => {
+  for (const slug of ["new-york-city", "hamptons", "florida", "yachts", "private-islands"]) {
+    expect((await request.get(`/private-chef/${slug}`)).status(), slug).toBe(404);
+  }
+  const res = await request.get("/private-dining/connecticut", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toContain("/private-chef/connecticut");
+  await page.goto("/");
+  expect(await page.locator('a[href*="new-york"], a[href*="hamptons"], a[href*="florida"], a[href*="private-islands"]').count()).toBe(0);
+});
+
+// The home page follows the copy deck's fixed order.
+test("the home page follows the copy deck", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("h1")).toContainText("A table worth");
+  const h2 = await page.locator("main h2").allTextContents();
+  const order = ["Come hungry.", "Good cooking", "One chef. A thousand", "Familiar roots.", "From a family kitchen", "A good evening starts", "Give everyone something"];
+  const at = order.map((t) => h2.findIndex((h) => h.replace(/\s+/g, " ").includes(t)));
+  expect(at.every((i) => i >= 0), JSON.stringify(h2)).toBe(true);
+  expect([...at].sort((a, b) => a - b)).toEqual(at);
 });
 
 // WCAG 2.2 AA, automated. Run on the two main viewports; content is forced

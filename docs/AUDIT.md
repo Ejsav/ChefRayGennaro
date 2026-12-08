@@ -118,3 +118,14 @@ Introduced by this work and fixed before commit: none outstanding. Pre-existing 
 - A preview of this branch was deployed (`dpl_FbS5bgKDxmKfkUsvwZmMrLa2w5ky`, READY).
 - At Eric's direction the hero photograph (`ray-hero`) is committed to the public repository before its licence is confirmed; the decision is recorded in `publishBeforeLicence` and the guard accepts that one file. Its rights stay `unknown`. The 260145CR alternatives stay out of git.
 - At Eric's direction the branch goes to production through a pull request into `main`. Production remains pre-launch: noindexed, preview bar, login-protected.
+
+## Update, 2026-12-08: the copy deck is implemented
+
+The audit above describes the template as inherited. Since then:
+
+- Every page carries the approved copy deck verbatim (`docs/ray-master/01_WEBSITE_BLUEPRINT/`). The deck overrides earlier drafts, including the "On Location" experience, the template places (Manhattan, Palm Beach, hangars) and the chef "ledger" claims.
+- Removed: the prelude, the evening planner (Composer), sample testimonials (Voice), Discretion, Standards and the pinned Archive.
+- `/private-dining/*` became `/private-chef/*`, with permanent redirects. Only Connecticut is published. Every other place, and Experience IV, is gated by `site.confirmed` in `lib/site.ts` and answers 404 until Ray confirms it.
+- The inquiry asks the deck's ten prompts, adds the collaboration path and a consent step. Delivery still goes through `lib/leads.ts`, which is unchanged: there is no success message without a delivered channel.
+- The home film ("Chef in motion") is Ray's own footage, trimmed to exclude guests, with no audio and a pause control.
+- Media from the primary Drive folder is reconciled in `docs/media/RECONCILIATION.md`. Facts still awaiting approval are listed in `docs/FACTS_PENDING.md`.

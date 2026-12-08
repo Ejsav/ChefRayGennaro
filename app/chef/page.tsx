@@ -1,41 +1,44 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { InquiryClose } from "@/components/sections/InquiryClose";
-import { Archive } from "@/components/sections/Archive";
-import { Standards } from "@/components/sections/Standards";
-import { Discretion } from "@/components/sections/Discretion";
+import { Chapters } from "@/components/sections/Chapters";
+import { Cta } from "@/components/ui/Cta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { chefPage } from "@/content/chef";
+import { sharedClose } from "@/content/home";
 import { pageMeta } from "@/lib/seo";
-import { site } from "@/lib/site";
+
+const page = chefPage;
 
 export const metadata: Metadata = pageMeta({
-  title: "The Chef",
-  description:
-    "How private chef Ray Gennaro works: six chapters of the craft, from slow cooking and live fire to the room, the water and the table, and the rules of the house.",
+  title: page.seo.title,
+  description: page.seo.description,
   alternates: { canonical: "/chef" },
-  openGraph: { title: "The Chef — Ray Gennaro", url: "/chef" },
+  openGraph: { title: page.seo.title, description: page.seo.description, url: "/chef" },
 });
 
 export default function ChefPage() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "The Chef", path: "/chef" }]} />
-      <PageIntro
-        id="chef-page-title"
-        eyebrow="The Chef"
-        lines={[site.name.split(" ")[0]!, site.name.split(" ").slice(1).join(" ")]}
-        lead={
-          <p>
-            Private dinners for people who could book any restaurant and would rather not. What
-            follows is how the work is done, not a list of credentials: six chapters of the craft
-            and the rules that hold in every kitchen.
-          </p>
-        }
-      />
-      <Archive />
-      <Standards />
-      <Discretion />
-      <InquiryClose title={["Your table,", "his kitchen."]} lead="Share the date and the guests, and the first call is about them, not about him." />
+      <Breadcrumbs items={[{ name: "Meet Ray", path: "/chef" }]} />
+      <PageIntro id="chef-page-title" eyebrow={page.eyebrow} lines={page.lines} lead={<p>{page.deck}</p>}>
+        <div className="mt-12 md:mt-14 md:grid md:grid-cols-12">
+          <div className="md:col-span-6 md:col-start-7">
+            <Cta href="/inquire" track="cta:chef-intro">{page.cta}</Cta>
+          </div>
+        </div>
+      </PageIntro>
+      <Chapters />
+      {page.press.length ? (
+        <aside aria-label="Press" className="tone-dark border-t border-line">
+          <ul className="container-x flex flex-wrap gap-x-10 gap-y-3 py-10">
+            {page.press.map((p) => (
+              <li key={p.href}><a href={p.href} className="link-underline text-sm text-fg-muted hover:text-fg" rel="noopener" target="_blank">{p.label}</a></li>
+            ))}
+          </ul>
+        </aside>
+      ) : null}
+      <InquiryClose close={{ ...sharedClose, primary: { href: "/inquire", label: page.cta } }} track="cta:chef-close" />
     </>
   );
 }

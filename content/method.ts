@@ -1,27 +1,8 @@
+// The process, verbatim from the approved copy deck (home › VI. THE PROCESS).
+// No operational promise beyond what the deck states.
 export const method = [
-  {
-    n: "01",
-    title: "One call",
-    body: "Twenty minutes about the people, the place and the reason for the evening. Allergies, dislikes, the guest who only eats steak: all of it, up front.",
-  },
-  {
-    n: "02",
-    title: "A written menu",
-    body: "A draft menu arrives as a proposal with every cost itemised. You change what you like until it reads exactly right.",
-  },
-  {
-    n: "03",
-    title: "The shopping",
-    body: "Fish bought the morning of, produce from growers the chef knows by name, wine and rentals ordered and delivered. Nothing for you to chase.",
-  },
-  {
-    n: "04",
-    title: "The night",
-    body: "The team arrives hours early, cooks, serves and stays out of the way. When the last guest leaves, the kitchen is spotless.",
-  },
-  {
-    n: "05",
-    title: "The card",
-    body: "The menu from the night, printed at every place for guests to take home, and a note the next day to ask how it went.",
-  },
+  { n: "01", title: "Tell us about the table", body: "Start with your date, location, guest count and occasion." },
+  { n: "02", title: "Make it personal", body: "Discuss your guests' tastes, dietary needs and the kind of meal you would enjoy." },
+  { n: "03", title: "Shape the details", body: "Review a proposed menu and the practical plan, including any staffing or rentals required." },
+  { n: "04", title: "Enjoy the gathering", body: "Once the details are agreed, the focus can return to the reason everyone came together." },
 ] as const;

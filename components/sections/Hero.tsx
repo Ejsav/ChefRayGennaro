@@ -4,7 +4,6 @@ import { HeroMedia } from "@/components/system/HeroMedia";
 import { slotImage } from "@/lib/media";
 import { HeroPortrait } from "@/components/system/HeroPortrait";
 import { home } from "@/content/home";
-import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 // The hero is a private room with the lights low. One warm source —
@@ -15,8 +14,6 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export function Hero() {
   const { hero } = home;
-  const [first = "", ...rest] = site.name.split(" ");
-  const last = rest.join(" ");
   const portrait = slotImage("hero");
   // A cutout or a dark-ground panel stands beside the name; a photograph
   // fills the room behind it.
@@ -51,12 +48,15 @@ export function Hero() {
           <div
             className={cn(
               "hero-fade pointer-events-none relative md:absolute md:top-[calc(var(--header-h)-0.5rem)] md:-z-[5] md:mb-0 md:h-auto",
-              // A panel is a whole photograph, so it is given more room than a
-              // cutout. A cutout stands clear of the hero's foot, so what Ray
-              // holds at the bottom of the frame stays in view; on phones it
-              // keeps its distance from the name.
+              // A panel is a whole photograph. From tablets up it runs from the
+              // header down to the hero's rule, as wide as its 2:3 shape allows, so what Ray holds at
+              // the foot of the frame stays in view; where the screen is too
+              // narrow for that, its width is capped and the sides (his arms,
+              // never his face) give way. Phones get their own crop, edge to
+              // edge above the name. A cutout stands clear of the hero's
+              // foot; on phones it keeps its distance from the name.
               figure.image.treatment === "panel"
-                ? "-mx-[var(--gutter)] -mb-6 h-[min(56svh,30rem)] md:bottom-0 md:right-0 md:mx-0 md:w-[46%] lg:w-[42%]"
+                ? "-mx-[var(--gutter)] -mb-4 h-[min(52svh,28rem)] md:bottom-[6.5rem] md:right-[1%] md:mx-0 md:h-auto md:w-[min(44%,calc((max(100svh,640px)-var(--header-h)-6rem)*2/3))] lg:right-[3%] lg:w-[min(40%,calc((max(100svh,640px)-var(--header-h)-6rem)*2/3))]"
                 : "mb-6 h-[min(62svh,36rem)] md:bottom-[6.5rem] md:right-[1%] md:w-[42%] lg:right-[4%] lg:w-[36%]",
             )}
             style={d(150)}
@@ -67,33 +67,29 @@ export function Hero() {
 
         <p className="hero-fade text-eyebrow flex items-center gap-4" style={d(300)}>
           <span aria-hidden className="hero-draw inline-block h-px w-10 bg-accent" style={d(200)} />
-          <span>{hero.eyebrow}<span className="hidden sm:inline">{hero.eyebrowMore}</span></span>
+          <span>{hero.eyebrow}</span>
         </p>
 
-        <h1 id="hero-title" className="text-display hero-name hero-depth mt-8 md:mt-10">
-          <span className="hero-rise line-mask"><span style={d(350)}>
-            <span className="mr-[0.18em] align-[0.62em] font-display text-[0.2em] italic tracking-normal text-accent">Chef</span>
-            {first}
-          </span></span>
-          <span className="hero-rise line-mask"><span style={d(480)} className="pl-[0.7em] italic md:pl-[1.4em]">{last}</span></span>
-          <span className="sr-only">, {site.house.toLowerCase()}</span>
+        <h1 id="hero-title" className="hero-depth mt-8 max-w-[14ch] font-display text-[clamp(3.1rem,9vw,8.75rem)] leading-[0.94] tracking-[-0.015em] [text-wrap:balance] md:mt-10">
+          <span className="hero-rise line-mask"><span style={d(350)}>{hero.lines[0]}</span></span>
+          <span className="hero-rise line-mask"><span style={d(480)} className="italic text-accent">{hero.lines[1]}</span></span>
         </h1>
 
-        <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:items-end">
-          <p className="hero-fade text-lead max-w-[29rem] md:col-span-6 md:col-start-1" style={d(650)}>{hero.lead}</p>
+        <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-12 md:items-end">
+          <p className="hero-fade text-lead max-w-[32rem] md:col-span-6 md:col-start-1" style={d(650)}>{hero.deck}</p>
           <div className={cn("hero-fade flex flex-wrap items-center gap-x-10 gap-y-6", figure ? "md:col-span-12" : "md:col-span-6 md:justify-end")} style={d(800)}>
-            <Cta href={hero.primary.href} track="cta:hero-request">{hero.primary.label}</Cta>
-            <Cta href={hero.secondary.href} variant="quiet" track="cta:hero-menus">{hero.secondary.label}</Cta>
+            <Cta href={hero.primary.href} track="cta:hero-plan">{hero.primary.label}</Cta>
+            <Cta href={hero.secondary.href} variant="quiet" track="cta:hero-meet-ray">{hero.secondary.label}</Cta>
           </div>
         </div>
 
         <div className="mt-12 md:mt-16">
           <div aria-hidden className="hero-draw h-px bg-line" style={d(700)} />
           <div className="hero-fade mt-5 flex items-center justify-between gap-6 text-[0.62rem] uppercase tracking-[0.24em] text-fg-muted sm:text-[0.66rem] sm:tracking-[0.28em]" style={d(1000)}>
-            <span>{hero.foot}</span>
-            <span aria-hidden className="flex items-center gap-3">
-              <span className="hidden sm:inline">Scroll</span>
-              <span className="relative block h-6 w-px overflow-hidden bg-line">
+            <span>{portrait ? hero.caption : null}</span>
+            <span className="flex items-center gap-3">
+              <span>{hero.scrollCue}</span>
+              <span aria-hidden className="relative block h-6 w-px overflow-hidden bg-line">
                 <span className="scroll-cue absolute inset-0 bg-accent" />
               </span>
             </span>

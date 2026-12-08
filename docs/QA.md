@@ -26,7 +26,7 @@ Automated tests do not replace eyes and real devices. Before promoting to produc
 - [ ] Keyboard only: tab through the home page, open the menu, use the planner with arrows, open and close the lightbox, complete the request.
 - [ ] VoiceOver (iOS) on the planner and the chef request: changes are announced.
 - [ ] The fork cursor on a Retina Mac (Safari, Chrome, Firefox) and on Windows at 100% and 150% scaling: sharp, tines exactly on the click point (click the edge of a small link), I-beam in the form fields, grip on the notes box.
-- [ ] Reduced motion on: no prelude, no parallax, content fully visible.
+- [ ] Reduced motion on: no parallax, the home film stays on its poster, content fully visible.
 - [ ] One real request for an evening reaches the inbox (and the webhook, if set), and the acknowledgment arrives.
 - [ ] Share `/` in a messaging app: the share card renders with Ray's name (and portrait once approved).
 - [ ] Hero reviewed by Eric on a real phone and a laptop before its asset is marked approved.

@@ -35,8 +35,7 @@ export function MobileBar() {
     >
       <div className="pointer-events-auto flex h-14 w-full max-w-md items-stretch border border-[rgb(var(--brass)/0.55)] bg-[rgba(17,12,9,0.86)] text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[rgb(var(--ivory))] backdrop-blur-xl">
         <Link href="/inquire" tabIndex={tab} data-track="cta:mobile-bar" className="flex min-w-0 flex-1 items-center justify-between gap-3 px-5 transition-transform active:scale-[0.98]">
-          <span className="min-[375px]:hidden">Request</span>
-          <span className="hidden min-[375px]:inline">Request an evening</span>
+          <span>Plan an evening</span>
           <Arrow />
         </Link>
       </div>

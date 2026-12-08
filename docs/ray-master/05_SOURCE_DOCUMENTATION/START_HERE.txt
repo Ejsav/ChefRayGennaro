@@ -1,0 +1,12 @@
+CHEF RAY GENNARO | PHOTO LIBRARY
+
+274 frames extracted and visually deduplicated from the 18 uploaded videos (11 unique visual edits).
+51 recommended website photo candidates are separately copied into 02_Website_Shortlist; these are a SUBSET of the 274, not extra images.
+
+01_Extracted_Stills: every usable frame at original source resolution, grouped by video.
+02_Website_Shortlist: strongest candidate images from chef cooking, private dining, dining event, class and interview footage.
+03_Preview_Sheets: visual grids for each video plus shortlist.
+Full_Photo_Index.csv: original video name and exact capture time for each frame.
+Video_Source_Map.json: all 18 inputs and their duplicates.
+
+IMPORTANT: These are ORIGINAL frames, not AI generated or artificially enhanced, and include social overlays that were baked into the videos. Some frames are only 360 x 640 pixels. No unverified restaurant footage is in the favorites folder. No guarantee of third-party rights or guest releases is implied. Obtain permission for TV-broadcast stills and recognizable attendees before commercial website publication.
