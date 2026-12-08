@@ -1,0 +1,25 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: FACT_APPROVAL_REGISTER.csv>
+index,id,claim_or_asset,status,required_action,section
+0,hero-photo,Final professional portrait and crop,awaiting new high-res source,Current W100 is provisional; user selects final desktop/mobile crop,HOMEPAGE
+1,photo-license,Photographer copyright/web usage permissions,unverified,Obtain license and credit requirements for 71 originals,MEDIA
+2,guest-permission,Recognizable guests in footage/photos,unverified,Get approvals or select shots without identifying guests,MEDIA
+3,music-license,Baked song tracks in social clips,unverified,Never use existing copyrighted soundtrack without a license,VIDEO
+4,chef-bio,Family restaurant and early career story,requires Ray approval,Confirm specific family business/history and years,CHEF
+5,restaurant-history,"Restaurant roles, locations and durations",requires Ray approval,Do not invent credentials or service years,CHEF
+6,private-island,Past work cooking on a private island,requires Ray approval,"Confirm exact context, avoid client identities",EXPERIENCES
+7,private-dining,Current private chef service and general format,requires Ray approval,"Confirm guests, dates, staff, kitchen, policies",EXPERIENCES
+8,classes,Current teaching/private lesson availability,requires Ray approval,Previously documented demonstrations do not guarantee bookings,EXPERIENCES
+9,yacht-travel,Yachts / private island current operations,unconfirmed,"Keep conditional, noindex if page remains",LOCATIONS
+10,destination-travel,NYC Hamptons Florida and abroad availability,unconfirmed,Keep conditional or hide index pages,LOCATIONS
+11,menu-dishes,Illustrative sample menus,concept only,Chef should verify or replace each dish,MENUS
+12,pricing,"Minimums, menu pricing and cancellation policies",not provided,Never guess; propose bespoke quote process,INQUIRE
+13,contact-email,Public reply email,not provided,Set real verified domain and inbox,GLOBAL
+14,inquiry-email,Production notification delivery,not verified,"Configure and test provider, confirm real receipt",API
+15,inquiry-db,Durable persistence of form submissions,not verified,Must not rely on console logging,API
+16,data-privacy,Privacy policy legal compliance,review required,Legal review actual providers and retention,PRIVACY
+17,social-handle,Official current Instagram handle,not verified,No placeholder @ or dead link,GLOBAL
+18,testimonial,Approval to quote past host testimonials,not provided,Hide testimonial section until provided,GLOBAL
+19,press-rights,Rights to display press/TV claims,not verified,Text links only with proper attribution,CHEF
+20,production-domain,Production domain / DNS,not provided,Use verified domain; avoid indexing preview accidentally,SEO
+21,final-signoff,Final owner release approval,pending,Do not deploy production or spend without consent,LAUNCH
