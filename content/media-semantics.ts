@@ -3,8 +3,9 @@
 // Technical difference is not editorial difference. Two frames of the same
 // dish at different stages, from different angles or under different crops
 // show the same subject, and a page that places both repeats itself. Every
-// clean export of the Paradyse Drop (P152–P217; the 151 watermarked proofs
-// are excluded wholesale, docs/media/REJECTIONS.md) is classified here, and
+// clean export of the Paradyse Drop (P152–P217) is classified here, with the
+// watermarked exports placed under the homepage directive of 2026-12-08
+// (the rest stay unplaced, docs/media/REJECTIONS.md), and
 // every registered asset inherits its classification through its original
 // filename (content/media.ts › source.filename).
 //
@@ -48,6 +49,17 @@ export const shoots = {
   postB00106: { id: "postB00106", label: "Ray's post (B001-06)", date: "holiday-season post, year not shown", environment: "A foil catering tray", lighting: "Indoor" },
   postB00204: { id: "postB00204", label: "Ray's post (B002-04)", date: "post of 28 November, year not shown", environment: "A tray, close", lighting: "Indoor" },
   postB00303: { id: "postB00303", label: "Ray's post (B003-03)", date: "post of 15 April, year not shown", environment: "Before a stone-faced oven", lighting: "Warm interior" },
+  // Watermarked Stealth Paradyse sessions admitted under the homepage
+  // directive of 2026-12-08 (section 04). Dates from each file's EXIF capture
+  // time. The file names name the sessions; the site does not.
+  consiglioDinner: { id: "consiglioDinner", label: "Plated courses (Stealth Paradyse session)", date: "2026-04-22", environment: "Plates on stoneware and white china, studio-lit", lighting: "Controlled, directional" },
+  sicily: { id: "sicily", label: "Pasta (Stealth Paradyse session)", date: "2026-04-18", environment: "A dark wooden table", lighting: "Warm, low-key" },
+  kitchenCo: { id: "kitchenCo", label: "Antipasti (Stealth Paradyse session)", date: "2026-04-24", environment: "A marble counter", lighting: "Bright interior" },
+  banquet: { id: "banquet", label: "A banquet (Stealth Paradyse session)", date: "2026-03-21", environment: "A commercial kitchen and a banquet room", lighting: "Mixed interior light" },
+  buffet: { id: "buffet", label: "A buffet (Stealth Paradyse session)", date: "2026-03-14", environment: "A bright function room", lighting: "Daylight interior" },
+  postB00701: { id: "postB00701", label: "Ray's post (B007-01)", date: "post date not recorded (B007 registry)", environment: "A metal tray, close", lighting: "Warm indoor" },
+  filmAs3dd: { id: "filmAs3dd", label: "Ray's own footage (as3dd)", date: "post date not recorded", environment: "A home kitchen", lighting: "Interior" },
+  courant: { id: "courant", label: "Hartford Courant print feature", date: "2025-12-14", environment: "A newspaper page", lighting: "As printed" },
 } as const satisfies Record<string, Shoot>;
 
 export type ShootId = keyof typeof shoots;
@@ -80,7 +92,7 @@ export const semantics: Record<string, Semantic> = {
   [`${P}260108CR${W}`]: { code: "P160", shoot: "outdoor", subject: "Ray speaking to camera in front of a fire engine", subjectGroup: "outdoor-interview", stage: "candid", composition: "Vertical, waist-up, centred", lighting: "Open shade", emotion: "Openness", narrative: "Ray in conversation", status: "use" },
   [`${P}260109CR${W}`]: { code: "P161", shoot: "outdoor", subject: "Ray leaning in a doorway, laughing", subjectGroup: "outdoor-doorway", stage: "candid", composition: "Vertical, full length; utility pole and wires at the right (cropped out)", lighting: "Bright daylight", emotion: "Relaxed", narrative: "Ray at home in Connecticut daylight", status: "use" },
   [`${P}260110CR${W}`]: { code: "P162", shoot: "outdoor", subject: "Ray being filmed on a phone, seated against brick", subjectGroup: "outdoor-interview", stage: "candid", composition: "Vertical; a phone and a shoulder in the foreground", lighting: "Open shade", emotion: "Attentive", narrative: "Behind the scenes", status: "use" },
-  [`${P}260111CR${W}`]: { code: "P163", shoot: "outdoor", subject: "Group photograph with firefighters", subjectGroup: "outdoor-group", stage: "candid", composition: "Horizontal group", lighting: "Daylight", emotion: "Camaraderie", narrative: "—", status: "Third parties who have not consented to promoting a business" },
+  [`${P}260111CR${W}`]: { code: "P163", shoot: "outdoor", subject: "Group photograph with firefighters", subjectGroup: "outdoor-group", stage: "candid", composition: "Horizontal group", lighting: "Daylight", emotion: "Camaraderie", narrative: "—", status: "use (cleared by the homepage directive of 2026-12-08, section 04, which authorizes frames with recognizable people; earlier held back as third parties who had not consented)" },
   [`${P}260124CR${W}`]: { code: "P176", shoot: "outdoor", subject: "Ray outdoors among trees, a steel cover in the foreground", subjectGroup: "outdoor-lawn", stage: "candid", composition: "Vertical; curved steel edge frames the left", lighting: "Daylight, green surround", emotion: "Calm, open air", narrative: "Cooking beyond the kitchen", status: "use" },
 
   // ── Outdoor event under a tent, 2026-07-11 ─────────────────────────────
@@ -170,6 +182,18 @@ export const semantics: Record<string, Semantic> = {
   [`${R}B002-04__sausage-peppers-grated-cheese.png`]: { code: "B002-04", shoot: "postB00204", subject: "Sausage with peppers and onions, grated cheese", subjectGroup: "ig-sausage-peppers", dishFamily: "sausage-peppers", ingredients: "Sausage, red and yellow peppers, onion, cheese, parsley", stage: "finished", composition: "Landscape, close", lighting: "Indoor", emotion: "Comfort", narrative: "A dish Ray named himself", status: "use" },
   [`${R}B003-03__chef-portrait-stone-oven.png`]: { code: "B003-03", shoot: "postB00303", subject: "Ray smiling in his jacket before a stone oven", subjectGroup: "ig-stone-oven", stage: "portrait", composition: "Near square; Ray centred", lighting: "Warm interior", emotion: "Ease", narrative: "Ray himself, between classes", status: "use" },
   [`${R}B004-07__chef-with-plated-salads-kitchen.png`]: { code: "B004-07", shoot: "postB00407", subject: "Ray behind an island of plated salads and toasts; another man from behind", subjectGroup: "ig-salads", stage: "service", composition: "Square; the second man unidentifiable", lighting: "Daylight, lens flare", emotion: "Getting a table ready", narrative: "Food for a gathering", status: "use" },
+  // ── Homepage directive of 2026-12-08: watermarked exports, a newer crop
+  // of Ray's post and the Courant clipping. The © notice stays in frame.
+  ["StealthParadyse_Chef Ray x Consiglio's 27.jpg"]: { code: "M0174", shoot: "consiglioDinner", subject: "A plated main course: a glazed roast over greens in sauce", subjectGroup: "sp-entree", dishFamily: "roast-entree", stage: "finished", composition: "Near-square vertical, the plate centred", lighting: "Controlled, directional", emotion: "Refinement", narrative: "The main course", status: "use" },
+  ["StealthParadyse_Chef Ray x Consiglio's 14.jpg"]: { code: "M0161", shoot: "consiglioDinner", subject: "A seared fish fillet in broth with olives and tomatoes", subjectGroup: "sp-fish", dishFamily: "fish-broth", stage: "finished", composition: "Vertical, the bowl centred", lighting: "Controlled, directional", emotion: "Freshness", narrative: "From the sea", status: "use" },
+  ["StealthParadyse_Chef Ray x Flavors of Sicily 5.jpg"]: { code: "M0179", shoot: "sicily", subject: "Oil poured over a bowl of spaghetti with toasted crumbs", subjectGroup: "sp-spaghetti", dishFamily: "spaghetti-crumbs", technique: "Finishing with oil", stage: "finishing", composition: "Vertical", lighting: "Warm, low-key", emotion: "Simplicity", narrative: "Pasta", status: "use" },
+  ["StealthParadyse_Chef Ray x Kitchen Company 4.jpg"]: { code: "M0191", shoot: "kitchenCo", subject: "Fried croquettes around a salad garnish on a platter", subjectGroup: "sp-croquettes", dishFamily: "croquettes", stage: "finished", composition: "Vertical, the platter from above at an angle", lighting: "Bright interior", emotion: "Sharing", narrative: "To begin", status: "use" },
+  ["StealthParadyse_ Chef Ray 03.21.2026 9.jpg"]: { code: "M0136", shoot: "banquet", subject: "Ray passing a plated course across a commercial kitchen", subjectGroup: "sp-banquet-kitchen", stage: "service", composition: "Vertical", lighting: "Kitchen fluorescents", emotion: "Pace", narrative: "Service, from the kitchen side", status: "use" },
+  ["StealthParadyse_ Chef Ray 03.21.2026 11.jpg"]: { code: "M0138", shoot: "banquet", subject: "A banquet room of guests at round tables", subjectGroup: "sp-banquet-room", stage: "service", composition: "Vertical, the room receding", lighting: "Warm interior", emotion: "A full room", narrative: "The guests", status: "use" },
+  ["StealthParadyse_ Chef Ray x Abdou Toure 5.jpg"]: { code: "M0141", shoot: "buffet", subject: "Ray setting out a long buffet in a function room", subjectGroup: "sp-buffet", stage: "service", composition: "Horizontal, the buffet running across", lighting: "Daylight interior", emotion: "Plenty", narrative: "Catering at scale", status: "use" },
+  [`${R}B007-01__stuffed-lobster-tails-lemon-tray-preferred.png`]: { code: "B007-01", shoot: "postB00701", subject: "Stuffed lobster tails with lemon in a metal tray", subjectGroup: "ig-lobster-tray", dishFamily: "lobster-tails", ingredients: "Lobster tails, crumb, lemon, herbs", stage: "finished", composition: "Square, close", lighting: "Warm indoor", emotion: "Abundance", narrative: "Food for a crowd (supersedes B001-07)", status: "use" },
+  ["as3ddctf5nf1_poster_0.3s.jpg"]: { code: "AS3DD-poster", shoot: "filmAs3dd", subject: "Ray at work in a home kitchen, a frame from his own film", subjectGroup: "film-as3dd", technique: "Cooking", stage: "cooking", composition: "Vertical 9:16", lighting: "Interior", emotion: "Energy", narrative: "At the stove (the film's poster)", status: "use" },
+  [`${R}PRIORITY__hartford-courant-the-jordan-of-cooking-homepage.webp`]: { code: "RG-PRIORITY", shoot: "courant", subject: "The Hartford Courant clipping, headline and photograph", subjectGroup: "press-courant", stage: "service", composition: "Vertical page, shown whole", lighting: "As printed", emotion: "Recognition", narrative: "As featured in the Hartford Courant", status: "use" },
 };
 
 /** The cutout Eric supplied was made from 2601491CR: it shares its subject. */
@@ -196,10 +220,15 @@ export const pagePlans: PagePlan[] = [
     page: "/",
     sections: [
       { section: "Hero", slots: ["hero"] },
-      { section: "Chef in motion", slots: ["chef-in-motion-fallback"] },
+      { section: "As featured in the Hartford Courant", slots: ["home-courant"] },
       { section: "Experiences", slots: ["exp-private-table", "exp-occasion", "exp-kitchen-lessons", "exp-island-water"] },
-      { section: "The food", slots: ["food-pass", "food-table", "food-market"] },
-      { section: "Meet Ray", slots: ["portrait"] },
+      { section: "The cuisine", slots: ["home-cuisine-lead", "home-cuisine-sea", "home-cuisine-pasta", "home-cuisine-antipasti", "home-cuisine-dolci", "home-cuisine-trays"] },
+      // At the stove: the film (no photograph slot while it plays).
+      { section: "The chef behind the experience", slots: ["home-heritage"] },
+      { section: "Beyond the kitchen", slots: ["home-fire-crew", "home-fire-portrait"] },
+      { section: "Sharing the craft", slots: ["home-craft", "home-craft-venue"] },
+      { section: "On air and in print", slots: ["home-onair"] },
+      { section: "Selected work", slots: ["home-work-buffet", "home-work-kitchen", "home-work-room", "home-work-table"] },
     ],
   },
   {

@@ -77,7 +77,23 @@ html:not([data-prelaunch]) {
   --fg-muted: 98 84 70;     /* #625446 — 6.6:1 on linen */
   --accent: var(--brass-deep);
 }
-.tone-dark, .tone-walnut, .tone-linen {
+/* Newsprint, for the press feature on the home page. */
+.tone-paper {
+  --bg: 233 225 208;        /* #e9e1d0 */
+  --bg-elevated: 222 212 192;
+  --fg: var(--ink);
+  --fg-muted: 88 74 60;     /* #584a3c — 6.6:1 on paper */
+  --accent: 116 88 48;      /* #745830 — 5.0:1 on paper */
+}
+/* Ember: a low oxblood ground, for the CT Food & Fire Project. */
+.tone-ember {
+  --bg: 38 15 13;           /* #260f0d */
+  --bg-elevated: 52 22 19;
+  --fg: var(--ivory);
+  --fg-muted: 196 174 158;  /* #c4ae9e — 8.6:1 on ember */
+  --accent: var(--brass);
+}
+.tone-dark, .tone-walnut, .tone-linen, .tone-paper, .tone-ember {
   background-color: rgb(var(--bg));
   color: rgb(var(--fg));
 }
@@ -490,23 +506,6 @@ html[data-tier="still"] .hero-light, html[data-tier="still"] .hero-depth { trans
 /* Headings that receive focus programmatically (step changes) are announced,
    not outlined — the visible cue is the new question itself. */
 [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
-
-/* Manifesto words — see components/motion/ScrollWords.tsx. Visitors who ask
-   for more contrast get the sentence in full ink from the start. */
-@supports (animation-timeline: view()) { @media (prefers-contrast: no-preference) {
-  html[data-tier="full"] .scroll-words, html[data-tier="lite"] .scroll-words { view-timeline-name: --words; }
-  html[data-tier="full"] .scroll-words > span, html[data-tier="lite"] .scroll-words > span {
-    animation: word-ink linear both;
-    animation-timeline: --words;
-    animation-range: cover var(--w0) cover var(--w1);
-  }
-  html[data-tier] .scroll-words > span.italic-accent { animation-name: word-ink-accent; }
-} }
-/* Words ink from a muted tone into full colour. The starting tone already
-   meets WCAG contrast for large text (3:1), so the sentence is legible at
-   every point of the effect, not only once it has been scrolled to. */
-@keyframes word-ink { from { color: color-mix(in srgb, rgb(var(--fg)) 54%, rgb(var(--bg))); } }
-@keyframes word-ink-accent { from { color: color-mix(in srgb, rgb(var(--accent)) 80%, rgb(var(--bg))); } }
 
 /* Menu card: heavy cotton paper under candlelight. The paper keeps its own
    colors in every tone, like the physical card it represents. */

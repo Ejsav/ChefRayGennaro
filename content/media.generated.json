@@ -243,13 +243,13 @@
     },
     "film-kitchen-as3dd": {
       "file": "film-kitchen-as3dd.5c1af984.mp4",
-      "webm": "film-kitchen-as3dd.2ccc2b9e.webm",
+      "webm": "film-kitchen-as3dd.c5b568e9.webm",
       "width": 720,
       "height": 1280,
       "durationSeconds": 16,
       "bytes": 1610874,
       "sourceSha256": "18e5cb8b2bd65815f8a1b7b3391b39e955b59d97658b93a004983dab337a5f56",
-      "derivedAt": "2026-12-08T13:20:05.409Z"
+      "derivedAt": "2026-12-08T22:38:22.621Z"
     },
     "film-kitchen-as3dd-poster": {
       "file": "film-kitchen-as3dd-poster.2ed1a59e.jpg",
@@ -458,6 +458,94 @@
       "bytes": 60755,
       "sourceSha256": "bd6d415ea72a189c963b0525de91c0481201dd1ae897964b20b831a3b4b2a5ed",
       "derivedAt": "2026-12-08T13:20:08.321Z"
+    },
+    "press-courant-jordan": {
+      "file": "press-courant-jordan.5c58005b.jpg",
+      "width": 731,
+      "height": 792,
+      "bytes": 132343,
+      "sourceSha256": "571591577c2c60ad5ab2dd762eab49f193c4c712af7f2e98f9f9c463e1cfbf70",
+      "derivedAt": "2026-12-08T22:38:22.799Z"
+    },
+    "ig-lobster-tails-b007-01": {
+      "file": "ig-lobster-tails-b007-01.7479674f.jpg",
+      "width": 842,
+      "height": 833,
+      "bytes": 196722,
+      "sourceSha256": "f80346a16379df73bfba89bad8029bc1e736f00d0c4ea8a639a6d63929248b11",
+      "derivedAt": "2026-12-08T22:38:22.991Z"
+    },
+    "dish-entree-m0174": {
+      "file": "dish-entree-m0174.fa2d18a4.jpg",
+      "width": 2112,
+      "height": 2400,
+      "bytes": 639473,
+      "sourceSha256": "0b6f2373d3cd3274bd376fccb5d5fb3896712009631689bdb40fe3a3fe90494a",
+      "derivedAt": "2026-12-08T22:38:25.047Z"
+    },
+    "dish-fish-m0161": {
+      "file": "dish-fish-m0161.3905e65d.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 418348,
+      "sourceSha256": "1fadf461838247a08e61844147c2fc4a6c9a312e26399402da8ea260b5624152",
+      "derivedAt": "2026-12-08T22:38:27.193Z"
+    },
+    "dish-spaghetti-m0179": {
+      "file": "dish-spaghetti-m0179.b8209cb4.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 460174,
+      "sourceSha256": "9d259cfdf5bc70de85ad9d3b147da4dbf9e385c77b61a3328dd050c4abb23806",
+      "derivedAt": "2026-12-08T22:38:29.472Z"
+    },
+    "dish-croquettes-m0191": {
+      "file": "dish-croquettes-m0191.fa21a381.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 957869,
+      "sourceSha256": "c3afec9af0002bd19299f4947cfe6863fb3e8e1fe0150dfeea85979fe6256eff",
+      "derivedAt": "2026-12-08T22:38:32.436Z"
+    },
+    "fire-crew-m0046": {
+      "file": "fire-crew-m0046.4257d4d4.jpg",
+      "width": 2400,
+      "height": 1600,
+      "bytes": 611050,
+      "sourceSha256": "e1b462c65c4aa4a0ae0956af1cdfcf6281c960ced5bfc211d0d40efdedbf6cc8",
+      "derivedAt": "2026-12-08T22:38:33.727Z"
+    },
+    "class-demo-m0040": {
+      "file": "class-demo-m0040.5e640987.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 311236,
+      "sourceSha256": "f54ad6d12c9e94d54e990c0ce69f88bffab3d22c7d1d739b3721a2411a65be02",
+      "derivedAt": "2026-12-08T22:38:35.710Z"
+    },
+    "service-kitchen-m0136": {
+      "file": "service-kitchen-m0136.d77709f2.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 290809,
+      "sourceSha256": "007f20cbcbfe867f2de7a961576dfda3d8fd567d2a95bcd168b13c2617910cca",
+      "derivedAt": "2026-12-08T22:38:37.174Z"
+    },
+    "event-room-m0138": {
+      "file": "event-room-m0138.484d4eef.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 523493,
+      "sourceSha256": "bfe5b1c7c4a20a61eadfbbf82d62e9ddf1467b8371ad851705aab78365195eb6",
+      "derivedAt": "2026-12-08T22:38:39.047Z"
+    },
+    "buffet-m0141": {
+      "file": "buffet-m0141.24c8508c.jpg",
+      "width": 2400,
+      "height": 1600,
+      "bytes": 496850,
+      "sourceSha256": "4a90c067813427411242bf29a78b71fdd2bdfc72def03b094fbe25524182bb01",
+      "derivedAt": "2026-12-08T22:38:40.996Z"
     }
   }
 }

@@ -5,7 +5,7 @@ import { MotionFilm } from "@/components/system/MotionFilm";
 import { mediaVideo } from "@/lib/media";
 import { home } from "@/content/home";
 
-// Home › II. Chef in motion: a vertical film of Ray at work beside a short
+// Home › At the stove: a vertical film of Ray at work beside a short
 // paragraph. The poster is a frame from the same clip. Without the film the
 // tile shows the chef-in-motion-fallback slot: Ray at work over the stove.
 export function ChefInMotion() {
@@ -32,7 +32,7 @@ export function ChefInMotion() {
           )}
         </div>
         <div className="md:col-span-6 md:col-start-7">
-          <Eyebrow index="II">{motion.eyebrow}</Eyebrow>
+          <Eyebrow>{motion.eyebrow}</Eyebrow>
           <h2 id="motion-title" className="text-h1 mt-10" data-reveal-group>
             <span className="line-mask"><span>{motion.lines[0]}</span></span>
             <span className="line-mask" style={{ "--reveal-delay": "110ms" } as React.CSSProperties}>

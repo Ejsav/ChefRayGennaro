@@ -48,14 +48,21 @@ test.describe("photographs, as rendered", () => {
     expect(problems).toEqual([]);
   });
 
-  test("the Chef in motion photograph shows Ray at work, not a dish", async ({ page }) => {
+  // The film (homepage directive, section 19): silent, pausable, never
+  // started for visitors who ask for reduced motion (the poster stays).
+  test("the film at the stove is silent, pausable and respects reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/", { waitUntil: "networkidle" });
-    const img = page.locator("main section").filter({ hasText: "The craft behind" }).locator("img").first();
-    const src = decodeURIComponent((await img.evaluate((i) => (i as HTMLImageElement).currentSrc || (i as HTMLImageElement).src)));
-    const id = src.match(/\/media\/([a-z0-9-]+)\.[0-9a-f]{8}\./)?.[1];
-    const sem = id ? semanticFor(byFile.get(id)!.source.filename) : undefined;
-    expect(sem?.dishFamily, `${id} is a dish photograph`).toBeUndefined();
-    expect(["cooking", "teaching"]).toContain(sem?.stage);
+    const section = page.locator("main section").filter({ hasText: "The craft behind" });
+    await section.scrollIntoViewIfNeeded();
+    const video = section.locator("video");
+    await expect(video).toHaveCount(1);
+    expect(await video.evaluate((v) => (v as HTMLVideoElement).muted)).toBe(true);
+    await expect(section.getByRole("button", { name: /Pause: Ray at the stove/ })).toBeVisible();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.locator("main section").filter({ hasText: "The craft behind" }).locator("video")).toHaveCount(0);
+    await expect(page.locator("main section").filter({ hasText: "The craft behind" }).locator('img[src*="film-kitchen-as3dd-poster"]')).toHaveCount(1);
   });
 
   test("no portfolio photograph appears twice", async ({ page }) => {

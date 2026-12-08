@@ -4,8 +4,8 @@ Every one of the 217 Paradyse Drop photographs was reviewed on 2026-12-08: techn
 
 ## Rules that exclude whole groups
 
-1. **Watermark.** Every `StealthParadyse_…` and `Chef Ray Cooking Class …` file (151 frames) carries a visible "© Stealth Paradyse" notice. A copyright notice is never cropped, cloned or retouched away. These frames are proofs; one is used only once the studio supplies a clean export. Only the 66 `Paradyse - …_Website.jpg` files are clean.
-2. **Guests.** No guest is identifiable without a release. Frames where guests appear only from behind or out of focus are allowed.
+1. **Watermark.** Every `StealthParadyse_…` and `Chef Ray Cooking Class …` file (151 frames) carries a visible "© Stealth Paradyse" notice. A copyright notice is never cropped, cloned or retouched away. Under Eric's homepage directive of 2026-12-08 (section 04) watermarked exports may be placed, whole, with the notice in frame; seven are on the home page (M0136, M0138, M0141, M0161, M0174, M0179, M0191). The rest stay unplaced on suitability, not permission. Only the 66 `Paradyse - …_Website.jpg` files are clean.
+2. **Guests.** Until 2026-12-08 no guest was shown identifiable without a release; the homepage directive (section 04) now authorizes frames with recognizable people. P163 (Ray with firefighters) is placed on the home page under it. Frames where guests appear only from behind or out of focus are allowed.
 3. **Endorsement.** No frame implies a partnership, sponsorship or client relationship that Ray has not confirmed (third-party products, brands, restaurants, schools).
 4. **Authorship.** Food is shown as Ray's only where the frame shows him making it, or it comes from his own sessions.
 5. **Quality.** Soft focus at full resolution, a cold grade that breaks the warm palette, or a near-duplicate of a stronger placed frame.
@@ -17,7 +17,6 @@ Every one of the 217 Paradyse Drop photographs was reviewed on 2026-12-08: techn
 | P153 | `Paradyse - 260101CR_Website.jpg` | Guests' faces in the background (no release); the pan is the only subject. |
 | P155 | `Paradyse - 260103CR_Website.jpg` | Near-duplicate of P154 (placed) and softer: the focus falls short of the bread. |
 | P156 | `Paradyse - 260104CR_Website.jpg` | Subject out of focus (the board and tomatoes are soft at full resolution). Was placed on the late-summer menu until 2026-12-08. |
-| P163 | `Paradyse - 260111CR_Website.jpg` | Group photograph with firefighters: third parties who have not consented to promoting a business. |
 | P164 | `Paradyse - 260112CR_Website.jpg` | Guests' faces identifiable in the background (no release). Was placed in the /chef private-table chapter until 2026-12-08. |
 | P166 | `Paradyse - 260114CR_Website.jpg` | A third party wearing another business's branded shirt: implies a collaboration nobody has confirmed. |
 | P168 | `Paradyse - 260116CR_Website.jpg` | Guests' faces in the background; Ray seen from the side and behind. |

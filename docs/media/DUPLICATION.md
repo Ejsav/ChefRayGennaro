@@ -13,15 +13,27 @@ None.
 | Section | Slot | Asset | Original | Subject group | Dish family | Shoot |
 |---|---|---|---|---|---|---|
 | Hero | `hero` | `ray-hero-1491` (+ phone `ray-hero-1491-mobile`, same original) | P202 `Paradyse - 2601491CR-Headshot_Website.jpg` | studio-portrait | — | Studio session, 2026-11-08 |
-| Chef in motion | `chef-in-motion-fallback` | `class-reach-107` | P159 `Paradyse - 260107CR_Website.jpg` | class-sep-reach | — | Cooking class, 2026-09-25 |
+| As featured in the Hartford Courant | `home-courant` | `press-courant-jordan` | RG-PRIORITY `RG-PRIORITY__hartford-courant-the-jordan-of-cooking-homepage.webp` | press-courant | — | Hartford Courant print feature, 2025-12-14 |
 | Experiences | `exp-private-table` | `ig-private-table-b004-03` | B004-03 `RG-B004-03__chef-finishing-courses-set-dining-table.png` | ig-dining-table | — | Ray's post (B004-03), 2025-11-30 (post) |
 | Experiences | `exp-occasion` | `tent-day-113` | P165 `Paradyse - 260113CR_Website.jpg` | tent-service | — | Outdoor event, 2026-07-11 |
 | Experiences | `exp-kitchen-lessons` | `class-gathered-134` | P186 `Paradyse - 260134CR_Website.jpg` | class-jun-room | — | Cooking class, 2026-06-05 |
 | Experiences | `exp-island-water` | `ray-outdoors-124` | P176 `Paradyse - 260124CR_Website.jpg` | outdoor-lawn | — | A day outdoors, 2026-08-30 |
-| The food | `food-pass` | `ray-oil-1505` | P217 `Paradyse - 2601505CR-ActionShot_Website.jpg` | meatball-studio | meatballs | Studio session, 2026-11-08 |
-| The food | `food-table` | `dish-rice-ball-129` | P181 `Paradyse - 260129CR_Website.jpg` | arancini | arancini | Cooking class, 2026-06-05 |
-| The food | `food-market` | `prep-bread-102` | P154 `Paradyse - 260102CR_Website.jpg` | crostini | crostini | Cooking class, 2026-09-25 |
-| Meet Ray | `portrait` | `ray-laughing-100` | P152 `Paradyse - 260100CR_Website.jpg` | outdoor-doorway | — | A day outdoors, 2026-08-30 |
+| The cuisine | `home-cuisine-lead` | `dish-entree-m0174` | M0174 `StealthParadyse_Chef Ray x Consiglio's 27.jpg` | sp-entree | roast-entree | Plated courses (Stealth Paradyse session), 2026-04-22 |
+| The cuisine | `home-cuisine-sea` | `dish-fish-m0161` | M0161 `StealthParadyse_Chef Ray x Consiglio's 14.jpg` | sp-fish | fish-broth | Plated courses (Stealth Paradyse session), 2026-04-22 |
+| The cuisine | `home-cuisine-pasta` | `dish-spaghetti-m0179` | M0179 `StealthParadyse_Chef Ray x Flavors of Sicily 5.jpg` | sp-spaghetti | spaghetti-crumbs | Pasta (Stealth Paradyse session), 2026-04-18 |
+| The cuisine | `home-cuisine-antipasti` | `dish-croquettes-m0191` | M0191 `StealthParadyse_Chef Ray x Kitchen Company 4.jpg` | sp-croquettes | croquettes | Antipasti (Stealth Paradyse session), 2026-04-24 |
+| The cuisine | `home-cuisine-dolci` | `ig-strawberry-b001-10` | B001-10 `RG-B001-10__strawberry-cream-desserts-stemmed-glasses.png` | ig-strawberry-dessert | strawberry-dessert | Ray's post (B001-10), post of 29 November, year not shown (date from its duplicate screenshot B002-01) |
+| The cuisine | `home-cuisine-trays` | `ig-lobster-tails-b007-01` | B007-01 `RG-B007-01__stuffed-lobster-tails-lemon-tray-preferred.png` | ig-lobster-tray | lobster-tails | Ray's post (B007-01), post date not recorded (B007 registry) |
+| The chef behind the experience | `home-heritage` | `ig-heritage-b005-01` | B005-01 `RG-B005-01__heritage-chef-portrait-gennaros-ristorante-damalfi.png` | ig-heritage-print | — | Ray's post (B005-01), 2025-08-10 (post) |
+| Beyond the kitchen | `home-fire-crew` | `fire-crew-m0046` | P163 `Paradyse - 260111CR_Website.jpg` | outdoor-group | — | A day outdoors, 2026-08-30 |
+| Beyond the kitchen | `home-fire-portrait` | `ray-firehouse-108` | P160 `Paradyse - 260108CR_Website.jpg` | outdoor-interview | — | A day outdoors, 2026-08-30 |
+| Sharing the craft | `home-craft` | `class-demo-m0040` | P157 `Paradyse - 260105CR_Website.jpg` | class-sep-stove | — | Cooking class, 2026-09-25 |
+| Sharing the craft | `home-craft-venue` | `ig-class-consiglios-b003-05` | B003-05 `RG-B003-05__chef-cooking-class-preparation.png` | ig-class-table | — | Ray's post (B003-05), post of 19 February, year not shown |
+| On air and in print | `home-onair` | `ig-iheart-b003-10` | B003-10 `RG-B003-10__iheart-radio-studio-appearance.png` | ig-radio | — | Ray's post (B003-10), 2025-12-09 (post) |
+| Selected work | `home-work-buffet` | `buffet-m0141` | M0141 `StealthParadyse_ Chef Ray x Abdou Toure 5.jpg` | sp-buffet | — | A buffet (Stealth Paradyse session), 2026-03-14 |
+| Selected work | `home-work-kitchen` | `service-kitchen-m0136` | M0136 `StealthParadyse_ Chef Ray 03.21.2026 9.jpg` | sp-banquet-kitchen | — | A banquet (Stealth Paradyse session), 2026-03-21 |
+| Selected work | `home-work-room` | `event-room-m0138` | M0138 `StealthParadyse_ Chef Ray 03.21.2026 11.jpg` | sp-banquet-room | — | A banquet (Stealth Paradyse session), 2026-03-21 |
+| Selected work | `home-work-table` | `ig-plating-home-b002-09` | B002-09 `RG-B002-09__chef-plating-multiple-courses-home-kitchen.png` | ig-home-plating | — | Ray's post (B002-09), post of 21 July, year not shown |
 
 ## /experiences
 
