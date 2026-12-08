@@ -42,7 +42,7 @@ export const chapters: Chapter[] = [
       "A family meal was never just what appeared on the plate. It was the work behind it, the stories around it and the feeling that there was always room for one more.",
     ],
     caption: "New Haven roots",
-    plate: { slot: "chapter-roots", tone: "ember", alt: "Meatballs in tomato sauce in a black skillet." },
+    plate: { slot: "chapter-roots", tone: "ember", alt: "Chef Ray Gennaro smiling in his chef's jacket." },
   },
   {
     id: "the-kitchen",
@@ -54,7 +54,7 @@ export const chapters: Chapter[] = [
       "Ray's path has included restaurants in the New Haven area and beyond. Those years helped shape a style that values flavor without forgetting the people being fed.",
     ],
     caption: "The craft",
-    plate: { slot: "chapter-kitchen", tone: "smoke", alt: "Shrimp searing in a steel pan on the stove." },
+    plate: { slot: "chapter-kitchen", tone: "smoke", alt: "Chef Ray Gennaro reaching across the stove mid-class." },
   },
   {
     id: "the-private-table",
@@ -66,7 +66,7 @@ export const chapters: Chapter[] = [
       "Ray's work in private dining has also reached beyond the usual dining room, including a reported private-island dining experience. The setting may change, but the intention stays the same: cook with care and make the gathering matter.",
     ],
     caption: "Dining by arrangement",
-    plate: { slot: "chapter-private", tone: "tide", alt: "Chef Ray Gennaro cooking for guests under a tent at night." },
+    plate: { slot: "chapter-private", tone: "tide", alt: "Gloved hands placing basil on a finished plate." },
   },
   {
     id: "the-teacher",
@@ -89,6 +89,6 @@ export const chapters: Chapter[] = [
       "Whether it's a small dinner or a gathering with more to celebrate, Ray brings the same attention to the food and the people enjoying it.",
     ],
     caption: "Today",
-    plate: { slot: "chapter-today", tone: "ember", alt: "Chef Ray Gennaro outdoors at an event." },
+    plate: { slot: "chapter-today", tone: "ember", alt: "Chef Ray Gennaro speaking outdoors." },
   },
 ];

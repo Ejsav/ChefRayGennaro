@@ -70,7 +70,7 @@ const all: Place[] = [
       { q: "Is there a set price?", a: "Every proposal depends on the menu, number of guests, service needs, travel and setting. We discuss costs before you make a commitment." },
     ],
     inquiry: "dinner",
-    plate: { tone: "ember", label: "At the counter", alt: "Chef Ray Gennaro at work in a Connecticut kitchen.", slot: "food-pass" },
+    plate: { tone: "ember", label: "In the open air", alt: "Chef Ray Gennaro outdoors in daylight.", slot: "place-connecticut" },
   },
   {
     slug: "new-york-city",

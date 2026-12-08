@@ -69,7 +69,12 @@ Ray/
 | `npm run media:ingest -- "<dir>=<collection>" …` | Catalogue originals: sha256, format, size, upright width/height, orientation, EXIF orientation, alpha, perceptual hash; video duration, codec, fps, audio; damaged and unsupported files; exact and near (resized) duplicates across all collections; labelled contact sheets (48 frames a page); the rights register (decisions already recorded are never overwritten) |
 | `npm run media:derive [-- <asset-id> …]` | Write production derivatives for registered assets from the manifest: EXIF orientation, crop, sRGB, metadata stripped (GPS and camera serials never ship), long edge ≤ 2400 px, JPEG (photos) or PNG (cutouts); films to silent H.264 MP4 and VP9 WebM ≤ 1920 px. Refuses an original whose checksum no longer matches the registry |
 | `npm run media [-- --launch]` | Status of every slot; with `--launch`, fails if launch would show an unapproved asset or leave a priority-1 slot empty |
+| `npm run media:registry` | Write `docs/media/REGISTRY.md`: every registered asset with its original, audit code, shoot, placement, justification, quality check, crop, focal point, alt text, authenticity, rights and approval |
 | `npm run media:shots [-- /path …]` | Screenshots of the running site at phone, tablet and desktop (2×) into `media-work/shots/`, for reviewing compositions |
+
+## Art direction
+
+Every placement and every refusal is recorded. `docs/media/REGISTRY.md` (generated) lists what is placed and why; `docs/media/REJECTIONS.md` lists every frame of the Paradyse Drop that is **not** used and the reason (watermarked proofs, identifiable guests, implied endorsements, unestablished authorship, soft focus, off-palette grades, weaker duplicates). Read both before placing a photograph; never reintroduce a rejected frame without resolving its reason. A slot may name a `fallback` asset, shown whole when the slot's own asset has no derivative in that build.
 
 ## Registering an asset
 
@@ -94,7 +99,7 @@ Then `npm run media:derive -- ray-hero-desktop`, build, and look at it with `npm
 
 ### The hero
 
-Chosen by Eric: 2601491CR as the transparent cutout he supplied (`ray-hero`), his whole figure as photographed on every screen, uncropped and unfaded (the photograph ends at his waist, with the plate; nothing below the frame is ever generated). 260145CR stays registered as the alternative (`ray-headshot-145-*`). Approval and rights are still pending.
+Art-direction pass of 2026-12-08: the hero is now the photograph itself, 2601491CR (`ray-hero-1491`, whole frame, `treatment: "panel"`), with a separate phone composition (`ray-hero-1491-mobile`: head, chest and the embroidered name). The panel runs from the header to the hero's rule, as wide as its 2:3 shape allows; the edges are feathered by mask, the subject is never masked or filtered. Eric's earlier cutout (`ray-hero`) stays as the slot's `fallback`: it is shown only in builds where the photograph's derivative does not exist (Vercel previews, until the photograph is licensed or Eric records a `publishBeforeLicence` decision for it). 260145CR stays registered as the alternative (`ray-headshot-145-*`). Approval and rights are still pending; the hero is not approved until Eric has reviewed the rendered compositions.
 
 - Two assets from the same original (or two originals): `ray-hero-desktop` and `ray-hero-mobile`, each with its own deliberate `crop` and `focal`. Never rely on automatic centre-cropping.
 - Desktop full-bleed: keep Ray right of centre; the name sits on the left third over a dark scrim.

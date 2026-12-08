@@ -85,7 +85,7 @@ const all: Experience[] = [
     ],
     cta: "Discuss an occasion",
     inquiry: "celebration",
-    plate: { label: "The long table", tone: "smoke", slot: "exp-occasion", alt: "Guests gathered along a long counter at one of Chef Ray Gennaro's evenings." },
+    plate: { label: "Around the counter", tone: "smoke", slot: "exp-occasion", alt: "Guests gathered around the counter while Chef Ray Gennaro cooks." },
   },
   {
     slug: "cooking-with-ray",

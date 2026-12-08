@@ -23,17 +23,17 @@ export type Shot = {
 
 export const gallery: Shot[] = [
   { slot: "gallery-01", label: "The finish", tone: "smoke", ratio: 2 / 3, alt: "", caption: "The finish goes on at the last moment, piped by hand over the meatballs." },
-  { slot: "gallery-02", label: "Chef Ray", tone: "linen", ratio: 2 / 3, alt: "", caption: "Chef Ray Gennaro, between cooks." },
+  { slot: "gallery-02", label: "Chef Ray", tone: "smoke", ratio: 2 / 3, alt: "", caption: "Chef Ray Gennaro, in the kitchen." },
   { slot: "gallery-03", label: "Fried to order", tone: "linen", ratio: 5 / 4, alt: "", caption: "A rice ball fried golden and set on tomato sauce, with grated cheese and basil." },
   { slot: "gallery-04", label: "Mid-class", tone: "ember", ratio: 2 / 3, alt: "", caption: "Mid-class, with every pan going." },
   { slot: "gallery-05", label: "Basil, last", tone: "smoke", ratio: 2 / 3, alt: "", caption: "The basil goes on last, by hand." },
-  { slot: "gallery-06", label: "Out front", tone: "ember", ratio: 2 / 3, alt: "", caption: "Talking food in front of the fire engine." },
-  { slot: "gallery-07", label: "From above", tone: "linen", ratio: 2 / 3, alt: "", caption: "The rice ball from above, before it goes out." },
+  { slot: "gallery-06", label: "Under the tent", tone: "linen", ratio: 2 / 3, alt: "", caption: "Cooking outdoors under a tent, the lawn in sun behind." },
+  { slot: "gallery-07", label: "Into the pan", tone: "linen", ratio: 2 / 3, alt: "", caption: "Shrimp in a hot steel pan." },
   { slot: "gallery-08", label: "Head down", tone: "smoke", ratio: 2 / 3, alt: "", caption: "Head down, at the plate." },
-  { slot: "gallery-09", label: "The lesson", tone: "linen", ratio: 2 / 3, alt: "", caption: "Talking the class through the next step." },
+  { slot: "gallery-09", label: "Outside", tone: "ember", ratio: 2 / 3, alt: "", caption: "Outside, between cooks." },
   { slot: "gallery-10", label: "Oil, to finish", tone: "smoke", ratio: 2 / 3, alt: "", caption: "A thread of olive oil to finish." },
   { slot: "gallery-11", label: "On camera", tone: "ember", ratio: 2 / 3, alt: "", caption: "On camera, outside between cooks." },
-  { slot: "gallery-12", label: "In the doorway", tone: "linen", ratio: 2 / 3, alt: "", caption: "Mid-story, in the doorway." },
+  { slot: "gallery-12", label: "The skillet", tone: "smoke", ratio: 2 / 3, alt: "", caption: "The skillet, finished and ready to go out." },
 ];
 
 /**

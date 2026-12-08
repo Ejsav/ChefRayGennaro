@@ -48,12 +48,15 @@ export function Hero() {
           <div
             className={cn(
               "hero-fade pointer-events-none relative md:absolute md:top-[calc(var(--header-h)-0.5rem)] md:-z-[5] md:mb-0 md:h-auto",
-              // A panel is a whole photograph, so it is given more room than a
-              // cutout. A cutout stands clear of the hero's foot, so what Ray
-              // holds at the bottom of the frame stays in view; on phones it
-              // keeps its distance from the name.
+              // A panel is a whole photograph. From tablets up it runs from the
+              // header down to the hero's rule, as wide as its 2:3 shape allows, so what Ray holds at
+              // the foot of the frame stays in view; where the screen is too
+              // narrow for that, its width is capped and the sides (his arms,
+              // never his face) give way. Phones get their own crop, edge to
+              // edge above the name. A cutout stands clear of the hero's
+              // foot; on phones it keeps its distance from the name.
               figure.image.treatment === "panel"
-                ? "-mx-[var(--gutter)] -mb-6 h-[min(56svh,30rem)] md:bottom-0 md:right-0 md:mx-0 md:w-[46%] lg:w-[42%]"
+                ? "-mx-[var(--gutter)] -mb-4 h-[min(52svh,28rem)] md:bottom-[6.5rem] md:right-[1%] md:mx-0 md:h-auto md:w-[min(44%,calc((max(100svh,640px)-var(--header-h)-6rem)*2/3))] lg:right-[3%] lg:w-[min(40%,calc((max(100svh,640px)-var(--header-h)-6rem)*2/3))]"
                 : "mb-6 h-[min(62svh,36rem)] md:bottom-[6.5rem] md:right-[1%] md:w-[42%] lg:right-[4%] lg:w-[36%]",
             )}
             style={d(150)}

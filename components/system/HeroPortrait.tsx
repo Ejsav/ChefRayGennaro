@@ -58,11 +58,12 @@ export function HeroPortrait({ image, mobile }: Props) {
               "object-contain object-bottom"
             : "object-cover [object-position:var(--pos-sm)] md:[object-position:var(--pos)]",
           // Feather only the frame's edges, never the subject: phones (edge to
-          // edge) fade top and foot; wider screens also fade the left edge
-          // into the page, and the right edge too, since on wide screens the
-          // container stops short of the window.
+          // edge, a head-and-chest crop) fade the top lightly and the foot
+          // deeply, so the name below sits on dark; wider screens show the
+          // whole frame, so the foot fades only a little (the plate he holds
+          // stays in view) and the sides dissolve into the page.
           panel &&
-            "[mask-composite:intersect] [-webkit-mask-composite:source-in] [mask-image:linear-gradient(to_bottom,transparent,black_7%),linear-gradient(to_top,transparent,black_24%)] md:[mask-image:linear-gradient(to_bottom,transparent,black_7%),linear-gradient(to_top,transparent,black_24%),linear-gradient(to_right,transparent,black_9%),linear-gradient(to_left,transparent,black_6%)]",
+            "[mask-composite:intersect] [-webkit-mask-composite:source-in] [mask-image:linear-gradient(to_bottom,transparent,black_6%),linear-gradient(to_top,transparent,black_26%)] md:[mask-image:linear-gradient(to_bottom,transparent,black_5%),linear-gradient(to_top,transparent,black_9%),linear-gradient(to_right,transparent,black_16%),linear-gradient(to_left,transparent,black_10%)]",
         )}
       />
     </picture>

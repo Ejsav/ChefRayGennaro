@@ -48,7 +48,7 @@ export const menus: Menu[] = [
       { label: "On the side", dish: "Market greens and roasted seasonal vegetables" },
       { label: "Dolce", dish: "Peaches, mascarpone and almond crumble" },
     ],
-    photo: { slot: "menu-late-summer", label: "From Ray's kitchen", tone: "linen", alt: "Olive oil over chopped tomatoes on a wooden board." },
+    photo: { slot: "menu-late-summer", label: "From Ray's kitchen", tone: "linen", alt: "A fried rice ball on tomato sauce, seen from above." },
   },
   {
     slug: "evening-by-the-water",

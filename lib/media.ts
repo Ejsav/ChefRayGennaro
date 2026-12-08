@@ -67,8 +67,10 @@ export function mediaAsset(id?: string): ResolvedImage | undefined {
 export function slotImage(slot?: string): { image: ResolvedImage; mobile?: ResolvedImage } | undefined {
   const s = slot ? slotById.get(slot) : undefined;
   const image = mediaAsset(s?.asset);
-  if (!image) return undefined;
-  return { image, mobile: mediaAsset(s?.mobile) };
+  if (image) return { image, mobile: mediaAsset(s?.mobile) };
+  // The slot's own asset is not in this build: show its fallback, whole.
+  const stand = mediaAsset(s?.fallback);
+  return stand ? { image: stand } : undefined;
 }
 
 /** Public path of the image for a slot, or undefined while it is empty. */
