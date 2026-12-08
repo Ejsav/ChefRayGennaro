@@ -175,3 +175,17 @@ Removed: the manifesto, the old food grid (the oil-pour meatball and toast frame
 | Generated collection (39 PNGs, one video) | Not used: never documentary, and not needed |
 | Branded ingredients, collages, other videos | Not placed: overlays or suitability, not permission |
 
+
+### Quality gates and deployment (homepage release)
+
+| | |
+|---|---|
+| `npm run check` (guard 248 files, dupes 67 placements, tsc, eslint, build) | Pass |
+| Playwright (desktop, phone, small phone, tablet; axe WCAG 2.2 AA on every route; new Courant, cuisine, Fire and film tests) | 132 / 132 |
+| Screenshots, home at 320, 375, 390, 430, 768, 1024, 1440, 1920 px | No overflow, no broken image, no console error or hydration warning. `docs/qa/homepage-2026-12-08/` (before = production `2aaa3e0` rebuilt locally) |
+| Found in review and fixed | Class-menu line could not wrap on phones (959 px layout); `content-visibility` placeholders shifted the footer under the long new sections (removed from them); tablet lists cramped; the firefighter frame's earlier hold cleared by section 04 |
+| CI `verify` on `69e3d01` | Pass; Vercel preview `dpl_Bvg6sM6gSpPX9Bh8zgghL2HbZH72` verified |
+| Merge | Ejsav/ChefRayGennaro#4 → `main`, merge commit `64be12fb8a790aff7e353d885249183a293ed5b4` |
+| Production deployment | `dpl_HTLAjzN8ZZdrai4ScuCnAwsbMpA5`, READY, aliased to https://chef-ray-gennaro-mixr.vercel.app |
+| Verified live | Home: every new section, the next class date, structured data, no robots header; the clipping, a cuisine photograph through the image service and the silent film all 200 from production; `/chef`, `/press`, `/community`, `/classes`, `/experiences`, `/menus`, `/gallery`, `/inquire` all 200 with their own headings and photographs |
+| Rollback | `dpl_2NQKiSv3G3zS8VnqepoJZPovnJnb` (main `2aaa3e0`): Vercel → Deployments → Instant Rollback |
