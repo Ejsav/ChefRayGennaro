@@ -8,7 +8,7 @@ import { slotImage } from "@/lib/media";
 // 1200×630 share card rendered at build time: the name in Instrument Serif under a
 // warm candle pool, the same scene as the hero. When the portrait slot is
 // slot has an asset (content/media.ts) it takes the right of the card.
-export const alt = `Chef ${site.name} — ${site.house}`;
+export const alt = "Chef Ray Gennaro | A table worth gathering around.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +27,7 @@ function portrait(): string | null {
 
 export default async function OG() {
   const [first = "", ...rest] = site.name.split(" ");
-  const fonts = await ogFonts(first, `Chef ${rest.join(" ")} Private dinners, for one table at a time.`);
+  const fonts = await ogFonts(first, `Chef ${rest.join(" ")} A table worth gathering around.`);
   const face = portrait();
 
   return new ImageResponse(
@@ -52,14 +52,14 @@ export default async function OG() {
         <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "72px 80px", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 18, letterSpacing: 6, color: "#a89b8c", fontFamily: "sans-serif" }}>
             <div style={{ width: 48, height: 1, background: "#be9c68" }} />
-            {site.house.toUpperCase()}
+            {`PRIVATE CHEF · ${site.region.toUpperCase()}`}
           </div>
           <div style={{ display: "flex", alignItems: "baseline", marginTop: 28, fontSize: 150, lineHeight: 0.95, letterSpacing: -3 }}>
             <span style={{ fontSize: 34, fontStyle: "italic", color: "#be9c68", marginRight: 18 }}>Chef</span>
             {first}&nbsp;<span style={{ fontStyle: "italic" }}>{rest.join(" ")}</span>
           </div>
           <div style={{ marginTop: 34, fontSize: 30, color: "rgba(237,229,214,0.82)", fontStyle: "italic" }}>
-            Private dinners, for one table at a time.
+            A table worth gathering around.
           </div>
         </div>
       </div>

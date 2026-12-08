@@ -5,11 +5,11 @@ import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Inquire — Request a Private Evening",
+  title: "Plan a Private Dining Experience | Chef Ray Gennaro",
   description:
-    "The request for a private dinner, an event on location, a celebration or a cooking class: one question at a time, read back before it is sent.",
+    "Tell Chef Ray Gennaro about your gathering. Share the date, setting, guest count and ideas for an individual proposal.",
   alternates: { canonical: "/inquire" },
-  openGraph: { title: "Request an evening — Chef Ray Gennaro", url: "/inquire" },
+  openGraph: { title: "Plan a Private Dining Experience | Chef Ray Gennaro", url: "/inquire" },
 });
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -24,15 +24,14 @@ export default function InquirePage() {
           <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
             <p className="hero-fade text-eyebrow flex items-center gap-4" style={d(150)}>
               <span aria-hidden className="hero-draw inline-block h-px w-10 bg-accent" style={d(100)} />
-              A private request
+              An invitation
             </p>
-            <h1 id="inquire-title" className="mt-8 whitespace-nowrap font-display text-[clamp(2.4rem,4vw,3.75rem)] leading-[1.02] tracking-[-0.02em]">
-              <span className="hero-rise line-mask"><span style={d(220)}>Where it</span></span>
-              <span className="hero-rise line-mask"><span style={d(340)} className="italic text-accent">begins.</span></span>
+            <h1 id="inquire-title" className="mt-8 font-display text-[clamp(2.4rem,4vw,3.75rem)] leading-[1.02] tracking-[-0.02em]">
+              <span className="hero-rise line-mask"><span style={d(220)}>Tell us about</span></span>
+              <span className="hero-rise line-mask"><span style={d(340)} className="italic text-accent">the table.</span></span>
             </h1>
             <p className="hero-fade mt-8 max-w-sm text-fg-muted" style={d(650)}>
-              About two minutes of questions, each one following from your last answer. Sending
-              this books nothing; it starts a conversation.
+              A few details now make the first conversation easier. You can keep it simple.
             </p>
             {site.email ? (
               <div className="hero-fade mt-10 hidden space-y-2 border-t border-line pt-8 text-sm lg:block" style={d(800)}>

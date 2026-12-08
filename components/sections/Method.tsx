@@ -1,23 +1,27 @@
 import { method } from "@/content/method";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Cta } from "@/components/ui/Cta";
+import { home } from "@/content/home";
 
-// Sticky chapter title on the left, five courses scrolling past on the right —
-// the rhythm of a tasting menu: one thing at a time, each given room.
+// Home › VI. The process: a sticky title on the left, four steps scrolling
+// past on the right, one thing at a time.
 export function Method() {
   return (
     <section aria-labelledby="method-title" className="tone-linen section defer-render relative">
       <div className="container-x grid gap-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-[calc(var(--header-h)+3rem)]">
-            <Eyebrow index="VI">The Evening</Eyebrow>
+            <Eyebrow index="VI">{home.process.eyebrow}</Eyebrow>
             <h2 id="method-title" className="text-h1 mt-10" data-reveal-group>
-              <span className="line-mask"><span>From the first call</span></span>
-              <span className="line-mask" style={{ "--reveal-delay": "100ms" } as React.CSSProperties}><span className="italic text-accent">to the last plate.</span></span>
+              <span className="line-mask"><span>{home.process.lines[0]}</span></span>
+              <span className="line-mask" style={{ "--reveal-delay": "100ms" } as React.CSSProperties}><span className="italic text-accent">{home.process.lines[1]}</span></span>
             </h2>
             <p className="mt-8 max-w-sm text-fg-muted" data-reveal>
-              Five steps, all of them handled for you. Your only job on the night is to
-              sit down at your own table.
+              {home.process.intro}
             </p>
+            <div className="mt-10" data-reveal>
+              <Cta href={home.process.cta.href} track="cta:home-process">{home.process.cta.label}</Cta>
+            </div>
           </div>
         </div>
 

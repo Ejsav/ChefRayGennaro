@@ -67,6 +67,13 @@ const config: NextConfig = {
       { source: "/api/(.*)", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
+  // "Where We Cook" moved from /private-dining to /private-chef (copy deck).
+  async redirects() {
+    return [
+      { source: "/private-dining", destination: "/private-chef", permanent: true },
+      { source: "/private-dining/:place", destination: "/private-chef/:place", permanent: true },
+    ];
+  },
 };
 
 export default config;

@@ -1,78 +1,75 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
-  contactOptions, details, discretionOptions, forms, galleyOptions, guestOptionsFor, isCollab, isIntermediary,
-  kitchenOptions, needsKitchen, needsStay, occasionOptions, prefillFromParams, roles, settingOptions,
-  stayOptions, summarize, whenOptions, type AnswerKey, type Answers,
+  budgetOptions, dateOptions, details, forms, isCollab, messages, prefillFromParams, roles, summarize, today,
+  type AnswerKey, type Answers,
 } from "@/lib/inquiry";
 import { getAttribution } from "@/lib/attribution";
 import { peekInviteName } from "@/lib/invite-public";
 import { track } from "@/lib/analytics";
 import { getLenis } from "@/lib/lenis";
-import { site } from "@/lib/site";
 import { cn, submissionId } from "@/lib/utils";
 import { Arrow } from "@/components/ui/Cta";
 
 // ─────────────────────────────────────────────────────────────────────────
-// The inquiry as a conversation: the first chapter of working with the
-// chef. One question at a time, each shaped by the answers before it —
-// a planner is asked about their client, a yacht about its galley, a
-// collaboration skips the dinner questions entirely. Letter keys choose,
-// Enter continues, progress is saved as a draft, and the visitor reads their
-// request back as a sentence before it is sent.
+// The inquiry as a conversation, in the copy deck's exact order (13. INQUIRE):
+// who, what, where, when, how many, the occasion, food, budget, contact,
+// anything else, then a review with consent. A collaboration takes the fast
+// path. Letter keys choose, Enter continues, progress is kept as a draft on
+// this device, and nothing is called "received" until the server confirms a
+// channel a person reads has accepted it (lib/leads.ts).
 // ─────────────────────────────────────────────────────────────────────────
 
 type A = Partial<Answers>;
-type StepId = "role" | "form" | "project" | "place" | "details" | "when" | "guests" | "occasion" | "considerations" | "contact" | "review";
+type StepId = "role" | "form" | "where" | "date" | "guests" | "occasion" | "food" | "budget" | "opportunity" | "contact" | "notes" | "review";
 
 const STEPS: { id: StepId; show: (a: A) => boolean; auto?: AnswerKey }[] = [
   { id: "role", show: () => true, auto: "role" },
-  { id: "form", show: () => true, auto: "form" },
-  { id: "project", show: isCollab },
-  { id: "place", show: (a) => !isCollab(a) },
-  { id: "details", show: (a) => !isCollab(a) && (needsKitchen(a) || needsStay(a)) },
-  { id: "when", show: () => true },
-  { id: "guests", show: (a) => !isCollab(a), auto: "guests" },
+  { id: "form", show: (a) => !isCollab(a), auto: "form" },
+  { id: "where", show: (a) => !isCollab(a) },
+  { id: "date", show: (a) => !isCollab(a) },
+  { id: "guests", show: (a) => !isCollab(a) },
   { id: "occasion", show: (a) => !isCollab(a) },
-  { id: "considerations", show: (a) => !isCollab(a) },
+  { id: "food", show: (a) => !isCollab(a) },
+  { id: "budget", show: (a) => !isCollab(a) },
+  { id: "opportunity", show: isCollab },
   { id: "contact", show: () => true },
+  { id: "notes", show: (a) => !isCollab(a) },
   { id: "review", show: () => true },
 ];
 
-// Which step owns which answer — used to route server-side errors back.
-const OWNER: Partial<Record<string, StepId>> = {
-  role: "role", form: "form", project: "project", setting: "place", location: "place", kitchen: "details", stay: "details",
-  when: "when", date: "when", season: "when", guests: "guests", occasion: "occasion", atmosphere: "occasion",
-  dietary: "considerations", discretion: "considerations", name: "contact", email: "contact", phone: "contact", contactPref: "contact",
+// Which step owns which answer: used to route errors and "Edit" links back.
+const ownerOf = (key: string, a: A): StepId | undefined => {
+  if (isCollab(a) && (key === "organisation" || key === "project" || key === "proposedDates" || key === "location")) return "opportunity";
+  return ({
+    role: "role", form: "form", location: "where", dateMode: "date", date: "date", guests: "guests", occasion: "occasion",
+    dietary: "food", budget: "budget", budgetRange: "budget", name: "contact", email: "contact", phone: "contact", notes: "notes", consent: "review",
+  } as Partial<Record<string, StepId>>)[key];
 };
-
-// Organisation is asked in the project step for collaborations, otherwise
-// alongside the practical considerations.
-const ownerOf = (key: string, a: A): StepId | undefined =>
-  key === "organisation" ? (isCollab(a) ? "project" : "considerations") : OWNER[key];
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function stepErrors(id: StepId, a: A): Partial<Record<AnswerKey, string>> {
   const e: Partial<Record<AnswerKey, string>> = {};
-  if (id === "role" && !a.role) e.role = "Choose one to continue.";
-  if (id === "form" && !a.form) e.form = "Choose one to continue.";
-  if (id === "project" && (!a.project || a.project.trim().length < 10)) e.project = "A few lines about the project, please.";
-  if (id === "place") {
-    if (!a.setting) e.setting = "Choose where the table will be.";
-    else if (a.setting !== "undecided" && (!a.location || a.location.trim().length < 2)) e.location = "A town, city or region is enough.";
+  const blank = (v?: string, min = 2) => !v || v.trim().length < min;
+  if (id === "role" && !a.role) e.role = messages.required;
+  if (id === "form" && !a.form) e.form = messages.required;
+  if (id === "where" && blank(a.location)) e.location = messages.required;
+  if (id === "date") {
+    if (!a.dateMode) e.dateMode = messages.required;
+    else if (a.dateMode === "exact" && (!a.date || a.date < today())) e.date = messages.date;
   }
-  if (id === "when") {
-    if (!a.when) e.when = "Choose one to continue.";
-    else if (a.when === "date" && !a.date) e.date = "Choose the date.";
-    else if (a.when === "season" && !a.season?.trim()) e.season = "A month or a season, please.";
+  if (id === "guests" && blank(a.guests, 1)) e.guests = messages.required;
+  if (id === "opportunity") {
+    if (blank(a.organisation)) e.organisation = messages.required;
+    if (blank(a.project)) e.project = messages.required;
   }
-  if (id === "guests" && !a.guests) e.guests = "Choose one to continue.";
   if (id === "contact") {
-    if (!a.name || a.name.trim().length < 2) e.name = "Please share your name.";
-    if (!a.email || !EMAIL.test(a.email.trim())) e.email = "Please use a valid email address.";
-    if ((a.contactPref === "phone" || a.contactPref === "text") && !a.phone?.trim()) e.phone = "A number, so we can reach you as you prefer.";
+    if (blank(a.name)) e.name = messages.required;
+    if (!a.email || !EMAIL.test(a.email.trim())) e.email = messages.email;
   }
+  if (id === "review" && !a.consent) e.consent = messages.consent;
   return e;
 }
 
@@ -83,11 +80,9 @@ export function Concierge() {
   const [answers, setAnswers] = useState<A>({});
   const [stepId, setStepId] = useState<StepId>("role");
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const [formError, setFormError] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [ref, setRef] = useState("");
   const [resume, setResume] = useState<Draft | null>(null);
-  const [composed, setComposed] = useState(false);
   const [invite, setInvite] = useState<{ token: string; name: string | null } | null>(null);
   const touched = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -100,28 +95,25 @@ export function Concierge() {
   const index = Math.max(0, visible.findIndex((s) => s.id === stepId));
   const step = visible[index] ?? visible[0]!;
   const isLast = step.id === "review";
+  const collab = isCollab(answers);
 
-  // Arrival: URL prefill (composer, experiences, invitations) or a saved draft.
+  // Arrival: URL prefill (experiences, menus, places, invitations) or a saved draft.
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     const pre = prefillFromParams(q);
     const token = q.get("invite");
     if (token) setInvite({ token, name: peekInviteName(token) });
-    if (Object.keys(pre).length) {
-      setAnswers(pre);
-      setComposed(!!(pre.setting || pre.occasion || pre.guests));
-      return;
-    }
+    if (Object.keys(pre).length) { setAnswers(pre); return; }
     try {
       const d = JSON.parse(localStorage.getItem(DRAFT) ?? "null") as Draft | null;
       if (d && Date.now() - d.ts < 14 * 864e5 && Object.keys(d.answers).length > 1) setResume(d);
     } catch {}
   }, []);
 
-  // Keep a draft as they go.
+  // Keep a draft on this device as they go (never the consent).
   useEffect(() => {
     if (!touched.current || status === "sent") return;
-    try { localStorage.setItem(DRAFT, JSON.stringify({ answers, step: stepId, ts: Date.now() } satisfies Draft)); } catch {}
+    try { localStorage.setItem(DRAFT, JSON.stringify({ answers: { ...answers, consent: undefined }, step: stepId, ts: Date.now() } satisfies Draft)); } catch {}
   }, [answers, stepId, status]);
 
   // New step: move focus to the question, bring it into view, report it.
@@ -164,7 +156,7 @@ export function Concierge() {
   const back = () => { const p = visible[index - 1]; if (p) goTo(p.id); };
 
   // Pure single-choice steps advance on their own after a choice by pointer or
-  // letter key — never on arrow-key browsing, which would yank focus away.
+  // letter key, never on arrow-key browsing, which would yank focus away.
   const choose = (key: AnswerKey, value: string, advance: boolean) => {
     set(key, value as never);
     window.clearTimeout(autoTimer.current);
@@ -176,9 +168,10 @@ export function Concierge() {
 
   async function submit() {
     if (status === "sending") return; // a second press while the first is in flight
+    const e = stepErrors("review", answers);
+    if (Object.keys(e).length) { setErrors(e); rootRef.current?.querySelector<HTMLElement>('[data-field="consent"]')?.focus(); return; }
     if (honeypot.current?.value) { setStatus("sent"); return; }
     setStatus("sending");
-    setFormError("");
     // One id per request: a retry after a dropped connection is recognised as
     // the same request, never delivered twice.
     submission.current ||= submissionId();
@@ -189,31 +182,28 @@ export function Concierge() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...answers, invite: invite?.token, attribution, submissionId: submission.current, company: "" }),
       });
-      const body = (await res.json().catch(() => ({ ok: false }))) as { ok: boolean; ref?: string; error?: string; errors?: Record<string, string> };
-      if (!res.ok || !body.ok) {
+      const body = (await res.json().catch(() => ({ ok: false }))) as { ok: boolean; ref?: string; errors?: Record<string, string> };
+      if (res.status === 422 && body.errors) {
         setStatus("idle");
-        if (body.errors) {
-          setErrors(body.errors);
-          const owner = ownerOf(Object.keys(body.errors)[0] ?? "", answers);
-          if (owner) setStepId(owner);
-        }
-        setFormError(body.error ?? "A detail needs another look.");
+        setErrors(body.errors);
+        const owner = ownerOf(Object.keys(body.errors)[0] ?? "", answers);
+        if (owner) setStepId(owner);
         return;
       }
+      if (!res.ok || !body.ok) { setStatus("failed"); return; }
       setRef(body.ref ?? "");
       setStatus("sent");
-      track("inquiry_submit", { form: answers.form, setting: answers.setting, guests: answers.guests, role: answers.role, invited: !!invite });
+      track("inquiry_submit", { form: answers.form ?? "collaboration", role: answers.role, invited: !!invite });
       try { localStorage.removeItem(DRAFT); } catch {}
     } catch {
-      setStatus("idle");
-      setFormError(`The connection was interrupted. Your answers are saved on this device — please try again in a moment${site.email ? `, or write to ${site.email}` : ""}.`);
+      setStatus("failed");
     }
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const t = e.target as HTMLElement;
-    const typing = t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && (t as HTMLInputElement).type !== "radio");
-    if (e.key === "Enter" && !e.shiftKey && t.tagName !== "TEXTAREA" && t.tagName !== "BUTTON" && t.tagName !== "A") {
+    const typing = t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && !["radio", "checkbox"].includes((t as HTMLInputElement).type));
+    if (e.key === "Enter" && !e.shiftKey && t.tagName !== "TEXTAREA" && t.tagName !== "BUTTON" && t.tagName !== "A" && (t as HTMLInputElement).type !== "checkbox") {
       e.preventDefault();
       if (isLast) void submit(); else next();
       return;
@@ -224,25 +214,36 @@ export function Concierge() {
     if (option) { e.preventDefault(); option.focus(); option.dataset.viaLetter = "1"; option.click(); }
   };
 
-  // ── Sent ─────────────────────────────────────────────────────────────
+  // ── Received (only after the server confirmed delivery) ─────────────
   if (status === "sent") {
     return (
       <div role="status" className="animate-[fade-up_1s_var(--ease-out-expo)_both]">
-        <p className="text-eyebrow flex items-center gap-4"><span aria-hidden className="h-px w-10 bg-accent" />Received{ref ? ` · ${ref}` : ""}</p>
-        <h2 className="text-h1 mt-8 max-w-[16ch]">Your request is with <span className="italic text-accent">{site.shortName}.</span></h2>
-        <p className="text-lead mt-8 max-w-lg">{site.responseNote}</p>
-        <ol className="mt-14 border-t border-line">
-          {[
-            ["Read", "Your request is read in full by the chef's office — not sorted by software."],
-            ["A conversation", "A call or a note to understand the people, the place and the reason."],
-            ["A proposal", "A menu and a plan written for your table, refined together until it is right."],
-          ].map(([t, b], i) => (
-            <li key={t} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-6">
-              <span className="font-display text-lg italic text-accent">{["i", "ii", "iii"][i]}.</span>
-              <div><p className="font-display text-xl">{t}</p><p className="mt-2 text-fg-muted">{b}</p></div>
-            </li>
-          ))}
-        </ol>
+        <p className="text-eyebrow flex items-center gap-4"><span aria-hidden className="h-px w-10 bg-accent" />Received</p>
+        <h2 className="text-h1 mt-8 max-w-[16ch]">Your inquiry <span className="italic text-accent">is in.</span></h2>
+        <p className="text-lead mt-8 max-w-lg">
+          Thank you for telling us about your gathering. Keep this reference number for your records: <span className="whitespace-nowrap font-medium text-fg">{ref}</span>.
+        </p>
+        <p className="mt-6 max-w-lg text-fg-muted">Submitting an inquiry does not confirm availability or a booking. We&apos;ll respond using the details you provided.</p>
+        <div className="mt-12">
+          <Link href="/" className="cta-primary group">
+            <span className="cta-fill" aria-hidden /><span className="relative">Back to home</span><Arrow className="relative transition-transform duration-700 ease-out-expo group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Not confirmed: nothing was received, nothing is held ─────────────
+  if (status === "failed") {
+    return (
+      <div role="alert" className="animate-[fade-up_900ms_var(--ease-out-expo)_both]">
+        <h2 className="text-h1 max-w-[16ch]">We couldn&apos;t send <span className="italic text-accent">that yet.</span></h2>
+        <p className="text-lead mt-8 max-w-lg">Your inquiry wasn&apos;t confirmed. Please try again. We haven&apos;t made any booking or held your date.</p>
+        <div className="mt-12">
+          <button type="button" onClick={() => void submit()} className="cta-primary group">
+            <span className="cta-fill" aria-hidden /><span className="relative">Try again</span><Arrow className="relative transition-transform duration-700 ease-out-expo group-hover:translate-x-1" />
+          </button>
+        </div>
       </div>
     );
   }
@@ -252,7 +253,7 @@ export function Concierge() {
     return (
       <div className="animate-[fade-up_900ms_var(--ease-out-expo)_both]">
         <p className="text-eyebrow">Welcome back</p>
-        <h2 className="text-h2 mt-6 max-w-[20ch]">You began a request on {new Date(resume.ts).toLocaleDateString("en-US", { month: "long", day: "numeric" })}.</h2>
+        <h2 className="text-h2 mt-6 max-w-[20ch]">You began an inquiry on {new Date(resume.ts).toLocaleDateString("en-US", { month: "long", day: "numeric" })}.</h2>
         <p className="mt-6 max-w-lg font-display text-xl italic text-fg/80">&ldquo;{summarize(resume.answers)}&rdquo;</p>
         <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6">
           <button type="button" onClick={() => { touched.current = true; setAnswers(resume.answers); setStepId(resume.step); setResume(null); }} className="cta-primary group">
@@ -268,11 +269,9 @@ export function Concierge() {
 
   // ── The conversation ─────────────────────────────────────────────────
   const progress = visible.length > 1 ? index / (visible.length - 1) : 0;
-  const subject = answers.role === "assistant" ? "they" : answers.role === "planner" ? "your client" : "you";
 
   return (
     <div ref={rootRef} onKeyDown={onKeyDown}>
-      {/* Progress */}
       <div className="flex items-center justify-between gap-6 text-[0.66rem] uppercase tracking-[0.26em] text-fg-muted">
         <span aria-live="polite">
           <span className="text-fg">{String(index + 1).padStart(2, "0")}</span> / {String(visible.length).padStart(2, "0")}
@@ -288,134 +287,97 @@ export function Concierge() {
         <div className="h-px origin-left bg-accent transition-transform duration-1000 ease-out-expo" style={{ transform: `scaleX(${Math.max(progress, 0.02)})` }} />
       </div>
 
-      {index === 0 && (invite?.name || composed) ? (
-        <p className="mt-10 font-display text-xl italic text-accent animate-[fade-up_900ms_var(--ease-out-expo)_both]">
-          {invite?.name ? `Welcome, ${invite.name}.` : `You composed: ${summarize(answers).replace(/\.$/, "")}.`}
-        </p>
+      {index === 0 && invite?.name ? (
+        <p className="mt-10 font-display text-xl italic text-accent animate-[fade-up_900ms_var(--ease-out-expo)_both]">Welcome, {invite.name}.</p>
       ) : null}
 
       <div key={step.id} className="mt-12 animate-[fade-up_800ms_var(--ease-out-expo)_both] md:mt-16">
         {step.id === "role" && (
-          <Question headingRef={headingRef} title="Who is the evening for?" sub="Every request is read personally. Start by telling us where you are writing from.">
+          <Question headingRef={headingRef} title="First, who's reaching out?">
             <Choices field="role" options={roles} value={answers.role} onChoose={(v, adv) => choose("role", v, adv)} error={errors.role} letters />
           </Question>
         )}
 
         {step.id === "form" && (
-          <Question
-            headingRef={headingRef}
-            title={answers.role === "venue" ? "What are you imagining for your guests?" : answers.role === "planner" ? "What is your client imagining?" : answers.role === "assistant" ? "What are they imagining?" : "What are you imagining?"}
-            sub="Choose the closest. Everything can be shaped later."
-          >
-            <Choices
-              field="form"
-              options={answers.role === "brand" || answers.role === "venue" ? [...forms.filter((f) => f.id === "collaboration"), ...forms.filter((f) => f.id !== "collaboration")] : forms}
-              value={answers.form}
-              onChoose={(v, adv) => choose("form", v, adv)}
-              error={errors.form}
-              letters
-            />
+          <Question headingRef={headingRef} title="What are you thinking about?">
+            <Choices field="form" options={forms} value={answers.form} onChoose={(v, adv) => choose("form", v, adv)} error={errors.form} letters />
           </Question>
         )}
 
-        {step.id === "project" && (
-          <Question headingRef={headingRef} title="Tell us about the project." sub="What it is, who it is for, and what you would like the chef to bring to it.">
-            <TextArea field="project" label="The project" value={answers.project} onChange={(v) => set("project", v)} error={errors.project} rows={6} autoFocus />
-            <Text field="organisation" label="Brand, company or production" value={answers.organisation} onChange={(v) => set("organisation", v)} optional autoComplete="organization" />
+        {step.id === "where" && (
+          <Question headingRef={headingRef} title="Where would it happen?" sub="A town or general location is enough for now. No street address needed yet.">
+            <Text field="location" label="Town or general location" value={answers.location} onChange={(v) => set("location", v)} error={errors.location} autoComplete="address-level2" />
           </Question>
         )}
 
-        {step.id === "place" && (
-          <Question headingRef={headingRef} title="Where will the table be?" sub="Geography is never the limit. Name the town, the marina, the island — whatever you can share.">
-            <Choices field="setting" options={settingOptions} value={answers.setting} onChoose={(v) => choose("setting", v, false)} error={errors.setting} letters columns />
-            {answers.setting && answers.setting !== "undecided" ? (
-              <Text
-                field="location"
-                label={answers.setting === "yacht" ? "Where will the yacht be?" : answers.setting === "island" ? "Which island, or which waters?" : answers.setting === "abroad" ? "Which country or region?" : "Town, city or region"}
-                value={answers.location}
-                onChange={(v) => set("location", v)}
-                error={errors.location}
-                placeholder={answers.setting === "yacht" ? "Newport, the Bahamas, the Riviera…" : "Greenwich, the Upper East Side, Sag Harbor…"}
-              />
-            ) : null}
-          </Question>
-        )}
-
-        {step.id === "details" && (
-          <Question headingRef={headingRef} title="A few practical things." sub="So the first conversation can be about the evening, not the logistics.">
-            {needsKitchen(answers) ? (
-              <Choices
-                field="kitchen"
-                legend={answers.setting === "yacht" ? "The galley" : "The kitchen"}
-                options={answers.setting === "yacht" ? galleyOptions : kitchenOptions}
-                value={answers.kitchen}
-                onChoose={(v) => choose("kitchen", v, false)}
-                letters
-              />
-            ) : null}
-            {needsStay(answers) ? (
-              <Choices field="stay" legend="How long is the stay?" options={stayOptions} value={answers.stay} onChoose={(v) => choose("stay", v, false)} letters={!needsKitchen(answers)} />
-            ) : null}
-          </Question>
-        )}
-
-        {step.id === "when" && (
-          <Question headingRef={headingRef} title="When are you thinking?" sub={`Tell us as much as ${subject === "you" ? "you know" : `${subject} know${subject === "they" ? "" : "s"}`}.`}>
-            <Choices field="when" options={whenOptions} value={answers.when} onChoose={(v) => choose("when", v, false)} error={errors.when} letters />
-            {answers.when === "date" ? (
-              <Text field="date" label="The date" type="date" value={answers.date} onChange={(v) => set("date", v)} error={errors.date} min={new Date().toISOString().slice(0, 10)} />
-            ) : null}
-            {answers.when === "season" ? (
-              <Text field="season" label="Month or season" value={answers.season} onChange={(v) => set("season", v)} error={errors.season} placeholder="Late June, the holidays, next spring…" />
+        {step.id === "date" && (
+          <Question headingRef={headingRef} title="Do you have a date in mind?" sub="If you have a date, select it below.">
+            <Choices field="dateMode" options={dateOptions} value={answers.dateMode} onChoose={(v) => choose("dateMode", v, false)} error={errors.dateMode} letters />
+            {answers.dateMode === "exact" ? (
+              <Text field="date" label="The date" type="date" value={answers.date} onChange={(v) => set("date", v)} error={errors.date} min={today()} />
             ) : null}
           </Question>
         )}
 
         {step.id === "guests" && (
-          <Question headingRef={headingRef} title={answers.form === "lesson" ? "How many will be cooking?" : "How many at the table?"} sub="An estimate is perfect.">
-            <Choices field="guests" options={guestOptionsFor(answers.form)} value={answers.guests} onChoose={(v, adv) => choose("guests", v, adv)} error={errors.guests} letters />
+          <Question headingRef={headingRef} title="How many people would gather?" sub="An estimate is fine.">
+            <Text field="guests" label="Number of people" value={answers.guests} onChange={(v) => set("guests", v)} error={errors.guests} inputMode="text" />
           </Question>
         )}
 
         {step.id === "occasion" && (
-          <Question headingRef={headingRef} title="What is the occasion?" sub="And, if you like, the atmosphere you have in mind.">
-            <Choices field="occasion" options={occasionOptions} value={answers.occasion} onChoose={(v) => choose("occasion", v, false)} letters columns />
-            <TextArea field="atmosphere" label="The atmosphere" value={answers.atmosphere} onChange={(v) => set("atmosphere", v)} optional placeholder="Candlelit and quiet. Loud and long. A surprise. A table nobody wants to leave…" />
+          <Question headingRef={headingRef} title="Tell us a little about the occasion." sub="What are you celebrating? What should the evening feel like?">
+            <TextArea field="occasion" label="The occasion" value={answers.occasion} onChange={(v) => set("occasion", v)} optional rows={5} />
           </Question>
         )}
 
-        {step.id === "considerations" && (
-          <Question headingRef={headingRef} title="Anything the chef should know?" sub="All of this is optional — and all of it helps.">
-            <TextArea field="dietary" label="Allergies and preferences" value={answers.dietary} onChange={(v) => set("dietary", v)} optional rows={3} placeholder="Allergies, things nobody at the table eats, favourite things…" />
-            <Choices field="discretion" legend="Discretion" options={discretionOptions} value={answers.discretion} onChoose={(v) => choose("discretion", v, false)} letters />
-            {isIntermediary(answers) ? (
-              <Text
-                field="organisation"
-                label={answers.role === "planner" ? "Your firm" : answers.role === "venue" ? "The property" : "Household office or company"}
-                value={answers.organisation}
-                onChange={(v) => set("organisation", v)}
-                optional
-                autoComplete="organization"
-              />
+        {step.id === "food" && (
+          <Question headingRef={headingRef} title="Any food preferences or dietary needs we should know?" sub="Share allergies, restrictions and favorite foods. We will discuss safe accommodations separately.">
+            <TextArea field="dietary" label="Food preferences and dietary needs" value={answers.dietary} onChange={(v) => set("dietary", v)} optional rows={4} />
+          </Question>
+        )}
+
+        {step.id === "budget" && (
+          <Question headingRef={headingRef} title="Is there a budget range you'd like us to keep in mind?" sub="Optional. It helps us understand what you're planning, not lock you into a package.">
+            <Choices field="budget" options={budgetOptions} value={answers.budget} onChoose={(v) => choose("budget", v, false)} letters />
+            {answers.budget === "range" ? (
+              <Text field="budgetRange" label="Your range" value={answers.budgetRange} onChange={(v) => set("budgetRange", v)} optional />
             ) : null}
           </Question>
         )}
 
-        {step.id === "contact" && (
-          <Question headingRef={headingRef} title={answers.role === "host" || !answers.role ? "And who should we write back to?" : "And how do we reach you?"} sub="Used only to reply to this request. Never shared, never added to a list.">
-            <div className="grid gap-x-10 md:grid-cols-2">
-              <Text field="name" label="Your name" value={answers.name} onChange={(v) => set("name", v)} error={errors.name} autoComplete="name" />
-              <Text field="email" label="Email" type="email" value={answers.email} onChange={(v) => set("email", v)} error={errors.email} autoComplete="email" inputMode="email" />
-              <Text field="phone" label="Telephone" type="tel" value={answers.phone} onChange={(v) => set("phone", v)} error={errors.phone} autoComplete="tel" optional={answers.contactPref !== "phone" && answers.contactPref !== "text"} />
+        {step.id === "opportunity" && (
+          <Question headingRef={headingRef} title="What's the opportunity?">
+            <Text field="organisation" label="Organization or project" value={answers.organisation} onChange={(v) => set("organisation", v)} error={errors.organisation} autoComplete="organization" />
+            <TextArea field="project" label="Brief description" value={answers.project} onChange={(v) => set("project", v)} error={errors.project} rows={5} />
+            <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+              <Text field="proposedDates" label="Proposed dates" value={answers.proposedDates} onChange={(v) => set("proposedDates", v)} optional />
+              <Text field="location" label="Location" value={answers.location} onChange={(v) => set("location", v)} optional />
             </div>
-            <Choices field="contactPref" legend="Preferred reply" options={contactOptions} value={answers.contactPref} onChoose={(v) => choose("contactPref", v, false)} inline />
+          </Question>
+        )}
+
+        {step.id === "contact" && (
+          <Question headingRef={headingRef} title="Who can we get back to?" sub="We'll use this information only to respond to your request and follow up about your inquiry.">
+            <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+              <Text field="name" label={collab ? "Contact name" : "Name"} value={answers.name} onChange={(v) => set("name", v)} error={errors.name} autoComplete="name" />
+              <Text field="email" label="Email" type="email" value={answers.email} onChange={(v) => set("email", v)} error={errors.email} autoComplete="email" inputMode="email" />
+              <Text field="phone" label="Phone" type="tel" value={answers.phone} onChange={(v) => set("phone", v)} autoComplete="tel" optional />
+            </div>
+            <p className="text-sm text-fg-muted">See our <Link href="/privacy" className="link-underline inline-block py-1 text-fg">Privacy page</Link>.</p>
+          </Question>
+        )}
+
+        {step.id === "notes" && (
+          <Question headingRef={headingRef} title="Anything else?" sub="You can add notes about the venue, timing, accessibility or anything we haven't asked.">
+            <TextArea field="notes" label="Notes" value={answers.notes} onChange={(v) => set("notes", v)} optional rows={5} />
           </Question>
         )}
 
         {step.id === "review" && (
-          <Question headingRef={headingRef} title="Your request, as we will read it." sub="Change anything before it is sent.">
+          <Question headingRef={headingRef} title="Here's what you told us." sub="Check the details before sending. You can edit anything.">
             <p className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] italic leading-snug text-fg">&ldquo;{summarize(answers)}&rdquo;</p>
-            <dl className="mt-10 border-t border-line">
+            <dl className="border-t border-line">
               {details(answers).map((r) => (
                 <div key={r.key} className="grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-line py-4 sm:grid-cols-[10rem_1fr_auto]">
                   <dt className="text-[0.66rem] uppercase tracking-[0.24em] text-fg-muted">{r.label}</dt>
@@ -430,6 +392,7 @@ export function Concierge() {
                 </div>
               ))}
             </dl>
+            <Consent checked={!!answers.consent} onChange={(v) => set("consent", v)} error={errors.consent} />
             <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
               <label htmlFor="company">Company</label>
               <input ref={honeypot} id="company" name="company" tabIndex={-1} autoComplete="off" />
@@ -440,24 +403,49 @@ export function Concierge() {
 
       {/* Actions */}
       <div className="mt-14 flex flex-col-reverse gap-6 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[0.66rem] uppercase tracking-[0.24em] text-fg-muted">
+        <p className="max-w-sm text-[0.66rem] uppercase leading-relaxed tracking-[0.2em] text-fg-muted">
           {isLast
-            ? "Nothing is booked until you have spoken with the chef's office."
+            ? "No payment is collected through this form. Availability, menus and pricing are confirmed separately."
             : <>Press <kbd className="font-body text-fg">Enter ↵</kbd> to continue</>}
         </p>
         <button
           type="button"
           onClick={() => (isLast ? void submit() : next())}
           disabled={status === "sending"}
+          aria-busy={status === "sending"}
           data-magnetic="0.2"
-          className="cta-primary group self-start sm:self-auto"
+          className="cta-primary group shrink-0 self-start sm:self-auto"
         >
           <span className="cta-fill" aria-hidden />
-          <span className="relative">{isLast ? (status === "sending" ? "Sending…" : "Send the request") : "Continue"}</span>
+          <span className="relative">{isLast ? (status === "sending" ? "Sending your inquiry..." : collab ? "Send collaboration inquiry" : "Send my inquiry") : "Continue"}</span>
           <Arrow className="relative transition-transform duration-700 ease-out-expo group-hover:translate-x-1" />
         </button>
       </div>
-      <p role="alert" className={cn("mt-6 text-sm text-[#d98c88]", !formError && "sr-only")}>{formError}</p>
+    </div>
+  );
+}
+
+function Consent({ checked, onChange, error }: { checked: boolean; onChange: (v: boolean) => void; error?: string }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="group flex cursor-pointer items-start gap-4">
+        <input
+          id={id}
+          type="checkbox"
+          data-field="consent"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-err` : undefined}
+          className="peer sr-only"
+        />
+        <span aria-hidden className={cn("mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border transition-colors duration-500 peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent", checked ? "border-accent bg-accent text-[rgb(var(--ink))]" : "border-line group-hover:border-fg/50")}>
+          {checked ? <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 6.5l2.5 2.5L10 3.5" /></svg> : null}
+        </span>
+        <span className="text-fg/85">I agree to be contacted about this inquiry and understand how my information will be used.</span>
+      </label>
+      {error ? <p id={`${id}-err`} className="mt-3 text-sm text-[#d98c88]">{error}</p> : null}
     </div>
   );
 }

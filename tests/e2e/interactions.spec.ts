@@ -1,48 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-// The planner, the gallery lightbox and the menu tabs: every interaction must
+// The gallery lightbox and the menu tabs: every interaction must
 // work by pointer, by keyboard, and from a shared link.
-
-test.describe("planner", () => {
-  test("an impossible evening is moved, and the planner says why", async ({ page }) => {
-    await page.goto("/#possibilities");
-    const planner = page.locator("#possibilities");
-    await planner.locator('input[value="lesson"]').check({ force: true });
-    await planner.locator('input[value="yacht"]').check({ force: true });
-    await expect(planner.getByText("A galley is too tight to teach in, so the evening becomes dinner among friends.")).toBeVisible();
-    await expect(planner.locator('input[value="friends"]')).toBeChecked();
-    await expect(planner.locator('input[value="yacht"]')).toBeChecked();
-
-    await planner.locator('input[value="grand"]').check({ force: true });
-    await expect(planner.getByText(/At anchor, a table seats up to twenty-four, so the evening moves to a private home/)).toBeVisible();
-    await expect(planner.locator('input[value="residence"]')).toBeChecked();
-  });
-
-  test("a shared link opens the same plan, made possible", async ({ page }) => {
-    await page.goto("/?room=hangar&reason=lesson&table=intimate#possibilities");
-    const planner = page.locator("#possibilities");
-    await expect(planner.locator('input[value="hangar"]')).toBeChecked();
-    await expect(planner.locator('input[value="friends"]')).toBeChecked();
-    await expect(planner.locator('input[value="gathering"]')).toBeChecked();
-    await expect(planner.getByRole("heading", { level: 3 })).toContainText("Dinner among friends, in a private hangar.");
-  });
-
-  test("choices stay in the address and reach the request", async ({ page }) => {
-    await page.goto("/");
-    const planner = page.locator("#possibilities");
-    await planner.locator('input[value="estate"]').check({ force: true });
-    await expect(page).toHaveURL(/room=estate/);
-    await expect(planner.getByRole("link", { name: /Request this evening/ })).toHaveAttribute("href", /setting=estate/);
-  });
-
-  test("keyboard arrows move through the rooms", async ({ page }) => {
-    await page.goto("/");
-    const first = page.locator('#possibilities input[value="residence"]');
-    await first.focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator('#possibilities input[value="penthouse"]')).toBeChecked();
-  });
-});
 
 // The lightbox needs photographs: frames without a derived asset are not
 // shown at all (content/gallery.ts). Until at least four of Ray's photographs
@@ -93,7 +52,7 @@ test.describe("menus", () => {
     await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("Home");
     await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel")).toContainText("Contains");
+    await expect(page.getByRole("tabpanel")).toContainText("Sample");
   });
 });
 

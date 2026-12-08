@@ -25,6 +25,7 @@
 export type Collection =
   | "paradyse-drop" // Drive: "Paradyse Drop" (Eric's Drive, uploaded 2026-11-28)
   | "paradyse-shared" // Drive: the shared professional set from Stealth Paradyse Studios (docs/RESOURCES.md)
+  | "primary-master" // Drive: the primary master folder (Eric's Drive, retrieved 2026-12-08; docs/media/RECONCILIATION.md)
   | "video-frames" // stills extracted from Ray's own video
   | "upload" // supplied directly by Eric (in conversation or by hand)
   | "other";
@@ -261,13 +262,23 @@ export const assets: MediaAsset[] = [
   { id: "pan-117", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260117CR_Website.jpg", sha256: "ad5d25e7514681b6b99c70486b0ac5db3879072beefee7da829374d9e3fdcf22" },
     alt: "Two shrimp searing in a steel pan on the stove.", focal: { x: 45, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/chef: fire" },
   { id: "class-table-121", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260121CR_Website.jpg", sha256: "aa17d1c7876d744211eb329e3c581d9139a813f1b21aa0edc40cf38a0c76190d" },
-    alt: "Guests seated along a long marble counter during one of Chef Ray Gennaro's classes.", focal: { x: 55, y: 50 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Experience IV card" },
+    alt: "Guests seated along a long marble counter during one of Chef Ray Gennaro's classes.", focal: { x: 55, y: 50 }, credit: "Stealth Paradyse Studios", rights: "unknown", rightsNote: "Shows recognizable guests: needs their release (or Ray's confirmation that one exists) before launch.", approval: "pending", intended: "Experience II card" },
   { id: "ray-outdoors-124", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260124CR_Website.jpg", sha256: "4c8b922b217099ab95acd0c322ebcfad4099ecfeafcab6590ccd63128347c1d5" },
     alt: "Chef Ray Gennaro speaking outdoors against tall evergreens, framed by a steel lid in the foreground.", focal: { x: 60, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/chef: distance" },
   { id: "ray-doorway-109", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260109CR_Website.jpg", sha256: "a0e053e04e547809dc9c46299dcdcbda89901d3859bc720956942a9bbe37dd9e" },
     alt: "Chef Ray Gennaro in a black cap, mid-sentence, standing in an open doorway with trees and a flag behind him.", focal: { x: 40, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "Gallery 12" },
   { id: "ray-hands-1501", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 2601501CR-ActionShot_Website.jpg", sha256: "ed98869c7d47d1cc5843ee248000cd9b2fa458b2b4fccda5b350811ab77252ce" },
     alt: "Gloved hands placing basil on a piped white topping over meatballs in tomato sauce.", focal: { x: 50, y: 45 }, credit: "Stealth Paradyse Studios", rights: "unknown", approval: "pending", intended: "/chef: hands" },
+
+  // Chef in motion (home › II). Ray's own footage from the primary master
+  // folder, cooking in a home kitchen. Trimmed to the first 16 seconds: the
+  // clip later shows guests at the table, who have not given a release.
+  // media:derive always strips the audio.
+  { id: "film-kitchen-as3dd", kind: "video", source: { collection: "primary-master", path: "01_Original_Videos_All_Uploads_18/snapgram.io_as3ddctf5nf1.mp4", filename: "snapgram.io_as3ddctf5nf1.mp4", sha256: "18e5cb8b2bd65815f8a1b7b3391b39e955b59d97658b93a004983dab337a5f56" },
+    alt: "Chef Ray Gennaro cooking in a home kitchen: bruschetta, a skillet, a finished plate.", focal: { x: 40, y: 45 }, credit: "Unconfirmed (clip saved from Instagram)", rights: "unknown", approval: "pending", intended: "Home › Chef in motion",
+    video: { poster: "film-kitchen-as3dd-poster", trim: { start: 0, duration: 16 } } },
+  { id: "film-kitchen-as3dd-poster", kind: "image", source: { collection: "primary-master", path: "09_Poster_Frames/as3ddctf5nf1_poster_0.5s.jpg", filename: "as3ddctf5nf1_poster_0.5s.jpg" },
+    alt: "Chef Ray Gennaro in a black T-shirt and black gloves, at work in a home kitchen.", focal: { x: 30, y: 40 }, credit: "Frame from the same clip (0.5 s)", rights: "unknown", approval: "pending", intended: "Poster for film-kitchen-as3dd" },
 ];
 
 // Sequence chosen 2026-12-06: the first six also run on the home page.
@@ -276,9 +287,12 @@ const galleryPicks = [
   "dish-rice-ball-136", "ray-portrait-147", "class-teaching-119", "ray-oil-1505", "ray-interview-110", "ray-doorway-109",
 ];
 // "Tonight" stays empty: the frames that would carry it show guests' faces.
-const chapterPicks: Record<string, string | undefined> = {
-  "chapter-patience": "dish-skillet-1493", "chapter-fire": "pan-117", "chapter-room": "tent-night-112",
-  "chapter-distance": "ray-outdoors-124", "chapter-hands": "ray-hands-1501",
+const chapterPicks: Record<string, string> = {
+  "chapter-roots": "dish-skillet-1493",
+  "chapter-kitchen": "pan-117",
+  "chapter-private": "tent-night-112",
+  "chapter-teacher": "class-teaching-119",
+  "chapter-today": "ray-outdoors-124",
 };
 
 // ── Slots ─────────────────────────────────────────────────────────────────
@@ -289,6 +303,8 @@ export const slots: MediaSlot[] = [
     asset: "ray-hero" },
   { id: "hero-film", kind: "film", where: "Home hero, behind the name (optional; desktop only, never autoplayed on phones)", ratio: "16:9, 10–15 s silent loop, under 3 MB", priority: 3,
     brief: "Ray's own footage: fire, a pan, hands at work. Needs a poster frame from the same clip." },
+  { id: "chef-in-motion", kind: "film", where: "Home › II. Chef in motion (vertical tile)", ratio: "9:16, silent, under 20 s", priority: 2,
+    brief: "Ray at work in his own footage, no guests in frame. Poster from the same clip.", asset: "film-kitchen-as3dd" },
 
   // Home: the chef
   { id: "portrait", kind: "image", where: "Home: The Chef section; right half of the share card", ratio: "4:5", priority: 1,
@@ -296,15 +312,15 @@ export const slots: MediaSlot[] = [
 
   // The four experiences (home cards and /experiences)
   { id: "exp-private-table", kind: "image", where: "Experience I: the private table", ratio: "4:5", priority: 1, brief: "Ray plating or serving for a private table.", asset: "ray-piping-1498" },
-  { id: "exp-island-water", kind: "image", where: "Experience II: on location (outdoors, events, venues without a kitchen)", ratio: "4:5", priority: 2, brief: "Ray cooking away from a kitchen: tents, lawns, event venues.", asset: "tent-day-113" },
+  { id: "exp-island-water", kind: "image", where: "Experience IV: Beyond the Usual Table (CONDITIONAL: published once travel is confirmed)", ratio: "4:5", priority: 2, brief: "Ray cooking away from a kitchen: tents, lawns, event venues.", asset: "tent-day-113" },
   { id: "exp-kitchen-lessons", kind: "image", where: "Experience III: cooking classes", ratio: "4:5", priority: 1, brief: "A real class: the 'Chef Ray Cooking Class' series in Paradyse Drop.", asset: "class-stove-105" },
-  { id: "exp-occasion", kind: "image", where: "Experience IV: the occasion", ratio: "4:5", priority: 1, brief: "A table mid-celebration; guests unidentifiable unless they have consented.", asset: "class-table-121" },
+  { id: "exp-occasion", kind: "image", where: "Experience II: Celebrations & Gatherings", ratio: "4:5", priority: 1, brief: "A table mid-celebration; guests unidentifiable unless they have consented.", asset: "class-table-121" },
 
   // Signature dishes (home menus and /menus)
-  { id: "menu-after-midnight", kind: "image", where: "Beside sample menu I", ratio: "4:5 (phones crop to 16:11; dish centred)", priority: 1, brief: "A real dish of Ray's that belongs with this menu." },
-  { id: "menu-late-summer-outdoors", kind: "image", where: "Beside sample menu II", ratio: "4:5 (dish centred)", priority: 1, brief: "A real dish of Ray's that belongs with this menu." },
-  { id: "menu-at-anchor", kind: "image", where: "Beside sample menu III", ratio: "4:5 (dish centred)", priority: 1, brief: "A real dish of Ray's that belongs with this menu." },
-  { id: "menu-by-the-fire", kind: "image", where: "Beside sample menu IV", ratio: "4:5 (dish centred)", priority: 1, brief: "A real dish of Ray's that belongs with this menu; fire photography fits." },
+  { id: "menu-sunday", kind: "image", where: "Beside sample menu I (Sunday, the New Haven way)", ratio: "4:5 (phones crop to 16:11; dish centred)", priority: 1, brief: "A real dish of Ray's; labelled as a photograph from his kitchen, never as a course on the sample.", asset: "dish-skillet-1493" },
+  { id: "menu-late-summer", kind: "image", where: "Beside sample menu II (Late summer in Connecticut)", ratio: "4:5 (dish centred)", priority: 1, brief: "A real dish or preparation of Ray's.", asset: "plating-board-104" },
+  { id: "menu-water", kind: "image", where: "Beside sample menu III (An evening by the water)", ratio: "4:5 (dish centred)", priority: 1, brief: "A real dish of Ray's.", asset: "dish-linguine-115" },
+  { id: "menu-winter", kind: "image", where: "Beside sample menu IV (A winter table)", ratio: "4:5", priority: 1, brief: "Ray at work, low light.", asset: "ray-portrait-147" },
 
   // Gallery (home shows 1–6; /gallery shows all)
   ...Array.from({ length: 12 }, (_, i) => ({
@@ -317,28 +333,18 @@ export const slots: MediaSlot[] = [
     asset: galleryPicks[i],
   })),
 
-  // Market to table (/menus)
-  { id: "food-market", kind: "image", where: "/menus · how a menu is made (1 of 3)", ratio: "4:5", priority: 2, brief: "Ingredients, sourcing or preparation.", asset: "prep-bread-102" },
-  { id: "food-pass", kind: "image", where: "/menus · how a menu is made (2 of 3)", ratio: "4:5", priority: 2, brief: "Ray finishing a plate.", asset: "plating-board-104" },
-  { id: "food-table", kind: "image", where: "/menus · how a menu is made (3 of 3)", ratio: "4:5", priority: 2, brief: "The plate served at the table.", asset: "dish-linguine-115" },
-
-  // Plan your evening (rooms), also used on the place pages
-  ...(["room-residence", "room-penthouse", "room-estate", "room-waterfront", "room-yacht", "room-island", "room-hangar", "room-abroad"] as const).map((id) => ({
-    id,
-    kind: "image" as const,
-    where: `Planner room and place page (${id.replace("room-", "")})`,
-    ratio: "16:11 landscape (place pages crop to 4:5; table centred)",
-    priority: 3 as const,
-    brief: "A real setting Ray has cooked in, shown with the host's permission. PENDING: the place pages depend on Ray's real service area.",
-  })),
+  // The food (home)
+  { id: "food-market", kind: "image", where: "Home · The food (1 of 3)", ratio: "4:5", priority: 2, brief: "Ingredients, sourcing or preparation.", asset: "prep-bread-102" },
+  { id: "food-pass", kind: "image", where: "Home · The food (2 of 3)", ratio: "4:5", priority: 2, brief: "A dish being finished.", asset: "ray-oil-1505" },
+  { id: "food-table", kind: "image", where: "Home · The food (3 of 3)", ratio: "4:5", priority: 2, brief: "The plate served.", asset: "dish-rice-ball-129" },
 
   // The chapters (/chef)
-  ...(["chapter-patience", "chapter-fire", "chapter-room", "chapter-distance", "chapter-hands", "chapter-tonight"] as const).map((id) => ({
+  ...(["chapter-roots", "chapter-kitchen", "chapter-private", "chapter-teacher", "chapter-today"] as const).map((id) => ({
     id,
     kind: "image" as const,
     where: `/chef · ${id.replace("chapter-", "")}`,
     ratio: "4:5",
-    priority: (id === "chapter-fire" || id === "chapter-hands" ? 2 : 3) as 2 | 3,
+    priority: (id === "chapter-kitchen" || id === "chapter-teacher" ? 2 : 3) as 2 | 3,
     brief: "A real frame from Ray's work that carries this chapter.",
     asset: chapterPicks[id],
   })),

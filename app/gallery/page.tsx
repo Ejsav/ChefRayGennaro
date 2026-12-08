@@ -8,10 +8,10 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Gallery — Chef Ray Gennaro at Work",
+  title: "Gallery | Chef Ray Gennaro",
   description: "Dishes, tables and the work behind them, in one evening's order: from the counter and the fire to the last espresso.",
   alternates: { canonical: "/gallery" },
-  openGraph: { title: "Gallery — Chef Ray Gennaro", url: "/gallery" },
+  openGraph: { title: "Gallery | Chef Ray Gennaro", url: "/gallery" },
 });
 
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -43,7 +43,7 @@ export default function GalleryPage() {
           />
         </div>
       </section>
-      <InquiryClose title={["Your table", "is next."]} />
+      <InquiryClose />
     </>
   );
 }

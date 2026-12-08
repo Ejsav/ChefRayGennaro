@@ -1,45 +1,48 @@
 import Link from "next/link";
 import { builder, footerNav, site } from "@/lib/site";
-import { home } from "@/content/home";
 import { Monogram } from "@/components/ui/Monogram";
 
-// The footer is the last course: the full name set large, quiet details
-// underneath, nothing that looks like a sitemap dump.
+// Copy deck, global: the footer introduction, three short columns and the
+// small print. The full name is set large underneath, cropped by the page.
 export function Footer() {
   const year = new Date().getFullYear();
+  const link = "link-underline inline-block py-1 text-fg/85 hover:text-fg";
   return (
     <footer className="tone-dark relative overflow-hidden border-t border-line">
       <div className="container-x pb-10 pt-[clamp(4.5rem,9vw,8rem)]">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
             <Monogram className="h-14 w-14 text-accent" />
-            <p className="mt-8 max-w-sm font-display text-[1.6rem] italic leading-snug text-fg/90">{home.footer.line}</p>
+            <p className="mt-8 max-w-sm font-display text-[1.5rem] italic leading-snug text-fg/90">
+              A good evening starts with good company. The rest begins in the kitchen.
+            </p>
           </div>
-          <div className="grid grid-cols-2 gap-10 md:col-span-7">
-            <nav aria-label="Footer">
-              <p className="text-eyebrow">The House</p>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
+            <nav aria-label="Explore">
+              <p className="text-eyebrow">Explore</p>
               <ul className="mt-5 space-y-1">
-                {footerNav.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="link-underline inline-block py-1 text-fg/85 hover:text-fg">{item.label}</Link>
-                  </li>
+                {footerNav.explore.map((item) => (
+                  <li key={item.href}><Link href={item.href} className={link}>{item.label}</Link></li>
                 ))}
               </ul>
             </nav>
-            <div>
-              <p className="text-eyebrow">Correspondence</p>
+            <nav aria-label="Begin">
+              <p className="text-eyebrow">Begin</p>
               <ul className="mt-5 space-y-1">
+                {footerNav.begin.map((item) => (
+                  <li key={item.label}><Link href={item.href} className={link}>{item.label}</Link></li>
+                ))}
                 {site.email ? (
-                  <li><a href={`mailto:${site.email}`} className="link-underline inline-block break-all py-1 text-fg/85 hover:text-fg">{site.email}</a></li>
-                ) : (
-                  <li><Link href="/inquire" className="link-underline inline-block py-1 text-fg/85 hover:text-fg">By private request</Link></li>
-                )}
+                  <li><a href={`mailto:${site.email}`} className={`${link} break-all`}>{site.email}</a></li>
+                ) : null}
                 {site.social.instagram ? (
-                  <li><a href={`https://instagram.com/${site.social.instagram}`} className="link-underline inline-block py-1 text-fg/85 hover:text-fg" rel="me noopener" target="_blank">Instagram</a></li>
+                  <li><a href={`https://instagram.com/${site.social.instagram}`} className={link} rel="me noopener" target="_blank">Instagram</a></li>
                 ) : null}
               </ul>
-              <p className="text-eyebrow mt-10">Where</p>
-              <p className="mt-5 text-fg/85">Based in {site.region}.<br />Travelling by arrangement.</p>
+            </nav>
+            <div className="col-span-2 sm:col-span-1">
+              <p className="text-eyebrow">Based in</p>
+              <p className="mt-5 text-fg/85">Connecticut.<br />Travel considered by arrangement.</p>
             </div>
           </div>
         </div>
@@ -52,7 +55,7 @@ export function Footer() {
       </div>
 
       <div className="container-x relative flex flex-col gap-3 border-t border-line py-7 text-[0.7rem] uppercase tracking-[0.22em] text-fg-muted sm:flex-row sm:items-center sm:justify-between">
-        <span>© {year} {site.name}</span>
+        <span>© {year} {site.publicName}. All rights reserved.</span>
         <span className="flex flex-wrap items-center gap-x-6 gap-y-1">
           <Link href="/privacy" className="link-underline inline-block py-1 hover:text-fg">Privacy</Link>
           <Link href="/terms" className="link-underline inline-block py-1 hover:text-fg">Terms</Link>

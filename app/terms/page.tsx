@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 // governed by its own written proposal; these terms cover the site itself.
 // CONFIRM: have counsel review before launch.
 export const metadata: Metadata = {
-  title: "Terms",
+  title: "Terms | Chef Ray Gennaro",
   description: `Terms of use for the website of Chef ${site.name}: what a request is and is not, the content and photography on this site, and liability.`,
   alternates: { canonical: "/terms" },
 };
@@ -36,7 +36,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
   },
   {
     h: "Photography and content",
-    body: <p>The photographs on this site are authentic photographs of {site.shortName}&rsquo;s work and remain the property of their photographers and of Chef {site.name}. The site&rsquo;s words, photographs and design may not be copied or reused without written permission.</p>,
+    body: <p>The photographs on this site are authentic photographs and remain the property of their respective owners. The site&rsquo;s words, photographs and design may not be copied or reused without written permission.</p>,
   },
   {
     h: "Liability",

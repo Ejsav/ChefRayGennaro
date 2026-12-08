@@ -33,13 +33,35 @@ export const site = {
   // CONFIRM: set NEXT_PUBLIC_CONTACT_EMAIL once the inbox exists. Until then
   // no address is shown anywhere; every "write to us" becomes a request link.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
-  // PENDING: home base and service area are template placeholders.
-  region: "New York",
-  serviceArea: ["New York", "The Hamptons", "Palm Beach", "Yachts", "Private islands", "Private aviation, by arrangement"],
-  responseNote: "Every inquiry is read by Chef Ray's office and answered personally.",
-  // PENDING: the description is a placeholder until the approved copy deck lands.
+  /** The public name, used on first mention (copy deck: "Chef Ray Gennaro"). */
+  publicName: "Chef Ray Gennaro",
+  // Home base, from the approved copy deck (docs/ray-master). Anything beyond
+  // Connecticut is "considered by arrangement" until Ray confirms it.
+  region: "Connecticut",
+  serviceArea: ["Connecticut"],
+  /**
+   * CONDITIONAL sections of the copy deck stay unpublished until Ray confirms
+   * each capability in writing (docs/ray-master/04_RESEARCH_AND_APPROVAL).
+   * Flip one to true only on Eric's word that Ray has confirmed it.
+   */
+  confirmed: {
+    /** current travel service: Experience IV and destination wording */
+    travel: false,
+    /** waterfront and onboard dining: the "On the water" tile and page */
+    water: false,
+    /** new private-island engagements */
+    islands: false,
+    /** New York City as a service area */
+    newYorkCity: false,
+    /** the Hamptons as a service area */
+    hamptons: false,
+    /** Florida as a service area */
+    florida: false,
+  },
+  /** The announcement line above the navigation (copy deck, global). */
+  announcement: "Based in Connecticut · Available by arrangement",
   description:
-    "Chef Ray Gennaro — private chef. Private dinners for one table, cooking classes and celebrations, by arrangement.",
+    "Discover intimate private dining, custom menus and chef-led gatherings with Chef Ray Gennaro, rooted in New Haven's Italian-American food tradition.",
   // The optional music behind the Sound button (components/system/Ambience).
   // Off until a visitor asks; streamed only then.
   // CONFIRM: the licence for this recording covers use on a commercial site.
@@ -56,22 +78,30 @@ export const builder = {
   url: process.env.NEXT_PUBLIC_BUILDER_URL || "https://ericjokl.com",
 } as const;
 
+// Copy deck, global: header navigation in this order.
 export const nav = [
+  { href: "/", label: "Home" },
   { href: "/experiences", label: "Experiences" },
   { href: "/menus", label: "Menus" },
-  { href: "/chef", label: "The Chef" },
-  { href: "/gallery", label: "Gallery" },
+  { href: "/chef", label: "Meet Ray" },
+  { href: "/private-chef", label: "Where We Cook" },
   { href: "/inquire", label: "Inquire" },
 ] as const;
 
-// Secondary navigation (footer): everything a visitor or a search engine
-// should reach in two clicks.
-export const footerNav = [
-  { href: "/experiences", label: "Experiences" },
-  { href: "/menus", label: "Sample menus" },
-  { href: "/chef", label: "The Chef" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/private-dining", label: "Where he cooks" },
-  { href: "/questions", label: "Questions" },
-  { href: "/inquire", label: "Request an evening" },
-] as const;
+/** The header and mobile action button. */
+export const primaryAction = { href: "/inquire", label: "Plan an evening" } as const;
+
+// Copy deck, global: footer columns.
+export const footerNav = {
+  explore: [
+    { href: "/experiences", label: "Experiences" },
+    { href: "/menus", label: "Sample Menus" },
+    { href: "/chef", label: "Meet Ray" },
+    { href: "/private-chef", label: "Where We Cook" },
+    { href: "/questions", label: "Questions" },
+  ],
+  begin: [
+    { href: "/inquire", label: "Plan an Evening" },
+    { href: "/inquire", label: "Contact by Inquiry" },
+  ],
+} as const;

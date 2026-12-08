@@ -2,9 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const ROUTES = [
-  "/", "/experiences", "/menus", "/chef", "/gallery", "/private-dining",
-  "/private-dining/new-york-city", "/private-dining/the-hamptons", "/private-dining/palm-beach",
-  "/private-dining/yachts", "/private-dining/private-islands", "/private-dining/private-aviation",
+  "/", "/experiences", "/menus", "/chef", "/gallery", "/private-chef", "/private-chef/connecticut",
   "/questions", "/inquire", "/privacy", "/terms",
 ];
 
@@ -95,8 +93,33 @@ test("security headers are sent", async ({ request }) => {
 test("unknown pages answer 404 with a way back", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
-  await expect(page.locator("h1")).toContainText("isn’t set");
-  await expect(page.getByRole("link", { name: "Back to the home page" })).toBeVisible();
+  await expect(page.locator("h1")).toContainText("This table isn’t set.");
+  await expect(page.getByRole("link", { name: "Return home" })).toBeVisible();
+});
+
+// Conditional places (copy deck: Ray has not confirmed these service areas)
+// are not published: they answer 404, stay out of every link, and the old
+// /private-dining addresses redirect to /private-chef.
+test("unconfirmed places are not published, and old addresses redirect", async ({ page, request }) => {
+  for (const slug of ["new-york-city", "hamptons", "florida", "yachts", "private-islands"]) {
+    expect((await request.get(`/private-chef/${slug}`)).status(), slug).toBe(404);
+  }
+  const res = await request.get("/private-dining/connecticut", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toContain("/private-chef/connecticut");
+  await page.goto("/");
+  expect(await page.locator('a[href*="new-york"], a[href*="hamptons"], a[href*="florida"], a[href*="private-islands"]').count()).toBe(0);
+});
+
+// The home page follows the copy deck's fixed order.
+test("the home page follows the copy deck", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("h1")).toContainText("A table worth");
+  const h2 = await page.locator("main h2").allTextContents();
+  const order = ["Come hungry.", "Good cooking", "One chef. A thousand", "Familiar roots.", "From a family kitchen", "A good evening starts", "Give everyone something"];
+  const at = order.map((t) => h2.findIndex((h) => h.replace(/\s+/g, " ").includes(t)));
+  expect(at.every((i) => i >= 0), JSON.stringify(h2)).toBe(true);
+  expect([...at].sort((a, b) => a - b)).toEqual(at);
 });
 
 // WCAG 2.2 AA, automated. Run on the two main viewports; content is forced

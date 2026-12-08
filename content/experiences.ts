@@ -1,148 +1,173 @@
-// The four ways to have Chef Ray cook for you. PENDING: services, scales and
-// notice periods are carried over from the template until Ray confirms them;
-// no price is published until he sets his own.
+// The four experiences, verbatim from the approved copy deck
+// (docs/ray-master/01_WEBSITE_BLUEPRINT/01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md,
+// "01. HOME › III" for the cards and "02. EXPERIENCES" for the full blocks).
+// No prices, guest counts, team sizes or notice periods are published: the
+// deck forbids them until Ray approves them in writing.
+//
+// Experience IV is CONDITIONAL in the deck: its full block is published only
+// once Ray confirms current travel service (site.confirmed.travel). Until then
+// the home card points to Where We Cook, whose destination tile is READY.
 
 import type { PlateTone } from "@/components/ui/Plate";
+import { site } from "@/lib/site";
 
 export type Experience = {
   slug: string;
   numeral: string;
   name: string;
-  kicker: string;
-  /** one line for the home page card */
-  teaser: string;
-  summary: string;
+  /** home card (deck › home › III) */
+  card: { description: string; link: string };
+  /** full block (deck › 02. EXPERIENCES) */
+  eyebrow: string;
+  headline: string;
+  lead: string;
   body: string[];
-  includes: string[];
-  scale: string;
-  notice: string;
-  /** how this experience is priced. PENDING: no figure is published until
-   * Ray sets his own prices (docs/FACTS_PENDING.md #6). */
-  from: string;
-  /** what the written proposal covers */
-  priceNote: string;
-  /** what the place needs to have, in plain terms */
-  venue: string[];
-  plate: { label: string; tone: PlateTone; slot?: string; src?: string; alt: string };
+  detailsHeading: string;
+  details: string[];
+  cta: string;
+  /** the value the inquiry's "What are you thinking about?" step is pre-set to */
+  inquiry: "dinner" | "celebration" | "lesson" | "destination";
+  /** CONDITIONAL in the deck: needs an operational confirmation from Ray */
+  conditional?: keyof typeof site.confirmed;
+  plate: { label: string; tone: PlateTone; slot?: string; alt: string };
 };
 
-export const experiences: Experience[] = [
+const all: Experience[] = [
   {
-    slug: "the-private-table",
+    slug: "private-table",
     numeral: "I",
     name: "The Private Table",
-    kicker: "In your residence",
-    teaser: "Your dining room, run like the best restaurant you have never been able to book.",
-    summary:
-      "One table, one night, one menu that will not exist again. The chef takes the kitchen for the afternoon; you keep the dining room and every one of your guests.",
+    card: {
+      description: "A dinner at home, with a menu made around the company you're keeping.",
+      link: "Explore private dining",
+    },
+    eyebrow: "In your home",
+    headline: "Your place. A completely different kind of night.",
+    lead: "Stay home, invite the people you love, and let dinner become the occasion.",
     body: [
-      "The menu starts with a phone call about people, not food: who is coming, what they always order, what they secretly never would. The dishes are written around the answers.",
-      "On the night the team works out of sight, serves without hovering and hands the kitchen back spotless. What stays behind is a printed card at every place, so the evening can be remembered course by course.",
+      "An intimate dinner has its own rhythm. Someone arrives with a bottle they have been saving. The first course becomes a conversation. Time slows down between plates.",
+      "Ray works with you to shape a menu around the people gathering, the season and the home. A proposal lays out the food, service arrangements and practical details before anything is confirmed.",
     ],
-    includes: [
-      "A menu written for this table and this date",
-      "Ingredients bought that week from producers the chef knows",
-      "Cooks and servers, sized to the guest list",
-      "A sommelier and paired wines, if you would like them",
-      "A printed menu at every place",
+    detailsHeading: "What we plan together",
+    details: [
+      "A menu and service style that fit the occasion",
+      "Guest preferences and dietary needs",
+      "Kitchen setup and any equipment required",
+      "Staffing and timing, where needed",
+      "A clear proposal for the complete engagement",
     ],
-    scale: "Two to twenty-four guests",
-    notice: "Two to three weeks",
-    from: "Quoted per evening",
-    priceNote: "The written proposal prices the menu, ingredients, cooking, service and clean-up, with wine, rentals and extra staff as separate lines.",
-    venue: [
-      "A working stove and oven, and a little counter space",
-      "Access for the team about three hours before guests arrive",
-      "Plates, glasses and linen, or they are brought in",
-    ],
-    plate: { label: "The first course", tone: "ember", alt: "Chef Ray Gennaro plating the first course in a private home kitchen.", slot: "exp-private-table" },
+    cta: "Plan a private dinner",
+    inquiry: "dinner",
+    plate: { label: "At the counter", tone: "ember", slot: "exp-private-table", alt: "Chef Ray Gennaro finishing a dish at the counter." },
   },
   {
-    slug: "on-location",
+    slug: "celebrations",
     numeral: "II",
-    name: "On Location",
-    kicker: "Outdoors · Events · Venues without a kitchen",
-    teaser: "A lawn, a tent, a firehouse bay: wherever the guests are, the kitchen follows.",
-    summary:
-      "Where there is no kitchen, the menu is a logistics plan first. Burners, chafing dishes, ice and spares are packed before the first guest arrives, so the table never finds out what it took.",
+    name: "Celebrations & Gatherings",
+    card: {
+      description: "Birthdays, anniversaries and meaningful occasions, with food that belongs at the center of the night.",
+      link: "Explore celebrations",
+    },
+    eyebrow: "For something worth celebrating",
+    headline: "Make the food part of the memory.",
+    lead: "A birthday, an anniversary, a family celebration, or simply the pleasure of getting everyone in one room.",
     body: [
-      "Outdoor parties, fundraisers and events at venues without a kitchen are planned as one operation: what is cooked ahead, how it travels, how it is held hot, who serves, and a second plan for anything the weather can spoil.",
-      "The chef works with your planner or venue as part of the crew, from one afternoon on a lawn to a full evening under a tent.",
+      "The best gatherings feel effortless to guests, even when there is a lot to think through behind the scenes. We start with the mood, the setting, the guest list and what the host wants to enjoy.",
+      "From a seated meal to a more relaxed gathering, the format is considered with the space and the practical needs of the event. Staffing, rentals and additional services are discussed as part of the proposal, where available.",
     ],
-    includes: [
-      "A written plan for the site: power, cover, set-up and service",
-      "A menu built to travel and to hold",
-      "Cooking and serving equipment brought in",
-      "A team sized to the guest list",
-      "One point of contact for your planner or venue",
+    detailsHeading: "A gathering shaped around you",
+    details: [
+      "Occasion and atmosphere",
+      "Menu direction and dietary considerations",
+      "Seated or relaxed service style",
+      "Coordination with your venue or planner if required",
+      "An individual proposal and schedule",
     ],
-    scale: "By arrangement",
-    notice: "Four weeks or more",
-    from: "Quoted per event",
-    priceNote: "The written proposal prices the menu, the team, equipment, transport and set-up, each as its own line.",
-    venue: [
-      "Cover for the cooking line: a tent, a pavilion or a bay",
-      "Power on site, or room for the team to bring it",
-      "Access for the team about three hours before guests arrive",
-    ],
-    plate: { label: "Service, under canvas", tone: "tide", alt: "Chef Ray Gennaro serving from chafing dishes under a tent, a sunlit lawn behind him.", slot: "exp-island-water" },
+    cta: "Discuss an occasion",
+    inquiry: "celebration",
+    plate: { label: "The long table", tone: "smoke", slot: "exp-occasion", alt: "Guests gathered along a long counter at one of Chef Ray Gennaro's evenings." },
   },
   {
-    slug: "the-kitchen-lessons",
+    slug: "cooking-with-ray",
     numeral: "III",
-    name: "The Kitchen Lessons",
-    kicker: "Private cooking classes",
-    teaser: "An afternoon at your own counter, flour to the elbows.",
-    summary:
-      "A private class in your kitchen: pasta rolled and cut by hand, fish cooked over fire, a sauce built properly from the pan. It ends with everyone sitting down to what they made.",
+    name: "Cooking With Ray",
+    card: {
+      description: "A chance to learn techniques, share a few laughs and cook something worth making again.",
+      link: "Explore cooking lessons",
+    },
+    eyebrow: "Learn by doing",
+    headline: "Get your hands in the flour.",
+    lead: "Cooking is better when somebody shows you how, then lets you try.",
     body: [
-      "Classes are for a family, a handful of friends or a team that would rather cook together than book another restaurant. Nobody needs to be good at it; the plan follows whoever turns up.",
-      "Each guest leaves with printed recipes and the one thing a recipe cannot teach: the feel of a dough that is ready.",
+      "Ray has shared his Italian cooking knowledge in cooking demonstrations, including classes at Consiglio's Restaurant in New Haven. A lesson creates a different kind of gathering: everyone participates, picks up a technique, and leaves with something to make again.",
+      "For private instruction or group demonstrations, tell us what you want to learn and the setting you have in mind. Availability, format and location are confirmed individually.",
     ],
-    includes: [
-      "A class planned around who is cooking",
-      "Ingredients and every specialist tool",
-      "Dinner at the end, made by the class",
-      "Printed recipes for every guest",
+    detailsHeading: "Ideas for a session",
+    details: [
+      "Fresh pasta and foundational sauces",
+      "Techniques for a confident home kitchen",
+      "Seasonal dishes and group cooking",
+      "A tailored skill level and format",
     ],
-    scale: "One to twelve participants",
-    notice: "Two weeks",
-    from: "Quoted per class",
-    priceNote: "The written proposal prices the class, every ingredient and tool, and the dinner at the end, with wine and larger groups as separate lines.",
-    venue: [
-      "A counter long enough for everyone to stand at",
-      "A stove and an oven; a pasta table or machine is brought in",
-      "No more than twelve cooks, so everyone actually cooks",
-    ],
-    plate: { label: "Flour, eggs, hands", tone: "linen", alt: "Chef Ray Gennaro guiding a guest's hands shaping fresh pasta at a marble counter.", slot: "exp-kitchen-lessons" },
+    cta: "Ask about a lesson",
+    inquiry: "lesson",
+    plate: { label: "At the stove", tone: "linen", slot: "exp-kitchen-lessons", alt: "Chef Ray Gennaro teaching at the stove during a cooking class." },
   },
   {
-    slug: "the-occasion",
+    slug: "beyond-the-usual-table",
     numeral: "IV",
-    name: "The Occasion",
-    kicker: "Celebrations · Launches · Hosted evenings",
-    teaser: "Milestones up to eighty guests, run like a dinner for eight.",
-    summary:
-      "Big birthdays, engagements, anniversaries, a dinner for the people who built the company. The bigger the night, the more planning it takes to keep it feeling small.",
+    name: "Beyond the Usual Table",
+    card: {
+      description: "Have a destination or an unusual setting in mind? Start with the idea and we'll talk through what's possible.",
+      link: "Explore special settings",
+    },
+    eyebrow: "Travel and distinctive settings",
+    headline: "Have somewhere different in mind?",
+    lead: "A waterfront house, a special destination, an unusual space. Some evenings begin with the place.",
     body: [
-      "A large evening is choreography: courses timed around the speeches, a team that moves without being noticed, plates that reach the far end of the table as hot as the near one.",
-      "The chef plans it with you or with your planner, scales the kitchen, service and rentals to the guest list, and keeps one rule throughout: it should still feel like someone's home.",
+      "Ray's private-dining work has included a private-island experience. If you have a location outside a conventional home or restaurant in mind, share the details and we can discuss whether it is a fit.",
+      "Remote locations bring their own planning needs. Kitchen facilities, sourcing, access, travel and local requirements all need to be understood before an engagement is offered.",
     ],
-    includes: [
-      "Menu design, with a tasting if you would like one",
-      "Kitchen, service and rentals, all in one proposal",
-      "Coordination with your planner and venue",
-      "Seated, shared or standing service",
+    detailsHeading: "What we'd need to understand",
+    details: [
+      "The setting and how people reach it",
+      "Kitchen and service facilities",
+      "Number of guests and length of the occasion",
+      "Timing, travel and local practical requirements",
     ],
-    scale: "Up to eighty guests",
-    notice: "Four weeks or more",
-    from: "Quoted per event",
-    priceNote: "The written proposal prices the menu, kitchen team and service staff, with rentals, tenting, bar service and a menu tasting itemised.",
-    venue: [
-      "A kitchen, or space and power for a temporary one",
-      "Room for the service team to work out of sight",
-      "A site visit or a floor plan at least three weeks ahead",
-    ],
-    plate: { label: "The long table", tone: "smoke", alt: "Guests seated along a long marble counter at one of Chef Ray Gennaro's evenings.", slot: "exp-occasion" },
+    cta: "Ask about a destination",
+    inquiry: "destination",
+    conditional: "travel",
+    plate: { label: "Somewhere different", tone: "tide", slot: "exp-island-water", alt: "Chef Ray Gennaro cooking for guests outdoors." },
   },
 ];
+
+/** Every experience, for the home cards (all four are READY there). */
+export const experienceCards = all;
+
+/** The blocks published on /experiences: conditional ones only once confirmed. */
+export const experiences = all.filter((e) => !e.conditional || site.confirmed[e.conditional]);
+
+/** Where a home card leads: its block if published, otherwise the READY alternative. */
+export function experienceHref(e: Experience): string {
+  if (e.conditional && !site.confirmed[e.conditional]) return "/private-chef";
+  return `/experiences#${e.slug}`;
+}
+
+export const experiencesPage = {
+  seo: {
+    title: "Private Dining & Culinary Experiences | Chef Ray Gennaro",
+    description:
+      "Explore private dinners, celebrations, cooking lessons and special culinary gatherings with Connecticut chef Ray Gennaro.",
+  },
+  eyebrow: "Experiences",
+  lines: ["Every table has", "its own story."] as [string, string],
+  intro:
+    "Dinner for a few friends. A birthday worth lingering over. A kitchen filled with people learning something new. The right meal has a way of becoming part of the memory.",
+  intro2: "Tell us what you want the evening to feel like. We can build from there.",
+  end: {
+    lines: ["Not sure which", "one fits?"] as [string, string],
+    body: "That's fine. Tell us what you're planning in your own words. The first step is a conversation, not choosing a package.",
+    cta: "Tell us about it",
+  },
+} as const;

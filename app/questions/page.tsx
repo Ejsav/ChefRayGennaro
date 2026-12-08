@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { faqGroups } from "@/content/faq";
+import { faqGroups, questionsPage as page } from "@/content/faq";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { PageIntro } from "@/components/sections/PageIntro";
@@ -9,11 +9,10 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Questions — Booking a Private Chef",
-  description:
-    "Pricing, deposits, cancellations, guest counts, staffing, allergies and diets, travel, planning and privacy, answered plainly.",
+  title: page.seo.title,
+  description: page.seo.description,
   alternates: { canonical: "/questions" },
-  openGraph: { title: "Questions — Chef Ray Gennaro", url: "/questions" },
+  openGraph: { title: page.seo.title, description: page.seo.description, url: "/questions" },
 });
 
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^-|-$)/g, "");
@@ -26,14 +25,9 @@ export default function QuestionsPage() {
       {site.prelaunch ? null : <FaqJsonLd faqs={faqGroups.flatMap((g) => g.faqs)} />}
       <PageIntro
         id="questions-title"
-        eyebrow="Questions"
-        lines={["Before you", "ask."]}
-        lead={
-          <p>
-            Cost, deposits, cancellations, guests, staffing, diets, travel and privacy, answered plainly.
-            {site.prelaunch ? " Preview: these policies are placeholders until Chef Ray confirms his own." : ""}
-          </p>
-        }
+        eyebrow={page.eyebrow}
+        lines={page.lines}
+        lead={<p>{page.intro}</p>}
       >
         <nav aria-label="Topics" className="mt-14 border-t border-line pt-6 md:mt-20">
           <ul className="flex flex-wrap gap-x-8 gap-y-2">
@@ -53,7 +47,7 @@ export default function QuestionsPage() {
           </div>
         </section>
       ))}
-      <InquiryClose title={["Ask us", "directly."]} lead="If your question is not here, put it in your request. It will be answered personally." />
+      <InquiryClose close={{ lines: page.close.lines, body: page.close.body, primary: { href: "/inquire", label: page.close.cta } }} track="cta:questions-close" />
     </>
   );
 }

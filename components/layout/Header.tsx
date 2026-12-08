@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, site } from "@/lib/site";
+import { nav, primaryAction, site } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
 import { cn } from "@/lib/utils";
 import { Monogram } from "@/components/ui/Monogram";
@@ -22,7 +22,8 @@ export function Header() {
   // ivory navigation would sit on an ivory page.
   const paper = ["/terms", "/privacy"].includes(pathname);
   const solid = scrolled || paper;
-  const action = { href: "/inquire", label: "Request an evening", track: "cta:header" };
+  const action = { ...primaryAction, track: "cta:header" };
+  const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -82,22 +83,22 @@ export function Header() {
       >
         <PreviewNotice />
         <div className="container-x flex h-[var(--nav-h)] items-center justify-between text-[rgb(var(--ivory))]">
-          <Link href="/" className="group flex items-center gap-3">
+          <Link href="/" aria-label="Chef Ray Gennaro, home" className="group flex items-center gap-3">
             <Monogram className="h-10 w-10 text-[rgb(var(--brass))] transition-transform duration-1000 ease-out-expo group-hover:rotate-[-8deg]" title="" />
-            <span className="sr-only whitespace-nowrap font-display text-[1.15rem] tracking-[0.02em] sm:not-sr-only lg:sr-only xl:not-sr-only">
-              {site.name}
+            <span aria-hidden className="hidden whitespace-nowrap font-display text-[1.15rem] tracking-[0.02em] sm:inline lg:hidden 2xl:inline">
+              {site.publicName}
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-10">
+          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
             {nav.filter((i) => i.href !== "/inquire").map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
                 className={cn(
                   "link-underline whitespace-nowrap pb-1 text-[0.7rem] font-medium uppercase tracking-[0.28em] transition-opacity duration-500",
-                  pathname.startsWith(item.href) ? "opacity-100" : "opacity-70 hover:opacity-100",
+                  isCurrent(item.href) ? "opacity-100" : "opacity-70 hover:opacity-100",
                 )}
               >
                 {item.label}
@@ -146,18 +147,19 @@ export function Header() {
         )}
       >
         <nav aria-label="Mobile" className="container-x mt-12 flex flex-col gap-2">
-          {[{ href: "/", label: "Home" }, ...nav].map((item, i) => (
+          {nav.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
-              className="font-display text-[2.75rem] leading-[1.2] text-fg"
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              className="font-display text-[2.4rem] leading-[1.2] text-fg sm:text-[2.75rem]"
               style={{ animation: `menu-in 1s ${120 + i * 70}ms var(--ease-out-expo) both` }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="container-x pb-10 text-eyebrow">{site.house} · By arrangement</div>
+        <div className="container-x pb-10 text-eyebrow">{site.announcement}</div>
         <style>{`@keyframes menu-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}`}</style>
       </div>
     </>
