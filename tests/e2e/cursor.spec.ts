@@ -84,7 +84,7 @@ test.describe("fork cursor", () => {
     });
     expect(await cursorOf(page, "main p")).toMatch(/fork\.png.*4 4, auto/);
     expect(await cursorOf(page, "header a[href='/']")).toMatch(/fork-hover\.png.*4 4, pointer/);
-    expect(await cursorOf(page, "header a[href='/'] svg")).toMatch(/fork-hover\.png/); // inside a link too
+    expect(await cursorOf(page, "header a[href='/'] span")).toMatch(/fork-hover\.png/); // inside a link too
     expect(await cursorOf(page, "#f-name")).toBe("auto");            // typing: the system I-beam
     expect(await cursorOf(page, "#f-notes")).toBe("auto");           // and the resize grip
     expect(await cursorOf(page, "label:has(input[type=radio])")).toMatch(/fork-hover\.png/);

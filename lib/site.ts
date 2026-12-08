@@ -27,8 +27,6 @@ export const site = {
   name: "Ray Gennaro",
   /** How the copy refers to him after first mention. */
   shortName: "Chef Ray",
-  /** Two letters for the seal (components/ui/Monogram). */
-  initials: ["R", "G"] as const,
   house: "Private Chef",
   url: origin.replace(/\/$/, ""),
   // CONFIRM: set NEXT_PUBLIC_CONTACT_EMAIL once the inbox exists. Until then
@@ -84,6 +82,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/experiences", label: "Experiences" },
   { href: "/menus", label: "Menus" },
+  { href: "/gallery", label: "Portfolio" },
   { href: "/chef", label: "Meet Ray" },
   { href: "/private-chef", label: "Where We Cook" },
   { href: "/inquire", label: "Inquire" },
@@ -97,6 +96,7 @@ export const footerNav = {
   explore: [
     { href: "/experiences", label: "Experiences" },
     { href: "/menus", label: "Sample Menus" },
+    { href: "/gallery", label: "From Ray's Kitchen" },
     { href: "/chef", label: "Meet Ray" },
     { href: "/private-chef", label: "Where We Cook" },
     { href: "/questions", label: "Questions" },

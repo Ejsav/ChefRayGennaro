@@ -22,6 +22,9 @@ const forbidden = [
   [/ericjokl\.com|eric-jokl\b/i, "ChefEric domain or Vercel project", builderFiles],
   [/\bEJ-[A-Z0-9]{2,}|["'`]EJ["'`]|["'`]ej:/, "ChefEric reference or storage prefix", [/^docs\//, /^CLAUDE\.md$/]],
   [/>\s*EJ\s*</, "ChefEric monogram", []],
+  // The inherited favicon set E and J in separate runs (`E<tspan …>J`), which
+  // the line above cannot see. It shipped once; this catches it and its kin.
+  [/>\s*E\s*<tspan[^>]*>\s*J\s*</, "ChefEric monogram (split across a tspan)", []],
   [/your-site|website\s+sales|\$50\/mo/i, "ChefEric website sales funnel", [/^docs\//, /^CLAUDE\.md$/]],
   [/fictional persona|demo persona|live demo/i, "ChefEric demo wording", [/^docs\//, /^CLAUDE\.md$/, /^README\.md$/]],
 ];
@@ -60,6 +63,12 @@ for (const file of files.filter((f) => f.startsWith("public/media/") && !f.endsW
   const a = fileOwner.get(name);
   if (!a) hits.push(`${file}  photograph not registered in content/media.ts`);
   else if (a.rights !== "owned" && a.rights !== "licensed" && !a.publishBeforeLicence?.trim()) hits.push(`${file}  rights are "${a.rights}": derivatives stay out of this public repository until a licence is recorded`);
+}
+
+// The browser icon is Ray's own mark (app/icon.png, from his supplied logo).
+// A text-monogram SVG icon is the inherited template's and may not return.
+for (const file of files.filter((f) => /^app\/(icon|apple-icon)[^/]*\.svg$/.test(f))) {
+  if (/<text\b/.test(readFileSync(file, "utf8"))) hits.push(`${file}  a lettered SVG icon: the favicon is Ray's logo (app/icon.png)`);
 }
 
 if (hits.length) {

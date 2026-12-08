@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { builder, footerNav, site } from "@/lib/site";
-import { Monogram } from "@/components/ui/Monogram";
+import { HeritageMark } from "@/components/ui/HeritageMark";
 
 // Copy deck, global: the footer introduction, three short columns and the
 // small print. The full name is set large underneath, cropped by the page.
@@ -12,7 +12,7 @@ export function Footer() {
       <div className="container-x pb-10 pt-[clamp(4.5rem,9vw,8rem)]">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Monogram className="h-14 w-14 text-accent" />
+            <HeritageMark className="h-14 w-14" />
             <p className="mt-8 max-w-sm font-display text-[1.5rem] italic leading-snug text-fg/90">
               A good evening starts with good company. The rest begins in the kitchen.
             </p>

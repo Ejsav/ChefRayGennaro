@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { nav, primaryAction, site } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
 import { cn } from "@/lib/utils";
-import { Monogram } from "@/components/ui/Monogram";
 import { Ambience } from "@/components/system/Ambience";
 import { PreviewNotice } from "@/components/layout/PreviewNotice";
 
@@ -83,21 +82,21 @@ export function Header() {
       >
         <PreviewNotice />
         <div className="container-x flex h-[var(--nav-h)] items-center justify-between text-[rgb(var(--ivory))]">
-          <Link href="/" aria-label="Chef Ray Gennaro, home" className="group flex items-center gap-3">
-            <Monogram className="h-10 w-10 text-[rgb(var(--brass))] transition-transform duration-1000 ease-out-expo group-hover:rotate-[-8deg]" title="" />
-            <span aria-hidden className="hidden whitespace-nowrap font-display text-[1.15rem] tracking-[0.02em] sm:inline lg:hidden 2xl:inline">
+          <Link href="/" aria-label="Chef Ray Gennaro, home" className="flex items-center">
+            <span aria-hidden className="whitespace-nowrap font-display text-[1.2rem] tracking-[0.02em] transition-opacity duration-500 hover:opacity-80 sm:text-[1.3rem]">
               {site.publicName}
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
-            {nav.filter((i) => i.href !== "/inquire").map((item) => (
+          <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex 2xl:gap-8">
+            {/* The wordmark is the way home on desktop; the phone menu keeps "Home". */}
+            {nav.filter((i) => i.href !== "/inquire" && i.href !== "/").map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
                 className={cn(
-                  "link-underline whitespace-nowrap pb-1 text-[0.7rem] font-medium uppercase tracking-[0.28em] transition-opacity duration-500",
+                  "link-underline whitespace-nowrap pb-1 text-[0.7rem] font-medium uppercase tracking-[0.24em] transition-opacity duration-500 2xl:tracking-[0.28em]",
                   isCurrent(item.href) ? "opacity-100" : "opacity-70 hover:opacity-100",
                 )}
               >
@@ -109,18 +108,18 @@ export function Header() {
               href={action.href}
               data-magnetic="0.18"
               data-track={action.track}
-              className="whitespace-nowrap border border-[rgba(190,156,104,0.6)] px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.28em] transition-colors duration-700 ease-out-expo hover:border-[rgb(var(--brass))] hover:bg-[rgb(var(--brass))] hover:text-[rgb(var(--ink))]"
+              className="whitespace-nowrap border border-[rgba(190,156,104,0.6)] px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] 2xl:tracking-[0.28em] transition-colors duration-700 ease-out-expo hover:border-[rgb(var(--brass))] hover:bg-[rgb(var(--brass))] hover:text-[rgb(var(--ink))]"
             >
               {action.label}
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
           <Ambience />
           <button
             ref={toggleRef}
             type="button"
-            className="relative -mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+            className="relative -mr-2 flex h-11 w-11 items-center justify-center xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -142,7 +141,7 @@ export function Header() {
         aria-label="Menu"
         hidden={!open}
         className={cn(
-          "tone-dark grain fixed inset-0 z-40 flex-col justify-between overflow-hidden pt-[var(--header-h)] lg:hidden",
+          "tone-dark grain fixed inset-0 z-40 flex-col justify-between overflow-hidden pt-[var(--header-h)] xl:hidden",
           open ? "flex" : "hidden",
         )}
       >
