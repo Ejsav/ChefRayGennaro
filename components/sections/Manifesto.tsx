@@ -18,8 +18,7 @@ export function Manifesto() {
           </h2>
         </div>
         <div className="max-w-[36rem] space-y-6 text-lead md:col-span-5 md:col-start-8 md:pt-24" data-reveal>
-          <p>{premise.body[0]}</p>
-          <p className="text-fg-muted">{premise.body[1]}</p>
+          {premise.body.map((t, i) => <p key={i} className={i ? "text-fg-muted" : undefined}>{t}</p>)}
         </div>
         <div aria-hidden className="hairline md:col-span-12" data-draw />
         <blockquote className="md:col-span-8 md:col-start-3" data-reveal>

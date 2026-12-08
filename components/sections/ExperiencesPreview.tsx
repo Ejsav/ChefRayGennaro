@@ -27,10 +27,12 @@ export function ExperiencesPreview({ index = "III" }: { index?: string }) {
           </p>
         </div>
 
-        {/* Phones: a swipeable rail. Tablet and up: a grid whose cards align on the price line. */}
-        <ul className="-mx-[var(--gutter)] mt-14 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-14 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-20 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
-          {experienceCards.map((e, i) => (
-            <li key={e.slug} className="w-[80vw] max-w-[22rem] shrink-0 snap-start sm:w-auto sm:max-w-none" data-reveal style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}>
+        {/* Phones: a swipeable rail. Tablet and up: a grid whose cards align on their links.
+            The rail reveals as one piece: a per-card reveal left the peeking
+            second card invisible on phones, hiding the cue that the row swipes. */}
+        <ul data-reveal className="-mx-[var(--gutter)] mt-14 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-14 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-20 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+          {experienceCards.map((e) => (
+            <li key={e.slug} className="w-[80vw] max-w-[22rem] shrink-0 snap-start sm:w-auto sm:max-w-none">
               <Link href={experienceHref(e)} className="group flex h-full flex-col" data-track={`cta:home-experience-${e.slug}`}>
                 <Plate {...e.plate} reveal={false} cursorLabel="View" sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw" className="transition-transform duration-[1200ms] ease-out-expo group-hover:-translate-y-1.5" />
                 <p className="mt-6 flex items-center gap-3">

@@ -34,7 +34,7 @@ export const menus: Menu[] = [
       { label: "Contorno", dish: "Garlicky broccoli rabe" },
       { label: "Dolce", dish: "Ricotta cheesecake and espresso" },
     ],
-    photo: { slot: "menu-sunday", label: "From Ray's kitchen", tone: "ember", alt: "Meatballs in tomato sauce in a black skillet." },
+    photo: { slot: "menu-sunday", label: "The Sunday skillet", tone: "ember", alt: "Meatballs in tomato sauce in a black skillet." },
   },
   {
     slug: "late-summer-connecticut",
@@ -48,7 +48,7 @@ export const menus: Menu[] = [
       { label: "On the side", dish: "Market greens and roasted seasonal vegetables" },
       { label: "Dolce", dish: "Peaches, mascarpone and almond crumble" },
     ],
-    photo: { slot: "menu-late-summer", label: "From Ray's kitchen", tone: "linen", alt: "A fried rice ball on tomato sauce, seen from above." },
+    photo: { slot: "menu-late-summer", label: "Fried golden", tone: "linen", alt: "A fried rice ball on tomato sauce, seen from above." },
   },
   {
     slug: "evening-by-the-water",
@@ -62,7 +62,7 @@ export const menus: Menu[] = [
       { label: "On the side", dish: "Roasted potatoes, citrus and sea salt" },
       { label: "Dolce", dish: "Lemon olive-oil cake and berries" },
     ],
-    photo: { slot: "menu-water", label: "From Ray's kitchen", tone: "tide", alt: "Linguine with shrimp in a white bowl." },
+    photo: { slot: "menu-water", label: "Into the pan", tone: "tide", alt: "Two shrimp searing in a steel pan on the stove." },
   },
   {
     slug: "winter-table",

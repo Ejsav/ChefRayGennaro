@@ -6,8 +6,8 @@ import { mediaVideo } from "@/lib/media";
 import { home } from "@/content/home";
 
 // Home › II. Chef in motion: a vertical film of Ray at work beside a short
-// paragraph. The poster is a frame from the same clip; until the film is
-// derived the tile falls back to a still of Ray's hands at work.
+// paragraph. The poster is a frame from the same clip. Without the film the
+// tile shows the chef-in-motion-fallback slot: Ray at work over the stove.
 export function ChefInMotion() {
   const { motion } = home;
   const film = mediaVideo("chef-in-motion");
@@ -25,7 +25,10 @@ export function ChefInMotion() {
               <p className="pointer-events-none absolute bottom-6 left-6 text-[0.66rem] uppercase tracking-[0.24em] text-[rgba(237,229,214,0.9)]">{motion.videoLabel}</p>
             </div>
           ) : (
-            <Plate tone="ember" slot="food-pass" alt="" ratio="aspect-[9/16]" reveal={false} sizes="(min-width: 768px) 40vw, 90vw" />
+            // Its own slot, never one another home section uses: the still
+            // shows Ray himself at the stove, in a frame shaped to the
+            // photograph (4:5) rather than the film's 9:16.
+            <Plate tone="ember" slot="chef-in-motion-fallback" alt="Chef Ray Gennaro at the stove." ratio="aspect-[4/5]" reveal={false} sizes="(min-width: 768px) 40vw, 90vw" />
           )}
         </div>
         <div className="md:col-span-6 md:col-start-7">

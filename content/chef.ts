@@ -54,7 +54,7 @@ export const chapters: Chapter[] = [
       "Ray's path has included restaurants in the New Haven area and beyond. Those years helped shape a style that values flavor without forgetting the people being fed.",
     ],
     caption: "The craft",
-    plate: { slot: "chapter-kitchen", tone: "smoke", alt: "Chef Ray Gennaro reaching across the stove mid-class." },
+    plate: { slot: "chapter-kitchen", tone: "smoke", alt: "Chef Ray Gennaro at the stove during a class, pans going, seen from the side." },
   },
   {
     id: "the-private-table",
@@ -63,7 +63,7 @@ export const chapters: Chapter[] = [
     heading: "A different kind of service.",
     body: [
       "Cooking for someone in their own space changes the conversation. You learn what they enjoy, what they are celebrating and what will make the evening feel natural to them.",
-      "Ray's work in private dining has also reached beyond the usual dining room, including a reported private-island dining experience. The setting may change, but the intention stays the same: cook with care and make the gathering matter.",
+      "The setting can change from one engagement to the next, but the intention stays the same: cook with care and make the gathering matter.",
     ],
     caption: "Dining by arrangement",
     plate: { slot: "chapter-private", tone: "tide", alt: "Gloved hands placing basil on a finished plate." },
@@ -74,11 +74,11 @@ export const chapters: Chapter[] = [
     kicker: "The teacher",
     heading: "Some things are better shared.",
     body: [
-      "Ray also teaches. He has led Italian cooking demonstrations at Consiglio's Restaurant in New Haven, sharing the kind of practical kitchen knowledge you can take home and use again.",
+      "Ray also teaches, in hands-on Italian cooking classes and demonstrations, sharing the kind of practical kitchen knowledge you can take home and use again.",
       "The point isn't to make cooking complicated. It's to understand why the small things make a difference.",
     ],
     caption: "At the stove",
-    plate: { slot: "chapter-teacher", tone: "linen", alt: "Chef Ray Gennaro teaching during a cooking class." },
+    plate: { slot: "chapter-teacher", tone: "linen", alt: "Chef Ray Gennaro facing a cooking class from behind the counter, a knife in his hand." },
   },
   {
     id: "today",
