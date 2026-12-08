@@ -124,6 +124,27 @@ Then redeploy. See `docs/OPERATIONS.md`.
 4. **Higher-resolution originals** of B004-03, B002-09, B003-05 and B005-01 from Ray's camera roll would let them grow beyond screenshot size (`docs/media/CLEAN_EXPORTS.md`).
 5. **The home film:** confirmation of who shot `snapgram.io_as3ddctf5nf1.mp4`, then set its rights and approval.
 
-## 11. Deployment record
+## 11. Quality gates (release of 2026-12-08)
 
-Filled in at release; see the section below.
+| Gate | Result |
+|---|---|
+| `npm run guard` (identity, rights of every committed derivative) | Pass, 224 files |
+| `npm run media:dupes` (one photograph and subject per page, rule 8) | Pass: 9 page plans, 55 placements, no violations |
+| `tsc`, `eslint`, `next build` (`npm run check`) | Pass |
+| Playwright: desktop, phone, small phone, tablet; WCAG 2.2 AA (axe) on every route; inquiry, invite, media, publication | 128 / 128 |
+| GitHub Actions `verify` on `5c07141` | Pass |
+| Screenshots: 9 pages × 320, 375, 390, 430, 768, 1024, 1440, 1920 px | 72 captures, no horizontal overflow, no broken image. Contact sheets in `docs/qa/release-2026-12-08/` |
+| Found in review and fixed | Two unsourced phrases on `/community` ("early in the pandemic", "the kind of meal he cooks for private clients") removed; the publication test read CSS-upper-cased eyebrows case-sensitively |
+| Seen once, not reproduced | A React hydration warning (#418) in 2 of 72 loads of the screenshot script; 54 targeted reloads and every "renders cleanly" test (which fail on page errors) were clean |
+
+## 12. Deployment record
+
+| | |
+|---|---|
+| Public URL | https://chef-ray-gennaro-mixr.vercel.app |
+| Vercel project | `chef-ray-gennaro-mixr` (`prj_jJA8qdLrlClTrEv8pIDnTbybqtIH`) |
+| Branch and merge | `refinement/editorial-media-excellence` at `5c07141` → `main` via Ejsav/ChefRayGennaro#3, merge commit `2aaa3e04bee5572e15f578fc26eed66afa2158c1` |
+| Production deployment | `dpl_2NQKiSv3G3zS8VnqepoJZPovnJnb`, READY, built from `2aaa3e0` |
+| Verified live | `/`, `/chef` (timeline), `/press`, `/classes` (upcoming and earlier lists), `/community`, `/sitemap.xml` (lists the three new pages); research photographs served from the committed derivatives through Vercel's image service; no `noindex`, no preview or approval notice, structured data present |
+| Rollback | `dpl_JDvTtNH3SK1CYp9JmhxXwBpk6bpc` (main `44337de`, the launch of earlier on 2026-12-08), a rollback candidate: Vercel → Deployments → that deployment → Instant Rollback |
+| Earlier | `dpl_HmBzA8v3zAnFiqkHF9fdtdaHCfDq` (main `2ed0b69`) |
