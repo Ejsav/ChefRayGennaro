@@ -1,7 +1,6 @@
 "use client";
 import { useId, useState } from "react";
 import { menusPage, type Menu } from "@/content/menus";
-import { Monogram } from "@/components/ui/Monogram";
 import { Plate } from "@/components/ui/Plate";
 import { Cta } from "@/components/ui/Cta";
 import { track } from "@/lib/analytics";
@@ -87,8 +86,7 @@ export function MenuCard({ menus }: { menus: Menu[] }) {
           className="menu-paper relative mx-auto max-w-[34rem] px-7 py-12 text-center sm:px-14 sm:py-16"
         >
           <div key={menu.slug} className="menu-set">
-            <Monogram className="mx-auto h-11 w-11 text-[rgb(var(--brass-deep))]" title="" />
-            <p className="mt-6 text-[0.6rem] uppercase tracking-[0.34em] text-[rgb(98_84_70)]">{menu.setting} · Sample</p>
+            <p className="text-[0.6rem] uppercase tracking-[0.34em] text-[rgb(98_84_70)]">{menu.setting} · Sample</p>
             <h3 className="mt-3 font-display text-[clamp(1.7rem,3.4vw,2.3rem)] leading-tight text-[rgb(var(--ink))]">{menu.title}</h3>
             <p className="mx-auto mt-4 max-w-sm font-display text-[1.02rem] italic leading-relaxed text-[rgb(74_62_50)]">{menu.intro}</p>
             <span aria-hidden className="mx-auto mt-8 block h-px w-12 bg-[rgb(var(--brass-deep)/0.6)]" />

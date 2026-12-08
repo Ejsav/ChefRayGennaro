@@ -7,6 +7,7 @@ import { Cta } from "@/components/ui/Cta";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { Teaching, AlsoByArrangement } from "@/components/sections/ResearchServices";
 
 const page = experiencesPage;
 
@@ -73,6 +74,17 @@ export default function ExperiencesPage() {
                   {exp.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
                 </div>
 
+                <dl className="mt-12 grid max-w-[34rem] gap-8 border-t border-line pt-8 sm:grid-cols-2" data-reveal>
+                  <div>
+                    <dt className="text-eyebrow">Who it suits</dt>
+                    <dd className="mt-3 text-fg-muted">{exp.forWhom}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-eyebrow">How it begins</dt>
+                    <dd className="mt-3 text-fg-muted">{exp.begins}</dd>
+                  </div>
+                </dl>
+
                 <div className="mt-12 max-w-[34rem] border-t border-line pt-8" data-reveal>
                   <h3 className="text-eyebrow">{exp.detailsHeading}</h3>
                   <ul className="mt-5 space-y-3">
@@ -93,6 +105,9 @@ export default function ExperiencesPage() {
           </section>
         );
       })}
+
+      <Teaching />
+      <AlsoByArrangement />
 
       <InquiryClose close={{ lines: page.end.lines, body: page.end.body, primary: { href: "/inquire", label: page.end.cta } }} track="cta:experiences-end" />
     </>

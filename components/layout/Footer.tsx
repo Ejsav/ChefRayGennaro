@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { builder, footerNav, site } from "@/lib/site";
-import { Monogram } from "@/components/ui/Monogram";
+import { HeritageMark } from "@/components/ui/HeritageMark";
 
 // Copy deck, global: the footer introduction, three short columns and the
 // small print. The full name is set large underneath, cropped by the page.
@@ -12,7 +12,7 @@ export function Footer() {
       <div className="container-x pb-10 pt-[clamp(4.5rem,9vw,8rem)]">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Monogram className="h-14 w-14 text-accent" />
+            <HeritageMark className="h-14 w-14" />
             <p className="mt-8 max-w-sm font-display text-[1.5rem] italic leading-snug text-fg/90">
               A good evening starts with good company. The rest begins in the kitchen.
             </p>
@@ -22,6 +22,14 @@ export function Footer() {
               <p className="text-eyebrow">Explore</p>
               <ul className="mt-5 space-y-1">
                 {footerNav.explore.map((item) => (
+                  <li key={item.href}><Link href={item.href} className={link}>{item.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Chef Ray">
+              <p className="text-eyebrow">Chef Ray</p>
+              <ul className="mt-5 space-y-1">
+                {footerNav.ray.map((item) => (
                   <li key={item.href}><Link href={item.href} className={link}>{item.label}</Link></li>
                 ))}
               </ul>
@@ -36,14 +44,12 @@ export function Footer() {
                   <li><a href={`mailto:${site.email}`} className={`${link} break-all`}>{site.email}</a></li>
                 ) : null}
                 {site.social.instagram ? (
-                  <li><a href={`https://instagram.com/${site.social.instagram}`} className={link} rel="me noopener" target="_blank">Instagram</a></li>
+                  <li><a href={`https://www.instagram.com/${site.social.instagram}/`} className={link} rel="me noopener" target="_blank">Instagram</a></li>
                 ) : null}
               </ul>
+              <p className="text-eyebrow mt-10">Based in</p>
+              <p className="mt-4 text-fg/85">Connecticut.<br />Travel considered by arrangement.</p>
             </nav>
-            <div className="col-span-2 sm:col-span-1">
-              <p className="text-eyebrow">Based in</p>
-              <p className="mt-5 text-fg/85">Connecticut.<br />Travel considered by arrangement.</p>
-            </div>
           </div>
         </div>
       </div>

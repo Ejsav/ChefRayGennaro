@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { site } from "../../lib/site";
 
 const ROUTES = [
-  "/", "/experiences", "/menus", "/chef", "/gallery", "/private-chef", "/private-chef/connecticut",
+  "/", "/experiences", "/classes", "/menus", "/chef", "/gallery", "/press", "/community", "/private-chef", "/private-chef/connecticut",
   "/questions", "/inquire", "/privacy", "/terms",
 ];
 
@@ -141,7 +141,7 @@ test("the home page follows the copy deck", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toContainText("A table worth");
   const h2 = await page.locator("main h2").allTextContents();
-  const order = ["Come hungry.", "Good cooking", "One chef. A thousand", "Familiar roots.", "From a family kitchen", "A good evening starts", "Give everyone something"];
+  const order = ["Good food.", "The craft behind", "Make the occasion", "Italian-American roots.", "From a family kitchen", "A good evening starts", "Let's plan something"];
   const at = order.map((t) => h2.findIndex((h) => h.replace(/\s+/g, " ").includes(t)));
   expect(at.every((i) => i >= 0), JSON.stringify(h2)).toBe(true);
   expect([...at].sort((a, b) => a - b)).toEqual(at);

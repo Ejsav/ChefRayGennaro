@@ -11,6 +11,15 @@ const origin =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000");
 
+/**
+ * A local review build (`NEXT_PUBLIC_REVIEW=1 npm run build`), for Eric and
+ * Ray to see what the switches above and the pending photographs would
+ * release. It shows every gated section and every photograph not rejected,
+ * each marked as unapproved, under a banner, and noindexed. next.config.ts
+ * refuses to build it on Vercel, so it can never be deployed.
+ */
+export const reviewBuild = process.env.NEXT_PUBLIC_REVIEW === "1";
+
 export const site = {
   /**
    * The pre-launch switch. While true:
@@ -23,12 +32,12 @@ export const site = {
    * Eric confirms launch and docs/FACTS_PENDING.md is empty.
    */
   // Launched by Eric, 2026-12-08, with the facts in docs/FACTS_PENDING.md still open.
-  prelaunch: false,
+  // A local review build (below) behaves as a preview: noindexed, no
+  // structured data, and the notice bar says it is not for publication.
+  prelaunch: reviewBuild,
   name: "Ray Gennaro",
   /** How the copy refers to him after first mention. */
   shortName: "Chef Ray",
-  /** Two letters for the seal (components/ui/Monogram). */
-  initials: ["R", "G"] as const,
   house: "Private Chef",
   url: origin.replace(/\/$/, ""),
   // CONFIRM: set NEXT_PUBLIC_CONTACT_EMAIL once the inbox exists. Until then
@@ -41,9 +50,11 @@ export const site = {
   region: "Connecticut",
   serviceArea: ["Connecticut"],
   /**
-   * CONDITIONAL sections of the copy deck stay unpublished until Ray confirms
-   * each capability in writing (docs/ray-master/04_RESEARCH_AND_APPROVAL).
-   * Flip one to true only on Eric's word that Ray has confirmed it.
+   * Current service boundaries the record does not establish (travel, the
+   * water, islands, other states). These are real conflicts, not unresolved
+   * details: the 2021 island concept is history, and nothing shows Ray offers
+   * these today. Destination requests stay inquiry-only (docs/EXECUTIVE.md).
+   * Flip one to true only on Eric's word that Ray offers it now.
    */
   confirmed: {
     /** current travel service: Experience IV and destination wording */
@@ -68,7 +79,10 @@ export const site = {
   // CONFIRM: the licence for this recording covers use on a commercial site.
   ambience: "/audio/kitchen-music.mp3",
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM || "", // CONFIRM: handle without @; hidden while empty
+    // Ray's own account: the research collection is screenshots of its posts
+    // (docs/media/RESEARCH_COLLECTION.md). The direct contact that does not
+    // depend on the inquiry's email channel.
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM || "chefraygennaro",
   },
 } as const;
 
@@ -80,13 +94,23 @@ export const builder = {
 } as const;
 
 // Copy deck, global: header navigation in this order.
+// Grouped navigation (directive of 2026-12-08, section 16): the header keeps
+// the paths people come for; the footer carries the rest.
 export const nav = [
-  { href: "/", label: "Home" },
   { href: "/experiences", label: "Experiences" },
+  { href: "/classes", label: "Classes" },
   { href: "/menus", label: "Menus" },
+  { href: "/gallery", label: "Portfolio" },
   { href: "/chef", label: "Meet Ray" },
-  { href: "/private-chef", label: "Where We Cook" },
+  { href: "/press", label: "Press" },
   { href: "/inquire", label: "Inquire" },
+] as const;
+
+/** The smaller second row of the mobile menu. */
+export const secondaryNav = [
+  { href: "/community", label: "Community" },
+  { href: "/private-chef", label: "Where We Cook" },
+  { href: "/questions", label: "Questions" },
 ] as const;
 
 /** The header and mobile action button. */
@@ -96,13 +120,23 @@ export const primaryAction = { href: "/inquire", label: "Plan an evening" } as c
 export const footerNav = {
   explore: [
     { href: "/experiences", label: "Experiences" },
-    { href: "/menus", label: "Sample Menus" },
-    { href: "/chef", label: "Meet Ray" },
+    { href: "/classes", label: "Classes & Demonstrations" },
+    { href: "/menus", label: "Menus & Dishes" },
+    { href: "/gallery", label: "From Ray's Kitchen" },
     { href: "/private-chef", label: "Where We Cook" },
     { href: "/questions", label: "Questions" },
   ],
+  ray: [
+    { href: "/chef", label: "Meet Ray" },
+    { href: "/chef#timeline", label: "Career" },
+    { href: "/press", label: "Press & Media" },
+    { href: "/community", label: "Community" },
+  ],
   begin: [
     { href: "/inquire", label: "Plan an Evening" },
-    { href: "/inquire", label: "Contact by Inquiry" },
+    { href: "/inquire?experience=catering", label: "Catering & Trays" },
+    { href: "/inquire?intent=media", label: "Press Requests" },
   ],
 } as const;
+
+

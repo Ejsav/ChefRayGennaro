@@ -50,6 +50,12 @@ function listMedia() {
   }
 }
 
+// A review build shows unapproved photographs and copy (lib/site.ts,
+// reviewBuild). It exists for local review only and must never deploy.
+if (process.env.NEXT_PUBLIC_REVIEW === "1" && (onVercel || process.env.CI)) {
+  throw new Error("NEXT_PUBLIC_REVIEW=1 is a local review build and cannot be built on Vercel or in CI.");
+}
+
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,

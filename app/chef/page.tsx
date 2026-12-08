@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { InquiryClose } from "@/components/sections/InquiryClose";
 import { Chapters } from "@/components/sections/Chapters";
+import { PressRecord } from "@/components/sections/Record";
+import { Timeline } from "@/components/sections/Timeline";
 import { Cta } from "@/components/ui/Cta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { chefPage } from "@/content/chef";
@@ -29,15 +31,8 @@ export default function ChefPage() {
         </div>
       </PageIntro>
       <Chapters />
-      {page.press.length ? (
-        <aside aria-label="Press" className="tone-dark border-t border-line">
-          <ul className="container-x flex flex-wrap gap-x-10 gap-y-3 py-10">
-            {page.press.map((p) => (
-              <li key={p.href}><a href={p.href} className="link-underline text-sm text-fg-muted hover:text-fg" rel="noopener" target="_blank">{p.label}</a></li>
-            ))}
-          </ul>
-        </aside>
-      ) : null}
+      <Timeline />
+      <PressRecord />
       <InquiryClose close={{ ...sharedClose, primary: { href: "/inquire", label: page.cta } }} track="cta:chef-close" />
     </>
   );

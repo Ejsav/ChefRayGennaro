@@ -1,8 +1,9 @@
-// Words for the home page, verbatim from the approved copy deck
+// Words for the home page. Baseline: the approved copy deck
 // (docs/ray-master/01_WEBSITE_BLUEPRINT/01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md,
-// "01. HOME"). The section order is fixed by the design system: hero,
-// premise, chef in motion, experiences, food, story, process, finale.
-// Change wording in the deck first, then here.
+// "01. HOME"), revised under Eric's directive of 2026-12-08 (recorded in
+// docs/COPY_DECK.md, which is now the working deck). The section order is
+// fixed: hero, premise, chef in motion, experiences, food, story, process,
+// finale. Change wording in docs/COPY_DECK.md first, then here.
 
 export const home = {
   seo: {
@@ -14,45 +15,51 @@ export const home = {
   hero: {
     eyebrow: "Chef Ray Gennaro · Connecticut",
     lines: ["A table worth", "gathering around."] as [string, string],
-    deck: "Private dining shaped by the people at the table. Italian-American roots, seasonal cooking, and the warmth of being welcomed into a kitchen that feels like home.",
+    deck: "Private dining, inspired by New Haven's Italian-American culinary traditions. Chef Ray brings thoughtful menus, genuine hospitality and the pleasure of a beautifully prepared meal to your own table.",
     primary: { href: "/inquire", label: "Plan an evening" },
-    secondary: { href: "/chef", label: "Meet Ray" },
+    secondary: { href: "/chef", label: "Meet Chef Ray" },
     caption: "Ray, at work.",
     scrollCue: "Discover the table",
   },
 
   premise: {
     eyebrow: "The feeling",
-    lines: ["Come hungry.", "Stay awhile."] as [string, string],
+    lines: ["Good food.", "Better company."] as [string, string],
     body: [
-      "Some meals are worth going out for. Others are worth staying in for. The ones you remember usually have less to do with the room than with the people around the table.",
-      "Chef Ray Gennaro brings years of working in New Haven-area kitchens to private gatherings, building meals around the occasion, the ingredients, and the way you want your guests to feel.",
+      "Some of the best meals happen at home. Chef Ray brings the care of a professional kitchen to intimate dinners, special occasions and the people you most enjoy sharing a meal with.",
     ],
     pull: "The best seat is the one where you can enjoy your own party.",
     cta: { href: "/experiences", label: "Discover the experiences" },
   },
 
   motion: {
-    eyebrow: "The person behind the plates",
-    lines: ["Good cooking", "is personal."] as [string, string],
-    body: "You can see it in the way Ray handles a pan, finishes a dish, and talks to the people he's cooking for. The food matters. So does the feeling in the room.",
+    eyebrow: "At the stove",
+    lines: ["The craft behind", "every plate."] as [string, string],
+    body: "From the first ingredients to the final touches, Ray's approach is rooted in technique, attention to detail and a genuine love of cooking for others.",
     videoLabel: "An evening with Ray",
     cta: { href: "/chef", label: "His story" },
   },
 
   experiences: {
     eyebrow: "Ways to gather",
-    lines: ["One chef. A thousand", "reasons to set the table."] as [string, string],
-    intro: "Every gathering starts somewhere different. These are a few of the ways Ray can be part of yours.",
+    lines: ["Make the occasion", "your own."] as [string, string],
+    intro: "An intimate dinner, a milestone worth celebrating or an afternoon spent learning something new. Explore the different ways to experience Chef Ray's cooking.",
     cta: { href: "/experiences", label: "All experiences" },
   },
 
   food: {
     eyebrow: "The food",
-    lines: ["Familiar roots.", "Room to surprise you."] as [string, string],
-    body: "Ray's cooking begins with the Italian-American food he grew up around. From there, the occasion and ingredients lead the way. Think a long pasta course, fresh seafood, a pan coming off the heat at just the right moment, and a dessert nobody wants to share.",
+    lines: ["Italian-American roots.", "A personal approach."] as [string, string],
+    body: "Rooted in familiar Italian-American flavors and guided by the season, Ray's cooking brings together thoughtful ingredients, traditional techniques and the character of the occasion.",
+    // Captions say only what each photograph shows.
+    frames: {
+      "food-pass": { label: "The finish", caption: "Olive oil over the finished meatballs, the last touch before the plate goes out." },
+      "food-table": { label: "Fried golden", caption: "A rice ball on tomato sauce, with grated cheese and basil." },
+      "food-market": { label: "Where it starts", caption: "Toasted bread and olive oil." },
+    },
     note: "The menus on this site are examples of an approach, not a fixed list of dishes or a quotation.",
     cta: { href: "/menus", label: "Browse sample menus" },
+    portfolio: { href: "/gallery", label: "See more of Ray's work" },
   },
 
   story: {
@@ -74,8 +81,8 @@ export const home = {
 
   finale: {
     eyebrow: "Your next gathering",
-    lines: ["Give everyone something", "to talk about tomorrow."] as [string, string],
-    body: "The milestone matters. The company matters. And a really good dinner has a way of making both feel a little more special.",
+    lines: ["Let's plan something", "worth remembering."] as [string, string],
+    body: "Tell us a little about your occasion, your guests and the experience you have in mind. We'll take it from there.",
     primary: { href: "/inquire", label: "Plan an evening" },
     secondary: { href: "/questions", label: "Ask a question" },
   },

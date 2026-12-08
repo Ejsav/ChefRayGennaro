@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { INVITE_SECRET } from "../../playwright.config";
 
 function token(payload: object) {

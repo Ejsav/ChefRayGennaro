@@ -6,17 +6,17 @@ This repository, **`Ejsav/ChefRayGennaro`**, is the flagship website of Chef Ray
 
 - Never read from, write to, deploy from or reconfigure `Ejsav/ChefEric`, its branches, its Vercel project (`eric-jokl`) or its domain (`chef.ericjokl.com`).
 - An earlier Ray repository, `Ejsav/Chef`, and any deployment it has are historical. Do not modify them from here. If a task seems to need them, ask Eric.
-- No production deployment, domain change or Vercel configuration without Eric's explicit go-ahead in the conversation.
+- No production deployment, domain change or Vercel configuration without Eric's explicit go-ahead in the conversation (he gave it for the release of 2026-12-08; it does not carry over to later work).
 - The ChefEric persona must not appear: no "Chef Eric Jokl", no `EJ` monogram, no Eric-likeness imagery, no website sales funnel. `npm run guard` (and CI) fails on known traces. Eric appears only as the site's builder, through `builder` in `lib/site.ts`.
 
 ## Honesty rules (Ray is a real person)
 
-- Never invent biography, credentials, employers, awards, press, years of experience, clients, places or prices. Every factual claim needs Ray's approval; claims still awaiting it are listed in `docs/FACTS_PENDING.md`.
-- `site.prelaunch` in `lib/site.ts` stays `true` until Eric confirms launch. While true, every page is noindexed, no structured data describes Ray or his business (breadcrumbs only), and the preview bar says the content awaits approval.
+- Never invent biography, credentials, employers, awards, press, years of experience, clients, places or prices. Under Eric's directive of 2026-12-08, every factual claim rests on a source in `content/research.ts`, says no more than the source does, and is attributed where it is a publication's or Ray's own account. Where sources conflict, use the broader wording; report historical prices and offers only as history. The register is `docs/EXECUTIVE.md` (earlier classification: `docs/FACTS_PENDING.md`).
+- The site is launched (Eric, 2026-12-08): `site.prelaunch` is true only in a local review build (`NEXT_PUBLIC_REVIEW=1`, which `next.config.ts` refuses to build on Vercel or in CI). In a preview, every page is noindexed and no structured data describes Ray or his business.
 - Testimonials stay labelled *Sample* until real, attributed, approved quotes replace them.
 - Imagery is authentic photography only. Permitted edits: precise background removal, restrained lighting correction, cropping, ordinary optimisation. Never generate, extend, reconstruct or alter Ray's face, body, clothing, hands, food or the composition. No AI-generated imagery stands in for Ray's work.
-- A photograph goes live (after launch) only with `rights` and `approval` both set in `content/media.ts`. The hero is never marked approved until Eric has reviewed the rendered compositions.
-- This repository is public: committing a photograph publishes it. Derivatives in `public/media/` are git-ignored; one is committed only when its rights are owned or licensed, or when Eric has decided otherwise and that decision is recorded in the asset's `publishBeforeLicence`. Never record such a decision on his behalf.
+- A photograph goes live only with `rights` and `approval` both set in `content/media.ts`. Eric's directive of 2026-12-08 is the recorded owner-supplied publication permission for Ray's supplied photographs (`AUTHORIZED` in `content/media.ts`). It does not cover watermarked photographer proofs, newspaper scans, separately copyrighted third-party material, music, or anything AI-generated, and it confirms no historical claim attached to a photograph.
+- This repository is public: committing a photograph publishes it. Derivatives in `public/media/` are git-ignored; one is committed (`git add -f`) only when its rights are owned or licensed, or when Eric has decided otherwise and that decision is recorded in the asset's `publishBeforeLicence`. Never record such a decision on his behalf.
 
 ## The inquiry is real business
 

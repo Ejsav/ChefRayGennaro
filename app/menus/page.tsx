@@ -3,6 +3,7 @@ import { menus, menusPage } from "@/content/menus";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { MenuCard } from "@/components/sections/MenuCard";
 import { InquiryClose } from "@/components/sections/InquiryClose";
+import { NamedDishes } from "@/components/sections/NamedDishes";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { pageMeta } from "@/lib/seo";
 
@@ -26,6 +27,7 @@ export default function MenusPage() {
           <MenuCard menus={menus} />
         </div>
       </section>
+      <NamedDishes />
       <InquiryClose close={{ lines: page.close.lines, body: page.close.body, primary: { href: "/inquire", label: page.close.cta } }} track="cta:menus-close" />
     </>
   );

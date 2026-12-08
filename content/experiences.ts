@@ -22,6 +22,10 @@ export type Experience = {
   headline: string;
   lead: string;
   body: string[];
+  /** who it serves, in one sentence */
+  forWhom: string;
+  /** how planning begins, in one or two sentences */
+  begins: string;
   detailsHeading: string;
   details: string[];
   cta: string;
@@ -48,6 +52,8 @@ const all: Experience[] = [
       "An intimate dinner has its own rhythm. Someone arrives with a bottle they have been saving. The first course becomes a conversation. Time slows down between plates.",
       "Ray works with you to shape a menu around the people gathering, the season and the home. A proposal lays out the food, service arrangements and practical details before anything is confirmed.",
     ],
+    forWhom: "Hosts who would rather stay in: a dinner for friends, family or a few people worth cooking for.",
+    begins: "Share the date, roughly how many are coming and what you have in mind. Ray follows up to shape the menu, and a written proposal sets out the details before anything is confirmed.",
     detailsHeading: "What we plan together",
     details: [
       "A menu and service style that fit the occasion",
@@ -58,7 +64,7 @@ const all: Experience[] = [
     ],
     cta: "Plan a private dinner",
     inquiry: "dinner",
-    plate: { label: "At the counter", tone: "ember", slot: "exp-private-table", alt: "Chef Ray Gennaro finishing a dish at the counter." },
+    plate: { label: "Linguine and shrimp", tone: "linen", slot: "exp-private-table", alt: "Linguine with shrimp in a white bowl on a white tablecloth." },
   },
   {
     slug: "celebrations",
@@ -75,6 +81,8 @@ const all: Experience[] = [
       "The best gatherings feel effortless to guests, even when there is a lot to think through behind the scenes. We start with the mood, the setting, the guest list and what the host wants to enjoy.",
       "From a seated meal to a more relaxed gathering, the format is considered with the space and the practical needs of the event. Staffing, rentals and additional services are discussed as part of the proposal, where available.",
     ],
+    forWhom: "Birthdays, anniversaries, family milestones, and any gathering where the host wants to enjoy it too.",
+    begins: "Start with the occasion, the setting and a rough guest count. The format, the service and any extra help are worked out together and set out in a proposal.",
     detailsHeading: "A gathering shaped around you",
     details: [
       "Occasion and atmosphere",
@@ -85,7 +93,7 @@ const all: Experience[] = [
     ],
     cta: "Discuss an occasion",
     inquiry: "celebration",
-    plate: { label: "Around the counter", tone: "smoke", slot: "exp-occasion", alt: "Guests gathered around the counter while Chef Ray Gennaro cooks." },
+    plate: { label: "Under the tent", tone: "linen", slot: "exp-occasion", alt: "Chef Ray Gennaro serving from chafing dishes under a tent, a sunlit lawn behind him." },
   },
   {
     slug: "cooking-with-ray",
@@ -99,9 +107,11 @@ const all: Experience[] = [
     headline: "Get your hands in the flour.",
     lead: "Cooking is better when somebody shows you how, then lets you try.",
     body: [
-      "Ray has shared his Italian cooking knowledge in cooking demonstrations, including classes at Consiglio's Restaurant in New Haven. A lesson creates a different kind of gathering: everyone participates, picks up a technique, and leaves with something to make again.",
+      "Ray teaches Italian cooking in hands-on classes and demonstrations. A lesson creates a different kind of gathering: everyone participates, picks up a technique, and leaves with something to make again.",
       "For private instruction or group demonstrations, tell us what you want to learn and the setting you have in mind. Availability, format and location are confirmed individually.",
     ],
+    forWhom: "Friends, families and groups who would rather cook than be cooked for, at whatever level they are.",
+    begins: "Tell us what you would like to learn, who will be cooking and where. Availability, format and location are confirmed individually.",
     detailsHeading: "Ideas for a session",
     details: [
       "Fresh pasta and foundational sauces",
@@ -111,7 +121,7 @@ const all: Experience[] = [
     ],
     cta: "Ask about a lesson",
     inquiry: "lesson",
-    plate: { label: "At the stove", tone: "linen", slot: "exp-kitchen-lessons", alt: "Chef Ray Gennaro teaching at the stove during a cooking class." },
+    plate: { label: "Around the counter", tone: "smoke", slot: "exp-kitchen-lessons", alt: "Chef Ray Gennaro cooking behind a marble counter while guests, seen from behind, gather on the other side." },
   },
   {
     slug: "beyond-the-usual-table",
@@ -128,6 +138,8 @@ const all: Experience[] = [
       "Ray's private-dining work has included a private-island experience. If you have a location outside a conventional home or restaurant in mind, share the details and we can discuss whether it is a fit.",
       "Remote locations bring their own planning needs. Kitchen facilities, sourcing, access, travel and local requirements all need to be understood before an engagement is offered.",
     ],
+    forWhom: "Anyone with a setting in mind beyond an ordinary home or dining room.",
+    begins: "Describe the place, how people reach it and what the kitchen offers. Whether it is a fit is discussed before anything is offered.",
     detailsHeading: "What we'd need to understand",
     details: [
       "The setting and how people reach it",
@@ -138,7 +150,7 @@ const all: Experience[] = [
     cta: "Ask about a destination",
     inquiry: "destination",
     conditional: "travel",
-    plate: { label: "Somewhere different", tone: "tide", slot: "exp-island-water", alt: "Chef Ray Gennaro cooking for guests outdoors." },
+    plate: { label: "Somewhere different", tone: "tide", slot: "exp-island-water", alt: "Chef Ray Gennaro speaking outdoors against tall evergreens." },
   },
 ];
 

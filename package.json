@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "check": "npm run guard && npm run type-check && npm run lint && npm run build",
+    "check": "npm run guard && npm run media:dupes && npm run type-check && npm run lint && npm run build",
     "media": "node --no-warnings scripts/media/status.mjs",
     "guard": "node --no-warnings scripts/guard.mjs",
     "cursor:build": "node scripts/cursor.mjs",
@@ -17,7 +17,8 @@
     "media:derive": "node --no-warnings scripts/media/derive.mjs",
     "media:shots": "node scripts/media/shots.mjs",
     "media:shrink": "node --no-warnings scripts/media/shrink.mjs",
-    "media:registry": "node --no-warnings scripts/media/registry.mjs"
+    "media:registry": "node --no-warnings scripts/media/registry.mjs",
+    "media:dupes": "node --no-warnings scripts/media/dupes.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

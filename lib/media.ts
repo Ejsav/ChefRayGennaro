@@ -11,7 +11,7 @@
 //     with rights owned or licensed.
 import { assets, slots, type MediaAsset } from "@/content/media";
 import generated from "@/content/media.generated.json";
-import { site } from "@/lib/site";
+import { reviewBuild, site } from "@/lib/site";
 
 type Derived = { file: string; webm?: string; width: number; height: number; durationSeconds?: number; bytes?: number; sourceSha256?: string; derivedAt?: string };
 const derived = generated.assets as Record<string, Derived>;
@@ -37,13 +37,17 @@ export type ResolvedImage = {
   alt: string;
   /** CSS object-position from the focal point, e.g. "50% 30%" */
   position: string;
+  /** not yet approved: shown only before launch or in a review build */
+  pending: boolean;
   treatment: "photo" | "cutout" | "panel";
   credit?: string;
+  /** carries its own lettering: never lay a caption over it */
+  uncaptioned?: boolean;
 };
 
 export function publishable(a: Pick<MediaAsset, "approval" | "rights">): boolean {
   if (a.approval === "rejected" || a.rights === "refused") return false;
-  if (site.prelaunch) return true;
+  if (site.prelaunch || reviewBuild) return true;
   return a.approval === "approved" && (a.rights === "owned" || a.rights === "licensed");
 }
 
@@ -60,6 +64,8 @@ export function mediaAsset(id?: string): ResolvedImage | undefined {
     position: `${a.focal.x}% ${a.focal.y}%`,
     treatment: a.treatment ?? "photo",
     credit: a.credit,
+    uncaptioned: a.uncaptioned,
+    pending: !(a.approval === "approved" && (a.rights === "owned" || a.rights === "licensed")),
   };
 }
 

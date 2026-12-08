@@ -24,6 +24,8 @@ export const forms = [
   { id: "celebration", label: "A celebration" },
   { id: "lesson", label: "Cooking with Ray" },
   { id: "destination", label: "A destination or unusual setting" },
+  { id: "catering", label: "Catering or trays" },
+  { id: "gift", label: "An evening given as a gift" },
   { id: "other", label: "Something else" },
 ] as const satisfies readonly Opt[];
 
@@ -109,6 +111,8 @@ export function summarize(a: Partial<Answers>): string {
     celebration: "A celebration",
     lesson: "Cooking with Ray",
     destination: "A destination or unusual setting",
+    catering: "Catering or trays",
+    gift: "An evening given as a gift",
     other: "A gathering",
   }[a.form ?? "other"];
   const where = a.location?.trim() ? ` in ${a.location.trim()}` : "";
@@ -183,6 +187,10 @@ const formByExperience: Record<string, Answers["form"]> = {
   celebration: "celebration",
   lesson: "lesson",
   destination: "destination",
+  catering: "catering",
+  gift: "gift",
+  "gift-certificate": "gift",
+  classes: "lesson",
   // links from earlier versions of the site
   "the-private-table": "dinner",
   "the-occasion": "celebration",
@@ -190,8 +198,23 @@ const formByExperience: Record<string, Answers["form"]> = {
   "the-island-and-the-water": "destination",
 };
 
+// Arrivals that are not an evening at all: press, community and partnership
+// requests take the collaboration path, with the subject already named.
+const collaborationByIntent: Record<string, string> = {
+  media: "A press or media request",
+  "media-kit": "A request for the media kit",
+  community: "A meal for a fire department or community group",
+  collaboration: "A collaboration",
+};
+
 export function prefillFromParams(q: URLSearchParams): Partial<Answers> {
   const out: Partial<Answers> = {};
+  const intent = q.get("intent");
+  if (intent && collaborationByIntent[intent]) {
+    out.role = "collaboration";
+    out.project = collaborationByIntent[intent];
+    return out;
+  }
   const exp = q.get("experience") ?? q.get("form");
   if (exp && formByExperience[exp]) out.form = formByExperience[exp];
   const menu = q.get("menu");
