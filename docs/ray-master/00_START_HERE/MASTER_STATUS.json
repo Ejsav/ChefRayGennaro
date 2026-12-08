@@ -1,0 +1,22 @@
+{
+  "project": "Chef Ray Gennaro",
+  "created_on": "2026-11-18",
+  "storage": "/Chef Ray Gennaro - Master Media (ChatGPT Library)",
+  "original_professional_photos": 71,
+  "original_video_file_names": 18,
+  "original_social_screenshots": 31,
+  "original_source_video_distinct_bytes": 12,
+  "original_source_video_visually_distinct": 11,
+  "extracted_frame_count": 274,
+  "shortlisted_frame_count": 51,
+  "cropped_social_photo_count": 10,
+  "photo_and_video_files_total_including_all_derivatives": 531,
+  "all_image_video_bytes": 3402913146,
+  "new_hero_status": "awaiting strong new cropped chef portrait; interim is not approved",
+  "future_uploads": "append new unchanged source in 02_MEDIA/00_NEW_PHOTO_VIDEO_INBOX/YYYY-MM-DD",
+  "web_project_repo": "https://github.com/Ejsav/Chef",
+  "canonical_photo_source": "https://drive.google.com/drive/folders/10jd1wmmIsiCu9L_j-YfddEVOtd2kH3Ot",
+  "source_media_rights": "not verified for all photos/guest footage; public publishing requires approval",
+  "website_copy": "01_WEBSITE_BLUEPRINT/01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md",
+  "claude_prompt": "03_CLAUDE_CODE_HANDOFF/01_COPY_THIS_INTO_CLAUDE_CODE_OPUS_HIGH.md"
+}
