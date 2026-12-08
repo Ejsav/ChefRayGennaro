@@ -1,0 +1,99 @@
+{
+  "total_uploaded_videos": 18,
+  "distinct_file_hashes": 12,
+  "visually_distinct_edits": 11,
+  "source_files": {
+    "1": [
+      "AQMr6KYcjNEtx-z5LrGrDFDGa7im_FAozHViEsNGXDMQr3YwO-1f52hcKpuE9uALUA7TyMrvcw8o4MUIAXzoIsd0V0RHQTadcuF6WjA.mp4"
+    ],
+    "2": [
+      "AQN6y2xQbgGTuMpNeyQTxwn8B5b3F-JO0kYfMHN9SZp2RiBlvBRC_9kEHTREW81njNhGOTEst5sp8qeK746AOGYzqK5h5-1Sz433XX8.mp4",
+      "snapgram.io_zsd97lsjsibc.mp4"
+    ],
+    "3": [
+      "Video-98425(1).mp4",
+      "Video-98425.mp4"
+    ],
+    "4": [
+      "dmlnc5.mp4",
+      "f49qn8.mp4",
+      "snapgram.io_388707137923.mp4"
+    ],
+    "5": [
+      "qvd64z.mp4",
+      "snapgram.io_l96t3eb7ddod.mp4"
+    ],
+    "6": [
+      "r490eo.mp4",
+      "snapgram.io_397843886320.mp4"
+    ],
+    "7": [
+      "snapgram.io_30g5rrnrs5gb.mp4"
+    ],
+    "8": [
+      "snapgram.io_5craqdu9pw1l.mp4"
+    ],
+    "9": [
+      "snapgram.io_8mm7cdzhqwkz.mp4"
+    ],
+    "10": [
+      "snapgram.io_as3ddctf5nf1.mp4"
+    ],
+    "11": [
+      "snapgram.io_lb6a1eg13jzf.mp4"
+    ],
+    "12": [
+      "snapgram.io_r4wpay8dmp5d.mp4"
+    ]
+  },
+  "excluded_low_resolution_visual_duplicate": "snapgram.io_8mm7cdzhqwkz.mp4",
+  "source_metadata": {
+    "1": {
+      "duration": 18.7,
+      "resolution": "720x1280"
+    },
+    "2": {
+      "duration": 19.133333333333333,
+      "resolution": "720x1280"
+    },
+    "3": {
+      "duration": 23.391169571045577,
+      "resolution": "720x1280"
+    },
+    "4": {
+      "duration": 24.333333333333332,
+      "resolution": "720x1280"
+    },
+    "5": {
+      "duration": 29.9,
+      "resolution": "360x640"
+    },
+    "6": {
+      "duration": 442.8,
+      "resolution": "720x1280"
+    },
+    "7": {
+      "duration": 38.233333333333334,
+      "resolution": "360x640"
+    },
+    "8": {
+      "duration": 48.46666666666667,
+      "resolution": "720x1280"
+    },
+    "10": {
+      "duration": 35.03333333333333,
+      "resolution": "720x1280"
+    },
+    "11": {
+      "duration": 18.266666666666666,
+      "resolution": "720x1280"
+    },
+    "12": {
+      "duration": 51.53333333333333,
+      "resolution": "720x1280"
+    }
+  },
+  "usable_images": 274,
+  "shortlist_images": 51,
+  "removed_near_duplicates_or_unusable": 3
+}
