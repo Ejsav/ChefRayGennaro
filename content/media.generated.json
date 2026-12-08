@@ -7,7 +7,7 @@
       "height": 2400,
       "bytes": 254191,
       "sourceSha256": "cc24d07aa155987b427d719c0c02a5e93d200e3b47701ccacf019ab186760505",
-      "derivedAt": "2026-12-08T06:31:50.261Z"
+      "derivedAt": "2026-12-08T06:46:01.200Z"
     },
     "ray-headshot-145-mobile": {
       "file": "ray-headshot-145-mobile.98b7129a.jpg",
@@ -15,7 +15,7 @@
       "height": 2160,
       "bytes": 281040,
       "sourceSha256": "cc24d07aa155987b427d719c0c02a5e93d200e3b47701ccacf019ab186760505",
-      "derivedAt": "2026-12-08T06:31:51.512Z"
+      "derivedAt": "2026-12-08T06:46:02.317Z"
     },
     "ray-hero": {
       "file": "ray-hero.65e4c5de.png",
@@ -23,7 +23,7 @@
       "height": 1990,
       "bytes": 1065805,
       "sourceSha256": "5f4175b3a51fb72a665e0bd204b53fd7144dff9dd32646459e53f950c7f7a8b2",
-      "derivedAt": "2026-11-28T09:00:19.325Z"
+      "derivedAt": "2026-12-08T06:46:00.065Z"
     },
     "ray-headshot-2601491": {
       "file": "ray-headshot-2601491.3cbb68da.jpg",
@@ -31,7 +31,7 @@
       "height": 2400,
       "bytes": 238821,
       "sourceSha256": "4c99f9590455364c103acfca5d97f2b05a58a68f6ec39b084c294c19420a8632",
-      "derivedAt": "2026-12-08T06:31:52.864Z"
+      "derivedAt": "2026-12-08T06:46:03.429Z"
     },
     "ray-portrait-2601492": {
       "file": "ray-portrait-2601492.6c873d16.jpg",
@@ -39,7 +39,7 @@
       "height": 2400,
       "bytes": 282452,
       "sourceSha256": "91c409e5e162811cc3d721a37031ba9ccb865610e79a0eedf8e5f4ccbc3e7260",
-      "derivedAt": "2026-12-08T06:31:54.142Z"
+      "derivedAt": "2026-12-08T06:46:04.612Z"
     },
     "ray-portrait-260146": {
       "file": "ray-portrait-260146.a15a8bba.jpg",
@@ -47,7 +47,7 @@
       "height": 2400,
       "bytes": 332906,
       "sourceSha256": "54e1ece86cdc2756a921758f13bd5870dafa4f5326f54b213620b59137c0ba32",
-      "derivedAt": "2026-12-08T06:31:55.379Z"
+      "derivedAt": "2026-12-08T06:46:05.814Z"
     },
     "ray-piping-1498": {
       "file": "ray-piping-1498.e19d595c.jpg",
@@ -55,7 +55,7 @@
       "height": 2400,
       "bytes": 486450,
       "sourceSha256": "63033c9304468d8ef549e8e156e1844c9a782be216bebf45bb86256fc3923eef",
-      "derivedAt": "2026-12-08T06:31:56.864Z"
+      "derivedAt": "2026-12-08T06:46:07.203Z"
     },
     "class-stove-105": {
       "file": "class-stove-105.5e640987.jpg",
@@ -63,7 +63,7 @@
       "height": 2400,
       "bytes": 311236,
       "sourceSha256": "f54ad6d12c9e94d54e990c0ce69f88bffab3d22c7d1d739b3721a2411a65be02",
-      "derivedAt": "2026-12-08T06:31:58.999Z"
+      "derivedAt": "2026-12-08T06:46:09.299Z"
     },
     "tent-night-112": {
       "file": "tent-night-112.4f3cbfe2.jpg",
@@ -71,7 +71,7 @@
       "height": 2400,
       "bytes": 481787,
       "sourceSha256": "4cfacc96e5352d19961bb7962468d26fa8db6410fff59be3fbc9c28781472c10",
-      "derivedAt": "2026-12-08T06:32:01.677Z"
+      "derivedAt": "2026-12-08T06:46:11.800Z"
     },
     "ray-piping-1499": {
       "file": "ray-piping-1499.ddccc98d.jpg",
@@ -79,7 +79,7 @@
       "height": 2400,
       "bytes": 524842,
       "sourceSha256": "fc7dce7096e2bbe16eb5fec98a2b2dc36d1cb7dea5af4bdbda75dc97ce7a9ae4",
-      "derivedAt": "2026-12-08T06:32:03.084Z"
+      "derivedAt": "2026-12-08T06:46:13.196Z"
     },
     "ray-laughing-100": {
       "file": "ray-laughing-100.323548b9.jpg",
@@ -87,7 +87,7 @@
       "height": 2400,
       "bytes": 470304,
       "sourceSha256": "6ae2ac7d65999843b1a524a13fd91be4a7ab35003e5b24de57c800deb7dbc725",
-      "derivedAt": "2026-12-08T06:32:04.465Z"
+      "derivedAt": "2026-12-08T06:46:14.399Z"
     },
     "dish-rice-ball-129": {
       "file": "dish-rice-ball-129.2914ec10.jpg",
@@ -95,7 +95,7 @@
       "height": 1920,
       "bytes": 559153,
       "sourceSha256": "d4df9e023580f3f4045a469f9cc9748d08b1bf6ace298cfd47bba3fea9221515",
-      "derivedAt": "2026-12-08T06:32:06.563Z"
+      "derivedAt": "2026-12-08T06:46:16.588Z"
     },
     "class-reach-107": {
       "file": "class-reach-107.dada3baf.jpg",
@@ -103,7 +103,7 @@
       "height": 2400,
       "bytes": 343575,
       "sourceSha256": "2d85361f2fc4c86d4b67d65cb494a8f1ed81bc5d9e14fba4e6231d553d4531d2",
-      "derivedAt": "2026-12-08T06:32:08.421Z"
+      "derivedAt": "2026-12-08T06:46:18.862Z"
     },
     "ray-basil-1503": {
       "file": "ray-basil-1503.2828b41f.jpg",
@@ -111,7 +111,7 @@
       "height": 2400,
       "bytes": 459795,
       "sourceSha256": "1b7a4a6420be29a5fe9705902215468a7d304903e550eb41366e5b24815aef58",
-      "derivedAt": "2026-12-08T06:32:09.742Z"
+      "derivedAt": "2026-12-08T06:46:20.429Z"
     },
     "ray-firehouse-108": {
       "file": "ray-firehouse-108.176be017.jpg",
@@ -119,7 +119,7 @@
       "height": 2400,
       "bytes": 471317,
       "sourceSha256": "6d463d6e221baf0fffd479b75ecb9ca52f7cc6c6971048c164faf0ea402bf9a8",
-      "derivedAt": "2026-12-08T06:32:10.874Z"
+      "derivedAt": "2026-12-08T06:46:21.987Z"
     },
     "dish-rice-ball-136": {
       "file": "dish-rice-ball-136.a981f274.jpg",
@@ -127,7 +127,7 @@
       "height": 2400,
       "bytes": 470722,
       "sourceSha256": "007998261992b96452d9353d44cf8d03571a8fd288e351c54d4d8066d3dfe98d",
-      "derivedAt": "2026-12-08T06:32:13.336Z"
+      "derivedAt": "2026-12-08T06:46:24.430Z"
     },
     "ray-portrait-147": {
       "file": "ray-portrait-147.00f475a9.jpg",
@@ -135,7 +135,7 @@
       "height": 2400,
       "bytes": 285256,
       "sourceSha256": "ee6f91b3444d43fd0d6c179ec998e7e79dbc4dc61d259d8502dd4c0d3fe50571",
-      "derivedAt": "2026-12-08T06:32:14.474Z"
+      "derivedAt": "2026-12-08T06:46:25.548Z"
     },
     "class-teaching-119": {
       "file": "class-teaching-119.f65c05c2.jpg",
@@ -143,7 +143,7 @@
       "height": 2400,
       "bytes": 305792,
       "sourceSha256": "1f4e595711821526e16a67a845f84e82089b7607590f7ae7f8d12edeaf549a08",
-      "derivedAt": "2026-12-08T06:32:16.698Z"
+      "derivedAt": "2026-12-08T06:46:27.807Z"
     },
     "ray-oil-1505": {
       "file": "ray-oil-1505.db726e8b.jpg",
@@ -151,7 +151,7 @@
       "height": 2400,
       "bytes": 483805,
       "sourceSha256": "b02933d4a64870390838c9810fe4c637214fdb863affea98a0d66311277939ae",
-      "derivedAt": "2026-12-08T06:32:18.059Z"
+      "derivedAt": "2026-12-08T06:46:29.461Z"
     },
     "ray-interview-110": {
       "file": "ray-interview-110.ce8049eb.jpg",
@@ -159,7 +159,7 @@
       "height": 2400,
       "bytes": 490894,
       "sourceSha256": "92995f0891e5959d1b7dd91cf97c4c972e775d25b98d8d1351123f607d584c69",
-      "derivedAt": "2026-12-08T06:32:19.294Z"
+      "derivedAt": "2026-12-08T06:46:30.841Z"
     },
     "tent-day-113": {
       "file": "tent-day-113.ed8fbdc4.jpg",
@@ -167,7 +167,7 @@
       "height": 2400,
       "bytes": 602123,
       "sourceSha256": "f1e8680cc69bed0c9a2e051e0c48210f7c100a3341da3201f45d285a6b1b3241",
-      "derivedAt": "2026-12-08T06:32:21.263Z"
+      "derivedAt": "2026-12-08T06:46:32.878Z"
     },
     "prep-bread-102": {
       "file": "prep-bread-102.b04fbd6c.jpg",
@@ -175,7 +175,7 @@
       "height": 2400,
       "bytes": 279097,
       "sourceSha256": "90070ab781c61768e31160919af53b168a6e7e9432b8fc429d3c5c81a480db15",
-      "derivedAt": "2026-12-08T06:32:23.443Z"
+      "derivedAt": "2026-12-08T06:46:34.930Z"
     },
     "plating-board-104": {
       "file": "plating-board-104.2f4ae2b4.jpg",
@@ -183,7 +183,7 @@
       "height": 2400,
       "bytes": 306754,
       "sourceSha256": "b01d2c3b8257e8f139c79606618acdf54f8cb9560428e211edaddbae22fed9d4",
-      "derivedAt": "2026-12-08T06:32:25.012Z"
+      "derivedAt": "2026-12-08T06:46:36.717Z"
     },
     "dish-linguine-115": {
       "file": "dish-linguine-115.07c7c2fc.jpg",
@@ -191,7 +191,7 @@
       "height": 2400,
       "bytes": 319989,
       "sourceSha256": "731d35bc397619113c0962a62d8d1a559debc2a39523e4ba182b6e15edfdf2ec",
-      "derivedAt": "2026-12-08T06:32:27.191Z"
+      "derivedAt": "2026-12-08T06:46:38.713Z"
     },
     "dish-skillet-1493": {
       "file": "dish-skillet-1493.9d757323.jpg",
@@ -199,7 +199,7 @@
       "height": 2400,
       "bytes": 376107,
       "sourceSha256": "c1e1205fcee591a17b1fcfbf6bb5f22ab0824b14de0c3f882e22b3fef0167842",
-      "derivedAt": "2026-12-08T06:32:28.617Z"
+      "derivedAt": "2026-12-08T06:46:40.148Z"
     },
     "pan-117": {
       "file": "pan-117.28ffe47a.jpg",
@@ -207,7 +207,7 @@
       "height": 2400,
       "bytes": 312455,
       "sourceSha256": "ad5d25e7514681b6b99c70486b0ac5db3879072beefee7da829374d9e3fdcf22",
-      "derivedAt": "2026-12-08T06:32:30.547Z"
+      "derivedAt": "2026-12-08T06:46:42.217Z"
     },
     "class-table-121": {
       "file": "class-table-121.6c471676.jpg",
@@ -215,7 +215,7 @@
       "height": 2400,
       "bytes": 330217,
       "sourceSha256": "aa17d1c7876d744211eb329e3c581d9139a813f1b21aa0edc40cf38a0c76190d",
-      "derivedAt": "2026-12-08T06:32:32.775Z"
+      "derivedAt": "2026-12-08T06:46:44.392Z"
     },
     "ray-outdoors-124": {
       "file": "ray-outdoors-124.dd2ab707.jpg",
@@ -223,7 +223,7 @@
       "height": 2400,
       "bytes": 831621,
       "sourceSha256": "4c8b922b217099ab95acd0c322ebcfad4099ecfeafcab6590ccd63128347c1d5",
-      "derivedAt": "2026-12-08T06:32:34.142Z"
+      "derivedAt": "2026-12-08T06:46:45.769Z"
     },
     "ray-hands-1501": {
       "file": "ray-hands-1501.e309134c.jpg",
@@ -231,7 +231,7 @@
       "height": 2400,
       "bytes": 418574,
       "sourceSha256": "ed98869c7d47d1cc5843ee248000cd9b2fa458b2b4fccda5b350811ab77252ce",
-      "derivedAt": "2026-12-08T06:32:37.425Z"
+      "derivedAt": "2026-12-08T06:46:48.693Z"
     },
     "ray-doorway-109": {
       "file": "ray-doorway-109.646d2f12.jpg",
@@ -239,25 +239,25 @@
       "height": 2400,
       "bytes": 1019593,
       "sourceSha256": "a0e053e04e547809dc9c46299dcdcbda89901d3859bc720956942a9bbe37dd9e",
-      "derivedAt": "2026-12-08T06:32:35.769Z"
+      "derivedAt": "2026-12-08T06:46:47.364Z"
     },
     "film-kitchen-as3dd": {
       "file": "film-kitchen-as3dd.5c1af984.mp4",
-      "webm": "film-kitchen-as3dd.809e6324.webm",
+      "webm": "film-kitchen-as3dd.37acef2f.webm",
       "width": 720,
       "height": 1280,
       "durationSeconds": 16,
       "bytes": 1610874,
       "sourceSha256": "18e5cb8b2bd65815f8a1b7b3391b39e955b59d97658b93a004983dab337a5f56",
-      "derivedAt": "2026-12-08T06:33:29.624Z"
+      "derivedAt": "2026-12-08T06:47:44.129Z"
     },
     "film-kitchen-as3dd-poster": {
-      "file": "film-kitchen-as3dd-poster.5a152e16.jpg",
+      "file": "film-kitchen-as3dd-poster.2ed1a59e.jpg",
       "width": 720,
       "height": 1280,
-      "bytes": 73331,
-      "sourceSha256": "94a4fd60128d812f4131ec2d44b3c32a5e7829b614c269f67bd9aba8bf9bb7b2",
-      "derivedAt": "2026-12-08T06:33:29.758Z"
+      "bytes": 78842,
+      "sourceSha256": "6d0196882bbe8544f61c2308d762414743131b36159302991b5b3c8eecc77a71",
+      "derivedAt": "2026-12-08T06:47:44.304Z"
     }
   }
 }
