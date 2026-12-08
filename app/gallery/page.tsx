@@ -1,42 +1,38 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { InquiryClose } from "@/components/sections/InquiryClose";
-import { GalleryGrid } from "@/components/sections/Gallery";
-import { deliveredShots } from "@/content/gallery";
+import { Portfolio } from "@/components/sections/Gallery";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Gallery | Chef Ray Gennaro",
-  description: "Dishes, tables and the work behind them, in one evening's order: from the counter and the fire to the last espresso.",
+  title: "From Ray\u2019s kitchen | Chef Ray Gennaro",
+  description: "A closer look at the food, the craft and the experiences behind Chef Ray Gennaro's work: plates, a dish from start to finish, his cooking classes and Ray himself.",
   alternates: { canonical: "/gallery" },
-  openGraph: { title: "Gallery | Chef Ray Gennaro", url: "/gallery" },
+  openGraph: { title: "From Ray\u2019s kitchen | Chef Ray Gennaro", url: "/gallery" },
 });
 
-const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-
 export default function GalleryPage() {
-  const count = deliveredShots().length;
   return (
     <>
-      <Breadcrumbs items={[{ name: "Gallery", path: "/gallery" }]} />
+      <Breadcrumbs items={[{ name: "From Ray\u2019s kitchen", path: "/gallery" }]} />
       <PageIntro
         id="gallery-page-title"
-        eyebrow="The Gallery"
-        lines={["One evening,", `in ${words[count] ?? count} frames.`]}
-        lead={<p>Read in order, from the counter and the fire to the last espresso. Guests are never shown: the food, the table and the light are the story. Select any frame to see it large.</p>}
+        eyebrow="Portfolio"
+        lines={["From Ray\u2019s", "kitchen."]}
+        lead={<p>A closer look at the food, the craft and the experiences behind Chef Ray&rsquo;s work. Select any photograph to see it large.</p>}
       />
       <section aria-label="Photographs" className="tone-dark section pt-0">
         <div className="container-x">
-          <GalleryGrid
+          <Portfolio
             eager={3}
             note={
               <p className="text-sm text-fg-muted">
                 <span className="text-eyebrow block">About these photographs</span>
                 <span className="mt-3 block">
                   Authentic photography of {site.shortName} and his food, never generated or
-                  retouched beyond light and crop. Photographers are credited with each image.
+                  retouched beyond light and crop. Guests appear only from behind or not at all.
                 </span>
               </p>
             }

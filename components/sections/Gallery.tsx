@@ -1,91 +1,98 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { deliveredShots, packRows, type Shot } from "@/content/gallery";
+import { deliveredCollections, packRows, type ReadyShot } from "@/content/gallery";
 import { getLenis } from "@/lib/lenis";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-// The gallery grid and its lightbox.
+// The portfolio and its lightbox.
+//  - Each collection has a heading, one honest line about where its
+//    photographs come from, and its frames.
 //  - Desktop: justified rows. Every frame in a row shares one height and keeps
 //    its own shape, so no photograph is ever cropped to fit the grid.
 //  - Phone: the same frames, in order, as a two-column contact sheet.
-//  - Any frame opens the lightbox: a modal dialog with arrow keys, Home/End,
-//    Escape, swipe, a counter, the caption, and focus returned to the frame
-//    it came from.
-type Ready = Shot & { src: string };
+//  - Any frame opens one lightbox that steps through every collection: a modal
+//    dialog with arrow keys, Home/End, Escape, swipe, a counter, the caption,
+//    and focus returned to the frame it came from.
+type Ready = ReadyShot;
 
 const TARGET = 2.4;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** `eager`: how many leading frames load immediately (those above the fold). */
-export function GalleryGrid({ count, note, eager = 0 }: { count?: number; note?: React.ReactNode; eager?: number }) {
-  const all = deliveredShots();
-  const shots = count ? all.slice(0, count) : all;
-  const rows = packRows(shots, TARGET);
+export function Portfolio({ note, eager = 0 }: { note?: React.ReactNode; eager?: number }) {
+  const groups = deliveredCollections();
+  const shots = groups.flatMap((g) => g.shots);
   const [open, setOpen] = useState<number | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
-
-  const last = rows[rows.length - 1];
-  const lastSum = last ? last.reduce((t, s) => t + s.ratio, 0) : TARGET;
-  const shortLast = rows.length > 1 && lastSum < TARGET * 0.8;
 
   let i = -1;
   return (
     <>
-      <div className="columns-2 gap-3 sm:gap-4 md:columns-auto md:space-y-6">
-        {rows.map((row, r) => {
-          const short = shortLast && r === rows.length - 1;
+      <div className="grid gap-20 md:gap-28">
+        {groups.map((g, gi) => {
+          const rows = packRows(g.shots, TARGET);
+          const headingId = `collection-${g.id}`;
           return (
-            <div
-              key={r}
-              className={cn("contents md:flex md:gap-6", short && "md:items-end")}
-              style={short ? ({ "--row": `${(lastSum / TARGET) * 100}%` } as React.CSSProperties) : undefined}
-            >
-              <div className={cn("contents md:flex md:gap-6", short ? "md:w-[var(--row)] md:shrink-0" : "md:w-full")}>
-                {row.map((s) => {
-                  i += 1;
-                  const at = i;
+            <section key={g.id} aria-labelledby={headingId}>
+              <header className="mb-8 grid gap-3 md:mb-10 md:grid-cols-12 md:items-end md:gap-8">
+                <p aria-hidden className="text-eyebrow md:col-span-2">{pad(gi + 1)}</p>
+                <h2 id={headingId} className="font-display text-[1.7rem] leading-tight md:col-span-5 md:text-[2.2rem]">{g.title}</h2>
+                <p className="max-w-md text-sm text-fg-muted md:col-span-5 md:justify-self-end">{g.note}</p>
+              </header>
+              {/* Phones: a two-column contact sheet. Masonry columns fill top to
+                  bottom; a set of one subject reads across instead, in a grid. */}
+              <div className={cn(g.sequence ? "grid grid-cols-2 items-start gap-x-3 sm:gap-x-4 md:block" : "columns-2 gap-3 sm:gap-4 md:columns-auto", "md:space-y-6")}>
+                {rows.map((row, r) => {
                   return (
-                    <figure
-                      key={s.slot}
-                      // Frames above the fold paint at once; the rest fade in as they arrive.
-                      data-reveal={at < eager ? undefined : "fade"}
-                      data-cursor-label="View"
-                      className="group/plate relative mb-3 break-inside-avoid overflow-hidden bg-bg-elevated sm:mb-4 md:mb-0"
-                      style={{ flex: `${s.ratio} 1 0%`, aspectRatio: `${s.ratio}`, "--reveal-delay": `${(at % 3) * 80}ms` } as React.CSSProperties}
-                    >
-                      <Image
-                        src={s.src}
-                        alt={s.alt}
-                        fill
-                        sizes="(min-width: 768px) 40vw, 50vw"
-                        priority={at < eager}
-                        className="object-cover transition-transform duration-[1600ms] ease-out-expo group-hover/plate:scale-[1.03]"
-                      />
-                      <div aria-hidden className="pointer-events-none absolute inset-2 border border-[rgba(237,229,214,0.12)] md:inset-3" />
-                      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-2/5 bg-[linear-gradient(0deg,rgba(10,7,5,0.72),transparent)] sm:block" />
-                      <figcaption className="pointer-events-none absolute bottom-4 left-4 right-4 hidden text-[0.64rem] uppercase tracking-[0.24em] text-[rgba(237,229,214,0.9)] sm:block md:bottom-6 md:left-6">
-                        {s.label}
-                      </figcaption>
-                      <button
-                        type="button"
-                        onClick={(e) => { trigger.current = e.currentTarget; setOpen(at); track("gallery_open", { slot: s.slot }); }}
-                        className="absolute inset-0 focus-visible:outline-offset-[-6px]"
-                      >
-                        <span className="sr-only">Enlarge photograph {at + 1} of {shots.length}: {s.label}</span>
-                      </button>
-                    </figure>
+                    <div key={r} className="contents md:flex md:gap-6">
+                      <div className="contents md:flex md:w-full md:gap-6">
+                        {row.map((s, k) => {
+                          i += 1;
+                          const at = i;
+                          return (
+                            <figure
+                              key={s.slot}
+                              // Frames above the fold paint at once; the rest fade in as they arrive.
+                              data-reveal={at < eager ? undefined : "fade"}
+                              data-cursor-label="View"
+                              className="group/plate relative mb-3 break-inside-avoid overflow-hidden bg-bg-elevated sm:mb-4 md:mb-0"
+                              style={{ flex: `${s.ratio} 1 0%`, aspectRatio: `${s.ratio}`, "--reveal-delay": `${(k % 4) * 80}ms` } as React.CSSProperties}
+                            >
+                              <Image
+                                src={s.src}
+                                alt={s.alt}
+                                fill
+                                sizes="(min-width: 768px) 40vw, 50vw"
+                                priority={at < eager}
+                                className="object-cover transition-transform duration-[1600ms] ease-out-expo group-hover/plate:scale-[1.03]"
+                              />
+                              <div aria-hidden className="pointer-events-none absolute inset-2 border border-[rgba(237,229,214,0.12)] md:inset-3" />
+                              <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(0deg,rgba(10,7,5,0.6),transparent)] sm:block", g.sequence ? "block" : "hidden")} />
+                              <figcaption className={cn("pointer-events-none absolute bottom-4 left-4 right-4 text-[0.64rem] uppercase tracking-[0.24em] text-[rgba(237,229,214,0.92)] sm:block md:bottom-6 md:left-6", g.sequence ? "block bottom-3 left-3" : "hidden")}>
+                                {s.label}
+                              </figcaption>
+                              <button
+                                type="button"
+                                onClick={(e) => { trigger.current = e.currentTarget; setOpen(at); track("gallery_open", { slot: s.slot }); }}
+                                className="absolute inset-0 focus-visible:outline-offset-[-6px]"
+                              >
+                                <span className="sr-only">Enlarge photograph {at + 1} of {shots.length}: {s.label}</span>
+                              </button>
+                            </figure>
+                          );
+                        })}
+                      </div>
+                    </div>
                   );
                 })}
               </div>
-              {short && note ? <div className="hidden self-end md:block md:flex-1">{note}</div> : null}
-            </div>
+            </section>
           );
         })}
       </div>
-      {note && !shortLast ? <div className="mt-10 md:max-w-md">{note}</div> : null}
-      {note && shortLast ? <div className="mt-8 md:hidden">{note}</div> : null}
+      {note ? <div className="mt-16 md:max-w-md">{note}</div> : null}
       <Lightbox shots={shots} index={open} onIndex={setOpen} onClosed={() => trigger.current?.focus()} />
     </>
   );
@@ -184,7 +191,7 @@ function Lightbox({ shots, index, onIndex, onClosed }: { shots: Ready[]; index: 
           <div className="container-x flex shrink-0 items-end justify-between gap-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5">
             <div aria-live="polite" aria-atomic="true" className="min-w-0">
               <p className="sr-only">Photograph {index! + 1} of {total}.</p>
-              <p className="text-eyebrow">{current.label}</p>
+              <p className="text-eyebrow">{current.collection} · {current.label}</p>
               <p className="mt-2 max-w-2xl font-display text-[1.15rem] italic leading-snug text-fg/90 md:text-[1.3rem]">{current.caption}</p>
             </div>
             <div className="flex shrink-0 md:hidden">
