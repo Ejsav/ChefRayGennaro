@@ -14,7 +14,7 @@ export function PreviewNotice() {
             <>
               <span className="text-[rgb(var(--brass))]">Review build</span>
               <span className="sm:hidden"> · Not for publication</span>
-              <span className="hidden sm:inline"> · Unconfirmed research and photographs · Not for publication</span>
+              <span className="hidden sm:inline"> · Local only · Not for publication</span>
             </>
           ) : (
             <>

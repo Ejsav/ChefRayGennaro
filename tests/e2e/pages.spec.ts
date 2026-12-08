@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures";
 import { site } from "../../lib/site";
 
 const ROUTES = [
-  "/", "/experiences", "/menus", "/chef", "/gallery", "/private-chef", "/private-chef/connecticut",
+  "/", "/experiences", "/classes", "/menus", "/chef", "/gallery", "/press", "/community", "/private-chef", "/private-chef/connecticut",
   "/questions", "/inquire", "/privacy", "/terms",
 ];
 

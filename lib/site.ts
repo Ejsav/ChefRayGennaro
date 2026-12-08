@@ -50,9 +50,11 @@ export const site = {
   region: "Connecticut",
   serviceArea: ["Connecticut"],
   /**
-   * CONDITIONAL sections of the copy deck stay unpublished until Ray confirms
-   * each capability in writing (docs/ray-master/04_RESEARCH_AND_APPROVAL).
-   * Flip one to true only on Eric's word that Ray has confirmed it.
+   * Current service boundaries the record does not establish (travel, the
+   * water, islands, other states). These are real conflicts, not unresolved
+   * details: the 2021 island concept is history, and nothing shows Ray offers
+   * these today. Destination requests stay inquiry-only (docs/EXECUTIVE.md).
+   * Flip one to true only on Eric's word that Ray offers it now.
    */
   confirmed: {
     /** current travel service: Experience IV and destination wording */
@@ -67,24 +69,6 @@ export const site = {
     hamptons: false,
     /** Florida as a service area */
     florida: false,
-    // Research of 2026-12-08 (docs/FACTS_PENDING.md, rows R-01 to R-29). Each
-    // releases copy and photographs already built (docs/RESEARCH_GATES.md).
-    /** the family restaurants by name, and the archival photograph (R-01–R-04, R-08) */
-    heritage: false,
-    /** the Johnson & Wales credential (R-05, R-06) */
-    education: false,
-    /** In print and on air: the Hartford Courant feature and the radio visit (R-09, R-11) */
-    press: false,
-    /** naming Consiglio's and The Kitchen Company as places Ray teaches (row 6, R-12, R-13) */
-    venues: false,
-    /** mentoring and meals for firefighters (R-14, R-15, R-24) */
-    community: false,
-    /** catering, holiday trays and Connecticut delivery (R-19) */
-    catering: false,
-    /** gift certificates (R-20) */
-    giftCertificates: false,
-    /** food truck service (R-23) */
-    foodTruck: false,
   },
   /** The announcement line above the navigation (copy deck, global). */
   announcement: "Based in Connecticut · Available by arrangement",
@@ -95,7 +79,10 @@ export const site = {
   // CONFIRM: the licence for this recording covers use on a commercial site.
   ambience: "/audio/kitchen-music.mp3",
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM || "", // CONFIRM: handle without @; hidden while empty
+    // Ray's own account: the research collection is screenshots of its posts
+    // (docs/media/RESEARCH_COLLECTION.md). The direct contact that does not
+    // depend on the inquiry's email channel.
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM || "chefraygennaro",
   },
 } as const;
 
@@ -107,14 +94,23 @@ export const builder = {
 } as const;
 
 // Copy deck, global: header navigation in this order.
+// Grouped navigation (directive of 2026-12-08, section 16): the header keeps
+// the paths people come for; the footer carries the rest.
 export const nav = [
-  { href: "/", label: "Home" },
   { href: "/experiences", label: "Experiences" },
+  { href: "/classes", label: "Classes" },
   { href: "/menus", label: "Menus" },
   { href: "/gallery", label: "Portfolio" },
   { href: "/chef", label: "Meet Ray" },
-  { href: "/private-chef", label: "Where We Cook" },
+  { href: "/press", label: "Press" },
   { href: "/inquire", label: "Inquire" },
+] as const;
+
+/** The smaller second row of the mobile menu. */
+export const secondaryNav = [
+  { href: "/community", label: "Community" },
+  { href: "/private-chef", label: "Where We Cook" },
+  { href: "/questions", label: "Questions" },
 ] as const;
 
 /** The header and mobile action button. */
@@ -124,21 +120,23 @@ export const primaryAction = { href: "/inquire", label: "Plan an evening" } as c
 export const footerNav = {
   explore: [
     { href: "/experiences", label: "Experiences" },
-    { href: "/menus", label: "Sample Menus" },
+    { href: "/classes", label: "Classes & Demonstrations" },
+    { href: "/menus", label: "Menus & Dishes" },
     { href: "/gallery", label: "From Ray's Kitchen" },
-    { href: "/chef", label: "Meet Ray" },
     { href: "/private-chef", label: "Where We Cook" },
     { href: "/questions", label: "Questions" },
   ],
+  ray: [
+    { href: "/chef", label: "Meet Ray" },
+    { href: "/chef#timeline", label: "Career" },
+    { href: "/press", label: "Press & Media" },
+    { href: "/community", label: "Community" },
+  ],
   begin: [
     { href: "/inquire", label: "Plan an Evening" },
-    { href: "/inquire", label: "Contact by Inquiry" },
+    { href: "/inquire?experience=catering", label: "Catering & Trays" },
+    { href: "/inquire?intent=media", label: "Press Requests" },
   ],
 } as const;
 
-
-/** Whether a research switch is on (always, in a review build). */
-export function isConfirmed(key: keyof typeof site.confirmed): boolean {
-  return reviewBuild || site.confirmed[key];
-}
 

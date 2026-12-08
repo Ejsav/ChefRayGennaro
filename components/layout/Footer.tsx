@@ -26,6 +26,14 @@ export function Footer() {
                 ))}
               </ul>
             </nav>
+            <nav aria-label="Chef Ray">
+              <p className="text-eyebrow">Chef Ray</p>
+              <ul className="mt-5 space-y-1">
+                {footerNav.ray.map((item) => (
+                  <li key={item.href}><Link href={item.href} className={link}>{item.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
             <nav aria-label="Begin">
               <p className="text-eyebrow">Begin</p>
               <ul className="mt-5 space-y-1">
@@ -36,14 +44,12 @@ export function Footer() {
                   <li><a href={`mailto:${site.email}`} className={`${link} break-all`}>{site.email}</a></li>
                 ) : null}
                 {site.social.instagram ? (
-                  <li><a href={`https://instagram.com/${site.social.instagram}`} className={link} rel="me noopener" target="_blank">Instagram</a></li>
+                  <li><a href={`https://www.instagram.com/${site.social.instagram}/`} className={link} rel="me noopener" target="_blank">Instagram</a></li>
                 ) : null}
               </ul>
+              <p className="text-eyebrow mt-10">Based in</p>
+              <p className="mt-4 text-fg/85">Connecticut.<br />Travel considered by arrangement.</p>
             </nav>
-            <div className="col-span-2 sm:col-span-1">
-              <p className="text-eyebrow">Based in</p>
-              <p className="mt-5 text-fg/85">Connecticut.<br />Travel considered by arrangement.</p>
-            </div>
           </div>
         </div>
       </div>

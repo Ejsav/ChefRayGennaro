@@ -45,6 +45,9 @@ export const shoots = {
   postB00508: { id: "postB00508", label: "Ray's post (B005-08)", date: "2025-05-21 (post)", environment: "A home kitchen", lighting: "Interior" },
   postB00509: { id: "postB00509", label: "Ray's post (B005-09)", date: "2025-05-11 (post)", environment: "A plate, close", lighting: "Indoor" },
   postB00604: { id: "postB00604", label: "Ray's post (B006-04)", date: "2024-08-18 (post)", environment: "A plate, close", lighting: "Indoor" },
+  postB00106: { id: "postB00106", label: "Ray's post (B001-06)", date: "holiday-season post, year not shown", environment: "A foil catering tray", lighting: "Indoor" },
+  postB00204: { id: "postB00204", label: "Ray's post (B002-04)", date: "post of 28 November, year not shown", environment: "A tray, close", lighting: "Indoor" },
+  postB00303: { id: "postB00303", label: "Ray's post (B003-03)", date: "post of 15 April, year not shown", environment: "Before a stone-faced oven", lighting: "Warm interior" },
 } as const satisfies Record<string, Shoot>;
 
 export type ShootId = keyof typeof shoots;
@@ -153,16 +156,19 @@ export const semantics: Record<string, Semantic> = {
   // Screenshot-sized (about 700 px): never a large-format slot (dupes rule 8).
   [`${R}B004-03__chef-finishing-courses-set-dining-table.png`]: { code: "B004-03", shoot: "postB00403", subject: "Ray finishing bowls at a set dining table in a home", subjectGroup: "ig-dining-table", technique: "Finishing at the table", stage: "service", composition: "Vertical; Ray at the right, the table running into the frame", lighting: "Dim upper third, candles", emotion: "Hosting, care", narrative: "The private table, as it happens", status: "use" },
   [`${R}B002-09__chef-plating-multiple-courses-home-kitchen.png`]: { code: "B002-09", shoot: "postB00209", subject: "Ray spooning sauce over a row of plated courses", subjectGroup: "ig-home-plating", technique: "Plating", stage: "finishing", composition: "Square; head clipped at the top in the source", lighting: "Bright daylight", emotion: "Concentration", narrative: "Cooking in someone's home", status: "use" },
-  [`${R}B005-01__heritage-chef-portrait-gennaros-ristorante-damalfi.png`]: { code: "B005-01", shoot: "postB00501", subject: "An archival print: a chef in whites behind a laden table, lettered Gennaro's Ristorante d'Amalfi", subjectGroup: "ig-heritage-print", stage: "portrait", composition: "Vertical; the lettering is part of the print", lighting: "As printed", emotion: "Lineage", narrative: "Where it started (once Ray confirms)", status: "use (never captioned as a person or a year until Ray confirms)" },
-  [`${R}B003-10__iheart-radio-studio-appearance.png`]: { code: "B003-10", shoot: "postB00310", subject: "Ray smiling in a radio studio beside a branded microphone", subjectGroup: "ig-radio", stage: "candid", composition: "Square", lighting: "Studio interior", emotion: "Ease", narrative: "On air (once Ray confirms)", status: "use" },
-  [`${R}B003-05__chef-cooking-class-preparation.png`]: { code: "B003-05", shoot: "postB00305", subject: "Ray at a demonstration table slicing bread, no audience in frame", subjectGroup: "ig-class-table", technique: "Demonstration", stage: "teaching", composition: "Square; Ray left of centre", lighting: "Warm interior", emotion: "Welcome", narrative: "Where Ray teaches (once Ray confirms the venue)", status: "use" },
+  [`${R}B005-01__heritage-chef-portrait-gennaros-ristorante-damalfi.png`]: { code: "B005-01", shoot: "postB00501", subject: "An archival print: a chef in whites behind a laden table, lettered Gennaro's Ristorante d'Amalfi", subjectGroup: "ig-heritage-print", stage: "portrait", composition: "Vertical; the lettering is part of the print", lighting: "As printed", emotion: "Lineage", narrative: "Where it started", status: "use (never captioned as a person or a year)" },
+  [`${R}B003-10__iheart-radio-studio-appearance.png`]: { code: "B003-10", shoot: "postB00310", subject: "Ray smiling in a radio studio beside a branded microphone", subjectGroup: "ig-radio", stage: "candid", composition: "Square", lighting: "Studio interior", emotion: "Ease", narrative: "On air", status: "use" },
+  [`${R}B003-05__chef-cooking-class-preparation.png`]: { code: "B003-05", shoot: "postB00305", subject: "Ray at a demonstration table slicing bread, no audience in frame", subjectGroup: "ig-class-table", technique: "Demonstration", stage: "teaching", composition: "Square; Ray left of centre", lighting: "Warm interior", emotion: "Welcome", narrative: "Where Ray teaches", status: "use" },
   [`${R}B003-08__seafood-platter-lobster-oysters-lemon.png`]: { code: "B003-08", shoot: "postB00308", subject: "A seafood platter on ice", subjectGroup: "ig-seafood-platter", dishFamily: "seafood-platter", ingredients: "Lobster, oysters, shrimp, lemon, red sauce", stage: "finished", composition: "Vertical, abundant", lighting: "Indoor", emotion: "Abundance", narrative: "Food for a table", status: "use" },
   [`${R}B005-09__lobster-tail-shrimp-wide-pasta.png`]: { code: "B005-09", shoot: "postB00509", subject: "A lobster tail and shrimp over ribbons of pasta", subjectGroup: "ig-lobster-pasta", dishFamily: "lobster-pasta", ingredients: "Lobster, shrimp, pasta, parsley", stage: "finished", composition: "Near square, close", lighting: "Indoor", emotion: "Indulgence", narrative: "A plate", status: "use" },
   [`${R}B002-06__overhead-short-pasta-red-sauce-basil.png`]: { code: "B002-06", shoot: "postB00206", subject: "Short pasta in red sauce from above", subjectGroup: "ig-pasta-overhead", dishFamily: "pasta-red-sauce", ingredients: "Short pasta, tomato sauce, cheese, basil", stage: "finished", composition: "Square, overhead", lighting: "Daylight", emotion: "Comfort", narrative: "A plate", status: "use" },
   [`${R}B006-04__fried-burrata-tomato-sauce-basil.png`]: { code: "B006-04", shoot: "postB00604", subject: "Fried burrata opened in tomato sauce", subjectGroup: "ig-burrata", dishFamily: "burrata", ingredients: "Burrata, tomato sauce, cherry tomato, basil", stage: "finished", composition: "Vertical, close", lighting: "Indoor", emotion: "Appetite", narrative: "A plate Ray named himself", status: "use" },
   [`${R}B001-10__strawberry-cream-desserts-stemmed-glasses.png`]: { code: "B001-10", shoot: "postB00103", subject: "Strawberry desserts in stemmed glasses", subjectGroup: "ig-strawberry-dessert", dishFamily: "strawberry-dessert", ingredients: "Cake, strawberries, whipped cream, crumb", stage: "finished", composition: "Vertical, several glasses", lighting: "Indoor", emotion: "Celebration", narrative: "The sweet end", status: "use" },
-  [`${R}B004-04__plated-octopus-vegetables-garnish.png`]: { code: "B004-04", shoot: "postB00404", subject: "Charred octopus over a stew with olives", subjectGroup: "ig-octopus", dishFamily: "octopus", ingredients: "Octopus, olives, chives", stage: "finished", composition: "Square, plated", lighting: "Styled, directional", emotion: "Precision", narrative: "A plate", status: "use (photographer to confirm before approval)" },
+  [`${R}B004-04__plated-octopus-vegetables-garnish.png`]: { code: "B004-04", shoot: "postB00404", subject: "Charred octopus over a stew with olives", subjectGroup: "ig-octopus", dishFamily: "octopus", ingredients: "Octopus, olives, chives", stage: "finished", composition: "Square, plated", lighting: "Styled, directional", emotion: "Precision", narrative: "A plate", status: "use" },
   [`${R}B005-08__chef-finishing-multiple-bowls-kitchen.png`]: { code: "B005-08", shoot: "postB00508", subject: "Ray finishing a row of bowls with herbs", subjectGroup: "ig-bowls", technique: "Garnish", stage: "finishing", composition: "Square", lighting: "Interior", emotion: "Rhythm", narrative: "Cooking for many", status: "use" },
+  [`${R}B001-06__penne-style-pasta-holiday-catering-tray.png`]: { code: "B001-06", shoot: "postB00106", subject: "A full catering tray of penne in a creamy tomato sauce", subjectGroup: "ig-catering-tray", dishFamily: "pasta-tray", ingredients: "Penne, tomato cream sauce, cheese, basil", stage: "finished", composition: "Vertical, the tray filling the frame", lighting: "Indoor", emotion: "Plenty", narrative: "Food made to travel", status: "use" },
+  [`${R}B002-04__sausage-peppers-grated-cheese.png`]: { code: "B002-04", shoot: "postB00204", subject: "Sausage with peppers and onions, grated cheese", subjectGroup: "ig-sausage-peppers", dishFamily: "sausage-peppers", ingredients: "Sausage, red and yellow peppers, onion, cheese, parsley", stage: "finished", composition: "Landscape, close", lighting: "Indoor", emotion: "Comfort", narrative: "A dish Ray named himself", status: "use" },
+  [`${R}B003-03__chef-portrait-stone-oven.png`]: { code: "B003-03", shoot: "postB00303", subject: "Ray smiling in his jacket before a stone oven", subjectGroup: "ig-stone-oven", stage: "portrait", composition: "Near square; Ray centred", lighting: "Warm interior", emotion: "Ease", narrative: "Ray himself, between classes", status: "use" },
   [`${R}B004-07__chef-with-plated-salads-kitchen.png`]: { code: "B004-07", shoot: "postB00407", subject: "Ray behind an island of plated salads and toasts; another man from behind", subjectGroup: "ig-salads", stage: "service", composition: "Square; the second man unidentifiable", lighting: "Daylight, lens flare", emotion: "Getting a table ready", narrative: "Food for a gathering", status: "use" },
 };
 
@@ -202,7 +208,8 @@ export const pagePlans: PagePlan[] = [
       { section: "The Private Table", slots: ["exp-private-table"] },
       { section: "Celebrations & Gatherings", slots: ["exp-occasion"] },
       { section: "Cooking With Ray", slots: ["exp-kitchen-lessons"] },
-      { section: "Where Ray teaches (gated: venues)", slots: ["teach-venue"] },
+      { section: "Where Ray teaches", slots: ["teach-venue-experiences"] },
+      { section: "Also by arrangement", slots: ["catering-tray"] },
     ],
   },
   {
@@ -214,7 +221,6 @@ export const pagePlans: PagePlan[] = [
       { section: "One dish, up close", slots: ["gallery-04", "gallery-05", "gallery-06", "gallery-07"], sequence: true },
       { section: "At the stove and the counter", slots: ["gallery-08", "gallery-09", "gallery-10", "gallery-11", "gallery-12"] },
       { section: "Away from the stove", slots: ["gallery-13", "gallery-14", "gallery-15", "gallery-16"] },
-      // Each frame appears only once approved with its rights recorded.
       { section: "Shared by Ray", slots: ["gallery-17", "gallery-18", "gallery-19", "gallery-20", "gallery-21", "gallery-22", "gallery-23", "gallery-24"] },
     ],
   },
@@ -226,7 +232,7 @@ export const pagePlans: PagePlan[] = [
       { section: "The private table", slots: ["chapter-private"] },
       { section: "The teacher", slots: ["chapter-teacher"] },
       { section: "Today", slots: ["chapter-today"] },
-      { section: "In print and on air (gated: press)", slots: ["record-radio"] },
+      { section: "In print and on air", slots: ["record-radio"] },
     ],
   },
   {
@@ -240,6 +246,16 @@ export const pagePlans: PagePlan[] = [
       { section: "Late summer", slots: ["menu-late-summer"] },
       { section: "By the water", slots: ["menu-water"] },
       { section: "Winter", slots: ["menu-winter"] },
+      { section: "Dishes Ray has named", slots: ["menu-posted"] },
     ],
   },
+  { page: "/press", sections: [{ section: "On air", slots: ["press-studio"] }] },
+  {
+    page: "/classes",
+    sections: [
+      { section: "At Consiglio's", slots: ["teach-venue"] },
+      { section: "A class of your own", slots: ["classes-portrait"] },
+    ],
+  },
+  { page: "/community", sections: [{ section: "The CT Food & Fire Project", slots: ["community-firehouse"] }] },
 ];

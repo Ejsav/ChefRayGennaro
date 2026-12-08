@@ -11,6 +11,7 @@ import { track } from "@/lib/analytics";
 import { getLenis } from "@/lib/lenis";
 import { cn, submissionId } from "@/lib/utils";
 import { Arrow } from "@/components/ui/Cta";
+import { site } from "@/lib/site";
 
 // ─────────────────────────────────────────────────────────────────────────
 // The inquiry as a conversation, in the copy deck's exact order (13. INQUIRE):
@@ -239,11 +240,12 @@ export function Concierge() {
       <div role="alert" className="animate-[fade-up_900ms_var(--ease-out-expo)_both]">
         <h2 className="text-h1 max-w-[16ch]">We couldn&apos;t send <span className="italic text-accent">that yet.</span></h2>
         <p className="text-lead mt-8 max-w-lg">Your inquiry wasn&apos;t confirmed. Please try again. We haven&apos;t made any booking or held your date.</p>
-        <div className="mt-12">
+        <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6">
           <button type="button" onClick={() => void submit()} className="cta-primary group">
             <span className="cta-fill" aria-hidden /><span className="relative">Try again</span><Arrow className="relative transition-transform duration-700 ease-out-expo group-hover:translate-x-1" />
           </button>
         </div>
+        <DirectContact />
       </div>
     );
   }
@@ -591,6 +593,22 @@ function TextArea({ field, label, value, onChange, error, optional, rows = 4, pl
         className="field"
       />
       {error ? <p id={`${id}-err`} className="mt-2 text-sm text-[#d98c88]">{error}</p> : null}
+    </div>
+  );
+}
+
+/** The way to reach Ray that never depends on this form's delivery. */
+function DirectContact() {
+  const ig = site.social.instagram;
+  if (!site.email && !ig) return null;
+  return (
+    <div className="mt-12 max-w-lg border-t border-line pt-8" data-testid="direct-contact">
+      <p className="text-eyebrow">Or reach Ray directly</p>
+      <ul className="mt-4 space-y-2">
+        {site.email ? <li><a href={`mailto:${site.email}`} className="link-underline pb-0.5">{site.email}</a></li> : null}
+        {ig ? <li><a href={`https://www.instagram.com/${ig}/`} rel="noopener" target="_blank" className="link-underline pb-0.5">Message @{ig} on Instagram</a></li> : null}
+      </ul>
+      <p className="mt-4 text-sm text-fg-muted">Your answers are kept on this device, so nothing you wrote is lost.</p>
     </div>
   );
 }

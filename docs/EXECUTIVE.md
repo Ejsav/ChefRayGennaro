@@ -1,0 +1,129 @@
+# Chef Ray Gennaro: executive record
+
+The one document for the state of the site: what it says and why, where each fact comes from, which photographs are published under whose permission, what is offered today and what is history, and what still depends on someone. Written for the release of 2026-12-08, under Eric's directive of that date ("GOD MODE: definitive digital flagship"). It replaces `docs/RESEARCH_GATES.md` (removed in this release); `docs/FACTS_PENDING.md` remains the earlier, row-by-row classification.
+
+## 1. Decisions already made (not to be asked again)
+
+| Decision | By, when | Where it is recorded |
+|---|---|---|
+| Ray's supplied photographs may be published on his site; the directive is the owner-supplied publication permission | Eric, 2026-12-08 (directive §02) | `AUTHORIZED` in `content/media.ts`; every research crop's `rightsNote` |
+| Ray holds website rights to the Stealth Paradyse Studios photographs | Eric, 2026-12-08 | each Paradyse asset's `rightsNote` |
+| Publish the documented record with attribution, rather than hiding sections behind confirmation switches | Eric, 2026-12-08 (directive §09) | `content/research.ts`; the research switches were removed from `lib/site.ts` |
+| Merge the tested work to `main` and deploy to the existing Vercel project | Eric, 2026-12-08 (directive §03) | §9 below |
+| The site is launched (`site.prelaunch` false outside a local review build) | Eric, 2026-12-08 | `lib/site.ts` |
+
+## 2. Research method and its limits
+
+- **Read in full:** the four Drive folders already ingested (Paradyse Drop, primary master, original professional, research collection with its twelve registry and evidence documents), `docs/ray-master/` (including the research report of 2026-12-06 and its fact register), and the new "additional image collection" folder (`1_p__sXDQVtfOD_mIScKjpbHyBXUoIxql`).
+- **The five URLs in the directive, and further coverage:** this environment's network allows only Google Drive, and the request to allow the publishers' hosts was rejected by the environments service. The pages were therefore read through a search index (titles, dates, authors and the passages the index returns), not opened directly. Every source records this in its `read` field (`content/research.ts`). The copy uses only what those passages state; where only a title was available (the Community Access episode), only the title is used.
+- **Smallest action to close the gap:** allow `www.nhregister.com`, `patch.com`, `www.legacy.com`, `www.consigliosrestaurant.com`, `music.amazon.co.uk`, `www.courant.com` and `www.yahoo.com` in this repository's cloud environment (Settings → environment → network), then re-read each page against its summary in `content/research.ts`.
+
+## 3. Source database
+
+The machine-readable database is `sources` in `content/research.ts` (id, outlet, title, date, author, URL, kind, how it was read). Summary:
+
+| Id | Source | Date | Supports |
+|---|---|---|---|
+| courant | Hartford Courant, Pam McLoughlin, "A CT chef is dubbed the Michael Jordan of cooking…" (syndicated copy) | 2025-12-14 | Johnson & Wales graduate; Chef Ray's Gourmet; in-home dinners with his own equipment, up to twenty guests, kitchen left clean; classes at The Kitchen Company (North Haven) and demonstrations at Consiglio's; meals for firefighters |
+| register | New Haven Register, "At $1,000 per person, this CT chef will cook for you on a private island" | 2021 | On the line at Gennaro's Ristorante D'Amalfi as a child; Christina's Cafe from his father after college; Waverly Inn (Chester), La Foresta (Killingworth), Consiglio's; private chef around the country; the 2021 island concept (historical) |
+| patch | Patch, "New Haven Chef Starts High-End Private Dining Service" | 2021 | Summary of the Register |
+| news12 | News 12 Connecticut, Lori Golias, Michelina's Apizza & Ristorante | 2025-03-20 | Ray's menu at Michelina's on State Street: American, Spanish and Italian |
+| vinniePenn | The Vinnie Penn Project (iHeart), "L'Ora Italiana: Chef Ray" | 2025-01-31 | Radio appearance |
+| communityAccess | Community Access, "Connecticut Food and Fire" | — | Title only |
+| edible | Edible Nutmeg, "Fumo Burrata Fritta" (Ray has a contributor page) | — | Published recipe |
+| chronicle | The Chronicle (Willimantic), "Made Fresh With Love…" | — | CT Food & Fire Project begun in 2020; a donation fed a whole crew; Willimantic deliveries; aim to reach every department |
+| wtnh | WTNH, "Connecticut chef donates meals to fallen firefighter's former station" | — | Three-course dinner to New Haven's Hill Station |
+| consiglios | Consiglio's Restaurant, cooking classes | listings 2026; winter 2027 dates as of 2026-12-06 | Demonstrations: four-course dinner, demonstration, recipe booklet, $85 (Consiglio's price); dates; class menus |
+| obituary | Gennaro Aurioso obituary (New Haven Register / Legacy; North Haven Funeral Home) | 2013 | Ray's father, Chef Gennaro: born in Amalfi; his restaurants. Used for nothing else |
+| stateRecord | Connecticut Secretary of the State | 2021-05-24 | CHEF RAY GENNARO LLC registered |
+| rayPosts | Ray's Instagram (@chefraygennaro), via the research collection | 2024–2025 | Biography (Johnson & Wales associate's degree, 1996, in his own account; Chef Ray's Gourmet from 2020); studio visit; Share Your Skills mentoring; services list; the archival print |
+
+## 4. Fact architecture
+
+| Class | What is on the site | Wording rule |
+|---|---|---|
+| Documented facts | Family restaurants; Christina's Cafe; Waverly Inn, La Foresta, Consiglio's; Michelina's; LLC registration (2021); Consiglio's demonstrations | Stated plainly, sources named on `/chef#timeline`, `/press`, `/classes`, `/community` |
+| First-party statements | Johnson & Wales associate's degree in 1996; Chef Ray's Gourmet from 2020; mentoring | Attributed: "Ray dates…" |
+| Historical promotions | 2021 private-island concept and its $1,000 headline; historical class and firefighter prices; Courant's guest capacity | Past tense, attributed, never as today's offer |
+| Current offerings | Private dinners, celebrations, classes (Consiglio's dates), catering and trays, private lessons, gifts | Inquiry-first; no prices of Ray's own; no purchase or booking flow |
+| Inquiry-only | Destination, travel, waterfront, other states; food truck | Asked about through the inquiry; `site.confirmed` switches for travel, water, islands, New York City, the Hamptons and Florida stay false |
+| Authorized photographs | §6 | Never captioned beyond what the frame shows |
+| Third-party IP | Newspaper scans, the Kitchen Company flyer, branded products, the MELO TV interview, music, the AI-generated folder | Not published (§7) |
+
+### Conflicts, and how each is resolved
+
+| Conflict | Resolution on the site |
+|---|---|
+| Age at which Ray started (9, 11 or 12 across sources) | "from a young age" |
+| Chef Ray's Gourmet 2020 (Ray) vs LLC 2021 (state record) | Both, attributed, in the timeline; not a contradiction (a trading name and an entity) |
+| Restaurant spellings (Ray's print vs the obituary and the Courant) | Ray's printed forms: Gennaro's Ristorante D'Amalfi, Amalfi Grille, Christina's Cafe, Ristorante Amalfi |
+| Johnson & Wales: one newspaper and Ray's own account; the 2026-12-06 report could not verify independently | Stated as training, with sources; the 1996 date attributed to Ray |
+| Michelina's: News 12 describes Ray's menu there; OpenTable calls him a co-founder | Only the News 12 description is used; no ownership claim |
+| A Facebook page placing Ray in New Jersey | Not used; every other source places him in Connecticut |
+| Island dining: a 2021 concept vs a current offer | History only (the Register entry); destination remains inquiry-only |
+
+## 5. Pages and sections (this release)
+
+New pages: `/press` (coverage, on air, published recipe, fact sheet, press requests), `/classes` (Consiglio's demonstrations with dated listings split into upcoming and earlier at render, rebuilt daily; The Kitchen Company; private lessons; class menus), `/community` (the CT Food & Fire Project, mentoring).
+
+Expanded: `/chef` (heritage with the archival print, training, career, Chef Ray's Gourmet, teaching, community; a sourced career timeline; In print and on air), `/experiences` (Where Ray teaches; Also by arrangement: catering and trays, demonstrations for groups, gifts, food truck, each a working inquiry link), `/menus` (dishes Ray has named, his class menus, the published recipe), home (More of Ray's world: heritage, classes, press, community), the inquiry (new intents: catering, gift, media, media kit, community; a direct-contact fallback through Instagram), navigation (header: Experiences, Classes, Menus, Portfolio, Meet Ray, Press, Inquire; footer adds a Chef Ray column; mobile menu adds Community, Where We Cook, Questions).
+
+Not built: a Journal. There is no authentic long-form content for it yet, and the directive forbids filler and empty pages. The framework is the press and timeline data in `content/research.ts`. An entry should be added only when Ray supplies one.
+
+## 6. Media authorization and placements
+
+- **Authorized and published:** 24 Stealth Paradyse Studios photographs (licensed, Ray holds website rights), the hero cutout, and 16 crops of Ray's own Instagram posts. The research crops: B001-10, B002-06, B002-09, B003-05, B003-08, B003-10, B004-03, B004-04, B004-07, B005-01, B005-08, B005-09, B006-04, plus B001-06 (catering tray), B002-04 (sausage and peppers) and B003-03 (Ray at a stone oven), added in this release.
+- **All twelve priority assets are placed:** B004-03 → Experience I (home and `/experiences`); B002-09 → `/chef` III; B005-01 → `/chef` I (uncaptioned; never identified or dated); B003-10 → `/chef` In print and on air and `/press`; B003-05 → `/classes` and `/experiences`; B003-08, B005-09, B002-06, B006-04, B001-10, B004-04, B005-08 → `/gallery` Shared by Ray (B004-07 there too).
+- **Art direction:** screenshot crops (≈700 px) never fill a large-format slot (`npm run media:dupes`, rule 8, which this release fixed so it actually reads each asset's collection) and render no wider than their own pixels. Professional photography keeps the hero, the film, the food pass, the portrait and the place page. Per-photo focal points drive every crop.
+- **Diversity:** the duplication check runs on every page plan (no photograph or subject group twice on a page; one dish family per home section). The new placements add dish families outside pasta and red sauce (sausage and peppers, a catering tray) and move Ray himself into the private-table and chapter frames. Class imagery is never used for celebrations.
+- **Committed derivatives:** every placed asset's derivative is in `public/media/` in the repository, so production needs no private directory.
+- Full per-asset registry: `docs/media/REGISTRY.md`; placements by page: `docs/media/DUPLICATION.md`; the research collection: `docs/media/RESEARCH_COLLECTION.md`.
+
+## 7. Excluded material (unchanged by the authorization)
+
+- 151 watermarked "StealthParadyse_" and "Chef Ray Cooking Class" proofs (visible "(c) Stealth Paradyse" notice).
+- Hartford Courant print scans (B001-02/03/04), the Kitchen Company flyer (B003-06), collages (B004-02, B004-05R), class and party photographs with identifiable guests (B004-06, B005-10), Ray's biography text (B005-02), the branded olive oil (B004-08).
+- The MELO TV interview footage, background music in social clips, and the home-page film (`film-kitchen-as3dd`), whose source is a saved Instagram clip of unconfirmed authorship. The home section shows its still fallback.
+- **The "additional image collection" (`1_p__sXDQVtfOD_mIScKjpbHyBXUoIxql`):** 39 PNGs with generator-style names (for example "candlelit_dinner_beneath_a_private_jet") and one file named `gemini_generated_video_….mp4`. They are AI-generated, so none can stand in for Ray's work. None is used.
+
+## 8. Commercial configuration
+
+| Feature | State |
+|---|---|
+| Private dinners, celebrations, lessons | Inquiry |
+| Classes at Consiglio's | Links out to Consiglio's, which takes bookings; dates from its listing |
+| Catering and trays, demonstrations for groups | Inquiry intent `catering` / `cooking-with-ray` |
+| Gift certificates | Inquiry intent `gift`; no purchase flow (terms not established) |
+| Food truck | Inquiry only, worded as "has appeared among Ray's services" |
+| Press requests, media kit | `/press` fact sheet; inquiry intents `media`, `media-kit` |
+| Fire departments, sponsors | Inquiry intent `community` |
+| Planner or venue | Inquiry role "planner" |
+| Payments, availability, prices | None on the site |
+
+## 9. Inquiry delivery
+
+The form validates on the server (`lib/inquiry-schema.ts`), rate-limits by IP, uses a honeypot, flags link-stuffed text, de-duplicates by submission id, and reports success only when a channel a person reads accepts the lead (`lib/leads.ts`). Production on Vercel has **no inquiry environment variables**, so a submission there returns "not confirmed" and the page offers the direct alternative: **@chefraygennaro on Instagram** (Ray's own account, the source of the research collection), shown beside the form and on failure. Nothing claims delivery.
+
+**Smallest action to switch email delivery on**, in Vercel project `chef-ray-gennaro-mixr` → Settings → Environment Variables (Production):
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | a Resend API key for a verified sending domain |
+| `LEADS_TO_EMAIL` | the inbox Ray reads |
+| `LEADS_FROM_EMAIL` | a sender on the verified domain |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | optional: shows the address beside the form |
+| `LEADS_WEBHOOK_URL`, `LEADS_WEBHOOK_SECRET` | optional: a CRM or sheet as a second channel |
+
+Then redeploy. See `docs/OPERATIONS.md`.
+
+## 10. Remaining dependencies (smallest action each)
+
+1. **Email delivery:** the variables in §9.
+2. **Direct reading of the press pages:** allow the hosts in §2.
+3. **A custom domain:** none is attached; the site serves at `chef-ray-gennaro-mixr.vercel.app`. Add one in Vercel → Domains, then set `NEXT_PUBLIC_SITE_URL`.
+4. **Higher-resolution originals** of B004-03, B002-09, B003-05 and B005-01 from Ray's camera roll would let them grow beyond screenshot size (`docs/media/CLEAN_EXPORTS.md`).
+5. **The home film:** confirmation of who shot `snapgram.io_as3ddctf5nf1.mp4`, then set its rights and approval.
+
+## 11. Deployment record
+
+Filled in at release; see the section below.

@@ -86,8 +86,8 @@ The new Drive collection (`docs/media/RESEARCH_COLLECTION.md`) and its twelve re
 | Screenshot crops in large-format slots | None. `npm run media:dupes` rule 8 forbids it; measured in the review build, the largest rendered crop is 578 CSS px (portfolio) against about 700 px of source |
 | Lightbox | Never enlarges a photograph beyond its own pixels |
 | Proposed art direction (4 slots) | Checked as if live: no repeated photograph or subject on any page |
-| Gated copy and sections | Built (`docs/RESEARCH_GATES.md`), all eight switches off |
-| Deployable build | Shows none of it: `tests/e2e/research-gates.spec.ts` checks the switches, 15 phrases on /chef, /experiences and /gallery, and every image on six pages against approval and rights |
+| Gated copy and sections | Built, all eight switches off (superseded 2026-12-08: switches removed, see `docs/EXECUTIVE.md`) |
+| Deployable build | Shows none of it: `tests/e2e/research-gates.spec.ts` (now `publication.spec.ts`) checked the switches, 15 phrases on /chef, /experiences and /gallery, and every image on six pages against approval and rights |
 | Review build | `NEXT_PUBLIC_REVIEW=1`, local only (refused on Vercel and in CI), noindexed, *Review build · Not for publication* bar, pending photographs tagged |
 | Defect found in review and fixed | The chapter caption overlaid the archival print's own lettering: assets can now be marked `uncaptioned` |
 | `npm run check` | Pass |

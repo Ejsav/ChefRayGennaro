@@ -7,7 +7,7 @@ Drive folder `1rTJo4fIcApnhpClG1RwiQGz956dkzUgl`, shared by Eric on 2026-12-08: 
 - **54 screenshots** in, **51 crops** out: 50 photographs and one collage reference (B004-05R). Four screenshots repeat another and have no crop (B001-01 = B001-02, B002-01 = B001-10, B004-10 ≈ B003-04, B005-03 = B005-04).
 - Every crop is a rectangular cut of a phone screenshot, lossless PNG, no upscaling or colour change (per the registries). Widths are 400–709 px: **screenshot resolution, not photography originals.**
 - The Drive folder holds no higher-resolution equivalent of any crop. ORB feature matching of the twelve priority crops against every photograph in the master folders (Paradyse Drop, primary master, upload) found no match: the originals are on Ray's phone, if anywhere.
-- Rights are unknown for all 51. They are Ray's posts, but who took each photograph is not recorded, and several frames show other people.
+- They are Ray's own posts. Who took each photograph is not recorded, and several frames show other people. Eric's directive of 2026-12-08 (section 02) is the recorded owner-supplied publication permission for the registered crops (`AUTHORIZED` in `content/media.ts`); it does not cover the press scans, flyer, collages, frames with identifiable guests or branded products below, and it confirms no historical claim attached to a frame.
 
 ## Placement rule
 
@@ -15,9 +15,9 @@ A crop may fill a frame only where the frame's rendered CSS width is at or below
 
 Professional Paradyse photography keeps every large-format placement.
 
-## Inventory (13 registered, all pending)
+## Inventory (16 registered, authorized and published)
 
-Registered assets are in `content/media.ts` with `rights: "unknown"` and `approval: "pending"`. None appears on the site until Eric records rights and approval for it; a gated placement also needs its `site.confirmed` switch. Their derivatives are git-ignored and are not in the repository.
+Registered assets are in `content/media.ts` with `rights: "licensed"`, `approval: "approved"` and the `AUTHORIZED` note (Eric, 2026-12-08). Their derivatives are committed to `public/media/` so production needs no private directory. The thirteen of the first pass were joined in this release by B001-06 (catering tray, `/experiences` › Also by arrangement), B002-04 (sausage and peppers, `/menus` › Dishes Ray has named) and B003-03 (Ray at a stone oven, `/classes` › A class of your own). The 'Decision here' column below records the first-pass reasoning; placements now are in `docs/media/DUPLICATION.md`.
 
 | Crop | Subject (registry wording) | Registry tier | Post date as shown | Decision here |
 |---|---|---|---|---|
@@ -73,9 +73,10 @@ Registered assets are in `content/media.ts` with `rights: "unknown"` and `approv
 | B006-03 | Rolled entrée, red sauce and basil | supporting | 2024-07-22 | Not placed: dish unidentified. |
 | B006-04 | Fried burrata (label in source) | preferred-supporting | 2024-08-18 | **Registered** `ig-burrata-b006-04` → Shared by Ray. |
 
-## What would unlock more
+## What would improve it
 
 1. **Originals from Ray's camera roll** for the registered frames, above all B004-03 (the private table), B002-09, B003-05 and B005-01. With originals, B004-03 could carry Experience I at full size.
-2. **Who took each photograph**, starting with B004-04, whose styled light differs from Ray's other posts.
-3. **Ray's confirmation** of the facts each gated placement states (`docs/RESEARCH_GATES.md`).
-4. For the held catering frames (B001-06, B002-02, B002-04, B002-08, B003-07): confirmation that catering is a current service (`catering`), then they can be registered for that section.
+2. **Who took each photograph**, starting with B004-04, whose styled light differs from Ray's other posts, so credits can name the photographer.
+3. The remaining catering frames (B002-02, B002-08, B003-07) can be registered the same way if a second catering image is wanted.
+
+Excluded whatever the authorization: the Courant scans (B001-02/03/04), the Kitchen Company flyer (B003-06), collages (B004-02, B004-05R), frames with identifiable guests (B004-06, B005-10), Ray's biography text (B005-02) and the branded olive oil (B004-08).

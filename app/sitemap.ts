@@ -19,6 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/menus", 0.8),
     page("/chef", 0.8, "yearly"),
     page("/gallery", 0.7),
+    page("/classes", 0.8),
+    page("/press", 0.7),
+    page("/community", 0.6),
     page("/private-chef", 0.8),
     // only published places: conditional ones stay out until confirmed
     ...places.map((p) => page(`/private-chef/${p.slug}`, 0.8)),

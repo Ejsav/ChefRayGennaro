@@ -1,15 +1,12 @@
+import Link from "next/link";
 import { Plate } from "@/components/ui/Plate";
 import { Cta } from "@/components/ui/Cta";
 import { alsoByArrangement, teaching } from "@/content/research";
-import { isConfirmed } from "@/lib/site";
 import { slotImage } from "@/lib/media";
 
-// Sections of /experiences built from the research of 2026-12-08
-// (content/research.ts). Each appears only once Ray confirms what it says
-// (site.confirmed); until then the page is exactly as approved.
+// Sections of /experiences built from the documented record (content/research.ts).
 
 export function Teaching() {
-  if (!isConfirmed(teaching.gate)) return null;
   const photo = slotImage(teaching.slot) ? teaching.slot : undefined;
   return (
     <section id="where-ray-teaches" aria-labelledby="teaching-title" className="section tone-linen scroll-mt-[var(--header-h)]">
@@ -34,24 +31,30 @@ export function Teaching() {
 }
 
 export function AlsoByArrangement() {
-  const items = alsoByArrangement.items.filter((i) => isConfirmed(i.gate));
-  if (!items.length) return null;
+  const photo = slotImage(alsoByArrangement.slot) ? alsoByArrangement.slot : undefined;
   return (
-    <section aria-labelledby="also-title" className="section tone-dark border-t border-line">
-      <div className="container-x">
-        <p className="text-eyebrow" data-reveal>{alsoByArrangement.eyebrow}</p>
-        <h2 id="also-title" className="text-h1 mt-6 max-w-[16ch] [text-wrap:balance]" data-reveal>{alsoByArrangement.heading}</h2>
-        <ul className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-3">
-          {items.map((i) => (
-            <li key={i.name} data-reveal>
-              <h3 className="font-display text-[1.5rem] leading-tight">{i.name}</h3>
-              <p className="mt-4 max-w-[26rem] text-fg-muted">{i.body}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-12" data-reveal>
-          <Cta href={alsoByArrangement.cta.href} variant="quiet" track="cta:experiences-also">{alsoByArrangement.cta.label}</Cta>
+    <section id="also-by-arrangement" aria-labelledby="also-title" className="section tone-dark border-t border-line scroll-mt-[var(--header-h)]">
+      <div className="container-x grid gap-14 md:grid-cols-12 md:gap-10">
+        <div className="md:col-span-7">
+          <p className="text-eyebrow" data-reveal>{alsoByArrangement.eyebrow}</p>
+          <h2 id="also-title" className="text-h1 mt-6 max-w-[16ch] [text-wrap:balance]" data-reveal>{alsoByArrangement.heading}</h2>
+          <p className="text-lead mt-8 max-w-[34rem]" data-reveal>{alsoByArrangement.lead}</p>
+          <ul className="mt-12 grid gap-10 border-t border-line pt-10 sm:grid-cols-2">
+            {alsoByArrangement.items.map((i) => (
+              <li key={i.name} data-reveal>
+                <h3 className="font-display text-[1.5rem] leading-tight">{i.name}</h3>
+                <p className="mt-4 max-w-[26rem] text-fg-muted">{i.body}</p>
+                <Link href={i.href} className="link-underline mt-5 inline-block pb-0.5 text-[0.7rem] font-medium uppercase tracking-[0.24em]">{i.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
+        {photo ? (
+          // A screenshot crop (544 px wide): never shown larger than that.
+          <div className="w-full max-w-[440px] md:col-span-4 md:col-start-9 md:self-center">
+            <Plate tone="ember" slot={photo} alt="" label="Trays, as Ray posted them" sizes="(min-width: 768px) 440px, 100vw" />
+          </div>
+        ) : null}
       </div>
     </section>
   );

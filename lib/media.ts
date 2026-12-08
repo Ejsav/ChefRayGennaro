@@ -11,7 +11,7 @@
 //     with rights owned or licensed.
 import { assets, slots, type MediaAsset } from "@/content/media";
 import generated from "@/content/media.generated.json";
-import { isConfirmed, reviewBuild, site } from "@/lib/site";
+import { reviewBuild, site } from "@/lib/site";
 
 type Derived = { file: string; webm?: string; width: number; height: number; durationSeconds?: number; bytes?: number; sourceSha256?: string; derivedAt?: string };
 const derived = generated.assets as Record<string, Derived>;
@@ -72,10 +72,6 @@ export function mediaAsset(id?: string): ResolvedImage | undefined {
 /** The image for a slot, with its phone composition when the slot is art-directed. */
 export function slotImage(slot?: string): { image: ResolvedImage; mobile?: ResolvedImage } | undefined {
   const s = slot ? slotById.get(slot) : undefined;
-  // Proposed art direction takes over once it may be shown (and, if gated,
-  // once Ray has confirmed what it states). It has no phone composition.
-  const proposal = s?.proposed && (!s.proposedGate || isConfirmed(s.proposedGate)) ? mediaAsset(s.proposed) : undefined;
-  if (proposal) return { image: proposal };
   const image = mediaAsset(s?.asset);
   if (image) return { image, mobile: mediaAsset(s?.mobile) };
   // The slot's own asset is not in this build: show its fallback, whole.

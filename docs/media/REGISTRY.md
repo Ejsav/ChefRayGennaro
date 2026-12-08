@@ -6,7 +6,7 @@ Rules: only authentic photography and Ray's own footage; the photographer's unwa
 
 Every derivative is a single master (long edge at most 2400 px, never enlarged); next/image serves AVIF and WebP at each rendered width from it. Each slot's frame shape and the asset's focal point decide the visible crop at every breakpoint; art-directed slots name a separate phone asset.
 
-37 assets placed, 11 registered but not placed.
+45 assets placed, 6 registered but not placed.
 
 ## Placed
 
@@ -126,7 +126,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | P203 |
 | Derivative | `public/media/ray-portrait-2601492.2e8fee11.jpg`, 1921×2400 |
 | Shoot | Studio session (portraits and food), EXIF 2026-11-08 |
-| Placed | /chef · roots (`chapter-roots`) |
+| Placed | /chef · roots, fallback when its own asset is not in the build (`chapter-roots`) |
 | Why | The smiling companion to the hero portrait opens his biography: the man before the résumé. |
 | Quality | Clean export, 4160×6240; crop keeps 4160×5198. Face sharp; low-key. |
 | Crop | x 0%, y 0%, 100% × 83.3% of the original |
@@ -162,7 +162,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | P213 |
 | Derivative | `public/media/ray-hands-1501.e309134c.jpg`, 1600×2400 |
 | Shoot | Studio session (portraits and food), EXIF 2026-11-08 |
-| Placed | Portfolio 5 (/gallery) (`gallery-05`); /chef · private (`chapter-private`) |
+| Placed | Portfolio 5 (/gallery) (`gallery-05`); /chef · private, fallback when its own asset is not in the build (`chapter-private`) |
 | Why | Care at the plate, the subject of the private-table chapter. The night-tent frame it replaces shows guests' faces. |
 | Quality | Clean export, 4160×6240. Basil and topping sharp; dark ground. |
 | Crop | whole frame |
@@ -198,7 +198,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | P160 |
 | Derivative | `public/media/ray-firehouse-108.6f39cac4.jpg`, 1921×2400 |
 | Shoot | Outdoor day at a firehouse, EXIF 2026-08-30 |
-| Placed | /chef · today (`chapter-today`) |
+| Placed | /chef · today (`chapter-today`); /community › The CT Food & Fire Project (`community-firehouse`) |
 | Why | Ray today: talking food with the people he cooks for, in his own clothes. |
 | Quality | Clean export, 4160×6240; crop keeps 4160×5198. Sharp; even shade light. |
 | Crop | x 0%, y 8%, 100% × 83.3% of the original |
@@ -324,7 +324,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | P167 |
 | Derivative | `public/media/dish-linguine-115.07c7c2fc.jpg`, 1600×2400 |
 | Shoot | Cooking class, EXIF 2026-09-25 |
-| Placed | Experience I: the private table (`exp-private-table`); Portfolio 2 (/gallery) (`gallery-02`) |
+| Placed | Experience I: the private table, fallback when its own asset is not in the build (`exp-private-table`); Portfolio 2 (/gallery) (`gallery-02`) |
 | Why | The most refined plate in the clean set: linguine and shrimp on white linen, bright and quiet, the way a private dinner is served. Distinct from the outdoor tent of Celebrations (2026-12-08). A home-kitchen frame of Ray (CLEAN_EXPORTS.md, item 3) would be stronger still. |
 | Quality | Clean export, 6336×9504. Shrimp and pasta sharp; high-key and clean. |
 | Crop | whole frame |
@@ -502,7 +502,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 |---|---|
 | Original | 01_Original_Videos_All_Uploads_18/snapgram.io_as3ddctf5nf1.mp4 `snapgram.io_as3ddctf5nf1.mp4` (primary-master), sha256 18e5cb8b2bd6… |
 | Audit code | – |
-| Derivative | `public/media/film-kitchen-as3dd.5c1af984.mp4` + `film-kitchen-as3dd.61f4603a.webm`, 720×1280 |
+| Derivative | `public/media/film-kitchen-as3dd.5c1af984.mp4` + `film-kitchen-as3dd.2ccc2b9e.webm`, 720×1280 |
 | Shoot | – |
 | Placed | Home › II. Chef in motion (vertical tile) (`chef-in-motion`) |
 | Why | Home › II. Chef in motion (vertical tile) |
@@ -532,6 +532,96 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Frame from the same clip (0.3 s). |
 | Rights · approval | unknown · pending |
 
+### `ig-private-table-b004-03`
+
+| | |
+|---|---|
+| Original | `RG-B004-03__chef-finishing-courses-set-dining-table.png` (research-screens), screenshot crop, about 700 px, sha256 8814e9162866… |
+| Audit code | RG-B004-03 |
+| Derivative | `public/media/ig-private-table-b004-03.82c1d039.jpg`, 708×943 |
+| Shoot | Instagram post |
+| Placed | Experience I: the private table (`exp-private-table`) |
+| Why | Experience I, The Private Table: the service itself, in place of a dish |
+| Quality | B004-03 · 708×943 · post 2025-11-30 · Ray in his embroidered jacket finishing several courses at a decorated table. Strongest evidence on file of in-home service; dim upper third. Occasion and dish unconfirmed. |
+| Crop | whole frame |
+| Focal point | 55% across, 40% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | Chef Ray Gennaro finishing bowls of soup at a set dining table in a home, candles and glasses laid along a floral tablecloth. |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
+### `ig-plating-home-b002-09`
+
+| | |
+|---|---|
+| Original | `RG-B002-09__chef-plating-multiple-courses-home-kitchen.png` (research-screens), screenshot crop, about 700 px, sha256 b4f99885e90e… |
+| Audit code | RG-B002-09 |
+| Derivative | `public/media/ig-plating-home-b002-09.67ec05de.jpg`, 709×708 |
+| Shoot | Instagram post |
+| Placed | /chef · private (`chapter-private`) |
+| Why | /chef › III. The private table |
+| Quality | B002-09 · 709×708 · post July 21 (year not shown) · plating several plates; head clipped at the top in the source. Location tag (Westport) is not a venue. |
+| Crop | whole frame |
+| Focal point | 50% across, 55% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | Chef Ray Gennaro spooning green sauce onto a row of plated courses in a bright home kitchen. |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
+### `ig-heritage-b005-01`
+
+| | |
+|---|---|
+| Original | `RG-B005-01__heritage-chef-portrait-gennaros-ristorante-damalfi.png` (research-screens), screenshot crop, about 700 px, sha256 fe8e944f8132… |
+| Audit code | RG-B005-01 |
+| Derivative | `public/media/ig-heritage-b005-01.86466e34.jpg`, 706×942 |
+| Shoot | Instagram post |
+| Placed | /chef · roots (`chapter-roots`) |
+| Why | /chef › I. Where it started: the family restaurant, as Ray posted it |
+| Quality | B005-01 · 706×942 · posted with Ray's biography, 2025-08-10 · a printed photograph; the lettering is part of it and stays. Who is pictured and when are not stated: never caption it as anyone. |
+| Crop | whole frame |
+| Focal point | 50% across, 35% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | An archival photograph: a chef in whites and a tall toque behind a table of seafood and roasted dishes, lettered Gennaro's Ristorante d'Amalfi. |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
+### `ig-iheart-b003-10`
+
+| | |
+|---|---|
+| Original | `RG-B003-10__iheart-radio-studio-appearance.png` (research-screens), screenshot crop, about 700 px, sha256 abf081371435… |
+| Audit code | RG-B003-10 |
+| Derivative | `public/media/ig-iheart-b003-10.e9d6e88e.jpg`, 704×705 |
+| Shoot | Instagram post |
+| Placed | /chef › In print and on air: the radio visit (`record-radio`); /press › On air: the radio visit (`press-studio`) |
+| Why | /press and /chef › In print and on air: the radio visit |
+| Quality | B003-10 · 704×705 · post 2025-12-09, Hartford · the microphone's branding is documentary context. No programme or episode established. |
+| Crop | whole frame |
+| Focal point | 60% across, 40% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | Chef Ray Gennaro smiling in a radio studio beside an iHeartRadio microphone. |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
+### `ig-class-consiglios-b003-05`
+
+| | |
+|---|---|
+| Original | `RG-B003-05__chef-cooking-class-preparation.png` (research-screens), screenshot crop, about 700 px, sha256 b011a1e7c869… |
+| Audit code | RG-B003-05 |
+| Derivative | `public/media/ig-class-consiglios-b003-05.fbdf397c.jpg`, 694×705 |
+| Shoot | Instagram post |
+| Placed | /classes › At Consiglio's (`teach-venue`); /experiences › Where Ray teaches (`teach-venue-experiences`) |
+| Why | /classes and /experiences › Where Ray teaches |
+| Quality | B003-05 · 694×705 · post February 19 (year not shown), captioned as a class in session at Consiglio's · no audience in frame. |
+| Crop | whole frame |
+| Focal point | 35% across, 40% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | Chef Ray Gennaro smiling at a demonstration table set with a pan, lemons and bowls, slicing bread. |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
 ### `ig-seafood-platter-b003-08`
 
 | | |
@@ -541,14 +631,14 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Derivative | `public/media/ig-seafood-platter-b003-08.42a9d2b7.jpg`, 706×884 |
 | Shoot | Instagram post |
 | Placed | Portfolio 17 (/gallery) (`gallery-17`) |
-| Why | Proposed: Portfolio › Shared by Ray |
+| Why | Portfolio › Shared by Ray |
 | Quality | B003-08 · 706×884 · post January 15 (year not shown) · abundant and varied. B006-02 is the same platter from another angle: never both. |
 | Crop | whole frame |
 | Focal point | 50% across, 45% down (drives object-position in every frame shape) |
 | Treatment | photo |
 | Alt text | A seafood platter of lobster, oysters and shrimp on ice, with lemon wedges and cups of red sauce. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
 ### `ig-lobster-pasta-b005-09`
 
@@ -559,14 +649,14 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Derivative | `public/media/ig-lobster-pasta-b005-09.06534799.jpg`, 705×742 |
 | Shoot | Instagram post |
 | Placed | Portfolio 18 (/gallery) (`gallery-18`) |
-| Why | Proposed: Portfolio › Shared by Ray |
+| Why | Portfolio › Shared by Ray |
 | Quality | B005-09 · 705×742 · post 2025-05-11 · pasta and sauce unnamed by Ray. |
 | Crop | whole frame |
 | Focal point | 50% across, 45% down (drives object-position in every frame shape) |
 | Treatment | photo |
 | Alt text | A lobster tail and two shrimp over ribbons of pasta in a pale sauce, with parsley. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
 ### `ig-pasta-overhead-b002-06`
 
@@ -577,14 +667,14 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Derivative | `public/media/ig-pasta-overhead-b002-06.41344afb.jpg`, 709×707 |
 | Shoot | Instagram post |
 | Placed | Portfolio 19 (/gallery) (`gallery-19`) |
-| Why | Proposed: Portfolio › Shared by Ray |
+| Why | Portfolio › Shared by Ray |
 | Quality | B002-06 · 709×707 · post November 8 (year not shown) · clean overhead; pasta and sauce unnamed by Ray. |
 | Crop | whole frame |
 | Focal point | 50% across, 50% down (drives object-position in every frame shape) |
 | Treatment | photo |
 | Alt text | Short pasta in red sauce with grated cheese and basil, from above, in a white bowl on wood. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
 ### `ig-burrata-b006-04`
 
@@ -595,14 +685,14 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Derivative | `public/media/ig-burrata-b006-04.3ae9e665.jpg`, 693×831 |
 | Shoot | Instagram post |
 | Placed | Portfolio 20 (/gallery) (`gallery-20`) |
-| Why | Proposed: Portfolio › Shared by Ray |
+| Why | Portfolio › Shared by Ray |
 | Quality | B006-04 · 693×831 · post 2024-08-18 · dish named by Ray's own graphic (label cropped out of this frame). |
 | Crop | whole frame |
 | Focal point | 50% across, 45% down (drives object-position in every frame shape) |
 | Treatment | photo |
 | Alt text | Fried burrata opened in a pool of tomato sauce, topped with a cherry tomato and basil. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
 ### `ig-strawberry-b001-10`
 
@@ -613,14 +703,14 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Derivative | `public/media/ig-strawberry-b001-10.2c14d897.jpg`, 706×785 |
 | Shoot | Instagram post |
 | Placed | Portfolio 21 (/gallery) (`gallery-21`) |
-| Why | Proposed: Portfolio › Shared by Ray |
+| Why | Portfolio › Shared by Ray |
 | Quality | B001-10 · 706×785 · undated post · preferred over B001-09 (dimmer) and B002-10 (same family): never two. |
 | Crop | whole frame |
 | Focal point | 50% across, 45% down (drives object-position in every frame shape) |
 | Treatment | photo |
 | Alt text | Strawberry desserts in stemmed glasses: cake, strawberries and whipped cream with a crumb topping. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
 ### `ig-octopus-b004-04`
 
@@ -631,14 +721,14 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Derivative | `public/media/ig-octopus-b004-04.fe353458.jpg`, 684×694 |
 | Shoot | Instagram post |
 | Placed | Portfolio 22 (/gallery) (`gallery-22`) |
-| Why | Proposed: Portfolio › Shared by Ray (photographer to confirm first) |
-| Quality | B004-04 · 684×694 · post 2025-11-04 · polished, styled lighting unlike Ray's other posts: confirm the plate and the photograph are Ray's before approving. |
+| Why | Portfolio › Shared by Ray |
+| Quality | B004-04 · 684×694 · post 2025-11-04 · polished, styled lighting unlike Ray's other posts; posted by Ray as his own plate and published under the 2026-12-08 authorization. |
 | Crop | whole frame |
 | Focal point | 50% across, 40% down (drives object-position in every frame shape) |
 | Treatment | photo |
 | Alt text | Charred octopus tentacles standing over a stew with olives, crossed by chives. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
 ### `ig-bowls-b005-08`
 
@@ -649,14 +739,14 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Derivative | `public/media/ig-bowls-b005-08.3c62878b.jpg`, 709×707 |
 | Shoot | Instagram post |
 | Placed | Portfolio 23 (/gallery) (`gallery-23`) |
-| Why | Proposed: Portfolio › Shared by Ray |
+| Why | Portfolio › Shared by Ray |
 | Quality | B005-08 · 709×707 · post 2025-05-21 · person and process; dish unconfirmed. |
 | Crop | whole frame |
 | Focal point | 45% across, 45% down (drives object-position in every frame shape) |
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro finishing a row of bowls with herbs in a home kitchen. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
 ### `ig-salads-b004-07`
 
@@ -667,14 +757,68 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Derivative | `public/media/ig-salads-b004-07.2d5ede49.jpg`, 709×708 |
 | Shoot | Instagram post |
 | Placed | Portfolio 24 (/gallery) (`gallery-24`) |
-| Why | Proposed: Portfolio › Shared by Ray |
+| Why | Portfolio › Shared by Ray |
 | Quality | B004-07 · 709×708 · post 2025-09-16 · daylight; the man in the background is seen from behind only. Lens flare; low native resolution. |
 | Crop | whole frame |
 | Focal point | 55% across, 45% down (drives object-position in every frame shape) |
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro behind a kitchen island set with plated salads and a platter of toasts, another man seen from behind. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
+### `ig-catering-tray-b001-06`
+
+| | |
+|---|---|
+| Original | `RG-B001-06__penne-style-pasta-holiday-catering-tray.png` (research-screens), screenshot crop, about 700 px, sha256 5fa49afaa2f9… |
+| Audit code | RG-B001-06 |
+| Derivative | `public/media/ig-catering-tray-b001-06.f1e51a9d.jpg`, 544×679 |
+| Shoot | Instagram post |
+| Placed | /experiences › Catering and trays (`catering-tray`) |
+| Why | Catering and trays (/experiences) |
+| Quality | B001-06 · 544×679 · post of the holiday season (year not shown) · the tray itself is the subject: food made to travel. |
+| Crop | whole frame |
+| Focal point | 50% across, 45% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | A full foil catering tray of penne in a creamy tomato sauce, finished with grated cheese, basil and a spoonful of red sauce at the centre. |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
+### `ig-sausage-peppers-b002-04`
+
+| | |
+|---|---|
+| Original | `RG-B002-04__sausage-peppers-grated-cheese.png` (research-screens), screenshot crop, about 700 px, sha256 5a5c5a901200… |
+| Audit code | RG-B002-04 |
+| Derivative | `public/media/ig-sausage-peppers-b002-04.3b835de7.jpg`, 709×621 |
+| Shoot | Instagram post |
+| Placed | /menus › From Ray's own posts (`menu-posted`) |
+| Why | Menus › From Ray's own posts |
+| Quality | B002-04 · 709×621 · post 28 November (year not shown) · named sausage and peppers by Ray's own graphic (label outside this crop). No pasta, no red sauce: widens the dish families. |
+| Crop | whole frame |
+| Focal point | 50% across, 50% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | Sliced sausage with red and yellow peppers and onions, scattered with grated cheese and parsley. |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
+### `ig-stone-oven-b003-03`
+
+| | |
+|---|---|
+| Original | `RG-B003-03__chef-portrait-stone-oven.png` (research-screens), screenshot crop, about 700 px, sha256 bd6d415ea72a… |
+| Audit code | RG-B003-03 |
+| Derivative | `public/media/ig-stone-oven-b003-03.32671beb.jpg`, 605×639 |
+| Shoot | Instagram post |
+| Placed | /classes › A class of your own (`classes-portrait`) |
+| Why | /classes and /community: Ray himself, away from the class table |
+| Quality | B003-03 · 605×639 · post 15 April (year not shown) · a panel of a collage; venue and date not stated, so never captioned as a place. |
+| Crop | whole frame |
+| Focal point | 55% across, 30% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | Chef Ray Gennaro smiling in his black chef's jacket in front of a stone-faced oven. |
+| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
 ## Registered, not placed
 
@@ -694,7 +838,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | panel |
 | Alt text | Chef Ray Gennaro in a black cap and black chef's jacket embroidered with his name, smiling slightly toward the camera against a dark background. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-headshot-145-mobile`
 
@@ -712,7 +856,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | panel |
 | Alt text | Chef Ray Gennaro in a black cap and black chef's jacket embroidered with his name, smiling slightly toward the camera against a dark background. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | unknown · pending |
+| Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
 ### `ray-piping-1498`
 
@@ -785,94 +929,4 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Alt text | Two gloved hands setting a basil leaf on a piped white topping over meatballs in tomato sauce. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
 | Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
-
-### `ig-private-table-b004-03`
-
-| | |
-|---|---|
-| Original | `RG-B004-03__chef-finishing-courses-set-dining-table.png` (research-screens), screenshot crop, about 700 px, sha256 8814e9162866… |
-| Audit code | RG-B004-03 |
-| Derivative | `public/media/ig-private-table-b004-03.82c1d039.jpg`, 708×943 |
-| Shoot | Instagram post |
-| Placed | not placed |
-| Why | Proposed: Experience I, The Private Table (replaces a dish with the service itself) |
-| Quality | B004-03 · 708×943 · post 2025-11-30 · Ray in his embroidered jacket finishing several courses at a decorated table. Strongest evidence on file of in-home service; dim upper third. Occasion and dish unconfirmed. |
-| Crop | whole frame |
-| Focal point | 55% across, 40% down (drives object-position in every frame shape) |
-| Treatment | photo |
-| Alt text | Chef Ray Gennaro finishing bowls of soup at a set dining table in a home, candles and glasses laid along a floral tablecloth. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
-
-### `ig-plating-home-b002-09`
-
-| | |
-|---|---|
-| Original | `RG-B002-09__chef-plating-multiple-courses-home-kitchen.png` (research-screens), screenshot crop, about 700 px, sha256 b4f99885e90e… |
-| Audit code | RG-B002-09 |
-| Derivative | `public/media/ig-plating-home-b002-09.67ec05de.jpg`, 709×708 |
-| Shoot | Instagram post |
-| Placed | not placed |
-| Why | Proposed: /chef › III. The private table |
-| Quality | B002-09 · 709×708 · post July 21 (year not shown) · plating several plates; head clipped at the top in the source. Location tag (Westport) is not a venue. |
-| Crop | whole frame |
-| Focal point | 50% across, 55% down (drives object-position in every frame shape) |
-| Treatment | photo |
-| Alt text | Chef Ray Gennaro spooning green sauce onto a row of plated courses in a bright home kitchen. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
-
-### `ig-heritage-b005-01`
-
-| | |
-|---|---|
-| Original | `RG-B005-01__heritage-chef-portrait-gennaros-ristorante-damalfi.png` (research-screens), screenshot crop, about 700 px, sha256 fe8e944f8132… |
-| Audit code | RG-B005-01 |
-| Derivative | `public/media/ig-heritage-b005-01.86466e34.jpg`, 706×942 |
-| Shoot | Instagram post |
-| Placed | not placed |
-| Why | Proposed: /chef › I. Where it started, once Ray confirms the family history (site.confirmed.heritage) |
-| Quality | B005-01 · 706×942 · posted with Ray's biography, 2025-08-10 · a printed photograph; the lettering is part of it and stays. Who is pictured and when are not stated: never caption it as anyone. |
-| Crop | whole frame |
-| Focal point | 50% across, 35% down (drives object-position in every frame shape) |
-| Treatment | photo |
-| Alt text | An archival photograph: a chef in whites and a tall toque behind a table of seafood and roasted dishes, lettered Gennaro's Ristorante d'Amalfi. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
-
-### `ig-iheart-b003-10`
-
-| | |
-|---|---|
-| Original | `RG-B003-10__iheart-radio-studio-appearance.png` (research-screens), screenshot crop, about 700 px, sha256 abf081371435… |
-| Audit code | RG-B003-10 |
-| Derivative | `public/media/ig-iheart-b003-10.e9d6e88e.jpg`, 704×705 |
-| Shoot | Instagram post |
-| Placed | not placed |
-| Why | Proposed: /chef › In print and on air, once Ray confirms (site.confirmed.press) |
-| Quality | B003-10 · 704×705 · post 2025-12-09, Hartford · the microphone's branding is documentary context. No programme or episode established. |
-| Crop | whole frame |
-| Focal point | 60% across, 40% down (drives object-position in every frame shape) |
-| Treatment | photo |
-| Alt text | Chef Ray Gennaro smiling in a radio studio beside an iHeartRadio microphone. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
-
-### `ig-class-consiglios-b003-05`
-
-| | |
-|---|---|
-| Original | `RG-B003-05__chef-cooking-class-preparation.png` (research-screens), screenshot crop, about 700 px, sha256 b011a1e7c869… |
-| Audit code | RG-B003-05 |
-| Derivative | `public/media/ig-class-consiglios-b003-05.fbdf397c.jpg`, 694×705 |
-| Shoot | Instagram post |
-| Placed | not placed |
-| Why | Proposed: /experiences › Where Ray teaches, once Ray confirms the venues (site.confirmed.venues) |
-| Quality | B003-05 · 694×705 · post February 19 (year not shown), captioned as a class in session at Consiglio's · no audience in frame. |
-| Crop | whole frame |
-| Focal point | 35% across, 40% down (drives object-position in every frame shape) |
-| Treatment | photo |
-| Alt text | Chef Ray Gennaro smiling at a demonstration table set with a pan, lemons and bowls, slicing bread. |
-| Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro); photographer unconfirmed. |
-| Rights · approval | unknown · pending (Screenshot crop from Ray's Instagram. The batch registry marks it private review only: confirm who took it and that it may be published.) |
 

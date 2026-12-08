@@ -33,10 +33,13 @@ export default function InquirePage() {
             <p className="hero-fade mt-8 max-w-sm text-fg-muted" style={d(650)}>
               A few details now make the first conversation easier. You can keep it simple.
             </p>
-            {site.email ? (
-              <div className="hero-fade mt-10 hidden space-y-2 border-t border-line pt-8 text-sm lg:block" style={d(800)}>
-                <p className="text-eyebrow">Or write directly</p>
-                <a href={`mailto:${site.email}`} className="link-underline inline-block pb-0.5 text-fg">{site.email}</a>
+            {site.email || site.social.instagram ? (
+              <div className="hero-fade mt-10 space-y-2 border-t border-line pt-8 text-sm" style={d(800)}>
+                <p className="text-eyebrow">Or reach Ray directly</p>
+                {site.email ? <a href={`mailto:${site.email}`} className="link-underline block w-fit pb-0.5 text-fg">{site.email}</a> : null}
+                {site.social.instagram ? (
+                  <a href={`https://www.instagram.com/${site.social.instagram}/`} rel="noopener" target="_blank" className="link-underline block w-fit pb-0.5 text-fg">@{site.social.instagram} on Instagram</a>
+                ) : null}
               </div>
             ) : null}
           </div>
@@ -47,6 +50,7 @@ export default function InquirePage() {
             <p className="text-lead">
               This request form needs JavaScript to run. Please enable it, or return in another browser.
               {site.email ? <> You can also write to <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</> : null}
+              {site.social.instagram ? <> You can also message <a className="underline" href={`https://www.instagram.com/${site.social.instagram}/`}>@{site.social.instagram}</a> on Instagram.</> : null}
             </p>
           </noscript>
         </div>

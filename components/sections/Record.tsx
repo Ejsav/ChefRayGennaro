@@ -1,14 +1,12 @@
 import { Plate } from "@/components/ui/Plate";
+import { Cta } from "@/components/ui/Cta";
 import { record } from "@/content/research";
-import { isConfirmed } from "@/lib/site";
 import { slotImage } from "@/lib/media";
 
-// In print and on air (content/research.ts): released by site.confirmed.press.
-// Coverage is cited as text with attribution; no scan of a page is shown, and
-// a headline links only once a published URL is verified. The radio visit's
-// photograph appears small, at no more than its own pixels.
+// In print and on air (content/research.ts), on /chef. Coverage is cited with
+// attribution and links to the publisher; no scan of a page is shown. The
+// radio visit's photograph appears small, at no more than its own pixels.
 export function PressRecord() {
-  if (!isConfirmed(record.gate)) return null;
   return (
     <section aria-labelledby="record-title" className="section tone-dark border-t border-line">
       <div className="container-x">
@@ -22,7 +20,7 @@ export function PressRecord() {
                 <div>
                   <p className="text-eyebrow text-fg-muted">{item.kind} · {item.outlet}</p>
                   <p className="mt-4 font-display text-[1.6rem] leading-tight">
-                    {item.href ? <a href={item.href} rel="noopener" target="_blank" className="link-underline">{item.title}</a> : item.title}
+                    {item.href ? <a href={item.href} rel="noopener" target="_blank" className="link-underline">{item.title}<span className="sr-only"> (opens in a new tab)</span></a> : item.title}
                   </p>
                   <p className="mt-4 max-w-[30rem] text-fg-muted">{item.detail}</p>
                 </div>
@@ -35,7 +33,10 @@ export function PressRecord() {
             );
           })}
         </ul>
-        <p className="mt-10 text-sm text-fg-muted" data-reveal>{record.note}</p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-6" data-reveal>
+          <Cta href={record.more.href} variant="quiet" track="cta:chef-press">{record.more.label}</Cta>
+          <p className="text-sm text-fg-muted">{record.note}</p>
+        </div>
       </div>
     </section>
   );

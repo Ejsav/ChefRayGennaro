@@ -1,4 +1,6 @@
-# Facts awaiting Ray's approval
+# Facts awaiting Ray's approval (historical classification)
+
+> **Superseded on 2026-12-08.** Under Eric's directive of that date, the site publishes the documented record with sources and attribution instead of holding it behind `site.confirmed` switches, which were removed. The current register is `docs/EXECUTIVE.md` (facts, sources, conflicts and how each is worded) with the source database in `content/research.ts`. This file stays as the row-by-row evidence trail it was built from; its "held back" and "Released by" columns describe the state before that directive.
 
 The site now carries the approved copy deck word for word (`docs/ray-master/01_WEBSITE_BLUEPRINT/01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md`). The deck's wording is approved as copy. The facts inside it still need Ray's confirmation, as recorded in `docs/ray-master/04_RESEARCH_AND_APPROVAL/FACT_APPROVAL_REGISTER.csv`.
 

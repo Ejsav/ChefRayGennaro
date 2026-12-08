@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, primaryAction, site } from "@/lib/site";
+import { nav, primaryAction, secondaryNav, site } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
 import { cn } from "@/lib/utils";
 import { Ambience } from "@/components/system/Ambience";
@@ -90,7 +90,7 @@ export function Header() {
 
           <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex 2xl:gap-8">
             {/* The wordmark is the way home on desktop; the phone menu keeps "Home". */}
-            {nav.filter((i) => i.href !== "/inquire" && i.href !== "/").map((item) => (
+            {nav.filter((i) => i.href !== "/inquire").map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -151,12 +151,17 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={isCurrent(item.href) ? "page" : undefined}
-              className="font-display text-[2.4rem] leading-[1.2] text-fg sm:text-[2.75rem]"
+              className="font-display text-[2.05rem] leading-[1.18] text-fg sm:text-[2.75rem]"
               style={{ animation: `menu-in 1s ${120 + i * 70}ms var(--ease-out-expo) both` }}
             >
               {item.label}
             </Link>
           ))}
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5 text-[0.72rem] uppercase tracking-[0.22em] text-fg/80">
+            {secondaryNav.map((item) => (
+              <li key={item.href}><Link href={item.href} className="link-underline inline-block py-1">{item.label}</Link></li>
+            ))}
+          </ul>
         </nav>
         <div className="container-x pb-10 text-eyebrow">{site.announcement}</div>
         <style>{`@keyframes menu-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}`}</style>
