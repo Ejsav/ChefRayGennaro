@@ -35,6 +35,8 @@ export type Collection = {
   /** frames of one subject, shown together on purpose (one dish, up close).
    *  Not a chronology: the studio frames were styled, not shot in order. */
   sequence?: boolean;
+  /** CSS max-width of the collection's rows: keeps small, screenshot-sized sources at or below their own pixels */
+  maxWidth?: number;
   shots: Shot[];
 };
 
@@ -86,6 +88,26 @@ export const collections: Collection[] = [
       shot("gallery-16", "Outside", "Talking outdoors against the evergreens.", "ember"),
     ],
   },
+  {
+    // Research-collection crops (content/media.ts): each frame appears only
+    // once Eric records its rights and approval, so this set fills in one
+    // photograph at a time and stays hidden while empty. Screenshot-sized:
+    // the enlarged view never shows them larger than their own pixels.
+    id: "shared",
+    title: "Shared by Ray",
+    maxWidth: 1180,
+    note: "Plates and moments Ray has posted from his own work, shown no larger than he posted them.",
+    shots: [
+      shot("gallery-17", "On ice", "Lobster, oysters and shrimp on ice, with lemon and cups of red sauce.", "tide", 706 / 884),
+      shot("gallery-18", "Lobster and pasta", "A lobster tail and shrimp over ribbons of pasta.", "linen", 705 / 742),
+      shot("gallery-19", "From above", "Short pasta in red sauce with cheese and basil, seen from above.", "linen", 1),
+      shot("gallery-20", "Fried burrata", "Fried burrata opened in tomato sauce, with basil.", "linen", 693 / 831),
+      shot("gallery-21", "In stemmed glasses", "Strawberries, cake and cream in stemmed glasses.", "linen", 706 / 785),
+      shot("gallery-22", "Octopus", "Charred octopus over a stew with olives.", "smoke", 1),
+      shot("gallery-23", "Bowls in a row", "Finishing a row of bowls with herbs, one by one.", "ember", 1),
+      shot("gallery-24", "For the table", "Plated salads and toasts set out on a kitchen island.", "ember", 1),
+    ],
+  },
 ];
 
 /** Every frame, in reading order. */
@@ -124,13 +146,13 @@ export function packRows<T extends { ratio: number }>(shots: T[], target = 2.4):
   return rows;
 }
 
-export type ReadyShot = Shot & { src: string; collection: string };
+export type ReadyShot = Shot & { src: string; collection: string; width?: number; height?: number; pending: boolean };
 
 function ready(s: Shot, collection: string): ReadyShot[] {
   const a = slotImage(s.slot)?.image;
   if (!a) return [];
   const ratio = a.width && a.height ? a.width / a.height : s.ratio;
-  return [{ ...s, src: a.src, alt: a.alt, ratio, collection }];
+  return [{ ...s, src: a.src, alt: a.alt, ratio, collection, width: a.width, height: a.height, pending: a.pending }];
 }
 
 /** The collections with their delivered frames; empty collections are dropped.

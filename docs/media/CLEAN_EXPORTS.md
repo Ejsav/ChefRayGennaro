@@ -20,3 +20,13 @@ Ask for each at full resolution (the current clean exports are 4160–7920 px on
 
 - A licence for the Instagram kitchen clip (`film-kitchen-as3dd`): it is derived and ready as the Chef in motion film, but its author and rights are unconfirmed, so the still photograph stands in.
 - A clean, current version of Ray's logo (the supplied file is marked *REFERENCE_ONLY*; `docs/FACTS_PENDING.md` row 16).
+
+## From Ray's camera roll (research collection)
+
+Thirteen frames from Ray's own Instagram posts are registered and waiting (`docs/media/RESEARCH_COLLECTION.md`). They are screenshot crops, about 700 px wide, so they can only fill small and medium frames. The originals from Ray's phone, with who took each one, would let the strongest of them work at full size:
+
+1. **B004-03**, Ray finishing courses at a set dining table: the only frame on file of Ray serving at a client's table. With the original it could carry The Private Table at any size.
+2. **B002-09**, Ray plating several courses in a home kitchen.
+3. **B003-05**, Ray at the demonstration table at Consiglio's.
+4. **B005-01**, the archival print of Gennaro's Ristorante d'Amalfi, and who is pictured and when.
+5. **B004-04**, the octopus plate: confirm who photographed it before anything else.

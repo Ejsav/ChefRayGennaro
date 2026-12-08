@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { slotImage } from "@/lib/media";
+import { reviewBuild } from "@/lib/site";
 
 // A "plate" is a photograph slot. Give it a `slot` id (content/media.ts) and
 // it renders the slot's registered asset through next/image, with the
@@ -91,17 +92,17 @@ type Props = {
 
 /** Which picture a plate will actually show: its own asset, the fallback, or none.
  *  A registered asset brings its own alt text and focal point. */
-export function resolvePlate({ src, slot, alt, label, fallback }: Pick<Props, "src" | "slot" | "alt" | "label" | "fallback">): { src?: string; alt: string; label?: string; position?: string } {
+export function resolvePlate({ src, slot, alt, label, fallback }: Pick<Props, "src" | "slot" | "alt" | "label" | "fallback">): { src?: string; alt: string; label?: string; position?: string; pending?: boolean } {
   if (src) return { src, alt, label };
   const own = slotImage(slot)?.image;
-  if (own) return { src: own.src, alt: own.alt, label, position: own.position };
+  if (own) return { src: own.src, alt: own.alt, label: own.uncaptioned ? undefined : label, position: own.position, pending: own.pending };
   const stand = fallback ? slotImage(fallback.slot)?.image : undefined;
-  if (stand && fallback) return { src: stand.src, alt: stand.alt, label: fallback.label ?? label, position: stand.position };
+  if (stand && fallback) return { src: stand.src, alt: stand.alt, label: fallback.label ?? label, position: stand.position, pending: stand.pending };
   return { src: undefined, alt, label };
 }
 
 export function Plate({ tone, sizes = "(min-width: 1024px) 50vw, 100vw", priority, className, ratio = "aspect-[4/5]", focus, reveal = true, cursorLabel, ...picture }: Props) {
-  const { src, alt, label, position } = resolvePlate(picture);
+  const { src, alt, label, position, pending } = resolvePlate(picture);
   return (
     <figure
       className={cn("group/plate relative overflow-hidden bg-bg-elevated", ratio, className)}
@@ -119,6 +120,10 @@ export function Plate({ tone, sizes = "(min-width: 1024px) 50vw, 100vw", priorit
           )}
         </div>
       </div>
+      {/* Review builds only: marks a photograph shown before its approval. */}
+      {reviewBuild && pending ? (
+        <span className="absolute left-3 top-3 z-10 bg-[rgba(12,8,6,0.85)] px-2 py-1 text-[0.58rem] uppercase tracking-[0.2em] text-[rgb(var(--brass))] md:left-4 md:top-4">Pending approval</span>
+      ) : null}
       {/* Inset hairline frame — the edge of a printed photograph */}
       <div aria-hidden className="pointer-events-none absolute inset-3 border border-[rgba(237,229,214,0.12)] md:inset-4" />
       {label ? (

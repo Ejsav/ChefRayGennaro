@@ -19,7 +19,13 @@
 //   7. some slots must show a particular kind of subject (see `fits`);
 //   6. a slot belongs to one section: no component or content file outside
 //      its own section names it (the Chef in motion fallback once borrowed
-//      the food section's slot, and the home page showed one photograph twice).
+//      the food section's slot, and the home page showed one photograph twice);
+//   8. screenshot-derived photographs (collection "research-screens") never
+//      fill a large-format slot: they are ~700 px wide and would be upscaled.
+//
+// Rules 1–5, 7 and 8 run twice: on the live placements (slot.asset), and on
+// the proposed art direction (slot.proposed, else slot.asset), so a proposal
+// that would repeat a photograph is caught before anyone approves it.
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 
@@ -33,6 +39,15 @@ const slot = new Map(slots.map((s) => [s.id, s]));
 const errors = [];
 const rows = [];
 
+// Slots rendered wider than a screenshot crop's own pixels.
+const largeFormat = new Set(["hero", "hero-film", "chef-in-motion", "chef-in-motion-fallback", "food-pass", "portrait", "place-connecticut"]);
+const scenarios = [
+  { name: "live", pick: (s) => s.asset },
+  { name: "proposed", pick: (s) => s.proposed ?? s.asset },
+];
+
+for (const scenario of scenarios) {
+const tag = scenario.name === "live" ? "" : " [proposed]";
 for (const plan of pagePlans) {
   const seenOriginal = new Map();
   const seenGroup = new Map();
@@ -43,11 +58,15 @@ for (const plan of pagePlans) {
     for (const id of section.slots) {
       const s = slot.get(id);
       if (!s) { errors.push(`${plan.page} › ${section.section}: slot "${id}" is not registered`); continue; }
-      const a = asset.get(s.asset);
-      if (!a) { errors.push(`${plan.page} › ${section.section}: slot "${id}" has no asset`); continue; }
+      const chosen = scenario.pick(s);
+      // A gated slot with only a proposal stays empty until it is approved.
+      if (!chosen && s.proposed) continue;
+      const a = asset.get(chosen);
+      if (!a) { errors.push(`${plan.page} › ${section.section}${tag}: slot "${id}" has no asset`); continue; }
       const sem = semanticFor(a.source.filename);
-      const where = `${plan.page} › ${section.section} (${id} → ${a.id})`;
-      rows.push({ page: plan.page, section: section.section, slot: id, asset: a.id, mobile: s.mobile, original: a.source.filename, sem });
+      const where = `${plan.page} › ${section.section}${tag} (${id} → ${a.id})`;
+      if (a.collection === "research-screens" && largeFormat.has(id)) errors.push(`${where}: a screenshot crop in a large-format slot`);
+      rows.push({ scenario: scenario.name, page: plan.page, section: section.section, slot: id, asset: a.id, mobile: chosen === s.asset ? s.mobile : undefined, original: a.source.filename, sem, pending: !(a.approval === "approved" && ["owned", "licensed"].includes(a.rights)) });
       if (!sem) { errors.push(`${where}: not classified in content/media-semantics.ts`); continue; }
       if (sem.status !== "use" && !sem.status.startsWith("use ")) errors.push(`${where}: held back (${sem.status})`);
       const orig = semanticFor(a.source.filename) === sem ? (sem.code) : a.source.filename;
@@ -64,8 +83,8 @@ for (const plan of pagePlans) {
       }
     }
     if (plan.page === "/" && prev && prev.slots.length === 1 && section.slots.length === 1) {
-      const sa = (sl) => semanticFor(asset.get(slot.get(sl)?.asset)?.source.filename ?? "")?.shoot;
-      if (sa(prev.slots[0]) && sa(prev.slots[0]) === sa(section.slots[0])) errors.push(`/ › ${prev.section} → ${section.section}: consecutive single-image sections from one shoot (${sa(section.slots[0])})`);
+      const sa = (sl) => { const x = slot.get(sl); return x && semanticFor(asset.get(scenario.pick(x))?.source.filename ?? "")?.shoot; };
+      if (sa(prev.slots[0]) && sa(prev.slots[0]) === sa(section.slots[0])) errors.push(`/ › ${prev.section} → ${section.section}${tag}: consecutive single-image sections from one shoot (${sa(section.slots[0])})`);
     }
     prev = section;
   }
@@ -79,10 +98,12 @@ const fits = {
   "exp-private-table": (m) => m.subjectGroup !== "meatball-studio" || "the private table needs its own visual, not the studio meatball sequence",
 };
 for (const [id, test] of Object.entries(fits)) {
-  const a = asset.get(slot.get(id)?.asset);
+  const x = slot.get(id);
+  const a = x && asset.get(scenario.pick(x));
   const m = a && semanticFor(a.source.filename);
   const r = m ? test(m) : "unclassified";
-  if (r !== true) errors.push(`${id} → ${a?.id ?? "?"}: ${r}`);
+  if (r !== true) errors.push(`${id}${tag} → ${a?.id ?? "?"}: ${r}`);
+}
 }
 
 // Rule 6: each slot is named in one source file only (the gallery's are
@@ -109,14 +130,18 @@ for (const [id, files] of named) {
 }
 
 if (write) {
-  const out = ["# Semantic duplication report", "", "Generated by `npm run media:dupes -- --write` from `content/media-semantics.ts` (classification and page plans) and `content/media.ts` (slots and assets). The check runs in `npm run check` and fails the build on any violation.", "", "Rules: no original photograph twice on a page; no subject group twice on a page except inside a set marked as one subject (`sequence`); on the home page at most one photograph per dish family and no two single-image sections in a row from one shoot; every placed photograph classified as usable; every slot named by one section only.", "", errors.length ? `## Violations (${errors.length})\n\n${errors.map((e) => `- ${e}`).join("\n")}\n` : "## Violations\n\nNone.\n"];
+  const out = ["# Semantic duplication report", "", "Generated by `npm run media:dupes -- --write` from `content/media-semantics.ts` (classification and page plans) and `content/media.ts` (slots and assets). The check runs in `npm run check` and fails the build on any violation.", "", "Rules: no original photograph twice on a page; no subject group twice on a page except inside a set marked as one subject (`sequence`); on the home page at most one photograph per dish family and no two single-image sections in a row from one shoot; every placed photograph classified as usable; every slot named by one section only; no screenshot crop in a large-format slot. The rules are applied to the live placements and again to the proposed art direction.", "", errors.length ? `## Violations (${errors.length})\n\n${errors.map((e) => `- ${e}`).join("\n")}\n` : "## Violations\n\nNone.\n"];
   for (const plan of pagePlans) {
     out.push(`## ${plan.page}`, "", "| Section | Slot | Asset | Original | Subject group | Dish family | Shoot |", "|---|---|---|---|---|---|---|");
-    for (const r of rows.filter((r) => r.page === plan.page)) {
+    for (const r of rows.filter((r) => r.page === plan.page && r.scenario === "live")) {
       out.push(`| ${r.section} | \`${r.slot}\` | \`${r.asset}\`${r.mobile ? ` (+ phone \`${r.mobile}\`, same original)` : ""} | ${r.sem?.code ?? "?"} \`${r.original}\` | ${r.sem?.subjectGroup ?? "?"} | ${r.sem?.dishFamily ?? "—"} | ${r.sem ? `${shoots[r.sem.shoot].label}, ${shoots[r.sem.shoot].date}` : "?"} |`);
     }
     out.push("");
   }
+  const changed = rows.filter((r) => r.scenario === "proposed" && !rows.some((l) => l.scenario === "live" && l.page === r.page && l.slot === r.slot && l.asset === r.asset));
+  out.push("## Proposed art direction", "", "Placements that take over only when the proposed photograph is approved with its rights recorded (and, for a gated section, when Ray has confirmed what it states). Every one is checked against the rules above as if it were live.", "", "| Page | Section | Slot | Proposed asset | Original | Subject group | Approved |", "|---|---|---|---|---|---|---|");
+  for (const r of changed) out.push(`| ${r.page} | ${r.section} | \`${r.slot}\` | \`${r.asset}\` | ${r.sem?.code ?? "?"} | ${r.sem?.subjectGroup ?? "?"} | ${r.pending ? "no" : "yes"} |`);
+  out.push("");
   writeFileSync(join(root, "docs/media/DUPLICATION.md"), out.join("\n"));
   console.log("docs/media/DUPLICATION.md written");
 }
@@ -125,4 +150,5 @@ if (errors.length) {
   console.error(`Semantic duplication: ${errors.length} violation(s)\n` + errors.map((e) => `  · ${e}`).join("\n"));
   process.exit(1);
 }
-console.log(`Semantic duplication: ${pagePlans.length} page plans, ${rows.length} placements, no violations.`);
+const live = rows.filter((r) => r.scenario === "live").length;
+console.log(`Semantic duplication: ${pagePlans.length} page plans, ${live} live placements (+ proposed scenario), no violations.`);

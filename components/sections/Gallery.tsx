@@ -5,6 +5,7 @@ import { deliveredCollections, packRows, type ReadyShot } from "@/content/galler
 import { getLenis } from "@/lib/lenis";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+import { reviewBuild } from "@/lib/site";
 
 // The portfolio and its lightbox.
 //  - Each collection has a heading, one honest line about where its
@@ -43,7 +44,7 @@ export function Portfolio({ note, eager = 0 }: { note?: React.ReactNode; eager?:
               </header>
               {/* Phones: a two-column contact sheet. Masonry columns fill top to
                   bottom; a set of one subject reads across instead, in a grid. */}
-              <div className={cn(g.sequence ? "grid grid-cols-2 items-start gap-x-3 sm:gap-x-4 md:block" : "columns-2 gap-3 sm:gap-4 md:columns-auto", "md:space-y-6")}>
+              <div className={cn(g.sequence ? "grid grid-cols-2 items-start gap-x-3 sm:gap-x-4 md:block" : "columns-2 gap-3 sm:gap-4 md:columns-auto", "md:space-y-6")} style={g.maxWidth ? { maxWidth: g.maxWidth } : undefined}>
                 {rows.map((row, r) => {
                   return (
                     <div key={r} className="contents md:flex md:gap-6">
@@ -69,6 +70,7 @@ export function Portfolio({ note, eager = 0 }: { note?: React.ReactNode; eager?:
                                 className="object-cover transition-transform duration-[1600ms] ease-out-expo group-hover/plate:scale-[1.03]"
                               />
                               <div aria-hidden className="pointer-events-none absolute inset-2 border border-[rgba(237,229,214,0.12)] md:inset-3" />
+                              {reviewBuild && s.pending ? <span className="absolute left-2 top-2 z-10 bg-[rgba(12,8,6,0.85)] px-2 py-1 text-[0.55rem] uppercase tracking-[0.2em] text-[rgb(var(--brass))] md:left-3 md:top-3">Pending approval</span> : null}
                               <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(0deg,rgba(10,7,5,0.6),transparent)] sm:block", g.sequence ? "block" : "hidden")} />
                               <figcaption className={cn("pointer-events-none absolute bottom-4 left-4 right-4 text-[0.64rem] uppercase tracking-[0.24em] text-[rgba(237,229,214,0.92)] sm:block md:bottom-6 md:left-6", g.sequence ? "block bottom-3 left-3" : "hidden")}>
                                 {s.label}
@@ -175,8 +177,11 @@ function Lightbox({ shots, index, onIndex, onClosed }: { shots: Ready[]; index: 
               const s = shots[n]!;
               const on = n === index;
               return (
-                <div key={s.slot} aria-hidden={!on} className={cn("pointer-events-none absolute inset-x-4 inset-y-2 transition-opacity duration-500 md:inset-x-24", on ? "opacity-100" : "opacity-0")}>
-                  <Image src={s.src} alt={on ? s.alt : ""} fill loading="eager" sizes="(min-width: 768px) 80vw, 100vw" className="object-contain" />
+                <div key={s.slot} aria-hidden={!on} className={cn("pointer-events-none absolute inset-x-4 inset-y-2 flex items-center justify-center transition-opacity duration-500 md:inset-x-24", on ? "opacity-100" : "opacity-0")}>
+                  {/* Never larger than the photograph's own pixels: small, screenshot-sized frames stay crisp. */}
+                  <div className="relative h-full w-full" style={s.width && s.height ? { maxWidth: s.width, maxHeight: s.height } : undefined}>
+                    <Image src={s.src} alt={on ? s.alt : ""} fill loading="eager" sizes={s.width ? `(min-width: 768px) min(80vw, ${s.width}px), min(100vw, ${s.width}px)` : "(min-width: 768px) 80vw, 100vw"} className="object-contain" />
+                  </div>
                 </div>
               );
             })}
