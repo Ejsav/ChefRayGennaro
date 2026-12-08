@@ -86,13 +86,13 @@ export function Hero() {
         <div className="mt-12 md:mt-16">
           <div aria-hidden className="hero-draw h-px bg-line" style={d(700)} />
           <div className="hero-fade mt-5 flex items-center justify-between gap-6 text-[0.62rem] uppercase tracking-[0.24em] text-fg-muted sm:text-[0.66rem] sm:tracking-[0.28em]" style={d(1000)}>
-            <span>{portrait ? hero.caption : null}</span>
-            <span className="flex items-center gap-3">
-              <span>{hero.scrollCue}</span>
+            <a href={hero.credit.href} className="link-underline pb-0.5 hover:text-fg" data-track="cta:hero-courant">{hero.credit.label}</a>
+            <a href={hero.credit.href} className="flex items-center gap-3 hover:text-fg" tabIndex={-1} aria-hidden>
+              <span className="hidden sm:inline">{hero.scrollCue}</span>
               <span aria-hidden className="relative block h-6 w-px overflow-hidden bg-line">
                 <span className="scroll-cue absolute inset-0 bg-accent" />
               </span>
-            </span>
+            </a>
           </div>
         </div>
       </div>

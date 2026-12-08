@@ -325,16 +325,3 @@ export const namedDishes = {
   recipe: { label: "Published recipe: Fumo Burrata Fritta, in Edible Nutmeg", href: sources.edible.url },
   slot: "menu-posted",
 };
-
-// ── Home › More of Ray's world ───────────────────────────────────────────
-
-export const homeWorld = {
-  eyebrow: "More of Ray's world",
-  heading: "The kitchen is only part of it.",
-  items: [
-    { href: "/chef#where-it-started", kicker: "Heritage", title: "His father's restaurants", body: "Gennaro's Ristorante D'Amalfi, Christina's Cafe and the kitchens where Ray started." },
-    { href: "/classes", kicker: "Classes", title: "Demonstrations in New Haven", body: "Four courses and the reasons behind them, at Consiglio's on Wooster Street." },
-    { href: "/press", kicker: "Press", title: "In print and on air", body: "The Hartford Courant, News 12, iHeart and a recipe in Edible Nutmeg." },
-    { href: "/community", kicker: "Community", title: "The CT Food & Fire Project", body: "Dinners for Connecticut's fire departments, since 2020." },
-  ],
-};

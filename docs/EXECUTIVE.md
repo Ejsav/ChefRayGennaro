@@ -83,7 +83,8 @@ Not built: a Journal. There is no authentic long-form content for it yet, and th
 
 - 151 watermarked "StealthParadyse_" and "Chef Ray Cooking Class" proofs (visible "(c) Stealth Paradyse" notice).
 - Hartford Courant print scans (B001-02/03/04), the Kitchen Company flyer (B003-06), collages (B004-02, B004-05R), class and party photographs with identifiable guests (B004-06, B005-10), Ray's biography text (B005-02), the branded olive oil (B004-08).
-- The MELO TV interview footage, background music in social clips, and the home-page film (`film-kitchen-as3dd`), whose source is a saved Instagram clip of unconfirmed authorship. The home section shows its still fallback.
+- The MELO TV interview footage and background music in social clips. (The home-page film `film-kitchen-as3dd`, held back here, was authorized by the homepage directive: §13.)
+- *Superseded in part by §13:* the watermarked exports, the Courant clipping and frames with recognizable people are now authorized; they are placed only where they suit the page.
 - **The "additional image collection" (`1_p__sXDQVtfOD_mIScKjpbHyBXUoIxql`):** 39 PNGs with generator-style names (for example "candlelit_dinner_beneath_a_private_jet") and one file named `gemini_generated_video_….mp4`. They are AI-generated, so none can stand in for Ray's work. None is used.
 
 ## 8. Commercial configuration
@@ -148,3 +149,29 @@ Then redeploy. See `docs/OPERATIONS.md`.
 | Verified live | `/`, `/chef` (timeline), `/press`, `/classes` (upcoming and earlier lists), `/community`, `/sitemap.xml` (lists the three new pages); research photographs served from the committed derivatives through Vercel's image service; no `noindex`, no preview or approval notice, structured data present |
 | Rollback | `dpl_JDvTtNH3SK1CYp9JmhxXwBpk6bpc` (main `44337de`, the launch of earlier on 2026-12-08), a rollback candidate: Vercel → Deployments → that deployment → Instant Rollback |
 | Earlier | `dpl_HmBzA8v3zAnFiqkHF9fdtdaHCfDq` (main `2ed0b69`) |
+
+## 13. Homepage release (homepage directive, 2026-12-08)
+
+### Authorization (section 04), recorded
+
+Eric, creative director, granted full permission and authority to use the photography and visual materials supplied for the site: the full Paradyse Drop including watermarked exports, Instagram photographs, frames with recognizable guests, event, class, historical and family photographs, newspaper imagery, promotional material, collages, branded ingredients and supplied video. Recorded as `FULL_AUTHORIZATION` in `content/media.ts` (on every newly placed asset's `rightsNote`), in `CLAUDE.md` and in `docs/media/REJECTIONS.md`. Conditions kept: photographer watermarks and credits stay in frame (every homepage photograph renders whole at its own proportions: no crop, no parallax); music is excluded (the film is a silent derivative); generated imagery is not used (authentic photography covered every need). The Courant article and layout remain the Hartford Courant's copyright: the clipping is shown whole, attributed and linked to the publisher at Eric's explicit direction. No specific third-party restriction was found on any placed asset.
+
+### What the home page now is
+
+Hero (kept; a link to the Courant feature replaces the caption) → **As featured in the Hartford Courant** (the exact clipping `RG-PRIORITY`, 731×792, on a newsprint ground; headline, subhead, byline, the article's details and a client quote, each as the Courant reported; click to enlarge, capped at native size; "the headline's comparison is the newspaper's") → Ways to book Ray (numerals removed) → **The cuisine** (six courses in a staggered spread: main course M0174, fish M0161, pasta M0179, antipasti M0191, dessert B001-10, lobster tails by the tray B007-01, which supersedes B001-07; captions name the course, alt text describes the photograph; Ray's class-menu dishes from Consiglio's) → At the stove (the film, now silent and published; pause control; reduced motion keeps the poster) → **The chef behind the experience** (the heritage print, lettering kept, never captioned as a person or year; a sourced four-step ladder) → **Beyond the kitchen** (CT Food & Fire Project on an ember ground: P163, Ray and New Haven firefighters with the trays, and P160; only what The Chronicle, WTNH and the Courant report) → **Sharing the craft** (Consiglio's, The Kitchen Company, Share Your Skills; the next Consiglio's date computed daily in Connecticut time, never an invented event) → **Recognition** (News 12, Register, Patch, The Chronicle, WTNH, the Vinnie Penn Project, Community Access, Edible Nutmeg, with the iHeartRadio photograph; the Courant is not repeated) → **Selected work** (buffet M0141, kitchen M0136, banquet room M0138, home plating B002-09) → the close.
+
+Removed: the manifesto, the old food grid (the oil-pour meatball and toast frames no longer lead anything on the home page), the meet-Ray block, "More of Ray's world" and the process section; their components and copy are deleted. Roman numerals are gone from the home page.
+
+### Media reconsidered
+
+| Previously excluded | Decision |
+|---|---|
+| 151 watermarked Stealth Paradyse exports | Admitted; 7 placed (M0136, M0138, M0141, M0161, M0174, M0179, M0191) for subjects the clean set lacks: plated mains, seafood, antipasti, banquets. The rest unplaced on suitability |
+| P163, firefighters (recognizable people) | Placed: it is the CT Food & Fire Project itself |
+| Courant print scans | The priority clipping placed; B001-02/03/04 not needed beside it |
+| `film-kitchen-as3dd` | Published silent, trimmed to 16 s |
+| P166 (tent service) | Not placed: same subject group as the Celebrations card (P165) |
+| M0139/M0140 (student athletes in jerseys) | Not placed: apparent minors, and no source for the occasion |
+| Generated collection (39 PNGs, one video) | Not used: never documentary, and not needed |
+| Branded ingredients, collages, other videos | Not placed: overlays or suitability, not permission |
+

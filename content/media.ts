@@ -145,6 +145,18 @@ const cutoutEdits = ["background removed (earlier workflow)", "warm grade (earli
 const AUTHORIZED = "Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.";
 
 /** Research-collection crops (see the note in `assets`): one shape for all. */
+/** Eric's homepage directive of 2026-12-08, section 04: the full authorization.
+ *  It extends AUTHORIZED to every visual intentionally supplied for Ray's site:
+ *  the whole Paradyse Drop (watermarked exports included), clean and original
+ *  photography, Instagram photographs, frames with recognizable guests, event,
+ *  class, historical and family-restaurant photographs, community photographs,
+ *  newspaper imagery, promotional material, collages, branded ingredients and
+ *  supplied video footage. Watermarks and credits are kept. Music is not
+ *  covered: every film is published silent. Generated imagery may never stand
+ *  in for Ray's real work. Permission is not suitability: each placement is
+ *  still chosen on its merits. */
+const FULL_AUTHORIZATION = "Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.";
+
 function screens(rows: [id: string, filename: string, sha256: string, alt: string, focal: { x: number; y: number }, intended: string, quality: string][]): MediaAsset[] {
   return rows.map(([id, filename, sha256, alt, focal, intended, quality]) => ({
     id, kind: "image", source: { collection: "research-screens", filename, sha256 }, alt, focal,
@@ -536,10 +548,10 @@ export const assets: MediaAsset[] = [
   // clip later shows guests at the table, who have not given a release.
   // media:derive always strips the audio.
   { id: "film-kitchen-as3dd", kind: "video", source: { collection: "primary-master", path: "01_Original_Videos_All_Uploads_18/snapgram.io_as3ddctf5nf1.mp4", filename: "snapgram.io_as3ddctf5nf1.mp4", sha256: "18e5cb8b2bd65815f8a1b7b3391b39e955b59d97658b93a004983dab337a5f56" },
-    alt: "Chef Ray Gennaro cooking in a home kitchen: bruschetta, a skillet, a finished plate.", focal: { x: 40, y: 45 }, credit: "Unconfirmed (clip saved from Instagram)", rights: "unknown", approval: "pending", intended: "Home › II. Chef in motion (vertical tile)",
+    alt: "Chef Ray Gennaro cooking in a home kitchen: bruschetta, a skillet, a finished plate.", focal: { x: 40, y: 45 }, credit: "Ray's own footage (as posted on Instagram); published silent", rights: "licensed", rightsNote: FULL_AUTHORIZATION, approval: "approved", approvedBy: "Eric, 2026-12-08 (homepage directive, section 19)", intended: "Home › At the stove (vertical film, silent)",
     video: { poster: "film-kitchen-as3dd-poster", trim: { start: 0, duration: 16 } } },
   { id: "film-kitchen-as3dd-poster", kind: "image", source: { collection: "primary-master", path: "09_Poster_Frames/as3ddctf5nf1_poster_0.3s.jpg", filename: "as3ddctf5nf1_poster_0.3s.jpg" },
-    alt: "Chef Ray Gennaro in a black T-shirt and black gloves, at work in a home kitchen.", focal: { x: 30, y: 40 }, credit: "Frame from the same clip (0.3 s)", rights: "unknown", approval: "pending", intended: "Poster for film-kitchen-as3dd (Chef in motion film, not yet licensed)" },
+    alt: "Chef Ray Gennaro in a black T-shirt and black gloves, at work in a home kitchen.", focal: { x: 30, y: 40 }, credit: "Frame from the same clip (0.3 s)", rights: "licensed", rightsNote: FULL_AUTHORIZATION, approval: "approved", approvedBy: "Eric, 2026-12-08 (homepage directive, section 19)", intended: "Poster for film-kitchen-as3dd" },
 
   // Research collection, 2026-12-08 (docs/media/RESEARCH_COLLECTION.md).
   // Crops of screenshots of Ray's own Instagram posts: about 700 px wide,
@@ -600,7 +612,76 @@ export const assets: MediaAsset[] = [
       "Chef Ray Gennaro smiling in his black chef's jacket in front of a stone-faced oven.", { x: 55, y: 30 },
       "/classes and /community: Ray himself, away from the class table", "B003-03 · 605×639 · post 15 April (year not shown) · a panel of a collage; venue and date not stated, so never captioned as a place."],
   ]).map((a) => (a.id === "ig-heritage-b005-01" ? { ...a, uncaptioned: true as const } : a)),
+
+  // Homepage release, 2026-12-08 (second directive, section 04: FULL_AUTHORIZATION).
+  // Watermarked Stealth Paradyse frames are shown whole, at their own shape, so
+  // the photographer's notice stays visible; they are never cropped at derive.
+  ...homepageAssets(),
 ];
+
+function homepageAssets(): MediaAsset[] {
+  const pro = (id: string, filename: string, sha256: string, alt: string, focal: { x: number; y: number }, intended: string, why: string, watermarked = true): MediaAsset => ({
+    id, kind: "image", source: { collection: "paradyse-drop", filename, sha256 }, alt, focal,
+    credit: "Stealth Paradyse Studios",
+    rights: "licensed",
+    rightsNote: FULL_AUTHORIZATION,
+    approval: "approved",
+    approvedBy: "Eric, 2026-12-08 (homepage directive)",
+    intended,
+    edits: watermarked ? ["resized only; the © Stealth Paradyse notice is kept"] : ["resized only"],
+    review: { code: filename.replace(/\.jpg$/, ""), original: "professional export", event: watermarked ? "Stealth Paradyse watermarked export" : "Stealth Paradyse clean export", quality: "Sharp, controlled light; full frame kept", why },
+  });
+  return [
+    { id: "press-courant-jordan", kind: "image",
+      source: { collection: "research-screens", filename: "RG-PRIORITY__hartford-courant-the-jordan-of-cooking-homepage.webp", driveId: "1et9zt8rufyBGM1NFqSE1PEPgjM3sDlVl", sha256: "571591577c2c60ad5ab2dd762eab49f193c4c712af7f2e98f9f9c463e1cfbf70" },
+      alt: "Hartford Courant clipping headlined “The Jordan of cooking”, with the subhead “Chef Ray makes house calls, never leaves a mess”, by Pam McLoughlin. The photograph shows Chef Ray Gennaro in a black cap and gloves spooning sauce over a row of plated salads on a wooden island in a home kitchen.",
+      focal: { x: 50, y: 50 },
+      credit: "Hartford Courant, 14 December 2025 (photograph credited “Courtesy”)",
+      rights: "licensed",
+      rightsNote: `${FULL_AUTHORIZATION} Selected by Eric for the homepage as the exact clipping to show. The article and its layout are the Hartford Courant's; it is shown whole, attributed, and linked to the publisher.`,
+      approval: "approved", approvedBy: "Eric, 2026-12-08 (homepage directive, section 12)",
+      intended: "Home › As featured in the Hartford Courant",
+      uncaptioned: true,
+      edits: ["re-encoded only; never cropped"],
+      review: { code: "RG-PRIORITY", original: "731×792 WebP", event: "Hartford Courant print feature, 2025-12-14", quality: "Clean scan; headline, byline, photograph and caption all legible", why: "Third-party recognition, chosen by Eric for the homepage" } },
+    { id: "ig-lobster-tails-b007-01", kind: "image",
+      source: { collection: "research-screens", filename: "RG-B007-01__stuffed-lobster-tails-lemon-tray-preferred.png", driveId: "17L5BN3K1g6UJ5c1GlVFuw2dzFKGMEE1D", sha256: "f80346a16379df73bfba89bad8029bc1e736f00d0c4ea8a639a6d63929248b11" },
+      alt: "Stuffed lobster tails with a browned crumb topping, lemon slices and chopped herbs, arranged in a metal tray.",
+      focal: { x: 50, y: 50 },
+      credit: "Chef Ray Gennaro (posted on @chefraygennaro)",
+      rights: "licensed", rightsNote: FULL_AUTHORIZATION,
+      approval: "approved", approvedBy: "Eric, 2026-12-08 (homepage directive)",
+      intended: "Home › The cuisine: food for a crowd",
+      review: { code: "RG-B007-01", original: "842×833 PNG", event: "Instagram post (B007 registry)", quality: "Close crop, warm light, no interface. Supersedes B001-07; never shown with it.", why: "Seafood, by the tray: the one lobster dish on the homepage" } },
+    pro("dish-entree-m0174", "StealthParadyse_Chef Ray x Consiglio's 27.jpg", "0b6f2373d3cd3274bd376fccb5d5fb3896712009631689bdb40fe3a3fe90494a",
+      "A plated entrée: a dark-glazed roast stacked over sautéed greens in a pool of sauce, topped with pea shoots, on a grey stoneware plate.", { x: 45, y: 40 },
+      "Home › The cuisine: the lead photograph", "The richest plated course in the collection; a main course, not pasta or red sauce."),
+    pro("dish-fish-m0161", "StealthParadyse_Chef Ray x Consiglio's 14.jpg", "1fadf461838247a08e61844147c2fc4a6c9a312e26399402da8ea260b5624152",
+      "A seared fish fillet over greens in a golden broth with olives and roasted tomatoes, topped with micro herbs, in a white square bowl.", { x: 50, y: 50 },
+      "Home › The cuisine: from the sea", "Seafood plated for the table, distinct from the trays and the pasta."),
+    pro("dish-spaghetti-m0179", "StealthParadyse_Chef Ray x Flavors of Sicily 5.jpg", "9d259cfdf5bc70de85ad9d3b147da4dbf9e385c77b61a3328dd050c4abb23806",
+      "Olive oil poured in a thin stream over a bowl of spaghetti with toasted crumbs, on a dark wooden table.", { x: 50, y: 62 },
+      "Home › The cuisine: pasta", "Pasta at its simplest, finished at the table."),
+    pro("dish-croquettes-m0191", "StealthParadyse_Chef Ray x Kitchen Company 4.jpg", "c3afec9af0002bd19299f4947cfe6863fb3e8e1fe0150dfeea85979fe6256eff",
+      "Golden fried croquettes arranged around a salad garnish with a tomato rose, on a white platter on a marble counter.", { x: 50, y: 55 },
+      "Home › The cuisine: to begin", "Antipasti served to share."),
+    pro("fire-crew-m0046", "Paradyse - 260111CR_Website.jpg", "e1b462c65c4aa4a0ae0956af1cdfcf6281c960ced5bfc211d0d40efdedbf6cc8",
+      "Chef Ray Gennaro with three firefighters in front of a New Haven fire engine, holding a stack of foil trays.", { x: 50, y: 45 },
+      "Home › Beyond the kitchen: the CT Food & Fire Project", "The project itself: trays delivered, the crew in the frame.", false),
+    pro("class-demo-m0040", "Paradyse - 260105CR_Website.jpg", "f54ad6d12c9e94d54e990c0ce69f88bffab3d22c7d1d739b3721a2411a65be02",
+      "Chef Ray Gennaro cooking at an induction counter during a class, pans in front of him and a guest watching in the foreground.", { x: 45, y: 45 },
+      "Home › Sharing the craft", "Teaching in progress, Ray's face and hands in view.", false),
+    pro("service-kitchen-m0136", "StealthParadyse_ Chef Ray 03.21.2026 9.jpg", "007f20cbcbfe867f2de7a961576dfda3d8fd567d2a95bcd168b13c2617910cca",
+      "Chef Ray Gennaro in a black apron and gloves passing a plated course across a stainless commercial kitchen.", { x: 60, y: 40 },
+      "Home › Selected work: in a working kitchen", "Service for a crowd, from the kitchen side."),
+    pro("event-room-m0138", "StealthParadyse_ Chef Ray 03.21.2026 11.jpg", "bfe5b1c7c4a20a61eadfbbf82d62e9ddf1467b8371ad851705aab78365195eb6",
+      "A full banquet room of guests at round tables, mid-meal.", { x: 50, y: 60 },
+      "Home › Selected work: the room he cooked for", "The other side of the pass: the guests."),
+    pro("buffet-m0141", "StealthParadyse_ Chef Ray x Abdou Toure 5.jpg", "4a90c067813427411242bf29a78b71fdd2bdfc72def03b094fbe25524182bb01",
+      "Chef Ray Gennaro, smiling, setting out a long buffet of salads and trays in a bright function room.", { x: 50, y: 40 },
+      "Home › Selected work: a buffet laid out", "Catering at scale, Ray in the frame."),
+  ];
+}
 
 // The portfolio (/gallery, "From Ray's kitchen"), revised 2026-12-08 under
 // the semantic rules (content/media-semantics.ts): sixteen frames in four
@@ -711,4 +792,24 @@ export const slots: MediaSlot[] = [
     brief: "Food made to travel: a full tray, as Ray posted it. Never a plated course.", asset: "ig-catering-tray-b001-06" },
   { id: "menu-posted", kind: "image", where: "/menus › From Ray's own posts", ratio: "1:1", priority: 3,
     brief: "A dish Ray has named himself, outside the pasta and red-sauce families.", asset: "ig-sausage-peppers-b002-04" },
+
+  // Homepage release (2026-12-08). Each frame renders at its own shape (never cropped).
+  { id: "home-courant", kind: "image", where: "Home › As featured in the Hartford Courant", ratio: "native 731:792, shown whole", priority: 1,
+    brief: "The exact clipping Eric selected. Whole, never cropped or overlaid, no wider than its own pixels.", asset: "press-courant-jordan" },
+  { id: "home-cuisine-lead", kind: "image", where: "Home › The cuisine (lead)", ratio: "native", priority: 1, brief: "A main course, professionally photographed.", asset: "dish-entree-m0174" },
+  { id: "home-cuisine-sea", kind: "image", where: "Home › The cuisine (seafood)", ratio: "native", priority: 1, brief: "Seafood, plated.", asset: "dish-fish-m0161" },
+  { id: "home-cuisine-pasta", kind: "image", where: "Home › The cuisine (pasta)", ratio: "native", priority: 1, brief: "Pasta.", asset: "dish-spaghetti-m0179" },
+  { id: "home-cuisine-antipasti", kind: "image", where: "Home › The cuisine (to begin)", ratio: "native", priority: 2, brief: "Antipasti.", asset: "dish-croquettes-m0191" },
+  { id: "home-cuisine-dolci", kind: "image", where: "Home › The cuisine (to finish)", ratio: "native, small", priority: 2, brief: "Dessert.", asset: "ig-strawberry-b001-10" },
+  { id: "home-cuisine-trays", kind: "image", where: "Home › The cuisine (by the tray)", ratio: "native, small", priority: 2, brief: "Food made for a crowd: the one lobster dish on the page.", asset: "ig-lobster-tails-b007-01" },
+  { id: "home-heritage", kind: "image", where: "Home › A lifetime in the kitchen (archival print)", ratio: "native, small", priority: 1, brief: "The family restaurant, as Ray posted it. Lettering kept; never captioned as anyone.", asset: "ig-heritage-b005-01" },
+  { id: "home-fire-crew", kind: "image", where: "Home › Beyond the kitchen", ratio: "native 3:2", priority: 1, brief: "The CT Food & Fire Project itself: Ray, the crew, the trays.", asset: "fire-crew-m0046" },
+  { id: "home-fire-portrait", kind: "image", where: "Home › Beyond the kitchen (second frame)", ratio: "4:5", priority: 2, brief: "Ray at a firehouse, talking with the people he cooks for.", asset: "ray-firehouse-108" },
+  { id: "home-craft", kind: "image", where: "Home › Sharing the craft", ratio: "native 2:3", priority: 1, brief: "A class in progress, Ray at the counter.", asset: "class-demo-m0040" },
+  { id: "home-craft-venue", kind: "image", where: "Home › Sharing the craft (Consiglio's)", ratio: "1:1, small", priority: 3, brief: "The demonstration table at Consiglio's.", asset: "ig-class-consiglios-b003-05" },
+  { id: "home-onair", kind: "image", where: "Home › On air and in print", ratio: "1:1, small", priority: 2, brief: "The radio studio visit.", asset: "ig-iheart-b003-10" },
+  { id: "home-work-kitchen", kind: "image", where: "Home › Selected work", ratio: "native", priority: 2, brief: "A working kitchen.", asset: "service-kitchen-m0136" },
+  { id: "home-work-room", kind: "image", where: "Home › Selected work", ratio: "native", priority: 2, brief: "The room.", asset: "event-room-m0138" },
+  { id: "home-work-buffet", kind: "image", where: "Home › Selected work", ratio: "native", priority: 2, brief: "A buffet.", asset: "buffet-m0141" },
+  { id: "home-work-table", kind: "image", where: "Home › Selected work", ratio: "native, small", priority: 2, brief: "Plating several courses in a home kitchen.", asset: "ig-plating-home-b002-09" },
 ];

@@ -136,12 +136,12 @@ test("unconfirmed places are not published, and old addresses redirect", async (
   expect(await page.locator('a[href*="new-york"], a[href*="hamptons"], a[href*="florida"], a[href*="private-islands"]').count()).toBe(0);
 });
 
-// The home page follows the copy deck's fixed order.
+// The home page follows the homepage directive's order (2026-12-08).
 test("the home page follows the copy deck", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toContainText("A table worth");
   const h2 = await page.locator("main h2").allTextContents();
-  const order = ["Good food.", "The craft behind", "Make the occasion", "Italian-American roots.", "From a family kitchen", "A good evening starts", "Let's plan something"];
+  const order = ["The Jordan of cooking", "Make the occasion", "Italian roots.", "The craft behind", "A lifetime", "Cooking for those", "More than", "In print", "The rooms", "Tell Ray what"];
   const at = order.map((t) => h2.findIndex((h) => h.replace(/\s+/g, " ").includes(t)));
   expect(at.every((i) => i >= 0), JSON.stringify(h2)).toBe(true);
   expect([...at].sort((a, b) => a - b)).toEqual(at);
@@ -161,3 +161,38 @@ for (const route of ROUTES) {
     expect(summary).toEqual([]);
   });
 }
+
+// The Courant feature: the exact clipping, whole and attributed, with its
+// byline and both calls to action; it opens enlarged and closes again. The
+// headline's comparison is the newspaper's, never presented as an endorsement.
+test("the home page features the Hartford Courant clipping", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const feature = page.locator("#courant");
+  await expect(feature.locator("h2")).toHaveText("The Jordan of cooking");
+  await expect(feature).toContainText("By Pam McLoughlin · December 14, 2025");
+  await expect(feature).toContainText("The headline's comparison is the newspaper's.");
+  await expect(feature.getByRole("link", { name: "Discover Chef Ray's story" })).toHaveAttribute("href", "/chef");
+  await expect(feature.getByRole("link", { name: "Explore press and media" })).toHaveAttribute("href", "/press");
+  const clip = feature.locator('button img[src*="press-courant-jordan"], button img[srcset*="press-courant-jordan"]').first();
+  await clip.scrollIntoViewIfNeeded();
+  await expect.poll(() => clip.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  expect(await clip.evaluate((i) => getComputedStyle(i).objectFit)).not.toBe("cover");
+  await feature.getByRole("button", { name: /Enlarge the clipping/ }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  expect((await page.locator("body").innerText()).toLowerCase()).not.toContain("michael jordan");
+});
+
+// Food & Fire and the cuisine spread are on the page with their photographs.
+test("the home page shows the cuisine spread and the CT Food & Fire Project", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.addStyleTag({ content: ".defer-render{content-visibility:visible!important}" });
+  const cuisine = page.locator("section", { has: page.locator("#cuisine-title") });
+  await expect(cuisine.locator("figure img")).toHaveCount(6);
+  for (const course of ["Secondi", "Pesce", "Primi", "Antipasti", "Dolci", "Per la festa"]) await expect(cuisine).toContainText(course);
+  const fire = page.locator("section", { has: page.locator("#fire-title") });
+  await expect(fire.locator('img[src*="fire-crew-m0046"], img[srcset*="fire-crew-m0046"]')).toHaveCount(1);
+  await expect(fire.getByRole("link", { name: "Discover the CT Food & Fire Project" })).toHaveAttribute("href", "/community");
+});
