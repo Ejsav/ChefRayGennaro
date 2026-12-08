@@ -1,0 +1,21 @@
+# IMPLEMENTATION ACCEPTANCE CHECKLIST
+
+- [ ] Inspect current repo, branch, dependencies, deployment and existing tests; record baseline.
+- [ ] Preserve existing working functionality and URLs; avoid unreviewed rewrite.
+- [ ] Wire exact approved site copy from `01_WEBSITE_BLUEPRINT` into modular content.
+- [ ] Replace placeholder illustration/stock photos with license-cleared Ray photography.
+- [ ] Use only optimized derivatives in website build; originals remain in master asset folder.
+- [ ] Configure centralized media registry and append-only new asset workflow.
+- [ ] Hero photograph desktop/mobile cropped deliberately; **provisional** until new photo received and approved.
+- [ ] Create real interview/chef-in-action video block with poster/fallback and rights checks.
+- [ ] Mobile responsive 320/375/430/768/1024/1440/1920; no overflow, cross-element overlap or blurry crop.
+- [ ] Complete page copy/meta/alt/CTA tracking and accessible nav/footer for every route.
+- [ ] Inquiries stored AND delivered reliably; tests for failure states, spam and validation.
+- [ ] No client details or emails leak to analytics, public metadata or logs.
+- [ ] Conditional location pages not indexed/linked until factual approval.
+- [ ] Remove fake reviews, fabricated awards or unsupported geographic/booking promises.
+- [ ] Accessible reduced-motion and optional video/audio controls; no blocking prelude.
+- [ ] Pass typecheck, lint, build, tests, visual screenshots, accessibility and performance checks.
+- [ ] Record all remaining rights, fact, design approvals in `FACT_APPROVAL_REGISTER.csv`.
+- [ ] Provide annotated before/after screenshots or a verified preview URL; don't claim tests that weren't run.
+- [ ] Owner approves final media/copy, then production release is permitted.
