@@ -42,32 +42,52 @@ for (const [path, placement] of [["/", "home"], ["/inquire", "page"]] as const) 
   test(`Chrome autofill with a saved company fills only visible fields, and the ${placement} form really sends`, async ({}, info) => {
     test.skip(info.project.name !== "desktop", "one browser engine run is enough");
     // Chrome's autofill engine lives in the full browser, not the headless shell.
-    const browser = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : { channel: "chromium" });
+    // AutofillShowTypePredictions makes it publish how it classified each field.
+    const browser = await chromium.launch({
+      ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : { channel: "chromium" }),
+      args: ["--enable-features=AutofillShowTypePredictions", "--show-autofill-type-predictions"],
+    });
     try {
       const context = await browser.newContext({ baseURL: info.project.use.baseURL, reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
       await directImages(context);
       const page = await context.newPage();
       const posted = capture(page);
       await page.goto(path, { waitUntil: "networkidle" });
-      const cdp = await context.newCDPSession(page);
-      await cdp.send("Autofill.enable");
-      const filled = new Promise<{ filledFields: { name: string; autofillType: string; value: string }[] }>((r) => cdp.on("Autofill.addressFormFilled", r));
       const f = formOf(page, placement);
+      await f.getByLabel("Full Name").focus();
+      const predicted = (name: string) => f.locator(`[name=${name}]`).getAttribute("autofill-prediction");
+      // Chrome's own classification. The hidden field must be nothing it would ever fill
+      // (it was COMPANY_NAME when the field was called "company").
+      await expect.poll(() => predicted("name")).toBe("NAME_FULL");
+      expect(await predicted("phone")).toMatch(/^PHONE_/);
+      expect(await predicted("email")).toBe("EMAIL_ADDRESS");
+      expect(await predicted("hp_field")).toBe("UNKNOWN_TYPE");
+
+      // Where the browser supports it, let Chrome fill the form from a saved
+      // address that includes a company, exactly as a visitor picking a suggestion would.
+      const cdp = await context.newCDPSession(page);
+      await cdp.send("Autofill.enable").catch(() => {});
       const { root } = await cdp.send("DOM.getDocument", { depth: 0 });
       const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: `form[data-placement="${placement}"] input[name=name]` });
       const { node } = await cdp.send("DOM.describeNode", { nodeId });
-      await f.getByLabel("Full Name").focus();
-      await cdp.send("Autofill.trigger", {
+      const filled = new Promise<{ filledFields: { name: string; value: string }[] }>((r) => cdp.on("Autofill.addressFormFilled", r));
+      const triggered = await cdp.send("Autofill.trigger", {
         fieldId: node.backendNodeId,
         address: { fields: [
           { name: "NAME_FULL", value: "Jordan Lee" }, { name: "COMPANY_NAME", value: "Lee Events LLC" }, { name: "PHONE_HOME_WHOLE_NUMBER", value: "2035552368" },
           { name: "EMAIL_ADDRESS", value: "jordan@example.com" }, { name: "ADDRESS_HOME_CITY", value: "Guilford" }, { name: "ADDRESS_HOME_LINE1", value: "1 Main St" },
         ] },
-      } as never);
-      const event = await filled;
-      expect(event.filledFields.find((x) => x.name === "name")?.autofillType).toBe("Full name");
-      // The hidden field is not recognised as anything, so nothing is put in it.
-      expect(event.filledFields.filter((x) => x.value && !["name", "phone", "email", "location"].includes(x.name))).toEqual([]);
+      } as never).then(() => true, () => false); // older Chromium (as pinned in CI) fills only cards over the protocol
+      if (triggered) {
+        const event = await filled;
+        expect(event.filledFields.filter((x) => x.value && !["name", "phone", "email", "location"].includes(x.name))).toEqual([]);
+      } else {
+        info.annotations.push({ type: "note", description: "This Chromium cannot fill addresses over the protocol; classification checked, visible fields filled by hand." });
+        await f.getByLabel("Full Name").fill("Jordan Lee");
+        await f.getByLabel("Phone Number").fill("2035552368");
+        await f.getByLabel("Email Address").fill("jordan@example.com");
+        await f.getByLabel("Event Location").fill("Guilford");
+      }
       await expect(f.locator("input[name=hp_field]")).toHaveValue("");
       await expect(f.getByLabel("Phone Number")).toHaveValue("2035552368");
       await f.getByLabel("Type of Experience").selectOption("dinner");
