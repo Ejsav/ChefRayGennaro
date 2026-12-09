@@ -103,19 +103,19 @@ Not built: a Journal. There is no authentic long-form content for it yet, and th
 
 ## 9. Inquiry delivery
 
-The form validates on the server (`lib/inquiry-schema.ts`), rate-limits by IP, uses a honeypot, flags link-stuffed text, de-duplicates by submission id, and reports success only when a channel a person reads accepts the lead (`lib/leads.ts`). Production on Vercel has **no inquiry environment variables** (checked 2026-12-09: none set). Since the conversion pass of 2026-12-09 the page knows this at build time (`deliveryReady()` in `lib/leads.ts`): instead of collecting an inquiry it cannot deliver, the form says so before the first question, sends nothing to the server, and turns the three stages into a ready-written message for **@chefraygennaro on Instagram** (Ray's own account), copied to the clipboard with a direct-message link. Once a channel is configured and the site redeployed, the same form submits and confirms delivery with a reference. Nothing claims delivery that did not happen.
+Since the lead-generation release of 2026-12-09 (§15) one form serves the homepage and `/inquire`. It validates on the server (`lib/inquiry-schema.ts`), rate-limits by IP, uses a honeypot, flags link-stuffed text, de-duplicates by submission id, retries once, and reports success only when a channel a person reads accepts the lead (`lib/leads.ts`). Production on Vercel has **no inquiry environment variables** (checked 2026-12-09: none set), so the pages are built in direct mode: the form says so before the first field, sends nothing to the server, and prepares a message for **@chefraygennaro on Instagram** (Ray's own account), copied to the clipboard with a direct-message link. Once a channel is configured and the site redeployed, the same form submits and confirms with a reference. Nothing claims delivery that did not happen.
 
 **Smallest action to switch email delivery on**, in Vercel project `chef-ray-gennaro-mixr` → Settings → Environment Variables (Production):
 
 | Variable | Value |
 |---|---|
-| `RESEND_API_KEY` | a Resend API key for a verified sending domain |
-| `LEADS_TO_EMAIL` | the inbox Ray reads |
-| `LEADS_FROM_EMAIL` | a sender on the verified domain |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | optional: shows the address beside the form |
-| `LEADS_WEBHOOK_URL`, `LEADS_WEBHOOK_SECRET` | optional: a CRM or sheet as a second channel |
+| `RESEND_API_KEY` | a Resend API key for the verified sending domain |
+| `LEADS_FROM_EMAIL` | `leads@` on the sending subdomain named in the directive of 2026-12-09, once Resend shows it verified |
+| `LEADS_TO_EMAIL` | the two designated inboxes, comma-separated |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | optional: shows an address beside the form |
+| `LEADS_WEBHOOK_URL`, `LEADS_WEBHOOK_SECRET` | optional: a CRM or sheet as a second channel and backup |
 
-Then redeploy. See `docs/OPERATIONS.md`.
+Then redeploy and send one labelled test lead; confirm it in **both** inboxes. See `docs/OPERATIONS.md`.
 
 ## 10. Remaining dependencies (smallest action each)
 
@@ -201,3 +201,18 @@ Removed: the manifesto, the old food grid (the oil-pour meatball and toast frame
 **Minimum to switch delivery on:** §9.
 
 **Release.** PR [Ejsav/ChefRayGennaro#5](https://github.com/Ejsav/ChefRayGennaro/pull/5), merged to `main` at `0f956cab6979fe249e19154cc8425a751dc35c0b`; production deployment `dpl_AXLThCU4NEdtUw9M6KwPhAGoweue` (alias `chef-ray-gennaro-mixr.vercel.app`), rollback target `dpl_HTLAjzN8ZZdrai4ScuCnAwsbMpA5`. Verified live on 2026-12-09: `/` serves the new hero and "Request a Quote"; `/inquire` renders in direct mode (`data-mode="direct"`, the notice up front, Instagram link), because production has no delivery channel configured. Gates: `npm run check` and Playwright 137/137.
+
+## 15. Lead generation and phone-first inquiry (directive of 2026-12-09)
+
+**Form.** One component (`components/inquiry/InquiryForm.tsx`, fields in `components/inquiry/fields.tsx`) on the homepage (`#request-a-quote`, "Let's plan your next occasion.") and on `/inquire`, posting to one route. Required: Full Name, Phone Number, Type of Experience, permission to be contacted about this inquiry (no marketing consent, no subscription, no promotional texts or calls). Optional: Email Address, Preferred Date (blank = flexible), Estimated Guest Count, Event Location, Estimated Budget, Additional Details; press, community and partnership requests ask for an organization and require a short description instead. Button "Request My Quote"; "No payment or booking commitment required." Complexity: eleven screens (until 2026-12-08) → three stages (2026-12-09 morning) → one form of four required inputs; a typical inquiry was timed at about 18.5 s in a test.
+
+**Phone first.** `lib/phone.ts` accepts US formats (`203-555-0123`, `(203) 555 0123`, `+1 203…`, `203.555.0123 x12`) and `+` international numbers, rejects impossible ones (area or exchange starting 0/1, N11 area codes, 555-01xx, repeated digits), stores E.164 and keeps what was typed. Email is optional throughout: schema, API, emails, acknowledgment, webhook row, analytics and tests.
+
+**CTAs.** Hero primary "Request a Quote" (solid) scrolls to the homepage form; Courant feature, Experiences ("Request a Quote", "Request Catering" with catering pre-selected), cuisine, the lesson section ("Request a Private Lesson", lesson pre-selected) and the header all lead to it; secondary actions Explore All Experiences, View Sample Menus, Meet Chef Ray, View His Work. The phone sticky bar targets the homepage form and hides while the form is on screen. Links from other pages keep their service, menu and originating page (`?service=`, `?menu=`, `?from=`), changeable in the form.
+
+**Delivery.** All recipients in `LEADS_TO_EMAIL` (comma-separated; trimmed, validated, de-duplicated) receive one email with a call button, every field or "Not provided", and origin (form, originating page, landing page, referrer, UTM, first visit); Reply-To only when the visitor gave an email. The visitor gets a copy only when they gave an email, and its failure never fails the request. Outcomes: delivered, partial (one channel), failed (503, logged as `[leads:undelivered]`), unconfigured (503). Verified against a local stand-in for the Resend API in the end-to-end suite (two recipients after de-duplication, invalid entry skipped, acknowledgment, provider failure, retry, webhook backup, duplicate submission). **Not verified:** real delivery to the inboxes, because production has no credentials and the sending domain's verification has not been confirmed.
+
+**Analytics** (no typed values ever sent): `inquiry_start`, `inquiry_validation_error` (field names), `inquiry_submit`, `inquiry_delivered` (once, with `delivery`, `email_given`), `inquiry_delivery_failed`, `inquiry_direct_compose`, each with `placement` home or page; clicks `cta:hero-quote`, `cta:home-quote-*`, `cta:mobile-bar`, `contact:instagram`.
+
+**Privacy page** updated 2026-12-09: phone and service required, email optional, used only to reply, no marketing, no promotional texts or automated calls; nothing typed is stored on the device.
+

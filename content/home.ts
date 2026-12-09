@@ -18,7 +18,8 @@ export const home = {
     lines: ["Exceptional dining.", "In your own home."] as [string, string],
     // Sources: register (his father's restaurant kitchens), courant (Johnson & Wales), rayPosts (Chef Ray's Gourmet services).
     deck: "Raised in his family's Italian-American restaurant kitchens in New Haven and trained at Johnson & Wales, Chef Ray Gennaro creates personalized menus for private dinners, celebrations and catering across Connecticut.",
-    primary: { href: "/inquire?from=/", label: "Request a Quote" },
+    // The hero takes the visitor straight to the form on this page.
+    primary: { href: "#request-a-quote", label: "Request a Quote" },
     secondary: { href: "/experiences", label: "Explore Private Dining" },
     credit: { href: "#courant", label: "Featured in the Hartford Courant" },
     scrollCue: "Read the feature",
@@ -40,8 +41,8 @@ export const home = {
     detailsNote: "From the article",
     quote: "He's a five-star rating.",
     quoteBy: "Julie Cestaro, a client, in the Hartford Courant",
-    primary: { href: "/chef", label: "Meet Chef Ray" },
-    secondary: { href: "/press", label: "View Press Coverage" },
+    primary: { href: "#request-a-quote", label: "Request a Quote" },
+    secondary: { href: "/chef", label: "Meet Chef Ray" },
     read: "Read the article",
     zoom: "Enlarge the clipping",
   },
@@ -51,7 +52,7 @@ export const home = {
     lines: ["Private dining,", "made around you."] as [string, string],
     intro: "A dinner in your home, a celebration, a private cooking lesson or catering for a crowd. Every menu is created for your occasion.",
     cta: { href: "/experiences", label: "Explore All Experiences" },
-    catering: { href: "/inquire?experience=catering&from=/", label: "Request a Catering Quote" },
+    catering: { href: "#request-a-quote", label: "Request Catering", service: "catering" },
   },
 
   cuisine: {
@@ -70,7 +71,7 @@ export const home = {
     classMenuLabel: "On his class menus at Consiglio's",
     credit: "Photography: Stealth Paradyse Studios and Chef Ray Gennaro",
     primary: { href: "/menus", label: "View Sample Menus" },
-    secondary: { href: "/gallery", label: "View the Portfolio" },
+    secondary: { href: "#request-a-quote", label: "Request a Quote" },
   },
 
   motion: {
@@ -123,7 +124,7 @@ export const home = {
     nextNote: "Booked through Consiglio's",
     noneNext: "Consiglio's posts new dates on its own calendar. You can also ask about a private lesson in your kitchen.",
     primary: { href: "/classes", label: "Explore Cooking Classes" },
-    secondary: { href: "/community#mentoring", label: "Culinary Mentorship" },
+    secondary: { href: "#request-a-quote", label: "Request a Private Lesson", service: "lesson" },
   },
 
   recognition: {
@@ -143,15 +144,23 @@ export const home = {
       "home-work-buffet": "A buffet, laid out",
       "home-work-table": "Courses, plated in a home kitchen",
     },
-    cta: { href: "/gallery", label: "View the Portfolio" },
+    cta: { href: "/gallery", label: "View His Work" },
   },
 
-  finale: {
+  // The homepage inquiry (lead generation directive of 2026-12-09): the form
+  // itself, so a visitor can ask without leaving the page. Trust lines come
+  // from sources already cited on the site: rayPosts (services), courant
+  // (the feature; Johnson & Wales).
+  quote: {
     eyebrow: "Request a Quote",
-    lines: ["Ready to plan", "your event?"] as [string, string],
-    body: "Share the date, the town and an estimated guest count. Chef Ray can discuss menu ideas, availability and pricing with you before anything is confirmed.",
-    primary: { href: "/inquire?from=/", label: "Request a Quote" },
-    secondary: { href: "/questions", label: "Read the FAQs" },
+    lines: ["Let's plan your", "next occasion."] as [string, string],
+    body: "Tell us a little about your event, and Chef Ray can help create an experience that's right for you.",
+    trust: [
+      "Personalized menus for private dinners, celebrations and catering across Connecticut",
+      "Featured in the Hartford Courant, December 2025",
+      "Trained at Johnson & Wales, raised in his family's New Haven restaurant kitchens",
+    ],
+    reassurance: "Menu ideas, availability and pricing are discussed with you before anything is confirmed.",
   },
 } as const;
 

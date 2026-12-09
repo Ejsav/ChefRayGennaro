@@ -17,8 +17,9 @@ export const metadata: Metadata = pageMeta({
   alternates: { canonical: "/privacy" },
 });
 
-const UPDATED = "November 18, 2026";
+const UPDATED = "December 9, 2026";
 const plausible = !!process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+const webhook = !!process.env.LEADS_WEBHOOK_URL;
 
 function Pending({ children }: { children: React.ReactNode }) {
   return site.prelaunch ? <p className="border-l border-accent/60 pl-4 text-sm italic text-fg-muted">Pending legal review: {children}</p> : null;
@@ -27,18 +28,29 @@ function Pending({ children }: { children: React.ReactNode }) {
 const sections: { h: string; body: React.ReactNode }[] = [
   {
     h: "What you share",
-    body: <p>An inquiry may include your name, email address, phone number, general event location, event date, guest count, dietary details and any notes you choose to send. Avoid sending sensitive information that isn&rsquo;t needed for planning.</p>,
+    body: (
+      <>
+        <p>An inquiry includes your name, your phone number and the kind of experience you&rsquo;re interested in. It may also include your email address, a preferred date, a guest estimate, the town or area, a budget and any details you choose to add, such as dietary needs. Avoid sending sensitive information that isn&rsquo;t needed for planning.</p>
+        <p>With it, the site records the page you sent it from and how you found the site: the page you first landed on, the referring website and any campaign tags in the link you followed.</p>
+      </>
+    ),
   },
   {
     h: "Why we use it",
-    body: <p>We use inquiry details to respond, evaluate availability, prepare a proposal when appropriate and follow up about the request. We do not use your inquiry as permission to publish photos or details from an event.</p>,
+    body: (
+      <>
+        <p>We use inquiry details to respond, evaluate availability, prepare a proposal when appropriate and follow up about the request. We do not use your inquiry as permission to publish photos or details from an event.</p>
+        <p>Your phone number and email address are used only to reply to your inquiry, by call, text or email. Sending an inquiry does not sign you up for marketing, and the site sends no promotional texts and makes no automated calls.</p>
+      </>
+    ),
   },
   {
     h: "Who may process it",
     body: (
       <>
         <p>The website uses third-party hosting and may use an email delivery service to receive inquiries. Approved service providers may process information to perform those functions.</p>
-        <p>Today these are Vercel Inc., which hosts the site and keeps short-lived technical logs for security, and Resend, which delivers inquiry emails. Both are based in the United States.</p>
+        <p>Today these are Vercel Inc., which hosts the site and keeps short-lived technical logs for security, and Resend, which delivers each inquiry by email to Chef Ray and, when you give an email address, sends you a copy. Both are based in the United States.{webhook ? " A private spreadsheet or customer-management tool also keeps a copy of each inquiry so none is lost." : ""}</p>
+        <p>If an inquiry cannot be delivered, its contents may appear in the site&rsquo;s server logs, kept by Vercel for a short time and visible only to the people who run the site, so that it can be recovered and answered.</p>
         <Pending>confirm the vendors and any applicable disclosures.</Pending>
       </>
     ),
@@ -68,7 +80,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
         <p>
           This site sets no cookies. Visits are counted in aggregate with Vercel Web Analytics and page speed is measured with Vercel Speed Insights{plausible ? ", and with Plausible Analytics" : ""}; these tools use no advertising identifiers or cross-site tracking, and nothing you type into a form is sent to them.
         </p>
-        <p>Your browser keeps the event details of an unfinished inquiry (the kind of experience, date, town, guest estimate and budget option) on your device for up to seven days, so you can pick up where you left off. Your name, contact details, dietary notes and other free text are never saved this way. The page you first arrived on is kept for thirty days. This information leaves your device only if you send an inquiry. Clearing this site&rsquo;s data in your browser removes it.</p>
+        <p>Your browser keeps the page you first arrived on, with any campaign tags in that link, for thirty days, and the last page you viewed for the current visit, so that an inquiry can say how you found the site. Nothing you type into the inquiry form is saved on your device. This information leaves your device only if you send an inquiry. Clearing this site&rsquo;s data in your browser removes it.</p>
         <Pending>re-audit analytics and storage against the production deployment.</Pending>
       </>
     ),

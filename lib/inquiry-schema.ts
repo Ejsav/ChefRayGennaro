@@ -1,15 +1,17 @@
 import "server-only";
 import { z } from "zod";
-import { budgetOptions, dateOptions, forms, messages, roles, today, type Answers } from "@/lib/inquiry";
-
-const ids = <T extends readonly { id: string }[]>(o: T) => o.map((x) => x.id) as unknown as [T[number]["id"], ...T[number]["id"][]];
+import { collabServices, EMAIL, messages, services, today, type Answers } from "@/lib/inquiry";
+import { parsePhone } from "@/lib/phone";
 
 // ─────────────────────────────────────────────────────────────────────────
-// Schema: the server's gate. The client validates each stage with the
-// same rules (see stageErrors) so the visitor never meets a surprise at the end.
+// Schema: the server's gate. The form validates with the same rules
+// (lib/inquiry.ts → validate) so the visitor never meets a surprise.
+// Required: name, a phone number that can ring, the service and consent.
+// Email is optional; when present it must be valid.
 // ─────────────────────────────────────────────────────────────────────────
 
 const text = (max: number) => z.string().trim().max(max).optional().or(z.literal(""));
+const ids = services.map((s) => s.id) as unknown as [Answers["service"], ...Answers["service"][]];
 
 const touch = z
   .object({
@@ -27,25 +29,25 @@ const touch = z
 
 export const inquirySchema = z
   .object({
-    role: z.enum(ids(roles), messages.role),
-    form: z.enum(ids(forms)).optional(),
-    location: text(200),
-    dateMode: z.enum(ids(dateOptions)).optional(),
+    name: z.string(messages.name).trim().min(2, messages.name).max(120),
+    phone: z.string(messages.phone).trim().max(40).refine((v) => parsePhone(v).ok, messages.phone),
+    email: z
+      .string()
+      .trim()
+      .max(200)
+      .optional()
+      .or(z.literal(""))
+      .refine((v) => !v || EMAIL.test(v), messages.email),
+    service: z.enum(ids, messages.service),
     date: text(40),
     guests: text(80),
-    occasion: text(2000),
-    dietary: text(1000),
-    budget: z.enum(ids(budgetOptions)).optional(),
-    budgetRange: text(120),
-    name: z.string(messages.name).trim().min(2, messages.name).max(120),
-    email: z.string(messages.email).trim().email(messages.email).max(200),
-    phone: text(40),
-    notes: text(4000),
-    organisation: text(200),
-    project: text(4000),
-    proposedDates: text(200),
+    location: text(200),
+    budget: text(120),
+    details: text(4000),
+    organization: text(200),
     menu: z.string().trim().max(80).regex(/^[a-z0-9-]*$/).optional(),
     sourcePage: z.string().trim().max(120).regex(/^\/[A-Za-z0-9\-/#]*$/).optional(),
+    placement: z.enum(["home", "page"]).optional(),
     consent: z.literal(true, messages.consent),
     invite: text(2000),
     submissionId: z.string().trim().max(64).optional(),
@@ -53,21 +55,15 @@ export const inquirySchema = z
     company: z.string().max(500).optional(), // honeypot: anything here means a bot
   })
   .superRefine((a, ctx) => {
-    const req = (path: string, message: string = messages.required) => ctx.addIssue({ code: "custom", path: [path], message });
-    if (a.role === "collaboration") {
-      if (!a.organisation || a.organisation.length < 2) req("organisation", messages.organisation);
-      if (!a.project || a.project.length < 2) req("project", messages.project);
-      return;
-    }
-    if (!a.form) req("form", messages.form);
-    if (!a.location || a.location.length < 2) req("location", messages.location);
-    if (!a.dateMode) req("dateMode", messages.dateMode);
-    // A day of slack either side: the visitor's calendar may differ from the server's.
-    if (a.dateMode === "exact") {
+    // A day of slack: the visitor's calendar may differ from the server's.
+    if (a.date) {
       const t = new Date(`${today()}T00:00:00Z`).getTime() - 864e5;
-      if (!a.date || Number.isNaN(new Date(`${a.date}T00:00:00Z`).getTime()) || new Date(`${a.date}T00:00:00Z`).getTime() < t) req("date", messages.date);
+      const d = new Date(`${a.date}T00:00:00Z`).getTime();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date) || Number.isNaN(d) || d < t) ctx.addIssue({ code: "custom", path: ["date"], message: messages.date });
     }
-    if (!a.guests) req("guests", messages.guests);
+    if (collabServices.includes(a.service) && (!a.details || a.details.length < 2)) {
+      ctx.addIssue({ code: "custom", path: ["details"], message: messages.details });
+    }
   });
 
 export type Inquiry = z.infer<typeof inquirySchema>;

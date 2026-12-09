@@ -56,7 +56,7 @@ export function HomeCuisine() {
           </div>
           <div className="flex flex-wrap items-center gap-x-10 gap-y-6 md:col-span-5 md:justify-end md:self-end">
             <Cta href={cuisine.primary.href} track="cta:home-menus">{cuisine.primary.label}</Cta>
-            <Cta href={cuisine.secondary.href} variant="quiet" track="cta:home-portfolio">{cuisine.secondary.label}</Cta>
+            <Cta href={cuisine.secondary.href} variant="quiet" track="cta:home-quote-cuisine">{cuisine.secondary.label}</Cta>
           </div>
         </div>
       </div>

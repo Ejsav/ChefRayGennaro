@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
-import { officeEmail, summarize } from "@/lib/inquiry";
 import { inquirySchema } from "@/lib/inquiry-schema";
+import { ackEmail, leadRecord, officeEmail, type LeadContext } from "@/lib/lead-email";
 import { verifyInvite } from "@/lib/invite";
-import { deliver, looksLikeSpam, originLines, reference, remember, remembered } from "@/lib/leads";
+import { deliver, looksLikeSpam, once, reference, remember, remembered } from "@/lib/leads";
 import { clientIp, limited } from "@/lib/rate-limit";
-import { site } from "@/lib/site";
 
-// The inquiry. Every request is validated against the same
-// rules the conversation uses, given a reference, and delivered to the office
-// (lib/leads.ts). The visitor is told it arrived only once a channel that a
-// person reads has accepted it.
+// The inquiry, from the homepage form and the Request a Quote page alike.
+// Every request is validated against the same rules the form uses, given a
+// reference, and delivered to the office (lib/leads.ts). The visitor is told
+// it arrived only once a channel that a person reads has accepted it.
+
+// Email and webhook each get one retry; leave room for both and the acknowledgment.
+export const maxDuration = 30;
 
 export async function POST(req: Request) {
   if (limited(`inquire:${clientIp(req)}`)) {
@@ -32,45 +34,46 @@ export async function POST(req: Request) {
 
   const data = parsed.data;
   const ref = reference("RG");
-  if (data.company) return NextResponse.json({ ok: true, ref }); // honeypot: accept quietly
+  if (data.company) return NextResponse.json({ ok: true, ref, status: "delivered", acknowledged: false }); // honeypot: accept quietly
 
   const submissionId = data.submissionId || ref;
   const again = remembered(submissionId);
-  if (again) return NextResponse.json(again);
+  if (again) return NextResponse.json({ ...(again as object), duplicate: true });
 
-  const invite = data.invite ? verifyInvite(data.invite) : null;
-  const origin = [
-    ...originLines(data.attribution),
-    ...(invite?.ok ? [`Private invitation: ${invite.payload.n}`] : []),
-    ...(data.invite && !invite?.ok ? [`Invitation token present but ${invite?.reason}`] : []),
-  ];
-  const mail = officeEmail(data, ref, origin);
-  // Link-stuffed free text is flagged for the office, never dropped.
-  if (looksLikeSpam(data.occasion, data.notes, data.project, data.dietary, data.location)) mail.subject = `[Possible spam] ${mail.subject}`;
-  const first = data.name.split(" ")[0];
+  // Two identical requests arriving together share one delivery; each gets its own response.
+  const outcome = await once(submissionId, async (): Promise<{ status: number; body: Record<string, unknown> }> => {
+    const invite = data.invite ? verifyInvite(data.invite) : null;
+    const ctx: LeadContext = {
+      ref,
+      receivedAt: new Date(),
+      attribution: data.attribution,
+      invite: invite?.ok ? invite.payload.n : data.invite ? `token present but ${invite?.reason}` : null,
+      // Link-stuffed free text is flagged for the office, never dropped.
+      possibleSpam: looksLikeSpam(data.details, data.location, data.organization, data.budget),
+    };
+    const mail = officeEmail(data, ctx);
+    const email = data.email?.trim() || undefined;
 
-  const result = await deliver({
-    kind: "evening",
-    ref,
-    submissionId,
-    subject: mail.subject,
-    text: mail.text,
-    replyTo: data.email,
-    data: { name: data.name, email: data.email, phone: data.phone || null, summary: summarize(data), answers: { ...data, attribution: undefined, company: undefined } },
-    ack: {
-      to: data.email,
-      subject: `Your inquiry to ${site.publicName} · ${ref}`,
-      text: [`Hi ${first},`, "", "Thank you for your inquiry. Here's what you sent:", "", `“${summarize(data)}”`, "", `Your reference number is ${ref}.`, "", "Chef Ray will reply using the details you provided. Submitting an inquiry does not confirm a booking or require payment; Chef Ray can discuss menu ideas, availability and pricing with you before anything is confirmed.", "", site.publicName].join("\n"),
-    },
+    const result = await deliver({
+      ref,
+      submissionId,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
+      replyTo: email,
+      record: leadRecord(data, ctx, submissionId),
+      ack: email ? { to: email, ...ackEmail(data, ref) } : undefined,
+    });
+
+    if (!result.ok) {
+      return {
+        status: 503,
+        body: { ok: false, status: result.status, error: "Your inquiry wasn't sent. Please try again, or message Chef Ray directly. No booking was made and no date is held." },
+      };
+    }
+    const body = { ok: true, ref, status: result.status, acknowledged: result.acknowledged };
+    remember(submissionId, body);
+    return { status: 200, body };
   });
-
-  if (!result.ok) {
-    return NextResponse.json(
-      { ok: false, error: "Your inquiry wasn't sent. Please try again, or message Chef Ray directly. No booking was made and no date is held." },
-      { status: 503 },
-    );
-  }
-  const body = { ok: true, ref, acknowledged: result.acknowledged };
-  remember(submissionId, body);
-  return NextResponse.json(body);
+  return NextResponse.json(outcome.body, { status: outcome.status });
 }

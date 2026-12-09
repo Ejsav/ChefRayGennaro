@@ -7,21 +7,33 @@ import { primaryAction } from "@/lib/site";
 
 // Phones get the next step where the thumb already is. It arrives once the
 // opening has been seen, rests in the safe area above the home indicator, and
-// steps away near the closing sections and on the forms themselves.
+// steps away near the closing sections and wherever a form is on screen.
 export function MobileBar() {
   const pathname = usePathname();
   const [show, setShow] = useState(false);
   const suppressed = ["/inquire", "/invite", "/terms", "/privacy"].some((p) => pathname.startsWith(p));
+  // On the home page the form is on the page itself: the bar leads there and
+  // steps away while the form is on screen, so it never covers a field or the
+  // submit button.
+  const home = pathname === "/";
+  const href = home ? "#request-a-quote" : primaryAction.href;
 
   useEffect(() => {
+    const form = home ? document.getElementById("request-a-quote") : null;
     const onScroll = () => {
       const nearEnd = scrollY + innerHeight > document.documentElement.scrollHeight - innerHeight * 1.6;
-      setShow(scrollY > innerHeight * 0.7 && !nearEnd);
+      const r = form?.getBoundingClientRect();
+      const formInView = !!r && r.top < innerHeight && r.bottom > 0;
+      setShow(scrollY > innerHeight * 0.7 && !nearEnd && !formInView);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [pathname]);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname, home]);
 
   if (suppressed) return null;
   const tab = show ? 0 : -1;
@@ -35,7 +47,7 @@ export function MobileBar() {
       )}
     >
       <div className="pointer-events-auto flex h-14 w-full max-w-md items-stretch border border-[rgb(var(--brass)/0.55)] bg-[rgba(17,12,9,0.86)] text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[rgb(var(--ivory))] backdrop-blur-xl">
-        <Link href={primaryAction.href} tabIndex={tab} data-track="cta:mobile-bar" className="flex min-w-0 flex-1 items-center justify-between gap-3 px-5 transition-transform active:scale-[0.98]">
+        <Link href={href} tabIndex={tab} data-track="cta:mobile-bar" className="flex min-w-0 flex-1 items-center justify-between gap-3 px-5 transition-transform active:scale-[0.98]">
           <span>{primaryAction.label}</span>
           <Arrow />
         </Link>

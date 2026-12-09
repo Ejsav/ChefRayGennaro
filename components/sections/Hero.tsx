@@ -78,8 +78,8 @@ export function Hero() {
         <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-12 md:items-end">
           <p className="hero-fade text-lead max-w-[32rem] md:col-span-6 md:col-start-1" style={d(650)}>{hero.deck}</p>
           <div className={cn("hero-fade flex flex-wrap items-center gap-x-10 gap-y-6", figure ? "md:col-span-12" : "md:col-span-6 md:justify-end")} style={d(800)}>
-            <Cta href={hero.primary.href} track="cta:hero-plan">{hero.primary.label}</Cta>
-            <Cta href={hero.secondary.href} variant="quiet" track="cta:hero-meet-ray">{hero.secondary.label}</Cta>
+            <Cta href={hero.primary.href} variant="solid" track="cta:hero-quote">{hero.primary.label}</Cta>
+            <Cta href={hero.secondary.href} variant="quiet" track="cta:hero-experiences">{hero.secondary.label}</Cta>
           </div>
         </div>
 

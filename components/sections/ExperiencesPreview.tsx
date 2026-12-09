@@ -47,6 +47,8 @@ export function ExperiencesPreview() {
         </ul>
 
         <div className="mt-16 flex flex-wrap items-center gap-x-10 gap-y-6" data-reveal>
+          <Cta href="#request-a-quote" track="cta:home-quote-experiences">Request a Quote</Cta>
+          <Cta href={home.experiences.catering.href} variant="quiet" service={home.experiences.catering.service} track="cta:home-quote-catering">{home.experiences.catering.label}</Cta>
           <Cta href={home.experiences.cta.href} variant="quiet" track="cta:home-experiences">{home.experiences.cta.label}</Cta>
         </div>
       </div>

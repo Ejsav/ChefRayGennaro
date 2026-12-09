@@ -8,15 +8,15 @@ import { HomeFire } from "@/components/home/HomeFire";
 import { HomeCraft } from "@/components/home/HomeCraft";
 import { HomeRecognition } from "@/components/home/HomeRecognition";
 import { HomeWork } from "@/components/home/HomeWork";
-import { InquiryClose } from "@/components/sections/InquiryClose";
-import { home } from "@/content/home";
+import { HomeInquiry } from "@/components/sections/HomeInquiry";
 
 // Rebuilt daily so the next class date (HomeCraft) never shows a past evening.
 export const revalidate = 86400;
 
 // The home page (homepage directive of 2026-12-08): the hero, the Courant
 // feature, the ways to book, the cuisine, the film, the chef's story, the
-// CT Food & Fire Project, teaching, recognition, selected work, the close.
+// CT Food & Fire Project, teaching, recognition, selected work, and the
+// inquiry form itself (lead generation directive of 2026-12-09).
 export default function Home() {
   return (
     <>
@@ -30,7 +30,7 @@ export default function Home() {
       <HomeCraft />
       <HomeRecognition />
       <HomeWork />
-      <InquiryClose close={home.finale} track="cta:home-finale" />
+      <HomeInquiry />
     </>
   );
 }

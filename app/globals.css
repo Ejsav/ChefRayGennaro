@@ -502,6 +502,11 @@ html[data-tier="still"] .hero-light, html[data-tier="still"] .hero-depth { trans
 .cta-primary:disabled { opacity: 0.6; cursor: progress; }
 .cta-fill { position: absolute; inset: 0; transform: scaleY(0); transform-origin: bottom; background: rgb(var(--accent)); transition: transform 700ms var(--ease-out-expo); }
 .cta-primary:hover .cta-fill { transform: scaleY(1); }
+/* The conversion action (hero, inquiry submit): solid brass with dark ink
+   (9.1:1), an ivory fill rising on hover. Same shape as .cta-primary. */
+.cta-primary.cta-solid { background: rgb(var(--accent)); border-color: rgb(var(--accent)); color: rgb(var(--ink)); font-weight: 600; }
+.cta-primary.cta-solid .cta-fill { background: rgb(var(--ivory)); }
+.cta-primary.cta-solid:hover { color: rgb(var(--ink)); border-color: rgb(var(--ivory)); }
 
 /* Headings that receive focus programmatically (step changes) are announced,
    not outlined — the visible cue is the new question itself. */
