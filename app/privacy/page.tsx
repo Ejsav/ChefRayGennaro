@@ -20,6 +20,7 @@ export const metadata: Metadata = pageMeta({
 const UPDATED = "December 9, 2026";
 const plausible = !!process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 const webhook = !!process.env.LEADS_WEBHOOK_URL;
+const store = !!process.env.BLOB_READ_WRITE_TOKEN;
 
 function Pending({ children }: { children: React.ReactNode }) {
   return site.prelaunch ? <p className="border-l border-accent/60 pl-4 text-sm italic text-fg-muted">Pending legal review: {children}</p> : null;
@@ -49,8 +50,8 @@ const sections: { h: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>The website uses third-party hosting and may use an email delivery service to receive inquiries. Approved service providers may process information to perform those functions.</p>
-        <p>Today these are Vercel Inc., which hosts the site and keeps short-lived technical logs for security, and Resend, which delivers each inquiry by email to Chef Ray and, when you give an email address, sends you a copy. Both are based in the United States.{webhook ? " A private spreadsheet or customer-management tool also keeps a copy of each inquiry so none is lost." : ""}</p>
-        <p>If an inquiry cannot be delivered, its contents may appear in the site&rsquo;s server logs, kept by Vercel for a short time and visible only to the people who run the site, so that it can be recovered and answered.</p>
+        <p>Today these are Vercel Inc., which hosts the site, keeps short-lived technical logs for security, and stores a private copy of each inquiry, and Resend, which delivers each inquiry by email to Chef Ray and, when you give an email address, sends you a copy. Both are based in the United States.{webhook ? " A private spreadsheet or customer-management tool also keeps a copy of each inquiry." : ""}</p>
+        <p>{store ? "Each inquiry is saved in private storage before it is emailed, so that a delivery problem never loses it. Only the people who run the site can open it. It is kept as a business record of your request and deleted when you ask. " : ""}If an inquiry cannot be saved or delivered, its contents may appear in the site&rsquo;s server logs, kept by Vercel for a short time and visible only to the people who run the site, so that it can be recovered and answered.</p>
         <Pending>confirm the vendors and any applicable disclosures.</Pending>
       </>
     ),

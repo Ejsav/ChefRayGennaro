@@ -1,4 +1,5 @@
 import "server-only";
+import { category, type Attempt } from "@/lib/lead-store";
 import { createHmac, randomBytes } from "node:crypto";
 import { addressOf, parseRecipients, parseSender } from "@/lib/recipients";
 import { site } from "@/lib/site";
@@ -45,6 +46,8 @@ export type Delivery = {
   channels: string[];
   failed: string[];
   acknowledged: boolean;
+  /** per-channel outcomes for the stored record (ids, counts, failure categories; no personal data) */
+  attempts: { notification?: Attempt; webhook?: Attempt; acknowledgment?: Attempt };
 };
 
 const env = () => {
@@ -152,7 +155,12 @@ function sendWebhook(lead: Lead) {
 
 const clean = (s: string) => s.replace(/[\r\n]+/g, " ").slice(0, 200);
 
-export async function deliver(lead: Lead): Promise<Delivery> {
+/**
+ * Deliver a lead. `stored` says the lead is already safe in durable storage:
+ * then a total failure leaves it pending for recovery instead of writing its
+ * contents to the server log (the last resort when storage is also down).
+ */
+export async function deliver(lead: Lead, opts: { stored?: boolean } = {}): Promise<Delivery> {
   const e = env();
   const email = emailReady(e);
   if (e.invalidTo.length) console.error(`[leads] LEADS_TO_EMAIL has ${e.invalidTo.length} entr${e.invalidTo.length === 1 ? "y" : "ies"} that are not email addresses; they were skipped.`);
@@ -160,12 +168,14 @@ export async function deliver(lead: Lead): Promise<Delivery> {
   if (!email && !e.hook) {
     if (process.env.VERCEL_ENV === "production") {
       console.error(`[leads] ${lead.ref}: no delivery channel configured in production; the visitor was shown the direct route.`);
-      return { ok: false, status: "unconfigured", channels: [], failed: [], acknowledged: false };
+      return { ok: false, status: "unconfigured", channels: [], failed: [], acknowledged: false, attempts: {} };
     }
     console.info(`[leads] No channel configured (development). Lead received:\n${lead.text}`);
-    return { ok: true, status: "logged", channels: ["log"], failed: [], acknowledged: false };
+    return { ok: true, status: "logged", channels: ["log"], failed: [], acknowledged: false, attempts: {} };
   }
 
+  const attempts: Delivery["attempts"] = {};
+  const at = () => new Date().toISOString();
   const tasks: [string, Promise<unknown>][] = [];
   if (email) {
     tasks.push([
@@ -184,24 +194,35 @@ export async function deliver(lead: Lead): Promise<Delivery> {
       ).then((id) => {
         // Evidence for the owners without personal data: the provider's id (look it up in Resend → Emails) and a count.
         console.info(`[leads] ${lead.ref}: email accepted by Resend${id ? ` (id ${id})` : ""} for ${e.to.length} recipient${e.to.length === 1 ? "" : "s"}`);
+        attempts.notification = { at: at(), outcome: "accepted", messageId: id, recipients: e.to.length };
+      }, (err) => {
+        attempts.notification = { at: at(), outcome: "failed", recipients: e.to.length, failure: category(err) };
+        throw err;
       }),
     ]);
   }
-  if (e.hook) tasks.push(["webhook", sendWebhook(lead)]);
+  if (e.hook) {
+    tasks.push(["webhook", sendWebhook(lead).then(
+      () => { attempts.webhook = { at: at(), outcome: "accepted" }; },
+      (err) => { attempts.webhook = { at: at(), outcome: "failed", failure: category(err) }; throw err; },
+    )]);
+  }
 
   const results = await Promise.allSettled(tasks.map(([, p]) => p));
   const channels = tasks.filter((_, i) => results[i]!.status === "fulfilled").map(([name]) => name);
   const failed = tasks.filter((_, i) => results[i]!.status === "rejected").map(([name]) => name);
   results.forEach((r, i) => {
-    if (r.status === "rejected") console.error(`[leads] ${lead.ref}: ${tasks[i]![0]} failed: ${(r.reason as Error)?.message ?? r.reason}`);
+    // A category only: provider messages can quote addresses.
+    if (r.status === "rejected") console.error(`[leads] ${lead.ref}: ${tasks[i]![0]} failed (${category(r.reason)})`);
   });
 
   if (!channels.length) {
-    // Nothing accepted it. The visitor is told and shown the direct route; the
-    // lead goes to the server log (visible only to the project's owners) so it
-    // is never silently lost.
-    console.error(`[leads:undelivered] ${lead.ref} ${lead.submissionId}\n${lead.text}`);
-    return { ok: false, status: "failed", channels, failed, acknowledged: false };
+    if (!opts.stored) {
+      // Nothing accepted it and durable storage is unavailable too: the server
+      // log (visible only to the project's owners) is the last copy.
+      console.error(`[leads:undelivered] ${lead.ref} ${lead.submissionId}\n${lead.text}`);
+    }
+    return { ok: false, status: "failed", channels, failed, acknowledged: false, attempts };
   }
 
   // The lead is safe. Acknowledge it once (the idempotency key covers retries);
@@ -214,12 +235,14 @@ export async function deliver(lead: Lead): Promise<Delivery> {
         `ack-${lead.submissionId}`,
       );
       acknowledged = true;
+      attempts.acknowledgment = { at: at(), outcome: "accepted", messageId: id, recipients: 1 };
       console.info(`[leads] ${lead.ref}: acknowledgment accepted by Resend${id ? ` (id ${id})` : ""}`);
     } catch (err) {
-      console.error(`[leads] ${lead.ref}: acknowledgment failed: ${(err as Error)?.message ?? err}`);
+      attempts.acknowledgment = { at: at(), outcome: "failed", recipients: 1, failure: category(err) };
+      console.error(`[leads] ${lead.ref}: acknowledgment failed (${category(err)})`);
     }
   }
-  return { ok: true, status: failed.length ? "partial" : "delivered", channels, failed, acknowledged };
+  return { ok: true, status: failed.length ? "partial" : "delivered", channels, failed, acknowledged, attempts };
 }
 
 // Duplicate protection: a double-click, a retry after a slow network, or a
