@@ -4,8 +4,9 @@ import { defineConfig, devices } from "@playwright/test";
 // first; the server starts automatically. Reduced motion keeps runs
 // deterministic (no smooth scroll, no entrance timing).
 // Four widths: desktop runs everything; a modern phone runs the pages, the
-// accessibility scan and the website form; the smallest phone (320px) and a
-// tablet in landscape check every page for layout faults.
+// accessibility scan and the inquiry forms; the smallest phone (320px) and a
+// tablet in landscape check every page for layout faults, and the tablet
+// also submits both inquiry forms (tests tagged @devices).
 const PORT = 3200;
 export const INVITE_SECRET = "e2e-invite-secret";
 
@@ -30,8 +31,8 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /(pages|sales)\.spec/ },
+    { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /(pages|sales|inquiry)\.spec/ },
     { name: "small-phone", use: { ...devices["Pixel 7"], viewport: { width: 320, height: 640 } }, testMatch: /pages\.spec/, grep: /renders cleanly/ },
-    { name: "tablet-landscape", use: { ...devices["Desktop Chrome"], viewport: { width: 1024, height: 768 }, hasTouch: true }, testMatch: /pages\.spec/, grep: /renders cleanly/ },
+    { name: "tablet-landscape", use: { ...devices["Desktop Chrome"], viewport: { width: 1024, height: 768 }, hasTouch: true }, testMatch: /(pages|inquiry)\.spec/, grep: /renders cleanly|@devices/ },
   ],
 });

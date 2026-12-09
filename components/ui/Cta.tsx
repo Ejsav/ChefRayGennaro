@@ -7,18 +7,21 @@ import { cn } from "@/lib/utils";
 type Props = {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "quiet";
+  variant?: "primary" | "solid" | "quiet";
   className?: string;
   /** analytics event name, e.g. "cta:hero-request" */
   track?: string;
+  /** a service id: on the home page, links to #request-a-quote pre-select it in the form */
+  service?: string;
 };
 
-export function Cta({ href, children, variant = "primary", className, track }: Props) {
+export function Cta({ href, children, variant = "primary", className, track, service }: Props) {
   if (variant === "quiet") {
     return (
       <Link
         href={href}
         data-track={track}
+        data-service={service}
         className={cn(
           "group inline-flex items-center gap-3 text-[0.74rem] font-medium uppercase tracking-[0.26em] text-fg",
           className,
@@ -29,10 +32,20 @@ export function Cta({ href, children, variant = "primary", className, track }: P
       </Link>
     );
   }
+  if (variant === "solid") {
+    return (
+      <Link href={href} data-track={track} data-service={service} data-magnetic="0.22" className={cn("cta-primary cta-solid group px-8", className)}>
+        <span aria-hidden className="cta-fill" />
+        <span className="relative">{children}</span>
+        <Arrow className="relative transition-transform duration-700 ease-out-expo group-hover:translate-x-1" />
+      </Link>
+    );
+  }
   return (
     <Link
       href={href}
       data-track={track}
+      data-service={service}
       data-magnetic="0.22"
       className={cn(
         "group relative inline-flex h-14 items-center gap-4 overflow-hidden border active:scale-[0.97] transition-[color,border-color,scale] border-accent/70 px-8 text-[0.74rem] font-medium uppercase tracking-[0.26em] text-fg duration-700 ease-out-expo hover:border-accent hover:text-[rgb(var(--ink))]",

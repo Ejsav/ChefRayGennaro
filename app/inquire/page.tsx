@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Concierge } from "@/components/inquiry/Concierge";
+import { InquiryForm } from "@/components/inquiry/InquiryForm";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Faq } from "@/components/ui/Faq";
 import { faqSubset, howItWorks, pricingNote } from "@/content/faq";
@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Request a Quote: Private Chef in Connecticut | Chef Ray Gennaro",
   description:
-    "Request a quote from Chef Ray Gennaro for a private dinner, celebration, cooking lesson or catering in Connecticut. Three short steps; no booking or payment required.",
+    "Request a quote from Chef Ray Gennaro for a private dinner, celebration, cooking lesson or catering in Connecticut. Name, phone and the kind of experience are all it takes; no payment or booking commitment.",
   alternates: { canonical: "/inquire" },
   openGraph: { title: "Request a Quote | Chef Ray Gennaro", url: "/inquire" },
 });
@@ -19,7 +19,8 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function InquirePage() {
   // Whether a channel a person reads is configured (lib/leads.ts). Without
-  // one on production, the form prepares a direct message instead.
+  // one on production, the form says so up front and prepares a direct
+  // message instead of submitting.
   const ready = deliveryReady();
   const ig = site.social.instagram;
   return (
@@ -34,10 +35,10 @@ export default function InquirePage() {
           </p>
           <h1 id="inquire-title" className="mt-8 font-display text-[clamp(2.3rem,4vw,3.6rem)] leading-[1.04] tracking-[-0.02em]">
             <span className="hero-rise line-mask"><span style={d(220)}>Let&apos;s plan</span></span>
-            <span className="hero-rise line-mask"><span style={d(340)} className="italic text-accent">your experience.</span></span>
+            <span className="hero-rise line-mask"><span style={d(340)} className="italic text-accent">your next occasion.</span></span>
           </h1>
           <p className="hero-fade mt-7 max-w-sm text-fg-muted" style={d(650)}>
-            Tell us a little about your event. Chef Ray can discuss menu ideas, availability and pricing with you before anything is confirmed.
+            Tell us a little about your event, and Chef Ray can help create an experience that&apos;s right for you. Menu ideas, availability and pricing are discussed with you before anything is confirmed.
           </p>
           {ig && ready ? (
             <p className="hero-fade mt-6 max-w-sm text-sm text-fg-muted" style={d(760)}>
@@ -49,7 +50,7 @@ export default function InquirePage() {
         </div>
 
         <div className="hero-fade relative lg:col-span-7 lg:col-start-6 lg:row-span-2" style={d(450)}>
-          <Concierge ready={ready} />
+          <InquiryForm placement="page" ready={ready} />
           <noscript>
             <p className="text-lead">
               This form needs JavaScript.

@@ -1,95 +1,73 @@
 import { menus } from "@/content/menus";
 import { places } from "@/content/places";
+import { parsePhone, phoneLabel } from "@/lib/phone";
 
 // ─────────────────────────────────────────────────────────────────────────
-// The inquiry's vocabulary, shared by the three-stage client (questions,
-// options, summary) and the API route (validation, the email to the office).
-// Revised in the copy and conversion pass of 2026-12-09.
+// The inquiry's vocabulary, shared by the form (homepage and /inquire), the
+// API route and the emails. Lead generation directive of 2026-12-09: one
+// compact form; the phone is the primary contact and is required; email is
+// optional; everything about the event beyond its type is optional.
 // ─────────────────────────────────────────────────────────────────────────
 
-type Opt<T extends string = string> = { id: T; label: string; hint?: string };
+type Opt<T extends string = string> = { id: T; label: string };
 
-// Who is writing. Hosting is assumed; the visitor can say otherwise in the
-// optional details. A collaboration (press, community, partners, education)
-// takes its own short path.
-export const roles = [
-  { id: "host", label: "I'm hosting" },
-  { id: "someone", label: "I'm planning it for someone else" },
-  { id: "planner", label: "I'm a planner or venue" },
-  { id: "collaboration", label: "Press, community or a collaboration" },
-] as const satisfies readonly Opt[];
-
-// The experience. Labels are what a host would call it.
-export const forms = [
+/** What the visitor would like. Event services first, then requests that are not an event. */
+export const services = [
   { id: "dinner", label: "Private dinner" },
   { id: "celebration", label: "Celebration or special occasion" },
-  { id: "lesson", label: "Private cooking lesson" },
   { id: "catering", label: "Catering or trays" },
-  { id: "gift", label: "A gift experience" },
+  { id: "lesson", label: "Cooking lesson or class" },
+  { id: "gift", label: "Gift experience" },
   { id: "destination", label: "Destination or unusual setting" },
   { id: "other", label: "Something else" },
+  { id: "media", label: "Press or media" },
+  { id: "community", label: "Community, school or nonprofit" },
+  { id: "partnership", label: "Partnership or collaboration" },
 ] as const satisfies readonly Opt[];
 
-export const dateOptions = [
-  { id: "exact", label: "I have a date" },
-  { id: "flexible", label: "My dates are flexible" },
-  { id: "exploring", label: "Just exploring" },
-] as const satisfies readonly Opt[];
-
-export const budgetOptions = [
-  { id: "range", label: "I have a range in mind" },
-  { id: "guidance", label: "I'd like guidance" },
-  { id: "private", label: "Prefer not to say" },
-] as const satisfies readonly Opt[];
-
-export const isCollab = (a: Partial<Answers>) => a.role === "collaboration";
+export type ServiceId = (typeof services)[number]["id"];
+export const collabServices: readonly ServiceId[] = ["media", "community", "partnership"];
+export const isCollab = (s?: ServiceId) => !!s && collabServices.includes(s);
+export const serviceLabel = (s?: string) => services.find((x) => x.id === s)?.label;
 
 // Field messages: each says what is missing and how to fix it.
 export const messages = {
-  required: "Please complete this field.",
-  role: "Choose who is reaching out.",
-  form: "Choose the kind of experience you have in mind.",
-  location: "Enter the town or area where the event will take place.",
-  dateMode: "Choose one: a date, flexible dates or just exploring.",
-  date: "Choose a date that hasn't passed, or select flexible dates.",
-  guests: "Enter an estimated number of guests.",
-  name: "Enter your name.",
-  email: "Enter a valid email address, such as name@example.com.",
+  name: "Enter your full name.",
+  phone: "Enter a valid phone number, such as (203) 555-0123.",
+  email: "Enter a valid email address, such as name@example.com, or leave it blank.",
+  service: "Choose the type of experience.",
+  date: "Choose a date that hasn't passed, or leave it blank if you're flexible.",
+  details: "Briefly describe your request.",
   consent: "Please confirm that Chef Ray may contact you about this inquiry.",
-  organisation: "Enter the organization or project name.",
-  project: "Briefly describe what you have in mind.",
 } as const;
+
+// No quotes, brackets, commas or spaces: the address goes into Reply-To headers and HTML.
+export const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"'.]{2,}$/;
 
 // ─────────────────────────────────────────────────────────────────────────
 // Answer types. The server-side zod schema (lib/inquiry-schema.ts) is
 // checked against this type at compile time.
 // ─────────────────────────────────────────────────────────────────────────
 
-type Id<T extends readonly { id: string }[]> = T[number]["id"];
+export type Placement = "home" | "page";
 
 export type Answers = {
-  role: Id<typeof roles>;
-  form?: Id<typeof forms>;
-  location?: string;
-  dateMode?: Id<typeof dateOptions>;
+  name: string;
+  phone: string;
+  email?: string;
+  service: ServiceId;
   date?: string;
   guests?: string;
-  occasion?: string;
-  dietary?: string;
-  budget?: Id<typeof budgetOptions>;
-  budgetRange?: string;
-  name: string;
-  email: string;
-  phone?: string;
-  notes?: string;
-  // Collaboration fast path
-  organisation?: string;
-  project?: string;
-  proposedDates?: string;
+  location?: string;
+  budget?: string;
+  details?: string;
+  organization?: string;
   /** the sample menu the visitor came from (a slug in content/menus.ts) */
   menu?: string;
-  /** the page the visitor pressed "Request a Quote" on */
+  /** the page the visitor came from */
   sourcePage?: string;
+  /** which form: the homepage section or the dedicated page */
+  placement?: Placement;
   consent: boolean;
 };
 export type AnswerKey = keyof Answers;
@@ -100,37 +78,44 @@ export const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-// ─────────────────────────────────────────────────────────────────────────
-// The request, in a sentence: shown on the review screen and used as the
-// subject line of the email the office receives.
-// ─────────────────────────────────────────────────────────────────────────
-
-const label = <T extends readonly { id: string; label: string }[]>(o: T, id?: string) => o.find((x) => x.id === id)?.label;
-
 export function formatDate(iso?: string) {
   if (!iso) return "";
   const d = new Date(`${iso}T12:00:00`);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 }
 
+/** The same rules the server applies, for inline validation. */
+export function validate(a: Partial<Answers>, { direct = false } = {}): Partial<Record<AnswerKey, string>> {
+  const e: Partial<Record<AnswerKey, string>> = {};
+  if (!a.name || a.name.trim().length < 2) e.name = messages.name;
+  if (!parsePhone(a.phone).ok) e.phone = messages.phone;
+  if (a.email?.trim() && !EMAIL.test(a.email.trim())) e.email = messages.email;
+  if (!a.service) e.service = messages.service;
+  if (a.date && a.date < today()) e.date = messages.date;
+  if (isCollab(a.service) && (!a.details || a.details.trim().length < 2)) e.details = messages.details;
+  if (!direct && !a.consent) e.consent = messages.consent;
+  return e;
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// The request in a sentence, and as rows for the office email.
+// ─────────────────────────────────────────────────────────────────────────
+
 export function summarize(a: Partial<Answers>): string {
-  if (isCollab(a)) {
-    return `A collaboration${a.organisation?.trim() ? ` with ${a.organisation.trim()}` : ""}${a.proposedDates?.trim() ? `, ${a.proposedDates.trim()}` : ""}.`;
+  if (isCollab(a.service)) {
+    return `${serviceLabel(a.service)}${a.organization?.trim() ? ` from ${a.organization.trim()}` : ""}.`;
   }
-  const lead = {
+  const lead = ({
     dinner: "A private dinner",
     celebration: "A celebration",
-    lesson: "A private cooking lesson",
-    destination: "A destination or unusual setting",
     catering: "Catering or trays",
+    lesson: "A cooking lesson or class",
     gift: "A gift experience",
+    destination: "A destination or unusual setting",
     other: "An event",
-  }[a.form ?? "other"];
+  } as Partial<Record<ServiceId, string>>)[a.service ?? "other"] ?? "An event";
   const where = a.location?.trim() ? ` in ${a.location.trim()}` : "";
-  const when =
-    a.dateMode === "exact" && a.date ? `on ${formatDate(a.date)}` :
-    a.dateMode === "flexible" ? "flexible dates" :
-    a.dateMode === "exploring" ? "just exploring" : "";
+  const when = a.date ? `on ${formatDate(a.date)}` : "";
   const g = a.guests?.trim();
   const guests = g ? `for ${g}${/^\d+$/.test(g) ? (g === "1" ? " guest" : " guests") : ""}` : "";
   const tail = [when, guests].filter(Boolean);
@@ -139,88 +124,65 @@ export function summarize(a: Partial<Answers>): string {
 
 export const menuTitle = (slug?: string) => (slug ? menus.find((m) => m.slug === slug)?.title : undefined);
 
-/** Human-readable rows for the review screen and the office email. */
-export function details(a: Partial<Answers>): { key: AnswerKey; label: string; value: string }[] {
-  const collab = isCollab(a);
-  const rows: { key: AnswerKey; label: string; value: string | undefined }[] = collab
-    ? [
-        { key: "role", label: "Reaching out", value: label(roles, a.role) },
-        { key: "organisation", label: "Organization or project", value: a.organisation },
-        { key: "project", label: "Brief description", value: a.project },
-        { key: "proposedDates", label: "Proposed dates", value: a.proposedDates },
-        { key: "location", label: "Location", value: a.location },
-      ]
-    : [
-        { key: "form", label: "Experience", value: label(forms, a.form) },
-        { key: "menu", label: "Sample menu", value: menuTitle(a.menu) },
-        { key: "dateMode", label: "Date", value: a.dateMode === "exact" ? formatDate(a.date) : label(dateOptions, a.dateMode) },
-        { key: "location", label: "Location", value: a.location },
-        { key: "guests", label: "Guests", value: a.guests },
-        { key: "role", label: "Planning for", value: a.role && a.role !== "host" ? label(roles, a.role) : undefined },
-        { key: "occasion", label: "Occasion", value: a.occasion },
-        { key: "dietary", label: "Food and dietary needs", value: a.dietary },
-        { key: "budget", label: "Budget", value: a.budget === "range" && a.budgetRange?.trim() ? `${label(budgetOptions, a.budget)}: ${a.budgetRange.trim()}` : label(budgetOptions, a.budget) },
-      ];
-  rows.push(
-    { key: "name", label: "Name", value: a.name },
-    { key: "email", label: "Email", value: a.email },
-    { key: "phone", label: "Phone", value: a.phone },
-  );
-  if (!collab) rows.push({ key: "notes", label: "Notes", value: a.notes });
-  return rows.filter((r): r is { key: AnswerKey; label: string; value: string } => !!r.value && r.value.trim() !== "");
-}
+export const NOT_PROVIDED = "Not provided";
 
-/** The email the office receives for an inquiry. */
-export function officeEmail(a: Partial<Answers>, ref: string, origin: string[] = []) {
-  const summary = summarize(a);
-  return {
-    subject: `${ref} · ${a.name ?? ""} · ${summary}`.slice(0, 200),
-    text: [
-      summary,
-      "",
-      ...details(a).map((r) => `${r.label}: ${r.value}`),
-      "",
-      `Consent to be contacted about this inquiry: ${a.consent ? "given" : "not given"}`,
-      ...(a.sourcePage ? [`Sent from: ${a.sourcePage}`] : []),
-      "",
-      "— Origin —",
-      ...(origin.length ? origin : ["No attribution captured"]),
-      "",
-      `Reference: ${ref}`,
-    ].join("\n"),
-  };
+/** Every row the office sees, in order, with "Not provided" where the visitor left it blank. */
+export function rows(a: Partial<Answers>): { key: string; label: string; value: string; provided: boolean }[] {
+  const collab = isCollab(a.service);
+  const phone = parsePhone(a.phone);
+  const list: [string, string, string | undefined][] = [
+    ["service", "Requested service", serviceLabel(a.service)],
+    ...(collab ? ([["organization", "Organization", a.organization]] as [string, string, string | undefined][]) : []),
+    ["date", "Preferred date", a.date ? formatDate(a.date) : undefined],
+    ["guests", "Estimated guests", a.guests],
+    ["location", "Event location", a.location],
+    ["budget", "Estimated budget", a.budget],
+    ["menu", "Sample menu", menuTitle(a.menu)],
+    ["details", collab ? "About the request" : "Additional details", a.details],
+  ];
+  return [
+    { key: "name", label: "Name", value: a.name?.trim() || NOT_PROVIDED, provided: !!a.name?.trim() },
+    { key: "phone", label: "Phone", value: phone.ok ? phoneLabel(phone) : a.phone?.trim() || NOT_PROVIDED, provided: !!a.phone?.trim() },
+    { key: "email", label: "Email", value: a.email?.trim() || NOT_PROVIDED, provided: !!a.email?.trim() },
+    ...list.map(([key, label, v]) => ({ key, label, value: v?.trim() || (key === "date" ? "Not provided (flexible or undecided)" : NOT_PROVIDED), provided: !!v?.trim() })),
+  ];
 }
 
 /** The inquiry as a message the visitor can send Chef Ray directly. */
 export function directMessage(a: Partial<Answers>) {
-  const rows = details(a).filter((r) => !["name", "email", "phone"].includes(r.key));
-  const contact = [a.email?.trim(), a.phone?.trim()].filter(Boolean).join(" · ");
+  const phone = parsePhone(a.phone);
+  const extra = rows(a).filter((r) => r.provided && !["name", "phone", "email", "service"].includes(r.key));
+  const contact = [phone.ok ? phoneLabel(phone) : a.phone?.trim(), a.email?.trim()].filter(Boolean).join(" · ");
   return [
-    `Hi Chef Ray, I'd like to ask about an event.`,
+    "Hi Chef Ray, I'd like to request a quote.",
     "",
     summarize(a),
-    ...rows.map((r) => `${r.label}: ${r.value}`),
+    ...extra.filter((r) => !["date", "guests", "location"].includes(r.key) || isCollab(a.service)).map((r) => `${r.label}: ${r.value}`),
     "",
-    a.name?.trim() ? `${a.name.trim()}${contact ? ` (${contact})` : ""}` : contact,
+    [a.name?.trim(), contact].filter(Boolean).join(" · "),
   ].filter((l, i, arr) => !(l === "" && arr[i - 1] === "")).join("\n").trim();
 }
 
-// Arrivals from experience, menu and place pages: pre-set the answers the
-// visitor has already given by choosing where to click.
-const formByExperience: Record<string, Answers["form"]> = {
+// ─────────────────────────────────────────────────────────────────────────
+// Arrivals from experiences, menus, places, press and community links: the
+// service (and menu or town) the visitor already chose by clicking.
+// ─────────────────────────────────────────────────────────────────────────
+
+const serviceAliases: Record<string, ServiceId> = {
+  // the service ids themselves
+  ...Object.fromEntries(services.map((s) => [s.id, s.id])),
+  // experience slugs (content/experiences.ts)
   "private-table": "dinner",
   celebrations: "celebration",
   "cooking-with-ray": "lesson",
   "beyond-the-usual-table": "destination",
-  // the inquiry values themselves
-  dinner: "dinner",
-  celebration: "celebration",
-  lesson: "lesson",
-  destination: "destination",
-  catering: "catering",
-  gift: "gift",
-  "gift-certificate": "gift",
   classes: "lesson",
+  class: "lesson",
+  "gift-certificate": "gift",
+  // intents (press, community and partner links)
+  "media-kit": "media",
+  education: "community",
+  collaboration: "partnership",
   // links from earlier versions of the site
   "the-private-table": "dinner",
   "the-occasion": "celebration",
@@ -228,38 +190,33 @@ const formByExperience: Record<string, Answers["form"]> = {
   "the-island-and-the-water": "destination",
 };
 
-// Arrivals that are not an evening at all: press, community and partnership
-// requests take the collaboration path, with the subject already named.
-const collaborationByIntent: Record<string, string> = {
-  media: "A press or media request",
-  "media-kit": "A request for the media kit",
-  community: "A meal for a fire department or community group",
-  education: "A school, culinary program or mentoring request",
-  collaboration: "A collaboration",
+/** A short note that starts the details box for requests that name their subject. */
+const detailsByIntent: Record<string, string> = {
+  "media-kit": "A request for the media kit.",
+  education: "A school, culinary program or mentoring request.",
 };
+
+export const resolveService = (v?: string | null): ServiceId | undefined => (v ? serviceAliases[v] : undefined);
+const safePath = (p?: string | null) => (p && /^\/[A-Za-z0-9\-/#]*$/.test(p) && p.length < 120 ? p : undefined);
 
 export function prefillFromParams(q: URLSearchParams): Partial<Answers> {
   const out: Partial<Answers> = {};
   const intent = q.get("intent");
-  if (intent && collaborationByIntent[intent]) {
-    out.role = "collaboration";
-    out.project = collaborationByIntent[intent];
-    const from = q.get("from");
-    if (from && /^\/[a-z0-9\-/#]*$/i.test(from) && from.length < 120) out.sourcePage = from;
-    return out;
-  }
-  const exp = q.get("experience") ?? q.get("form");
-  if (exp && formByExperience[exp]) out.form = formByExperience[exp];
+  const service = resolveService(q.get("service")) ?? resolveService(intent) ?? resolveService(q.get("experience")) ?? resolveService(q.get("form"));
+  if (service) out.service = service;
+  if (intent && detailsByIntent[intent]) out.details = detailsByIntent[intent];
   const menu = q.get("menu");
   const sample = menu ? menus.find((m) => m.slug === menu) : undefined;
   if (sample) {
     out.menu = sample.slug;
-    out.form ??= "dinner";
+    out.service ??= "dinner";
   }
   const place = q.get("location");
   const p = place ? places.find((x) => x.slug === place) : undefined;
   if (p) out.location = p.name;
-  const from = q.get("from");
-  if (from && /^\/[a-z0-9\-/#]*$/i.test(from) && from.length < 120) out.sourcePage = from;
+  const from = safePath(q.get("from"));
+  if (from) out.sourcePage = from;
   return out;
 }
+
+export { safePath };

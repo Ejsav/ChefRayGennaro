@@ -53,8 +53,8 @@ export function HomeCourant() {
           </ul>
 
           <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6" data-reveal>
-            <Cta href={courant.primary.href} track="cta:home-courant-story">{courant.primary.label}</Cta>
-            <Cta href={courant.secondary.href} variant="quiet" track="cta:home-courant-press">{courant.secondary.label}</Cta>
+            <Cta href={courant.primary.href} track="cta:home-quote-courant">{courant.primary.label}</Cta>
+            <Cta href={courant.secondary.href} variant="quiet" track="cta:home-courant-story">{courant.secondary.label}</Cta>
           </div>
           <div className="mt-8" data-reveal>
             <OutLink href={sources.courant.url} className="text-fg-muted">{courant.read}</OutLink>

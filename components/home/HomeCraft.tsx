@@ -59,7 +59,7 @@ export function HomeCraft() {
 
           <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6" data-reveal>
             <Cta href={craft.primary.href} track="cta:home-classes">{craft.primary.label}</Cta>
-            <Cta href={craft.secondary.href} variant="quiet" track="cta:home-mentoring">{craft.secondary.label}</Cta>
+            <Cta href={craft.secondary.href} variant="quiet" service={craft.secondary.service} track="cta:home-quote-lesson">{craft.secondary.label}</Cta>
           </div>
         </div>
 

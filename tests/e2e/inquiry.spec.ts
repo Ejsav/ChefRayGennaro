@@ -1,204 +1,487 @@
-import { expect, test, type Page } from "./fixtures";
+import { spawn, type ChildProcess } from "node:child_process";
+import { createServer, type IncomingMessage, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import { expect, test, type Locator, type Page } from "./fixtures";
+import { parsePhone } from "../../lib/phone";
+import { parseRecipients, parseSender } from "../../lib/recipients";
 
-// The inquiry in three stages (copy and conversion pass, 2026-12-09):
-// the event, optional details, then contact and consent.
-const next = (page: Page) => page.getByRole("button", { name: "Continue" }).click();
-const heading = (page: Page) => page.locator("main h2").first();
+// The inquiry (lead generation directive of 2026-12-09): one compact form on
+// the home page and on /inquire. Required: full name, a phone number that can
+// ring, the type of experience, permission to reply. Email is optional.
+//
+// Locally and in CI no delivery channel is configured, so lib/leads.ts logs
+// each lead and the form reports success. The "delivery" group below starts
+// a second server wired to a local stand-in for Resend and a webhook, so real
+// deliveries (several recipients, Reply-To, acknowledgments, retries,
+// partial and failed delivery, duplicates) are checked end to end.
 
-test("an inquiry takes three stages and is delivered with a reference", async ({ page }) => {
+const PHONE = "(203) 555-2368";
+const formOf = (page: Page, placement: "home" | "page") => page.locator(`form[data-placement="${placement}"]`);
+
+async function fillRequired(f: Locator, o: { name?: string; phone?: string; service?: string; consent?: boolean } = {}) {
+  await f.getByLabel("Full Name").fill(o.name ?? "Jordan Lee");
+  await f.getByLabel("Phone Number").fill(o.phone ?? PHONE);
+  if (o.service !== "") await f.getByLabel("Type of Experience").selectOption(o.service ?? "dinner");
+  if (o.consent !== false) await f.getByText("Chef Ray may contact me by phone, text or email about this inquiry.").click();
+}
+const submit = (f: Locator) => f.getByRole("button", { name: "Request My Quote" }).click();
+const capture = (page: Page) => {
   const posted: Record<string, unknown>[] = [];
   page.on("request", (r) => { if (r.url().endsWith("/api/inquire") && r.method() === "POST") posted.push(r.postDataJSON()); });
+  return posted;
+};
 
+// ── The forms in the browser ──────────────────────────────────────────
+
+test("@devices the home page takes an inquiry with a phone number and no email", async ({ page }) => {
+  const posted = capture(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.locator("#hero").getByRole("link", { name: "Request a Quote" }).click();
+  await expect(page).toHaveURL(/#request-a-quote$/);
+  const f = formOf(page, "home");
+  await expect(f).toBeInViewport();
+  await expect(page.locator("#quote-title")).toContainText("Let's plan your");
+  await expect(f.getByTestId("trust-line")).toHaveText("No payment or booking commitment required.");
+  await fillRequired(f);
+  await submit(f);
+  const done = page.getByTestId("inquiry-sent");
+  await expect(done).toContainText("Thank you for your inquiry.");
+  await expect(done).toContainText(`will contact you at ${PHONE} to discuss your event`);
+  await expect(done).toContainText(/RG-[A-Z0-9]{6}/);
+  await expect(done).not.toContainText("A copy is on its way");
+  expect(posted).toHaveLength(1);
+  expect(posted[0]).toMatchObject({ name: "Jordan Lee", phone: PHONE, service: "dinner", placement: "home", sourcePage: "/", consent: true });
+  expect(posted[0]!.email ?? "").toBe("");
+});
+
+test("the home page takes an inquiry with phone, email and every optional detail", async ({ page }) => {
+  const posted = capture(page);
+  await page.goto("/#request-a-quote", { waitUntil: "networkidle" });
+  const f = formOf(page, "home");
+  await fillRequired(f, { service: "celebration" });
+  await f.getByLabel("Email Address").fill("jordan@example.com");
+  await f.getByLabel("Preferred Date").fill("2031-06-14");
+  await f.getByLabel("Estimated Guest Count").fill("18");
+  await f.getByLabel("Event Location").fill("Guilford");
+  await f.getByLabel("Estimated Budget").fill("Around $2,000");
+  await f.getByLabel("Additional Details").fill("Our parents' fortieth anniversary. One guest is vegetarian.");
+  await submit(f);
+  await expect(page.getByTestId("inquiry-sent")).toContainText("Thank you for your inquiry.");
+  expect(posted[0]).toMatchObject({ email: "jordan@example.com", date: "2031-06-14", guests: "18", location: "Guilford", budget: "Around $2,000", placement: "home" });
+});
+
+test("@devices the Request a Quote page submits with only the required fields and a flexible date", async ({ page }) => {
+  const posted = capture(page);
   await page.goto("/menus", { waitUntil: "networkidle" });
   await page.goto("/inquire");
-  await expect(page.locator("h1")).toContainText("Let's plan");
-  await expect(page.locator("h1")).toContainText("your experience.");
-  await expect(page.getByText("Chef Ray can discuss menu ideas, availability and pricing with you before anything is confirmed.").first()).toBeVisible();
-  await expect(page.getByText("Step 1 of 3")).toBeVisible();
-  await expect(heading(page)).toHaveText("Tell us about your event.");
-  await expect(page.getByTestId("trust-line")).toHaveText("Submitting an inquiry does not confirm a booking or require payment.");
-
-  // Stage 1: specific errors, then the four answers.
-  await next(page);
-  await expect(page.getByText("Choose the kind of experience you have in mind.")).toBeVisible();
-  await expect(page.getByText("Enter the town or area where the event will take place.")).toBeVisible();
-  await expect(page.getByText("Enter an estimated number of guests.")).toBeVisible();
-  await page.getByText("Celebration or special occasion", { exact: true }).click();
-  await page.getByText("I have a date", { exact: true }).click();
-  await next(page);
-  await expect(page.getByText("Choose a date that hasn't passed, or select flexible dates.")).toBeVisible();
-  await page.getByText("My dates are flexible", { exact: true }).click();
-  await page.getByLabel("Where will the event take place?").fill("Guilford");
-  await page.getByLabel("How many guests are you expecting?").fill("14");
-  await next(page);
-
-  // Stage 2: every field optional; the details reach the summary.
-  await expect(page.getByText("Step 2 of 3")).toBeVisible();
-  await expect(heading(page)).toHaveText("Help Chef Ray plan the menu.");
-  await page.getByLabel("What's the occasion?").fill("My parents' fortieth anniversary.");
-  await page.getByText("I'd like guidance", { exact: true }).click();
-  await next(page);
-
-  // Stage 3: contact, consent, send.
-  await expect(page.getByText("Step 3 of 3")).toBeVisible();
-  await expect(heading(page)).toHaveText("Where should Chef Ray reply?");
-  await expect(page.getByTestId("inquiry-summary")).toContainText("A celebration in Guilford, flexible dates, for 14 guests.");
-  await page.getByRole("button", { name: "Send My Inquiry" }).click();
-  await expect(page.getByText("Enter your name.")).toBeVisible();
-  await expect(page.getByText("Enter a valid email address, such as name@example.com.")).toBeVisible();
-  await expect(page.getByText("Please confirm that Chef Ray may contact you about this inquiry.")).toBeVisible();
-  await page.getByLabel("Your name").fill("Alex Morgan");
-  await page.getByLabel("Email").fill("alex@example.com");
-  await page.getByText("Chef Ray may contact me about this inquiry.").click();
-  await page.getByRole("button", { name: "Send My Inquiry" }).click();
-
-  const done = page.getByRole("status");
-  // Locally and in CI no channel is configured, so lib/leads.ts logs the
-  // lead and reports success; on production without a channel the form
-  // prepares a direct message instead and never submits.
-  await expect(done).toContainText("Your inquiry is in.");
-  await expect(done).toContainText(/RG-[A-Z0-9]{6}/);
-  await expect(done).toContainText("does not confirm a booking or require payment");
-  expect(posted[0]).toMatchObject({ form: "celebration", location: "Guilford", guests: "14", sourcePage: "/menus", consent: true });
+  await expect(page.locator("h1")).toContainText("your next occasion.");
+  const f = formOf(page, "page");
+  await expect(f.getByText("Leave blank if your date is flexible.")).toBeVisible();
+  await fillRequired(f, { service: "catering" });
+  await submit(f);
+  await expect(page.getByTestId("inquiry-sent")).toContainText("Thank you for your inquiry.");
+  expect(posted[0]).toMatchObject({ service: "catering", placement: "page", sourcePage: "/menus" });
+  expect(posted[0]!.date ?? "").toBe("");
 });
 
-test("the draft keeps only the shape of the event, never contact or dietary details", async ({ page }) => {
+test("required fields are named; an invalid phone number is refused inline and on the server", async ({ page, request }) => {
   await page.goto("/inquire");
-  await page.getByText("Private dinner", { exact: true }).click();
-  await page.getByText("Just exploring", { exact: true }).click();
-  await page.getByLabel("Where will the event take place?").fill("Madison");
-  await page.getByLabel("How many guests are you expecting?").fill("6");
-  await next(page);
-  await page.getByLabel("Food preferences or dietary needs").fill("Shellfish allergy");
-  await next(page);
-  await page.getByLabel("Your name").fill("Jordan Lee");
-  await page.getByLabel("Email").fill("jordan@example.com");
-  const draft = await page.evaluate(() => localStorage.getItem("rg:inquiry-draft") ?? "");
-  expect(draft).toContain("Madison");
-  expect(draft).not.toMatch(/Jordan|jordan@example\.com|Shellfish/);
+  const f = formOf(page, "page");
+  await submit(f);
+  await expect(f.getByText("Enter your full name.")).toBeVisible();
+  await expect(f.getByText("Enter a valid phone number, such as (203) 555-0123.")).toBeVisible();
+  await expect(f.getByText("Choose the type of experience.")).toBeVisible();
+  await expect(f.getByText("Please confirm that Chef Ray may contact you about this inquiry.")).toBeVisible();
+  await expect(f.getByText(/Enter a valid email/)).toHaveCount(0); // email is optional
+  await expect(f.getByLabel("Full Name")).toBeFocused();
 
-  await page.reload();
-  await expect(page.getByText("Welcome back")).toBeVisible();
-  await expect(page.getByText("Contact details and dietary notes are never saved.")).toBeVisible();
-  await page.getByRole("button", { name: "Start over" }).click();
-  expect(await page.evaluate(() => localStorage.getItem("rg:inquiry-draft"))).toBeNull();
+  await f.getByLabel("Phone Number").fill("12345");
+  await f.getByLabel("Phone Number").blur();
+  await expect(f.getByLabel("Phone Number")).toHaveAttribute("aria-invalid", "true");
+  await f.getByLabel("Phone Number").fill("203.555.2368");
+  await expect(f.getByLabel("Phone Number")).toHaveAttribute("aria-invalid", "false");
+  await f.getByLabel("Email Address").fill("not-an-email");
+  await f.getByLabel("Email Address").blur();
+  await expect(f.getByText("Enter a valid email address, such as name@example.com, or leave it blank.")).toBeVisible();
+
+  for (const phone of ["12345", "555-0100", "(203) 555-0142", "call me", "000-000-0000", "+1 (911) 555-2368"]) {
+    const res = await request.post("/api/inquire", { data: { name: "Jordan Lee", phone, service: "dinner", consent: true } });
+    expect(res.status(), phone).toBe(422);
+    expect((await res.json()).errors.phone).toBe("Enter a valid phone number, such as (203) 555-0123.");
+  }
+  const noConsent = await request.post("/api/inquire", { data: { name: "Jordan Lee", phone: PHONE, service: "dinner" } });
+  expect((await noConsent.json()).errors.consent).toBe("Please confirm that Chef Ray may contact you about this inquiry.");
+  const badEmail = await request.post("/api/inquire", { data: { name: "Jordan Lee", phone: PHONE, email: "a@b", service: "dinner", consent: true } });
+  expect((await badEmail.json()).errors.email).toMatch(/valid email/);
+  const past = await request.post("/api/inquire", { data: { name: "Jordan Lee", phone: PHONE, service: "dinner", date: "2020-01-01", consent: true } });
+  expect((await past.json()).errors.date).toBe("Choose a date that hasn't passed, or leave it blank if you're flexible.");
+  const badSource = await request.post("/api/inquire", { data: { name: "Jordan Lee", phone: PHONE, service: "dinner", consent: true, sourcePage: "https://evil.example" } });
+  expect(badSource.status()).toBe(422);
+  const ok = await request.post("/api/inquire", { data: { name: "Jordan Lee", phone: "+1 203-555-2368", service: "dinner", consent: true } });
+  expect(ok.status()).toBe(200);
 });
 
-test("press, community and collaboration requests take a two-stage path", async ({ page }) => {
-  await page.goto("/inquire");
-  await page.getByRole("button", { name: "Use the shorter form" }).click();
-  await expect(heading(page)).toHaveText("Tell us about the project.");
-  await expect(page.getByText("Step 1 of 2")).toBeVisible();
-  await page.getByLabel("Organization or project").fill("A food festival");
-  await page.getByLabel("What do you have in mind?").fill("A cooking demonstration on the main stage.");
-  await next(page);
-  await expect(page.getByText("Step 2 of 2")).toBeVisible();
-  await expect(page.getByLabel("Contact name")).toBeVisible();
-
-  await page.goto("/inquire?intent=media");
-  await expect(heading(page)).toHaveText("Tell us about the project.");
-  await expect(page.getByLabel("What do you have in mind?")).toHaveValue("A press or media request");
+test("phone numbers are read in every everyday shape and normalised", () => {
+  for (const raw of ["(203) 555-2368", "203-555-2368", "203.555.2368", "2035552368", "1 203 555 2368", "+1 (203) 555-2368", " 203 555 2368 ", "203–555–2368"]) {
+    expect(parsePhone(raw), raw).toMatchObject({ ok: true, e164: "+12035552368", display: "(203) 555-2368" });
+  }
+  expect(parsePhone("203-555-2368 ext. 12")).toMatchObject({ ok: true, ext: "12" });
+  expect(parsePhone("+44 20 7946 0958")).toMatchObject({ ok: true, e164: "+442079460958", country: "intl" });
+  for (const bad of ["", "12345", "123-456-7890", "203-155-2368", "555-0100", "203-555-0142", "2222222222", "phone", "+1 203 555 23689"]) {
+    expect(parsePhone(bad).ok, bad).toBe(false);
+  }
 });
 
-test("experience, menu and place links pre-fill the inquiry, with a way to change", async ({ page }) => {
+test("several recipients are trimmed, checked and de-duplicated", () => {
+  expect(parseRecipients(" owner@example.com , chef@example.com,OWNER@example.com;; not-an-address \n Chef Ray <chef@example.com>")).toEqual({
+    valid: ["owner@example.com", "chef@example.com"],
+    invalid: ["not-an-address"],
+  });
+  expect(parseRecipients("Owner <owner@example.com>, chef@example.com").valid).toEqual(["Owner <owner@example.com>", "chef@example.com"]);
+  expect(parseRecipients("").valid).toEqual([]);
+  expect(parseSender("leads@example.com", "Chef Ray Gennaro")).toBe("Chef Ray Gennaro <leads@example.com>");
+  expect(parseSender("Website <leads@example.com>", "Chef Ray Gennaro")).toBe("Website <leads@example.com>");
+  expect(parseSender("not an address", "Chef Ray Gennaro")).toBeNull();
+});
+
+test("@devices service, menu, place and press links pre-fill the form, and the choice can be changed", async ({ page }) => {
   await page.goto("/inquire?experience=cooking-with-ray");
-  await expect(page.locator('input[value="lesson"]')).toBeChecked();
+  const f = formOf(page, "page");
+  await expect(f.getByLabel("Type of Experience")).toHaveValue("lesson");
+  await f.getByLabel("Type of Experience").selectOption("dinner");
+  await expect(f.getByLabel("Type of Experience")).toHaveValue("dinner");
+
   await page.goto("/inquire?experience=dinner&location=connecticut");
-  await expect(page.locator('input[value="dinner"]')).toBeChecked();
-  await expect(page.locator('[data-field="location"]')).toHaveValue("Connecticut");
+  await expect(f.getByLabel("Event Location")).toHaveValue("Connecticut");
+  await page.goto("/inquire?experience=gift");
+  await expect(f.getByLabel("Type of Experience")).toHaveValue("gift");
 
   await page.goto("/inquire?menu=sunday-new-haven");
-  await expect(page.locator('input[value="dinner"]')).toBeChecked();
+  await expect(f.getByLabel("Type of Experience")).toHaveValue("dinner");
   const chip = page.getByTestId("menu-prefill");
   await expect(chip).toContainText("Sunday, the New Haven way");
-  await page.getByText("Celebration or special occasion", { exact: true }).click();
-  await page.getByText("My dates are flexible", { exact: true }).click();
-  await page.getByLabel("Where will the event take place?").fill("Hamden");
-  await page.getByLabel("How many guests are you expecting?").fill("20");
-  await next(page);
-  await next(page);
-  await expect(page.getByTestId("inquiry-summary")).toContainText("A celebration in Hamden");
-  await page.getByRole("button", { name: "Edit your event" }).click();
-  await chip.getByRole("button", { name: /Change/ }).click();
+  await chip.getByRole("button", { name: /Remove/ }).click();
   await expect(chip).toHaveCount(0);
+
+  // Press: its own short form; the details become required.
+  await page.goto("/inquire?intent=media");
+  await expect(f.getByLabel("Type of Experience")).toHaveValue("media");
+  await expect(f.getByLabel("Organization")).toBeVisible();
+  await expect(f.getByLabel("Preferred Date")).toHaveCount(0);
+  await fillRequired(f, { service: "" });
+  await submit(f);
+  await expect(f.getByText("Briefly describe your request.")).toBeVisible();
+
+  // Home: a link that names a service pre-selects it in the home form.
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("link", { name: "Request Catering" }).click();
+  await expect(formOf(page, "home").getByLabel("Type of Experience")).toHaveValue("catering");
+  await expect(formOf(page, "home")).toBeInViewport();
 });
 
-test("a sample menu travels with the lead", async ({ page }) => {
-  let body: Record<string, unknown> | null = null;
-  await page.route("/api/inquire", async (route) => { body = route.request().postDataJSON(); await route.fulfill({ json: { ok: true, ref: "RG-TEST01" } }); });
+test("a sample menu travels with the lead from the menus page", async ({ page }) => {
+  const posted = capture(page);
   await page.goto("/menus");
   await page.getByRole("link", { name: "Request a Menu Like This" }).first().click();
   await page.waitForURL(/\/inquire\?menu=/);
-  await page.getByText("My dates are flexible", { exact: true }).click();
-  await page.getByLabel("Where will the event take place?").fill("Branford");
-  await page.getByLabel("How many guests are you expecting?").fill("10");
-  await next(page);
-  await next(page);
-  await page.getByLabel("Your name").fill("Sam Rivera");
-  await page.getByLabel("Email").fill("sam@example.com");
-  await page.getByText("Chef Ray may contact me about this inquiry.").click();
-  await page.getByRole("button", { name: "Send My Inquiry" }).click();
-  await expect(page.getByRole("status")).toContainText("RG-TEST01");
-  expect(body).toMatchObject({ form: "dinner", menu: expect.any(String), sourcePage: "/menus" });
+  const f = formOf(page, "page");
+  await fillRequired(f, { service: "" });
+  await submit(f);
+  await expect(page.getByTestId("inquiry-sent")).toBeVisible();
+  expect(posted[0]).toMatchObject({ service: "dinner", menu: expect.any(String), sourcePage: "/menus" });
 });
 
-test("a failed delivery says so and offers the direct route, never a false success", async ({ page }) => {
-  await page.route("/api/inquire", (route) => route.fulfill({ status: 503, json: { ok: false } }));
+test("a double press sends one request", async ({ page }) => {
+  let calls = 0;
+  await page.route("/api/inquire", async (route) => {
+    calls++;
+    await new Promise((r) => setTimeout(r, 600));
+    await route.fulfill({ json: { ok: true, ref: "RG-DUP001", status: "delivered", acknowledged: false } });
+  });
+  await page.goto("/inquire");
+  const f = formOf(page, "page");
+  await fillRequired(f);
+  await f.getByRole("button", { name: "Request My Quote" }).dblclick();
+  await expect(page.getByTestId("inquiry-sent")).toContainText("RG-DUP001");
+  expect(calls).toBe(1);
+});
+
+test("a failed delivery says so and offers the direct route; a retry is counted once", async ({ page }) => {
+  let attempt = 0;
+  const ids: unknown[] = [];
+  await page.route("/api/inquire", (route) => {
+    ids.push(route.request().postDataJSON().submissionId);
+    return ++attempt === 1
+      ? route.fulfill({ status: 503, json: { ok: false, status: "failed" } })
+      : route.fulfill({ json: { ok: true, ref: "RG-RETRY1", status: "delivered", acknowledged: false } });
+  });
   await page.goto("/inquire?experience=dinner&location=connecticut");
-  await page.getByText("My dates are flexible", { exact: true }).click();
-  await page.getByLabel("How many guests are you expecting?").fill("8");
-  await next(page);
-  await next(page);
-  await page.getByLabel("Your name").fill("Alex Morgan");
-  await page.getByLabel("Email").fill("alex@example.com");
-  await page.getByText("Chef Ray may contact me about this inquiry.").click();
-  await page.getByRole("button", { name: "Send My Inquiry" }).click();
-  const alert = page.locator("main [role=alert]");
+  const f = formOf(page, "page");
+  await fillRequired(f, { service: "" });
+  await submit(f);
+  const alert = page.getByTestId("inquiry-failed");
   await expect(alert).toContainText("Your inquiry wasn't sent.");
-  await expect(alert).not.toContainText("is in");
+  await expect(alert).not.toContainText("Thank you");
   await expect(page.getByTestId("direct-contact").getByRole("link", { name: /Message @chefraygennaro/ })).toHaveAttribute("href", /ig\.me\/m\/chefraygennaro/);
-  await expect(page.getByLabel("Your message")).toHaveValue(/A private dinner in Connecticut/);
+  await expect(page.getByLabel("Your message")).toHaveValue(/A private dinner in Connecticut\./);
+  await expect(page.getByLabel("Your message")).toHaveValue(/\(203\) 555-2368/);
+  await alert.getByRole("button", { name: "Try Again" }).click();
+  await expect(page.getByTestId("inquiry-sent")).toContainText("RG-RETRY1");
+  expect(ids[0]).toBe(ids[1]); // the same submission, so the server can recognise the retry
+  const layer = await page.evaluate(() => ((window as unknown as { dataLayer?: { event: string }[] }).dataLayer ?? []).map((e) => e.event));
+  expect(layer.filter((e) => e === "inquiry_delivered")).toHaveLength(1);
+  expect(layer.filter((e) => e === "inquiry_delivery_failed")).toHaveLength(1);
 });
 
-test("analytics events carry no personal or dietary details", async ({ page }) => {
-  await page.route("/api/inquire", (route) => route.fulfill({ json: { ok: true, ref: "RG-TEST02" } }));
-  await page.goto("/inquire?experience=dinner&location=connecticut");
-  await page.getByText("My dates are flexible", { exact: true }).click();
-  await page.getByLabel("How many guests are you expecting?").fill("8");
-  await next(page);
-  await page.getByLabel("Food preferences or dietary needs").fill("Peanut allergy");
-  await next(page);
-  await page.getByLabel("Your name").fill("Taylor Quinn");
-  await page.getByLabel("Email").fill("taylor@example.com");
-  await page.getByLabel("Phone").fill("2035550100");
-  await page.getByText("Chef Ray may contact me about this inquiry.").click();
-  await page.getByRole("button", { name: "Send My Inquiry" }).click();
-  await expect(page.getByRole("status")).toContainText("RG-TEST02");
-  const layer = JSON.stringify(await page.evaluate(() => (window as unknown as { dataLayer?: unknown[] }).dataLayer ?? []));
-  for (const event of ["inquiry_start", "inquiry_stage_complete", "inquiry_submit", "inquiry_delivered"]) expect(layer).toContain(event);
-  expect(layer).not.toMatch(/Taylor|taylor@example|2035550100|Peanut|Connecticut/);
+test("the form can be completed with the keyboard alone", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "keyboard path on desktop");
+  const posted = capture(page);
+  await page.goto("/inquire");
+  const f = formOf(page, "page");
+  await f.getByLabel("Full Name").focus();
+  const at = () => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.field ?? document.activeElement?.tagName);
+  await page.keyboard.type("Riley Chen");
+  await page.keyboard.press("Tab"); expect(await at()).toBe("phone");
+  await page.keyboard.type("203 555 2368");
+  await page.keyboard.press("Tab"); expect(await at()).toBe("email");
+  await page.keyboard.press("Tab"); expect(await at()).toBe("service");
+  await page.keyboard.press("ArrowDown");
+  await expect(f.getByLabel("Type of Experience")).not.toHaveValue("");
+  for (const field of ["date", "guests", "location", "budget", "details", "consent"]) {
+    await page.keyboard.press("Tab");
+    // The native date control steps through month, day and year first.
+    for (let i = 0; i < 3 && field !== "date" && (await at()) === "date"; i++) await page.keyboard.press("Tab");
+    expect(await at()).toBe(field);
+  }
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Tab"); // the Privacy page link in the consent line
+  expect(await page.evaluate(() => document.activeElement?.getAttribute("href"))).toBe("/privacy");
+  await page.keyboard.press("Tab");
+  expect(await at()).toBe("BUTTON");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("inquiry-sent")).toBeVisible();
+  await expect(page.getByTestId("inquiry-sent").locator("h3")).toBeFocused();
+  expect(posted[0]).toMatchObject({ name: "Riley Chen", phone: "203 555 2368", consent: true });
 });
 
-test("the API rejects incomplete requests with specific messages and requires consent", async ({ request }) => {
-  const res = await request.post("/api/inquire", { data: { name: "x" } });
-  expect(res.status()).toBe(422);
-  const body = await res.json();
-  expect(body.errors.email).toBe("Enter a valid email address, such as name@example.com.");
-  const noConsent = await request.post("/api/inquire", {
-    data: { role: "host", form: "dinner", location: "Guilford", dateMode: "flexible", guests: "8", name: "Alex Morgan", email: "alex@example.com" },
-  });
-  expect(noConsent.status()).toBe(422);
-  expect((await noConsent.json()).errors.consent).toBe("Please confirm that Chef Ray may contact you about this inquiry.");
-  const badSource = await request.post("/api/inquire", {
-    data: { role: "host", form: "dinner", location: "Guilford", dateMode: "flexible", guests: "8", name: "Alex Morgan", email: "alex@example.com", consent: true, sourcePage: "https://evil.example" },
-  });
-  expect(badSource.status()).toBe(422);
+test("analytics separate the two forms and never carry personal details", async ({ page }) => {
+  await page.goto("/#request-a-quote", { waitUntil: "networkidle" });
+  const home = formOf(page, "home");
+  await fillRequired(home, { name: "Taylor Quinn" });
+  await home.getByLabel("Email Address").fill("taylor@example.com");
+  await home.getByLabel("Estimated Budget").fill("$3,500");
+  await home.getByLabel("Event Location").fill("Madison");
+  await home.getByLabel("Additional Details").fill("Peanut allergy at the table.");
+  await submit(home);
+  await expect(page.getByTestId("inquiry-sent")).toBeVisible();
+  const events = await page.evaluate(() => (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer ?? []);
+  const named = (n: string) => events.filter((e) => e.event === n);
+  expect(named("inquiry_start")[0]).toMatchObject({ placement: "home" });
+  expect(named("inquiry_submit")[0]).toMatchObject({ placement: "home", service: "dinner" });
+  expect(named("inquiry_delivered")).toHaveLength(1);
+  expect(named("inquiry_delivered")[0]).toMatchObject({ placement: "home", email_given: true });
+  const layer = JSON.stringify(events);
+  expect(layer).not.toMatch(/Taylor|taylor@example|555|2368|3,500|Madison|Peanut/);
+
+  await page.goto("/inquire");
+  const pageForm = formOf(page, "page");
+  await submit(pageForm);
+  await fillRequired(pageForm);
+  await submit(pageForm);
+  await expect(page.getByTestId("inquiry-sent")).toBeVisible();
+  const second = await page.evaluate(() => (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer ?? []);
+  expect(second.find((e) => e.event === "inquiry_validation_error")).toMatchObject({ placement: "page", fields: "name,phone,service,consent" });
+  expect(second.find((e) => e.event === "inquiry_delivered")).toMatchObject({ placement: "page", email_given: false });
 });
 
-test("the API refuses a past date", async ({ request }) => {
-  const res = await request.post("/api/inquire", {
-    data: { role: "host", form: "dinner", location: "Guilford", dateMode: "exact", date: "2020-01-01", guests: "8", name: "Alex Morgan", email: "alex@example.com", consent: true },
+test("on phones the sticky bar leads to the home form and steps aside while it is on screen", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "phones only");
+  await page.goto("/", { waitUntil: "networkidle" });
+  const bar = page.locator("#mobile-bar");
+  await page.evaluate(() => window.scrollTo(0, innerHeight * 1.5));
+  await expect(bar).toHaveAttribute("aria-hidden", "false");
+  await expect(bar.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", "#request-a-quote");
+  await page.locator("#request-a-quote form").scrollIntoViewIfNeeded();
+  await expect(bar).toHaveAttribute("aria-hidden", "true");
+  // The menu keeps the primary action too.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Request a Quote" })).toBeVisible();
+});
+
+test("a typical inquiry takes well under a minute at an ordinary typing pace", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "timed once, on desktop");
+  await page.route("/api/inquire", (route) => route.fulfill({ json: { ok: true, ref: "RG-TIMED1", status: "delivered", acknowledged: false } }));
+  await page.goto("/inquire");
+  const f = formOf(page, "page");
+  // About 40 words a minute (300 ms a keystroke) and a pause before each field.
+  const think = () => page.waitForTimeout(1200);
+  const type = async (label: string, text: string) => { await think(); await f.getByLabel(label).click(); await page.keyboard.type(text, { delay: 300 }); };
+  const t0 = Date.now();
+  await type("Full Name", "Jordan Lee");
+  await type("Phone Number", "203 555 2368");
+  await think(); await f.getByLabel("Type of Experience").selectOption("dinner");
+  await type("Estimated Guest Count", "12");
+  await type("Event Location", "Guilford");
+  await think(); await f.getByText("Chef Ray may contact me by phone, text or email about this inquiry.").click();
+  await think(); await submit(f);
+  await expect(page.getByTestId("inquiry-sent")).toBeVisible();
+  const seconds = (Date.now() - t0) / 1000;
+  test.info().annotations.push({ type: "typical inquiry (s)", description: seconds.toFixed(1) });
+  console.log(`[timing] typical inquiry at ~40 wpm with pauses: ${seconds.toFixed(1)} s`);
+  expect(seconds).toBeLessThan(60);
+});
+
+// ── Real delivery, against a local stand-in for Resend and a webhook ──────
+
+type Hit = { path: string; key: string | undefined; body: Record<string, unknown> };
+
+test.describe("delivery", () => {
+  test.describe.configure({ mode: "serial" });
+  let fake: Server | undefined;
+  let next: ChildProcess | undefined;
+  let base = "";
+  let log = "";
+  const hits: Hit[] = [];
+  const seenKeys = new Map<string, number>();
+
+  test.beforeAll(async ({}, info) => {
+    test.skip(info.project.name !== "desktop", "delivery runs once, on desktop");
+    test.setTimeout(90_000);
+    fake = createServer(async (req: IncomingMessage, res) => {
+      let raw = "";
+      for await (const c of req) raw += c;
+      const body = JSON.parse(raw || "{}") as Record<string, unknown>;
+      const key = req.headers["idempotency-key"] as string | undefined;
+      const path = req.url ?? "";
+      hits.push({ path, key, body });
+      const text = JSON.stringify(body);
+      const n = (seenKeys.get(`${path}${key}`) ?? 0) + 1;
+      seenKeys.set(`${path}${key}`, n);
+      // Scripted provider behaviour, keyed on the visitor's name.
+      let status = 200;
+      if (path === "/emails" && text.includes("Fail Email")) status = 403;
+      if (path === "/hook" && text.includes("Fail Hook")) status = 500;
+      if (path === "/emails" && text.includes("Flaky Provider") && n === 1) status = 500;
+      res.writeHead(status, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(status === 200 ? { id: `fake-${hits.length}` } : { message: status === 403 ? "The domain is not verified." : "Temporary error" }));
+    });
+    await new Promise<void>((r) => fake!.listen(0, "127.0.0.1", r));
+    const fakeUrl = `http://127.0.0.1:${(fake.address() as AddressInfo).port}`;
+    const port = 3290;
+    base = `http://localhost:${port}`;
+    next = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(port)], {
+      detached: true, // its own process group, so afterAll stops the server and its workers
+      env: {
+        ...process.env,
+        RESEND_API_KEY: "re_test_not_a_real_key",
+        RESEND_API_URL: fakeUrl,
+        LEADS_FROM_EMAIL: "leads@example.com",
+        LEADS_TO_EMAIL: " owner@example.com , chef@example.com,OWNER@example.com, not-an-address ",
+        LEADS_WEBHOOK_URL: `${fakeUrl}/hook`,
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    next.stdout!.on("data", (d) => (log += d));
+    next.stderr!.on("data", (d) => (log += d));
+    for (let i = 0; i < 120; i++) {
+      try { if ((await fetch(base)).ok) return; } catch {}
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    throw new Error(`delivery server did not start:\n${log}`);
   });
-  expect(res.status()).toBe(422);
-  expect((await res.json()).errors.date).toBe("Choose a date that hasn't passed, or select flexible dates.");
+
+  test.afterAll(async () => {
+    if (next?.pid) { try { process.kill(-next.pid, "SIGTERM"); } catch {} }
+    await new Promise<void>((r) => (fake ? fake.close(() => r()) : r()));
+  });
+
+  const run = Date.now().toString(36);
+  const send = (data: Record<string, unknown>) =>
+    fetch(`${base}/api/inquire`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: PHONE, service: "dinner", consent: true, placement: "home", sourcePage: "/", ...data, submissionId: `${data.submissionId}-${run}` }),
+    });
+  const since = (n: number) => hits.slice(n);
+
+  test("a phone-only inquiry reaches every recipient once, with no Reply-To and no acknowledgment", async () => {
+    const n = hits.length;
+    const res = await send({ name: "Jordan Lee", submissionId: "t-phone-only", attribution: { session: { ts: 1, landing: "/?utm_source=instagram&utm_medium=social&utm_campaign=spring", source: "instagram", medium: "social", campaign: "spring", referrer: "https://www.instagram.com/" } } });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ ok: true, status: "delivered", acknowledged: false });
+    const mails = since(n).filter((h) => h.path === "/emails");
+    expect(mails).toHaveLength(1);
+    const lead = mails[0]!.body;
+    expect(lead.to).toEqual(["owner@example.com", "chef@example.com"]);
+    expect(lead.from).toBe("Chef Ray Gennaro <leads@example.com>");
+    expect(lead).not.toHaveProperty("reply_to");
+    expect(lead.subject).toMatch(/^New quote request: Private dinner · Jordan Lee · RG-[A-Z0-9]{6}$/);
+    expect(lead.html).toContain('href="tel:+12035552368"');
+    expect(lead.text).toContain("Email: Not provided (reply by phone)");
+    expect(lead.text).toContain("Preferred date: Not provided (flexible or undecided)");
+    expect(lead.text).toContain("Form: Homepage form");
+    expect(lead.text).toContain("source: instagram · medium: social · campaign: spring");
+    expect(lead.text).toContain("Referrer (this visit): https://www.instagram.com/");
+    const hook = since(n).find((h) => h.path === "/hook")!.body;
+    expect(hook).toMatchObject({ name: "Jordan Lee", phone: "+12035552368", email: null, service: "dinner", placement: "home", utmSource: "instagram", utmCampaign: "spring" });
+    expect(log).toContain("not email addresses; they were skipped");
+  });
+
+  test("with an email: Reply-To is the visitor, an acknowledgment goes to them, and their text is escaped", async () => {
+    const n = hits.length;
+    const res = await send({ name: "Jane Smith", email: "jane@example.com", details: "<script>alert(1)</script> & a nut allergy", submissionId: "t-with-email" });
+    expect(await res.json()).toMatchObject({ ok: true, status: "delivered", acknowledged: true });
+    const mails = since(n).filter((h) => h.path === "/emails");
+    expect(mails).toHaveLength(2);
+    const lead = mails.find((m) => m.key === `lead-t-with-email-${run}`)!.body;
+    const ack = mails.find((m) => m.key === `ack-t-with-email-${run}`)!.body;
+    expect(lead.reply_to).toBe("jane@example.com");
+    expect(lead.html).toContain('href="mailto:jane@example.com');
+    expect(lead.html).toContain("&lt;script&gt;alert(1)&lt;/script&gt; &amp; a nut allergy");
+    expect(lead.html).not.toContain("<script>alert");
+    expect(ack.to).toEqual(["jane@example.com"]);
+    expect(ack.reply_to).toEqual(["owner@example.com", "chef@example.com"]);
+    expect(ack.subject).toMatch(/^Your inquiry to Chef Ray Gennaro · RG-/);
+    expect(ack.text).toContain(`Chef Ray will be in touch at ${PHONE}`);
+  });
+
+  test("a temporary provider error is retried once with the same idempotency key", async () => {
+    const n = hits.length;
+    const res = await send({ name: "Flaky Provider", submissionId: "t-flaky" });
+    expect(await res.json()).toMatchObject({ ok: true, status: "delivered" });
+    const tries = since(n).filter((h) => h.path === "/emails");
+    expect(tries).toHaveLength(2);
+    expect(tries.every((t) => t.key === `lead-t-flaky-${run}`)).toBe(true);
+  });
+
+  test("lead email refused but the webhook kept it: the visitor is told it arrived; the failure is logged", async () => {
+    const res = await send({ name: "Fail Email", email: "fail@example.com", submissionId: "t-partial" });
+    expect(res.status).toBe(200);
+    // The lead is safe in the webhook, so the visitor's acknowledgment still goes out.
+    expect(await res.json()).toMatchObject({ ok: true, status: "partial", acknowledged: true });
+    expect(log).toMatch(/email failed: Resend 403/);
+  });
+
+  test("every channel refused: a plain failure, and the lead is kept in the server log", async () => {
+    const res = await send({ name: "Fail Email Fail Hook", submissionId: "t-failed" });
+    expect(res.status).toBe(503);
+    const body = await res.json();
+    expect(body).toMatchObject({ ok: false, status: "failed" });
+    expect(body.error).toContain("Your inquiry wasn't sent.");
+    expect(log).toContain("[leads:undelivered]");
+    expect(log).toContain("Fail Email Fail Hook");
+    expect(log).not.toContain("re_test_not_a_real_key");
+  });
+
+  test("a repeated or simultaneous submission is delivered once", async () => {
+    const n = hits.length;
+    const [a, b] = await Promise.all([send({ name: "Sam Rivera", submissionId: "t-dup" }), send({ name: "Sam Rivera", submissionId: "t-dup" })]);
+    const [ja, jb] = [await a.json(), await b.json()];
+    expect(ja.ref).toBe(jb.ref);
+    const again = await (await send({ name: "Sam Rivera", submissionId: "t-dup" })).json();
+    expect(again).toMatchObject({ ref: ja.ref, duplicate: true });
+    expect(since(n).filter((h) => h.path === "/emails")).toHaveLength(1);
+    expect(since(n).filter((h) => h.path === "/hook")).toHaveLength(1);
+  });
 });

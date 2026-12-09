@@ -145,9 +145,9 @@ test("the home page follows the copy deck", async ({ page }) => {
   await expect(page.locator("h1")).toContainText("In your own home.");
   const hero = page.locator("#hero-title").locator("xpath=ancestor::section[1]");
   await expect(hero).toContainText("Johnson & Wales");
-  await expect(hero.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", /^\/inquire/);
+  await expect(hero.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", "#request-a-quote");
   const h2 = await page.locator("main h2").allTextContents();
-  const order = ["The Jordan of cooking", "Private dining,", "Italian roots,", "The craft behind", "A lifetime", "Cooking for those", "Learn from", "In the press", "A closer look at", "Ready to plan"];
+  const order = ["The Jordan of cooking", "Private dining,", "Italian roots,", "The craft behind", "A lifetime", "Cooking for those", "Learn from", "In the press", "A closer look at", "Let's plan your"];
   const at = order.map((t) => h2.findIndex((h) => h.replace(/\s+/g, " ").includes(t)));
   expect(at.every((i) => i >= 0), JSON.stringify(h2)).toBe(true);
   expect([...at].sort((a, b) => a - b)).toEqual(at);
@@ -178,8 +178,8 @@ test("the home page features the Hartford Courant clipping", async ({ page }) =>
   await expect(feature).toContainText("By Pam McLoughlin · December 14, 2025");
   await expect(feature).toContainText("In the Hartford Courant");
   await expect(feature).not.toContainText("The headline's comparison");
+  await expect(feature.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", "#request-a-quote");
   await expect(feature.getByRole("link", { name: "Meet Chef Ray" })).toHaveAttribute("href", "/chef");
-  await expect(feature.getByRole("link", { name: "View Press Coverage" })).toHaveAttribute("href", "/press");
   const clip = feature.locator('button img[src*="press-courant-jordan"], button img[srcset*="press-courant-jordan"]').first();
   await clip.scrollIntoViewIfNeeded();
   await expect.poll(() => clip.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);

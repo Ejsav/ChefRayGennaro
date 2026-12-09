@@ -65,7 +65,7 @@ export const howItWorks = {
   eyebrow: "How it works",
   heading: "Three steps to your event.",
   steps: [
-    { title: "Tell us about your occasion", body: "Share the kind of experience, the date or a flexible window, the town and an estimated guest count." },
+    { title: "Tell us about your occasion", body: "Share your name, phone number and the kind of experience. Add the date, town and guest count if you know them." },
     { title: "Create your menu", body: "Chef Ray talks with you about the menu, your guests' preferences and any dietary needs." },
     { title: "Finalize your experience", body: "You receive a proposal with the menu, pricing and details. Your date is confirmed only once you've agreed to it." },
   ],
@@ -81,7 +81,7 @@ export const questionsPage = {
   intro: "Pricing, menus, dietary needs and what happens after you inquire. If your question isn't here, ask it in your inquiry.",
   close: {
     lines: ["Ready to plan", "your event?"] as [string, string],
-    body: "You don't need every detail. A date, a town and a guest estimate are enough to start.",
+    body: "You don't need every detail. Your name, phone number and the kind of experience are enough to start.",
     cta: "Request a Quote",
   },
 } as const;
