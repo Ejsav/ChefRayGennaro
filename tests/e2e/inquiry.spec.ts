@@ -1,4 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { chromium, directImages, expect, test, type Locator, type Page } from "./fixtures";
@@ -113,6 +116,30 @@ test("a hidden field filled by an extension still sends the inquiry: the browser
   await expect(page.getByTestId("inquiry-sent")).toContainText(/RG-[A-Z0-9]{6}/);
   expect(posted).toHaveLength(1);
   expect(posted[0]).toMatchObject({ hp: "Filled by an extension", name: "Jordan Lee" });
+});
+
+test("saved but not yet emailed: the visitor is told it was received and saved, never that it was sent", async ({ page }) => {
+  await page.route("/api/inquire", (route) => route.fulfill({ json: { ok: true, ref: "RG-SAVED1", status: "saved", acknowledged: false } }));
+  await page.goto("/inquire", { waitUntil: "networkidle" });
+  const f = formOf(page, "page");
+  await fillRequired(f);
+  await submit(f);
+  const done = page.getByTestId("inquiry-sent");
+  await expect(done).toContainText("Inquiry received");
+  await expect(done).toContainText(`Your inquiry is saved, and Chef Ray will contact you at ${PHONE}`);
+  await expect(done).not.toContainText("have been sent");
+  await expect(done).toContainText("RG-SAVED1");
+});
+
+test("a labelled test inquiry is never counted as a conversion", async ({ page }) => {
+  await page.goto("/inquire", { waitUntil: "networkidle" });
+  const f = formOf(page, "page");
+  await fillRequired(f, { name: "TEST Delivery Check" });
+  await submit(f);
+  await expect(page.getByTestId("inquiry-sent")).toBeVisible();
+  const events = await page.evaluate(() => (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer ?? []);
+  expect(events.filter((e) => e.event === "inquiry_delivered")).toHaveLength(0);
+  expect(events.filter((e) => e.event === "inquiry_submit")).toHaveLength(1);
 });
 
 test("a second inquiry after a refresh is a new inquiry, not a duplicate of the first", async ({ page }) => {
@@ -314,7 +341,7 @@ test("a failed delivery says so and offers the direct route; a retry is counted 
       ? route.fulfill({ status: 503, json: { ok: false, status: "failed" } })
       : route.fulfill({ json: { ok: true, ref: "RG-RETRY1", status: "delivered", acknowledged: false } });
   });
-  await page.goto("/inquire?experience=dinner&location=connecticut");
+  await page.goto("/inquire?experience=dinner&location=connecticut", { waitUntil: "networkidle" });
   const f = formOf(page, "page");
   await fillRequired(f, { service: "" });
   await submit(f);
@@ -443,6 +470,11 @@ test.describe("delivery", () => {
   let log = "";
   const hits: Hit[] = [];
   const seenKeys = new Map<string, number>();
+  let outage = false; // every provider down
+  const store = mkdtempSync(join(tmpdir(), "rg-leads-"));
+  const stored = (submissionId: string) => JSON.parse(readFileSync(join(store, "leads", `${submissionId}.json`), "utf8"));
+  const pending = (submissionId: string) => existsSync(join(store, "pending", submissionId));
+  const CRON = "cron-test-secret";
 
   test.beforeAll(async ({}, info) => {
     test.skip(info.project.name !== "desktop", "delivery runs once, on desktop");
@@ -458,7 +490,7 @@ test.describe("delivery", () => {
       const n = (seenKeys.get(`${path}${key}`) ?? 0) + 1;
       seenKeys.set(`${path}${key}`, n);
       // Scripted provider behaviour, keyed on the visitor's name.
-      let status = 200;
+      let status = outage ? 503 : 200;
       if (path === "/emails" && text.includes("Fail Email")) status = 403;
       if (path === "/hook" && text.includes("Fail Hook")) status = 500;
       if (path === "/emails" && text.includes("Flaky Provider") && n === 1) status = 500;
@@ -476,6 +508,8 @@ test.describe("delivery", () => {
         RESEND_API_KEY: "re_test_not_a_real_key",
         RESEND_API_URL: fakeUrl,
         LEADS_FROM_EMAIL: "leads@example.com",
+        LEADS_STORE_DIR: store,
+        CRON_SECRET: CRON,
         LEADS_TO_EMAIL: " owner@example.com , chef@example.com,OWNER@example.com, not-an-address ",
         LEADS_WEBHOOK_URL: `${fakeUrl}/hook`,
       },
@@ -493,6 +527,7 @@ test.describe("delivery", () => {
   test.afterAll(async () => {
     if (next?.pid) { try { process.kill(-next.pid, "SIGTERM"); } catch {} }
     await new Promise<void>((r) => (fake ? fake.close(() => r()) : r()));
+    rmSync(store, { recursive: true, force: true });
   });
 
   const run = Date.now().toString(36);
@@ -563,18 +598,94 @@ test.describe("delivery", () => {
     expect(res.status).toBe(200);
     // The lead is safe in the webhook, so the visitor's acknowledgment still goes out.
     expect(await res.json()).toMatchObject({ ok: true, status: "partial", acknowledged: true });
-    expect(log).toMatch(/email failed: Resend 403/);
+    expect(log).toContain("email failed (provider-auth)");
+    expect(log).not.toContain("The domain is not verified"); // provider text can quote addresses; only a category is logged
   });
 
-  test("every channel refused: a plain failure, and the lead is kept in the server log", async () => {
-    const res = await send({ name: "Fail Email Fail Hook", submissionId: "t-failed" });
-    expect(res.status).toBe(503);
+  test("every channel refused: the inquiry is saved, the visitor is told so, and it waits for recovery", async () => {
+    const res = await send({ name: "Fail Email Fail Hook", submissionId: "t-failed-1234" });
+    expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body).toMatchObject({ ok: false, status: "failed" });
-    expect(body.error).toContain("Your inquiry wasn't sent.");
-    expect(log).toContain("[leads:undelivered]");
-    expect(log).toContain("Fail Email Fail Hook");
+    expect(body).toMatchObject({ ok: true, status: "saved", acknowledged: false });
+    const s = stored(`t-failed-1234-${run}`);
+    expect(s).toMatchObject({ ref: body.ref, delivery: { state: "pending" } });
+    expect(s.delivery.notification.at(-1)).toMatchObject({ outcome: "failed", failure: "provider-auth", recipients: 2 });
+    expect(pending(`t-failed-1234-${run}`)).toBe(true);
+    // The lead is safe in storage, so its contents are not written to the log.
+    expect(log).not.toContain("Fail Email Fail Hook");
     expect(log).not.toContain("re_test_not_a_real_key");
+    // This one can never succeed (its name scripts a refusal); stop recovery retrying it so later counts stay exact.
+    rmSync(join(store, "pending", `t-failed-1234-${run}`), { force: true });
+  });
+
+  test("storage down and every channel refused: a plain failure, and the server log keeps the last copy", async () => {
+    writeFileSync(join(store, ".fail"), "");
+    try {
+      const res = await send({ name: "Fail Email Fail Hook Offline", submissionId: "t-offline-1234" });
+      expect(res.status).toBe(503);
+      const body = await res.json();
+      expect(body).toMatchObject({ ok: false, status: "failed" });
+      expect(body.error).toContain("Your inquiry wasn't sent.");
+      await expect.poll(() => log, { timeout: 5_000 }).toContain("[leads:undelivered]");
+      expect(log).toContain("storage unavailable (other); delivering without a stored copy");
+      expect(log).toContain("Fail Email Fail Hook Offline");
+    } finally {
+      rmSync(join(store, ".fail"), { force: true });
+    }
+  });
+
+  test("storage down but email works: the inquiry is still delivered", async () => {
+    writeFileSync(join(store, ".fail"), "");
+    try {
+      const res = await send({ name: "Casey Storage", submissionId: "t-nostore-1234" });
+      expect(await res.json()).toMatchObject({ ok: true, status: "delivered" });
+    } finally {
+      rmSync(join(store, ".fail"), { force: true });
+    }
+  });
+
+  test("an inquiry is stored before delivery, with the provider's id and the recipient count", async () => {
+    const res = await send({ name: "Drew Park", email: "drew@example.com", submissionId: "t-stored-1234" });
+    const { ref } = await res.json();
+    const s = stored(`t-stored-1234-${run}`);
+    expect(s).toMatchObject({ schema: 1, ref, test: false, submission: { name: "Drew Park", phone: "+12035552368", email: "drew@example.com", placement: "home" }, delivery: { state: "delivered" } });
+    expect(s.delivery.notification[0]).toMatchObject({ outcome: "accepted", recipients: 2, messageId: expect.stringMatching(/^fake-/) });
+    expect(s.delivery.acknowledgment[0]).toMatchObject({ outcome: "accepted", recipients: 1 });
+    expect(pending(`t-stored-1234-${run}`)).toBe(false);
+    const t = await (await send({ name: "TEST Delivery Check", submissionId: "t-test-1234" })).json();
+    expect(stored(`t-test-1234-${run}`)).toMatchObject({ ref: t.ref, test: true });
+  });
+
+  test("an outage delays an inquiry but never loses it: the recovery job delivers it once", async () => {
+    expect((await fetch(`${base}/api/cron/leads`)).status).toBe(401);
+    expect((await fetch(`${base}/api/cron/leads`, { headers: { authorization: "Bearer wrong" } })).status).toBe(401);
+    outage = true;
+    const n = hits.length;
+    let saved: { ref: string };
+    try {
+      saved = await (await send({ name: "Robin Outage", email: "robin@example.com", submissionId: "t-outage-1234" })).json();
+      expect(saved).toMatchObject({ ok: true, status: "saved" });
+    } finally {
+      outage = false;
+    }
+    expect(pending(`t-outage-1234-${run}`)).toBe(true);
+    const k = hits.length;
+    const sweep = await (await fetch(`${base}/api/cron/leads`, { headers: { authorization: `Bearer ${CRON}` } })).json();
+    expect(sweep.ok).toBe(true);
+    expect(sweep.notified).toBeGreaterThanOrEqual(1);
+    const mails = since(k).filter((h) => h.path === "/emails" && h.key?.includes("t-outage-1234"));
+    expect(mails.map((m) => m.key)).toEqual([`lead-t-outage-1234-${run}`, `ack-t-outage-1234-${run}`]);
+    expect(mails[0]!.body.subject).toContain(saved!.ref); // the same reference the visitor was given
+    expect(stored(`t-outage-1234-${run}`).delivery.state).toBe("delivered");
+    expect(pending(`t-outage-1234-${run}`)).toBe(false);
+    // Nothing left: a second sweep sends nothing, and the visitor's retry is answered as a duplicate.
+    const m = hits.length;
+    await fetch(`${base}/api/cron/leads`, { headers: { authorization: `Bearer ${CRON}` } });
+    const again = await (await send({ name: "Robin Outage", email: "robin@example.com", submissionId: "t-outage-1234" })).json();
+    expect(again).toMatchObject({ ref: saved!.ref, duplicate: true });
+    expect(since(m).filter((h) => h.key?.includes("t-outage-1234"))).toHaveLength(0);
+    // During the outage the provider was tried (and retried once) with the same key, so no copy can double up.
+    expect(new Set(since(n).filter((h) => h.path === "/emails").filter((h) => h.key?.includes("t-outage-1234")).map((h) => h.key))).toEqual(new Set([`lead-t-outage-1234-${run}`, `ack-t-outage-1234-${run}`]));
   });
 
   test("a repeated or simultaneous submission is delivered once", async () => {

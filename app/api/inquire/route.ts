@@ -1,8 +1,10 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { inquirySchema } from "@/lib/inquiry-schema";
 import { ackEmail, leadRecord, officeEmail, type LeadContext } from "@/lib/lead-email";
 import { verifyInvite } from "@/lib/invite";
-import { deliver, looksLikeSpam, once, reference, remember, remembered } from "@/lib/leads";
+import { deliver, looksLikeSpam, once, reference, remember, remembered, type Lead } from "@/lib/leads";
+import { acknowledged, deliverStored, notified, recoverPending } from "@/lib/lead-pipeline";
+import { category, claim, isTestLead, LEAD_SCHEMA, storeConfigured, type StoredLead } from "@/lib/lead-store";
 import { clientIp, limited } from "@/lib/rate-limit";
 
 // The inquiry, from the homepage form and the Request a Quote page alike.
@@ -64,9 +66,10 @@ export async function POST(req: Request) {
   // Two identical requests arriving together share one delivery; each gets its own response.
   const outcome = await once(submissionId, async (): Promise<{ status: number; body: Record<string, unknown> }> => {
     const invite = data.invite ? verifyInvite(data.invite) : null;
+    const receivedAt = new Date();
     const ctx: LeadContext = {
       ref,
-      receivedAt: new Date(),
+      receivedAt,
       attribution: data.attribution,
       invite: invite?.ok ? invite.payload.n : data.invite ? `token present but ${invite?.reason}` : null,
       // Flagged for the office, never dropped.
@@ -75,8 +78,7 @@ export async function POST(req: Request) {
     };
     const mail = officeEmail(data, ctx);
     const email = data.email?.trim() || undefined;
-
-    const result = await deliver({
+    const lead: Lead = {
       ref,
       submissionId,
       subject: mail.subject,
@@ -85,17 +87,57 @@ export async function POST(req: Request) {
       replyTo: email,
       record: leadRecord(data, ctx, submissionId),
       ack: email ? { to: email, ...ackEmail(data, ref) } : undefined,
-    });
+    };
 
-    console.info(`[leads] ${ref}: outcome ${result.status} channels=${result.channels.join(",") || "none"}${result.failed.length ? ` failed=${result.failed.join(",")}` : ""} acknowledged=${result.acknowledged}`);
+    // 1. Store it before anything else, so no outage can lose it.
+    let stored: StoredLead | null = null;
+    if (storeConfigured()) {
+      try {
+        const claimed = await claim({
+          schema: LEAD_SCHEMA,
+          ref,
+          submissionId,
+          receivedAt: receivedAt.toISOString(),
+          test: isTestLead(data.name),
+          submission: lead.record,
+          outbox: { office: { subject: lead.subject, text: lead.text, html: lead.html, replyTo: lead.replyTo }, ack: lead.ack },
+          delivery: { state: "received", notification: [], acknowledgment: [], webhook: [] },
+        });
+        stored = claimed.lead;
+        console.info(`[leads] ${stored.ref}: ${claimed.created ? "stored" : `retry of a stored inquiry (${stored.delivery.state})`}`);
+        if (!claimed.created && notified(stored)) {
+          // Already with the office (perhaps through another server instance): answer as before, send nothing.
+          const body = { ok: true, ref: stored.ref, status: stored.delivery.state, acknowledged: acknowledged(stored), duplicate: true };
+          remember(submissionId, body);
+          return { status: 200, body };
+        }
+      } catch (err) {
+        console.error(`[leads] ${ref}: storage unavailable (${category(err)}); delivering without a stored copy`);
+      }
+    }
+
+    // 2. Notify the office (and acknowledge the visitor) with the stored copy when there is one.
+    const result = stored ? await deliverStored(stored) : await deliver(lead);
+    const theRef = stored?.ref ?? ref;
+    console.info(`[leads] ${theRef}: outcome ${result.status} channels=${result.channels.join(",") || "none"}${result.failed.length ? ` failed=${result.failed.join(",")}` : ""} acknowledged=${result.acknowledged}${stored && !result.ok ? " (saved; pending recovery)" : ""}`);
+
+    if (!result.ok && stored) {
+      // Saved durably but nobody has been notified yet; the recovery job retries.
+      // The visitor is told exactly that, never that it was sent.
+      const body = { ok: true, ref: theRef, status: "saved", acknowledged: false };
+      remember(submissionId, body);
+      return { status: 200, body };
+    }
     if (!result.ok) {
       return {
         status: 503,
         body: { ok: false, status: result.status, error: "Your inquiry wasn't sent. Please try again, or message Chef Ray directly. No booking was made and no date is held." },
       };
     }
-    const body = { ok: true, ref, status: result.status, acknowledged: result.acknowledged };
+    const body = { ok: true, ref: theRef, status: result.status, acknowledged: result.acknowledged };
     remember(submissionId, body);
+    // The provider is evidently working: once this visitor has their answer, retry anything still pending.
+    if (stored) after(() => recoverPending(3).catch(() => {}));
     return { status: 200, body };
   });
   return NextResponse.json(outcome.body, { status: outcome.status });

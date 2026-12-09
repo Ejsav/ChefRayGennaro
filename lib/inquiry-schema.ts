@@ -50,7 +50,8 @@ export const inquirySchema = z
     placement: z.enum(["home", "page"]).optional(),
     consent: z.literal(true, messages.consent),
     invite: text(2000),
-    submissionId: z.string().trim().max(64).optional(),
+    // Names the stored record: letters, digits and hyphens only (the form sends a UUID).
+    submissionId: z.string().trim().regex(/^[A-Za-z0-9-]{8,64}$/).optional(),
     attribution: z.object({ first: touch, session: touch }).optional(),
     // Anti-spam signals. Neither one discards an inquiry on its own (see app/api/inquire/route.ts).
     hp: z.string().max(500).optional(), // the hidden field; browsers' autofill must not reach it

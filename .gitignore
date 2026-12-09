@@ -14,3 +14,7 @@ media-work
 # scripts/guard.mjs checks.
 public/media/*
 !public/media/.gitkeep
+
+# Lead exports and pulled credentials (scripts/leads-export.mjs)
+.env.leads
+leads*.csv

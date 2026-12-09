@@ -44,7 +44,7 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [blurred, setBlurred] = useState<Partial<Record<string, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [result, setResult] = useState<{ ref: string; acknowledged: boolean } | null>(null);
+  const [result, setResult] = useState<{ ref: string; acknowledged: boolean; saved?: boolean } | null>(null);
   const [copied, setCopied] = useState(false);
   const [invite, setInvite] = useState<{ token: string; name: string | null } | null>(null);
   const [prefilled, setPrefilled] = useState(false);
@@ -158,9 +158,11 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
         track("inquiry_delivery_failed", { placement, status: res.status });
         return;
       }
-      setResult({ ref: body.ref ?? "", acknowledged: !!body.acknowledged });
+      // "saved": stored safely, but the office email is still being retried.
+      setResult({ ref: body.ref ?? "", acknowledged: !!body.acknowledged, saved: body.status === "saved" });
       setStatus("sent");
-      if (!delivered.current) {
+      // Labelled tests ("TEST …" as the name) are never counted as conversions.
+      if (!delivered.current && !/^\s*TEST\b/.test(answers.name ?? "")) {
         delivered.current = true; // one conversion per submission, however many retries
         track("inquiry_delivered", { placement, service: answers.service ?? null, delivery: body.status ?? null, email_given: !!answers.email?.trim(), menu: !!answers.menu, invited: !!invite });
       }
@@ -175,10 +177,10 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
   if (status === "sent") {
     return (
       <div role="status" data-testid="inquiry-sent" data-placement={placement}>
-        <p className="text-eyebrow flex items-center gap-4"><span aria-hidden className="h-px w-10 bg-accent" />Inquiry sent</p>
+        <p className="text-eyebrow flex items-center gap-4"><span aria-hidden className="h-px w-10 bg-accent" />{result?.saved ? "Inquiry received" : "Inquiry sent"}</p>
         <h3 ref={statusRef} tabIndex={-1} className="text-h2 mt-6 max-w-[18ch]">Thank you for <span className="italic text-accent">your inquiry.</span></h3>
         <p className="text-lead mt-6 max-w-lg">
-          Your details have been sent to Chef Ray, who will contact you{phone.ok ? <> at <span className="whitespace-nowrap text-fg">{phoneLabel(phone)}</span></> : null} to discuss your event.
+          {result?.saved ? "Your inquiry is saved, and Chef Ray will contact you" : <>Your details have been sent to Chef Ray, who will contact you</>}{phone.ok ? <> at <span className="whitespace-nowrap text-fg">{phoneLabel(phone)}</span></> : null} to discuss your event.
         </p>
         {result?.acknowledged && answers.email ? (
           <p className="mt-4 max-w-lg text-fg-muted">A copy is on its way to <span className="text-fg">{answers.email}</span>.</p>
