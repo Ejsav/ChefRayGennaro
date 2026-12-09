@@ -52,7 +52,10 @@ export const inquirySchema = z
     invite: text(2000),
     submissionId: z.string().trim().max(64).optional(),
     attribution: z.object({ first: touch, session: touch }).optional(),
-    company: z.string().max(500).optional(), // honeypot: anything here means a bot
+    // Anti-spam signals. Neither one discards an inquiry on its own (see app/api/inquire/route.ts).
+    hp: z.string().max(500).optional(), // the hidden field; browsers' autofill must not reach it
+    company: z.string().max(500).optional(), // the hidden field's former name, still sent by pages cached before 2026-12-09
+    elapsedMs: z.number().int().min(0).max(864e5).optional(), // time from the form appearing to the press of the button
   })
   .superRefine((a, ctx) => {
     // A day of slack: the visitor's calendar may differ from the server's.
