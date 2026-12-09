@@ -426,6 +426,10 @@ test.describe("delivery", () => {
     const hook = since(n).find((h) => h.path === "/hook")!.body;
     expect(hook).toMatchObject({ name: "Jordan Lee", phone: "+12035552368", email: null, service: "dinner", placement: "home", utmSource: "instagram", utmCampaign: "spring" });
     expect(log).toContain("not email addresses; they were skipped");
+    // The owners' evidence: the provider's id and a recipient count, never the addresses themselves.
+    const ref = String(lead.subject).match(/RG-[A-Z0-9]{6}/)![0];
+    await expect.poll(() => log, { timeout: 5_000 }).toMatch(new RegExp(`\\[leads\\] ${ref}: email accepted by Resend \\(id fake-\\d+\\) for 2 recipients`));
+    expect(log).not.toMatch(/accepted[^\n]*@/);
   });
 
   test("with an email: Reply-To is the visitor, an acknowledgment goes to them, and their text is escaped", async () => {
