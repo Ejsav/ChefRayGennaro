@@ -27,7 +27,7 @@ export default defineConfig({
     command: `npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
-    env: { INVITE_SECRET },
+    env: { INVITE_SECRET, LEGACY_REDIRECT_ORIGIN: "https://official.example", LEGACY_API_ORIGIN: `http://127.0.0.1:${PORT}` },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },

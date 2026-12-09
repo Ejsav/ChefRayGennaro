@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/cron/leads", "schedule": "23 14 * * *" }]
+  "crons": [
+    {
+      "path": "/api/cron/leads",
+      "schedule": "23 14 * * *"
+    }
+  ],
+  "ignoreCommand": "if [ \"$VERCEL_PROJECT_ID\" = \"prj_jJA8qdLrlClTrEv8pIDnTbybqtIH\" ] && [ \"$VERCEL_ENV\" != \"production\" ]; then echo \"Legacy project: preview builds skipped\"; exit 0; fi; exit 1"
 }
