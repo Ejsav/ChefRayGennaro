@@ -8,7 +8,7 @@ import { slotImage } from "@/lib/media";
 // 1200×630 share card rendered at build time: the name in Instrument Serif under a
 // warm candle pool, the same scene as the hero. When the portrait slot is
 // slot has an asset (content/media.ts) it takes the right of the card.
-export const alt = "Chef Ray Gennaro | A table worth gathering around.";
+export const alt = "Chef Ray Gennaro | Private chef in Connecticut";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
