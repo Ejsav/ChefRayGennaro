@@ -218,3 +218,35 @@ Removed: the manifesto, the old food grid (the oil-pour meatball and toast frame
 
 **Privacy page** updated 2026-12-09: phone and service required, email optional, used only to reply, no marketing, no promotional texts or automated calls; nothing typed is stored on the device.
 
+
+## 16. Production recovery, lead reliability and domains (directive of 2026-12-09)
+
+**Production** is Vercel project `chef-ray-gennaro` (`prj_wYHeCNJwFoZM1vbI2QEKjRYWwkEK`) at https://chef-ray-gennaro.vercel.app. The earlier project `chef-ray-gennaro-mixr` is retired, not deleted.
+
+**Root cause of the missing emails.** The anti-spam hidden field was named `company`; browsers and password managers autofilled it from a saved address, and the form then showed "Thank you" without sending a request. Reproduced on production with Chrome's own autofill (0 requests, success shown, on both forms). Fixed in Ejsav/ChefRayGennaro#9: field renamed `hp_field` (Chrome classifies it `UNKNOWN_TYPE`), no client-side fake success, the server flags rather than drops (it sets aside only a filled hidden field submitted in under 2.5 s).
+
+**Releases.** #8 (Resend message id and recipient count in the logs), #9 (the fix), #10 (lead records before delivery, recovery, cron, CSV export, test-lead flag), #11 (legacy redirect, domain configuration, operations docs).
+
+| | |
+|---|---|
+| Production deployment | `dpl_39zrqB5vBCUAVVViDkTgYJhXJ74V`, READY, main `325770a` |
+| Rollback | `dpl_5z2EDX2zrb3kwjQWdsiSRH85ifYr` (main `e4af4c1`), then `dpl_8RzZcVxh6g2Bog3yQq7tDMq53BZo` (main `4e50cad`) |
+| Legacy | `chef-ray-gennaro-mixr.vercel.app` answers 308 to the official address with path and query (verified live); `/api/inquire` there is served by the official route (verified: official 405 on GET, `x-matched-path: /api/inquire`); other `/api/*` 404; preview builds skipped (verified: the #11 preview was cancelled by the ignore step) |
+
+**Acceptance on production, 2026-12-09 11:04 UTC**, a real browser using Chrome's own autofill with a saved company (the incident scenario); the hidden field stayed empty each time:
+
+| Ref | Form | Result (Resend accepted; inbox receipt not observed from here) |
+|---|---|---|
+| RG-DX32PE | Homepage, desktop, phone only | office email `01a25a7a-4420-79d8-9e1c-4e686ec1f7cb`, 2 recipients |
+| RG-C6BT9K | `/inquire`, phone (Pixel 7), with email | office `01a25a7a-57b5-79ec-bf7d-d7ea19f50553`, 2 recipients; acknowledgment `01a25a7a-57ea-7e0b-b5e0-ab3a50589823` |
+| RG-EMZMBK | Homepage, second submission | office `01a25a7a-6858-73b5-aa8e-6ae480c9cc9b`, 2 recipients |
+
+Eric confirmed receiving an earlier test email in his inbox on 2026-12-09.
+
+**Lead records.** Built and deployed; dormant until a private Vercel Blob store is connected (one dashboard step, `docs/OPERATIONS.md` → Lead records), which this project's access could not do. Until then delivery works as before. `CRON_SECRET` is configured (sensitive); the cron route refuses calls without it (verified 401).
+
+**Google Sheet.** Not automated: writing to a sheet needs a Google credential, which the directive rules out creating. The CSV export and a ready webhook interface cover it (`docs/OPERATIONS.md`).
+
+**Email authentication.** Audited from the Vercel DNS zone: organizational DMARC `p=none` with reports to the domain's own mailbox already covers the sending subdomain; DKIM and return path align. No DNS record was changed.
+
+**Regression coverage** (`tests/e2e/`): real autofill on each form (protocol fill where the browser supports it, Chrome's field classification everywhere); an extension-filled hidden field still delivers; a second inquiry after refresh; flagged delivery for the hidden field and the legacy `company`; bot set-aside; stage logs carry no personal data; two recipients, de-duplication, invalid entry skipped; acknowledgment only with an email; provider failure, retry, webhook backup, partial delivery; duplicate submission; every channel refused → saved and pending; storage down + refused → 503 and `[leads:undelivered]`; storage down + email up → delivered; stored record shape and test flag; outage → cron 401 → recovery delivers once with the same keys → retry is a duplicate; "saved" copy; test lead not counted; legacy redirect keeps path and query; legacy inquiry passes through; legacy API 404; official host untouched. Suite: 183 passed, 18 skipped (desktop, tablet, phone).
