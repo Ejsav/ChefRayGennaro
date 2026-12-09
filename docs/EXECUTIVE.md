@@ -105,7 +105,7 @@ Not built: a Journal. There is no authentic long-form content for it yet, and th
 
 Since the lead-generation release of 2026-12-09 (§15) one form serves the homepage and `/inquire`. It validates on the server (`lib/inquiry-schema.ts`), rate-limits by IP, uses a honeypot, flags link-stuffed text, de-duplicates by submission id, retries once, and reports success only when a channel a person reads accepts the lead (`lib/leads.ts`). Production on Vercel has **no inquiry environment variables** (checked 2026-12-09: none set), so the pages are built in direct mode: the form says so before the first field, sends nothing to the server, and prepares a message for **@chefraygennaro on Instagram** (Ray's own account), copied to the clipboard with a direct-message link. Once a channel is configured and the site redeployed, the same form submits and confirms with a reference. Nothing claims delivery that did not happen.
 
-**Smallest action to switch email delivery on**, in Vercel project `chef-ray-gennaro-mixr` → Settings → Environment Variables (Production):
+**Smallest action to switch email delivery on** (done 2026-12-09; see §16), in Vercel project `chef-ray-gennaro` → Settings → Environment Variables (Production):
 
 | Variable | Value |
 |---|---|
@@ -121,7 +121,7 @@ Then redeploy and send one labelled test lead; confirm it in **both** inboxes. S
 
 1. **Email delivery:** the variables in §9.
 2. **Direct reading of the press pages:** allow the hosts in §2.
-3. **A custom domain:** none is attached; the site serves at `chef-ray-gennaro-mixr.vercel.app`. Add one in Vercel → Domains, then set `NEXT_PUBLIC_SITE_URL`.
+3. **A custom domain:** none is attached; the site serves at `chef-ray-gennaro.vercel.app` (§16). Procedure: `docs/OPERATIONS.md` → Domains.
 4. **Higher-resolution originals** of B004-03, B002-09, B003-05 and B005-01 from Ray's camera roll would let them grow beyond screenshot size (`docs/media/CLEAN_EXPORTS.md`).
 5. **The home film:** confirmation of who shot `snapgram.io_as3ddctf5nf1.mp4`, then set its rights and approval.
 
@@ -139,6 +139,8 @@ Then redeploy and send one labelled test lead; confirm it in **both** inboxes. S
 | Seen once, not reproduced | A React hydration warning (#418) in 2 of 72 loads of the screenshot script; 54 targeted reloads and every "renders cleanly" test (which fail on page errors) were clean |
 
 ## 12. Deployment record
+
+Historical: these releases went to `chef-ray-gennaro-mixr`, since retired. Production is `chef-ray-gennaro` (§16).
 
 | | |
 |---|---|
