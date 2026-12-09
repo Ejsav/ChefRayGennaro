@@ -2,8 +2,10 @@
 // "04. THE CHEF") with the documented record woven in under the directive of
 // 2026-12-08. Every added fact rests on a source in content/research.ts and
 // says whose account it is where that matters. The first chapter shows the
-// archival print Ray posted with his biography, uncaptioned and never named
-// as a person or a year; the rest are current frames of his work.
+// archival print Ray posted with his biography: Ray's father, Chef Gennaro
+// Aurioso (identified by Eric, 2026-12-09; the name as the obituary gives it),
+// captioned beneath the print so its lettering stays clear, and never dated.
+// The rest are current frames of his work.
 
 import type { PlateTone } from "@/components/ui/Plate";
 
@@ -15,6 +17,8 @@ export type Chapter = {
   body: string[];
   caption: string;
   plate: { slot: string; tone: PlateTone; alt: string };
+  /** A caption set beneath the photograph, for a print whose own lettering must not be covered. */
+  printCaption?: string;
 };
 
 export const chefPage = {
@@ -41,7 +45,8 @@ export const chapters: Chapter[] = [
       "Ray worked the line at Gennaro's from a young age. It's where he learned that cooking is a craft, and a way of looking after people.",
     ],
     caption: "New Haven roots",
-    plate: { slot: "chapter-roots", tone: "ember", alt: "An archival photograph lettered Gennaro's Ristorante d'Amalfi: a chef in whites and a tall toque behind a table of seafood and roasted dishes." },
+    plate: { slot: "chapter-roots", tone: "ember", alt: "An archival photograph of Chef Ray's father, Chef Gennaro Aurioso, in chef's whites and a tall toque behind a table of seafood and roasted dishes, lettered Gennaro's Ristorante d'Amalfi." },
+    printCaption: "Chef Ray's father, Chef Gennaro Aurioso, at Gennaro's Ristorante D'Amalfi in New Haven.",
   },
   {
     id: "the-kitchen",
@@ -77,7 +82,7 @@ export const chapters: Chapter[] = [
       "Ray also teaches. He leads Italian cooking demonstrations at Consiglio's in New Haven, each with a four-course dinner and a recipe booklet to take home, and has taught hands-on classes at The Kitchen Company in North Haven.",
       "His aim is practical: to show why the small things make a difference, so guests can cook the dish again at home.",
     ],
-    caption: "At the stove",
+    caption: "Facing the class",
     plate: { slot: "chapter-teacher", tone: "linen", alt: "Chef Ray Gennaro facing a cooking class from behind the counter, a knife in his hand." },
   },
   {

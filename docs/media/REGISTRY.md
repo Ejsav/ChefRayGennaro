@@ -6,7 +6,7 @@ Rules: only authentic photography and Ray's own footage, published silent; water
 
 Every derivative is a single master (long edge at most 2400 px, never enlarged); next/image serves AVIF and WebP at each rendered width from it. Each slot's frame shape and the asset's focal point decide the visible crop at every breakpoint; art-directed slots name a separate phone asset.
 
-56 assets placed, 6 registered but not placed.
+57 assets placed, 6 registered but not placed.
 
 ## Placed
 
@@ -330,7 +330,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Crop | whole frame |
 | Focal point | 50% across, 62% down (drives object-position in every frame shape) |
 | Treatment | photo |
-| Alt text | Linguine with shrimp in a square white bowl on a white tablecloth. |
+| Alt text | Long pasta with seared shrimp and herbs in a square white bowl on a white tablecloth (the pasta shape is not established). |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Stealth Paradyse Studios. |
 | Rights · approval | licensed · approved (Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.) |
 
@@ -486,8 +486,8 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | – |
 | Derivative | `public/media/ray-outdoors-124.dd2ab707.jpg`, 1600×2400 |
 | Shoot | – |
-| Placed | Experience IV: Beyond the Usual Table (home card READY; the full /experiences block is CONDITIONAL on travel) (`exp-island-water`); Portfolio 16 (/gallery) (`gallery-16`) |
-| Why | Experience IV: Beyond the Usual Table (home card READY; the full /experiences block is CONDITIONAL on travel); Portfolio 16 (/gallery) |
+| Placed | Portfolio 16 (/gallery) (`gallery-16`) |
+| Why | Portfolio 16 (/gallery) |
 | Quality | – |
 | Crop | whole frame |
 | Focal point | 60% across, 45% down (drives object-position in every frame shape) |
@@ -576,13 +576,13 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | RG-B005-01 |
 | Derivative | `public/media/ig-heritage-b005-01.86466e34.jpg`, 706×942 |
 | Shoot | Instagram post |
-| Placed | /chef · roots (`chapter-roots`); Home › A lifetime in the kitchen (archival print) (`home-heritage`) |
-| Why | /chef › I. Where it started: the family restaurant, as Ray posted it |
-| Quality | B005-01 · 706×942 · posted with Ray's biography, 2025-08-10 · a printed photograph; the lettering is part of it and stays. Who is pictured and when are not stated: never caption it as anyone. |
+| Placed | /chef · roots (`chapter-roots`) |
+| Why | /chef › I. Where it started: Chef Ray's father at Gennaro's Ristorante D'Amalfi |
+| Quality | B005-01 · 706×942 · posted with Ray's biography, 2025-08-10 · a printed photograph; the lettering is part of it and stays. Subject identified by Eric on 2026-12-09 as Ray's father, Chef Gennaro Aurioso (the name as the obituary gives it, content/research.ts › obituary). The date is not stated: never caption it with a year. Captioned beneath the print, never over it, so the lettering stays clear. |
 | Crop | whole frame |
 | Focal point | 50% across, 35% down (drives object-position in every frame shape) |
 | Treatment | photo |
-| Alt text | An archival photograph: a chef in whites and a tall toque behind a table of seafood and roasted dishes, lettered Gennaro's Ristorante d'Amalfi. |
+| Alt text | An archival photograph of Chef Ray's father, Chef Gennaro Aurioso, in chef's whites and a tall toque behind a table of seafood and roasted dishes, lettered Gennaro's Ristorante d'Amalfi. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
 | Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
 
@@ -810,8 +810,8 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | RG-B003-03 |
 | Derivative | `public/media/ig-stone-oven-b003-03.32671beb.jpg`, 605×639 |
 | Shoot | Instagram post |
-| Placed | /classes › A class of your own (`classes-portrait`) |
-| Why | /classes and /community: Ray himself, away from the class table |
+| Placed | /classes › A class of your own (`classes-portrait`); Home › A lifetime in the kitchen (Chef Ray himself) (`home-heritage`) |
+| Why | Home › A lifetime in the kitchen, and /classes: Ray himself, away from the class table |
 | Quality | B003-03 · 605×639 · post 15 April (year not shown) · a panel of a collage; venue and date not stated, so never captioned as a place. |
 | Crop | whole frame |
 | Focal point | 55% across, 30% down (drives object-position in every frame shape) |
@@ -819,6 +819,24 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Alt text | Chef Ray Gennaro smiling in his black chef's jacket in front of a stone-faced oven. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
 | Rights · approval | licensed · approved (Eric, technical lead and creative director, 2026-12-08: has full permission to use Chef Ray Gennaro's supplied photographs on his website. Recorded as owner-supplied publication permission (directive of 2026-12-08, section 02). It covers showing the photograph, not any historical claim attached to it.) |
+
+### `ig-boat-b003-04`
+
+| | |
+|---|---|
+| Original | `RG-B003-04__chef-waterfront-portrait.png` (research-screens), 400×498 PNG crop of a phone screenshot, sha256 2d46e3a64742… |
+| Audit code | RG-B003-04 |
+| Derivative | `public/media/ig-boat-b003-04.c0473573.jpg`, 400×498 |
+| Shoot | Instagram post, 2024-07-19 (date and location tag shown in B004-10) |
+| Placed | Experience IV: Destinations & Unusual Settings (home card READY; the full /experiences block is CONDITIONAL on travel) (`exp-island-water`) |
+| Why | The authentic photograph Eric described: Ray on a boat, the ocean behind him |
+| Quality | Screenshot resolution: sharp enough at card size (about 345–490 CSS px), soft on high-density screens. No original on file. |
+| Crop | whole frame |
+| Focal point | 55% across, 40% down (drives object-position in every frame shape) |
+| Treatment | photo |
+| Alt text | Chef Ray Gennaro, smiling, seated aboard a boat beside a varnished wooden mast, with open water and a wooded shoreline behind him. |
+| Authenticity | Authentic photograph; edits: re-encoded only; the crop is the source's own, no further cut. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `press-courant-jordan`
 
@@ -846,8 +864,8 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | RG-B007-01 |
 | Derivative | `public/media/ig-lobster-tails-b007-01.7479674f.jpg`, 842×833 |
 | Shoot | Instagram post (B007 registry) |
-| Placed | Home › The cuisine (by the tray) (`home-cuisine-trays`) |
-| Why | Seafood, by the tray: the one lobster dish on the homepage |
+| Placed | Home › The cuisine (stuffed lobster tails) (`home-cuisine-trays`) |
+| Why | Stuffed lobster tails (dish identified by Eric, 2026-12-09; the source file names it): the one lobster dish on the homepage. Stuffing ingredients not established beyond the visible crumb. |
 | Quality | Close crop, warm light, no interface. Supersedes B001-07; never shown with it. |
 | Crop | whole frame |
 | Focal point | 50% across, 50% down (drives object-position in every frame shape) |
@@ -918,13 +936,13 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | StealthParadyse_Chef Ray x Kitchen Company 4 |
 | Derivative | `public/media/dish-croquettes-m0191.fa21a381.jpg`, 1600×2400 |
 | Shoot | Stealth Paradyse watermarked export |
-| Placed | Home › The cuisine (to begin) (`home-cuisine-antipasti`) |
-| Why | Antipasti served to share. |
+| Placed | Home › The cuisine (arancini) (`home-cuisine-antipasti`) |
+| Why | Arancini (dish identified by Eric, 2026-12-09), served to share. Filling not established. |
 | Quality | Sharp, controlled light; full frame kept |
 | Crop | whole frame |
 | Focal point | 50% across, 55% down (drives object-position in every frame shape) |
 | Treatment | photo |
-| Alt text | Golden fried croquettes arranged around a salad garnish with a tomato rose, on a white platter on a marble counter. |
+| Alt text | Golden fried arancini arranged around a salad garnish with a tomato rose, on a white platter on a marble counter. |
 | Authenticity | Authentic photograph; edits: resized only; the © Stealth Paradyse notice is kept. Credit: Stealth Paradyse Studios. |
 | Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 

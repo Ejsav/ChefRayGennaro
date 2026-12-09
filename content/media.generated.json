@@ -546,6 +546,14 @@
       "bytes": 496850,
       "sourceSha256": "4a90c067813427411242bf29a78b71fdd2bdfc72def03b094fbe25524182bb01",
       "derivedAt": "2026-12-08T22:38:40.996Z"
+    },
+    "ig-boat-b003-04": {
+      "file": "ig-boat-b003-04.c0473573.jpg",
+      "width": 400,
+      "height": 498,
+      "bytes": 31499,
+      "sourceSha256": "2d46e3a647429744a950361c323a1fa13e3c8504dae513cb378a18af3fa01e58",
+      "derivedAt": "2026-12-09T13:09:28.162Z"
     }
   }
 }

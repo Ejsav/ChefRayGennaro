@@ -4,10 +4,11 @@ import { Sources } from "@/components/ui/Sources";
 import { Shot, Title } from "@/components/home/Shot";
 import { home } from "@/content/home";
 
-// Home › The chef behind the experience. The family print Ray has shared,
-// whole and with its lettering, beside four plain facts in order: the family
-// line, the training, the kitchens, his own business. Nothing here goes
-// further than the sources named beneath it.
+// Home › The chef behind the experience. A photograph of Ray himself, in his
+// chef's jacket (the archival print of his father now lives on /chef, where
+// it is captioned), beside four plain facts in order: the family line, the
+// training, the kitchens, his own business. Nothing here goes further than
+// the sources named beneath it.
 export function HomeStory() {
   const { story } = home;
   return (

@@ -457,7 +457,7 @@ export const assets: MediaAsset[] = [
   { id: "dish-linguine-115",
     kind: "image",
     source: { collection: "paradyse-drop", filename: "Paradyse - 260115CR_Website.jpg", sha256: "731d35bc397619113c0962a62d8d1a559debc2a39523e4ba182b6e15edfdf2ec" },
-    alt: "Linguine with shrimp in a square white bowl on a white tablecloth.",
+    alt: "Long pasta with seared shrimp and herbs in a square white bowl on a white tablecloth (the pasta shape is not established).",
     focal: { x: 50, y: 62 },
     review: { code: "P167", original: "6336×9504", event: "Cooking class, EXIF 2026-09-25", quality: "Clean export, 6336×9504. Shrimp and pasta sharp; high-key and clean.", why: "The most refined plate in the clean set: linguine and shrimp on white linen, bright and quiet, the way a private dinner is served. Distinct from the outdoor tent of Celebrations (2026-12-08). A home-kitchen frame of Ray (CLEAN_EXPORTS.md, item 3) would be stronger still." },
     credit: "Stealth Paradyse Studios",
@@ -541,7 +541,7 @@ export const assets: MediaAsset[] = [
   { id: "ray-interview-110", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260110CR_Website.jpg", sha256: "92995f0891e5959d1b7dd91cf97c4c972e775d25b98d8d1351123f607d584c69" },
     alt: "Chef Ray Gennaro being filmed on a phone outside a brick building.", focal: { x: 55, y: 55 }, credit: "Stealth Paradyse Studios", rights: "licensed", rightsNote: "Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.", approval: "approved", approvedBy: "Eric, 2026-12-08", intended: "Portfolio 15 (/gallery)" },
   { id: "ray-outdoors-124", kind: "image", source: { collection: "paradyse-drop", filename: "Paradyse - 260124CR_Website.jpg", sha256: "4c8b922b217099ab95acd0c322ebcfad4099ecfeafcab6590ccd63128347c1d5" },
-    alt: "Chef Ray Gennaro speaking outdoors against tall evergreens, framed by a steel lid in the foreground.", focal: { x: 60, y: 45 }, credit: "Stealth Paradyse Studios", rights: "licensed", rightsNote: "Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.", approval: "approved", approvedBy: "Eric, 2026-12-08", intended: "Experience IV: Beyond the Usual Table (home card READY; the full /experiences block is CONDITIONAL on travel); Portfolio 16 (/gallery)" },
+    alt: "Chef Ray Gennaro speaking outdoors against tall evergreens, framed by a steel lid in the foreground.", focal: { x: 60, y: 45 }, credit: "Stealth Paradyse Studios", rights: "licensed", rightsNote: "Eric, 2026-12-08: Ray holds website rights to the Stealth Paradyse Studios photographs.", approval: "approved", approvedBy: "Eric, 2026-12-08", intended: "Portfolio 16 (/gallery)" },
 
   // Chef in motion (home › II). Ray's own footage from the primary master
   // folder, cooking in a home kitchen. Trimmed to the first 16 seconds: the
@@ -570,8 +570,8 @@ export const assets: MediaAsset[] = [
       "Chef Ray Gennaro spooning green sauce onto a row of plated courses in a bright home kitchen.", { x: 50, y: 55 },
       "/chef › III. The private table", "B002-09 · 709×708 · post July 21 (year not shown) · plating several plates; head clipped at the top in the source. Location tag (Westport) is not a venue."],
     ["ig-heritage-b005-01", "RG-B005-01__heritage-chef-portrait-gennaros-ristorante-damalfi.png", "fe8e944f81321d0e9c936a0da187ab79c3cda28b3f6ad00812b2fc12e36baabd",
-      "An archival photograph: a chef in whites and a tall toque behind a table of seafood and roasted dishes, lettered Gennaro's Ristorante d'Amalfi.", { x: 50, y: 35 },
-      "/chef › I. Where it started: the family restaurant, as Ray posted it", "B005-01 · 706×942 · posted with Ray's biography, 2025-08-10 · a printed photograph; the lettering is part of it and stays. Who is pictured and when are not stated: never caption it as anyone."],
+      "An archival photograph of Chef Ray's father, Chef Gennaro Aurioso, in chef's whites and a tall toque behind a table of seafood and roasted dishes, lettered Gennaro's Ristorante d'Amalfi.", { x: 50, y: 35 },
+      "/chef › I. Where it started: Chef Ray's father at Gennaro's Ristorante D'Amalfi", "B005-01 · 706×942 · posted with Ray's biography, 2025-08-10 · a printed photograph; the lettering is part of it and stays. Subject identified by Eric on 2026-12-09 as Ray's father, Chef Gennaro Aurioso (the name as the obituary gives it, content/research.ts › obituary). The date is not stated: never caption it with a year. Captioned beneath the print, never over it, so the lettering stays clear."],
     ["ig-iheart-b003-10", "RG-B003-10__iheart-radio-studio-appearance.png", "abf081371435892a1c0a32cc632594110b34f51f0b6aa5c8cb24315358174296",
       "Chef Ray Gennaro smiling in a radio studio beside an iHeartRadio microphone.", { x: 60, y: 40 },
       "/press and /chef › In print and on air: the radio visit", "B003-10 · 704×705 · post 2025-12-09, Hartford · the microphone's branding is documentary context. No programme or episode established."],
@@ -610,8 +610,27 @@ export const assets: MediaAsset[] = [
       "Menus › From Ray's own posts", "B002-04 · 709×621 · post 28 November (year not shown) · named sausage and peppers by Ray's own graphic (label outside this crop). No pasta, no red sauce: widens the dish families."],
     ["ig-stone-oven-b003-03", "RG-B003-03__chef-portrait-stone-oven.png", "bd6d415ea72a189c963b0525de91c0481201dd1ae897964b20b831a3b4b2a5ed",
       "Chef Ray Gennaro smiling in his black chef's jacket in front of a stone-faced oven.", { x: 55, y: 30 },
-      "/classes and /community: Ray himself, away from the class table", "B003-03 · 605×639 · post 15 April (year not shown) · a panel of a collage; venue and date not stated, so never captioned as a place."],
+      "Home › A lifetime in the kitchen, and /classes: Ray himself, away from the class table", "B003-03 · 605×639 · post 15 April (year not shown) · a panel of a collage; venue and date not stated, so never captioned as a place."],
   ]).map((a) => (a.id === "ig-heritage-b005-01" ? { ...a, uncaptioned: true as const } : a)),
+
+  // Photography directive of 2026-12-09, section 1: the photograph of Ray on a
+  // boat, open water behind him. Ray's own Instagram post of 2024-07-19
+  // (location tag Branford, Connecticut), seen in two screenshots: B003-04
+  // (this crop) and B004-10 (the same photograph with an "Fun on the water"
+  // overlay, which this crop does not carry). No higher-resolution original
+  // exists in any collection (Paradyse Drop, primary master, upload, Drive).
+  // The post advertised private-chef service "on land or at sea"; that is
+  // history, so nothing here claims a current or paid service on board.
+  { id: "ig-boat-b003-04", kind: "image",
+    source: { collection: "research-screens", filename: "RG-B003-04__chef-waterfront-portrait.png", driveId: "1cOrBIlty3Br19cKgEXoRQIYAtGf4qJC7", sha256: "2d46e3a647429744a950361c323a1fa13e3c8504dae513cb378a18af3fa01e58" },
+    alt: "Chef Ray Gennaro, smiling, seated aboard a boat beside a varnished wooden mast, with open water and a wooded shoreline behind him.",
+    focal: { x: 55, y: 40 },
+    credit: "Chef Ray Gennaro (posted on @chefraygennaro)",
+    rights: "licensed", rightsNote: FULL_AUTHORIZATION,
+    approval: "approved", approvedBy: "Eric, 2026-12-09 (photography directive, section 1)",
+    intended: "Experience IV, Destinations & Unusual Settings (home card): a setting beyond the dining room",
+    edits: ["re-encoded only; the crop is the source's own, no further cut"],
+    review: { code: "RG-B003-04", original: "400×498 PNG crop of a phone screenshot", event: "Instagram post, 2024-07-19 (date and location tag shown in B004-10)", quality: "Screenshot resolution: sharp enough at card size (about 345–490 CSS px), soft on high-density screens. No original on file.", why: "The authentic photograph Eric described: Ray on a boat, the ocean behind him" } },
 
   // Homepage release, 2026-12-08 (second directive, section 04: FULL_AUTHORIZATION).
   // Watermarked Stealth Paradyse frames are shown whole, at their own shape, so
@@ -651,8 +670,8 @@ function homepageAssets(): MediaAsset[] {
       credit: "Chef Ray Gennaro (posted on @chefraygennaro)",
       rights: "licensed", rightsNote: FULL_AUTHORIZATION,
       approval: "approved", approvedBy: "Eric, 2026-12-08 (homepage directive)",
-      intended: "Home › The cuisine: food for a crowd",
-      review: { code: "RG-B007-01", original: "842×833 PNG", event: "Instagram post (B007 registry)", quality: "Close crop, warm light, no interface. Supersedes B001-07; never shown with it.", why: "Seafood, by the tray: the one lobster dish on the homepage" } },
+      intended: "Home › The cuisine: stuffed lobster tails",
+      review: { code: "RG-B007-01", original: "842×833 PNG", event: "Instagram post (B007 registry)", quality: "Close crop, warm light, no interface. Supersedes B001-07; never shown with it.", why: "Stuffed lobster tails (dish identified by Eric, 2026-12-09; the source file names it): the one lobster dish on the homepage. Stuffing ingredients not established beyond the visible crumb." } },
     pro("dish-entree-m0174", "StealthParadyse_Chef Ray x Consiglio's 27.jpg", "0b6f2373d3cd3274bd376fccb5d5fb3896712009631689bdb40fe3a3fe90494a",
       "A plated entrée: a dark-glazed roast stacked over sautéed greens in a pool of sauce, topped with pea shoots, on a grey stoneware plate.", { x: 45, y: 40 },
       "Home › The cuisine: the lead photograph", "The richest plated course in the collection; a main course, not pasta or red sauce."),
@@ -663,8 +682,8 @@ function homepageAssets(): MediaAsset[] {
       "Olive oil poured in a thin stream over a bowl of spaghetti with toasted crumbs, on a dark wooden table.", { x: 50, y: 62 },
       "Home › The cuisine: pasta", "Pasta at its simplest, finished at the table."),
     pro("dish-croquettes-m0191", "StealthParadyse_Chef Ray x Kitchen Company 4.jpg", "c3afec9af0002bd19299f4947cfe6863fb3e8e1fe0150dfeea85979fe6256eff",
-      "Golden fried croquettes arranged around a salad garnish with a tomato rose, on a white platter on a marble counter.", { x: 50, y: 55 },
-      "Home › The cuisine: to begin", "Antipasti served to share."),
+      "Golden fried arancini arranged around a salad garnish with a tomato rose, on a white platter on a marble counter.", { x: 50, y: 55 },
+      "Home › The cuisine: arancini", "Arancini (dish identified by Eric, 2026-12-09), served to share. Filling not established."),
     pro("fire-crew-m0046", "Paradyse - 260111CR_Website.jpg", "e1b462c65c4aa4a0ae0956af1cdfcf6281c960ced5bfc211d0d40efdedbf6cc8",
       "Chef Ray Gennaro with three firefighters in front of a New Haven fire engine, holding a stack of foil trays.", { x: 50, y: 45 },
       "Home › Beyond the kitchen: the CT Food & Fire Project", "The project itself: trays delivered, the crew in the frame.", false),
@@ -734,7 +753,7 @@ export const slots: MediaSlot[] = [
 
   // The four experiences (home cards and /experiences)
   { id: "exp-private-table", kind: "image", where: "Experience I: the private table", ratio: "4:5", priority: 1, brief: "A refined, finished course at a set table: what hosting a private dinner looks like. Distinct from Celebrations.", asset: "ig-private-table-b004-03", fallback: "dish-linguine-115" },
-  { id: "exp-island-water", kind: "image", where: "Experience IV: Beyond the Usual Table (home card READY; the full /experiences block is CONDITIONAL on travel)", ratio: "4:5", priority: 2, brief: "Ray outdoors, away from any kitchen, against the evergreens: somewhere different, without implying a venue or travel not yet confirmed.", asset: "ray-outdoors-124" },
+  { id: "exp-island-water", kind: "image", where: "Experience IV: Destinations & Unusual Settings (home card READY; the full /experiences block is CONDITIONAL on travel)", ratio: "4:5", priority: 2, brief: "Ray aboard a boat, open water behind him: a setting beyond the dining room, without implying a paid engagement on board or travel not yet confirmed.", asset: "ig-boat-b003-04" },
   { id: "exp-kitchen-lessons", kind: "image", where: "Experience III: cooking classes", ratio: "4:5", priority: 1, brief: "A class in progress, participants at the counter, seen from behind: the strongest class frame belongs here.", asset: "class-gathered-134" },
   { id: "exp-occasion", kind: "image", where: "Experience II: Celebrations & Gatherings", ratio: "4:5", priority: 1, brief: "A gathering being hosted: service for a crowd, outdoors. Never a cooking-class frame; guests unidentifiable.", asset: "tent-day-113" },
 
@@ -799,10 +818,10 @@ export const slots: MediaSlot[] = [
   { id: "home-cuisine-lead", kind: "image", where: "Home › The cuisine (lead)", ratio: "native", priority: 1, brief: "A main course, professionally photographed.", asset: "dish-entree-m0174" },
   { id: "home-cuisine-sea", kind: "image", where: "Home › The cuisine (seafood)", ratio: "native", priority: 1, brief: "Seafood, plated.", asset: "dish-fish-m0161" },
   { id: "home-cuisine-pasta", kind: "image", where: "Home › The cuisine (pasta)", ratio: "native", priority: 1, brief: "Pasta.", asset: "dish-spaghetti-m0179" },
-  { id: "home-cuisine-antipasti", kind: "image", where: "Home › The cuisine (to begin)", ratio: "native", priority: 2, brief: "Antipasti.", asset: "dish-croquettes-m0191" },
+  { id: "home-cuisine-antipasti", kind: "image", where: "Home › The cuisine (arancini)", ratio: "native", priority: 2, brief: "Arancini, to share.", asset: "dish-croquettes-m0191" },
   { id: "home-cuisine-dolci", kind: "image", where: "Home › The cuisine (to finish)", ratio: "native, small", priority: 2, brief: "Dessert.", asset: "ig-strawberry-b001-10" },
-  { id: "home-cuisine-trays", kind: "image", where: "Home › The cuisine (by the tray)", ratio: "native, small", priority: 2, brief: "Food made for a crowd: the one lobster dish on the page.", asset: "ig-lobster-tails-b007-01" },
-  { id: "home-heritage", kind: "image", where: "Home › A lifetime in the kitchen (archival print)", ratio: "native, small", priority: 1, brief: "The family restaurant, as Ray posted it. Lettering kept; never captioned as anyone.", asset: "ig-heritage-b005-01" },
+  { id: "home-cuisine-trays", kind: "image", where: "Home › The cuisine (stuffed lobster tails)", ratio: "native, small", priority: 2, brief: "Stuffed lobster tails: the one lobster dish on the page.", asset: "ig-lobster-tails-b007-01" },
+  { id: "home-heritage", kind: "image", where: "Home › A lifetime in the kitchen (Chef Ray himself)", ratio: "native, small", priority: 1, brief: "Ray himself beside the story of his career (Eric, 2026-12-09): bare-headed, in his chef's jacket before a stone oven, distinct from the dark, capped studio hero. Never captioned as a venue. The archival print of his father lives on /chef.", asset: "ig-stone-oven-b003-03" },
   { id: "home-fire-crew", kind: "image", where: "Home › Beyond the kitchen", ratio: "native 3:2", priority: 1, brief: "The CT Food & Fire Project itself: Ray, the crew, the trays.", asset: "fire-crew-m0046" },
   { id: "home-fire-portrait", kind: "image", where: "Home › Beyond the kitchen (second frame)", ratio: "4:5", priority: 2, brief: "Ray at a firehouse, talking with the people he cooks for.", asset: "ray-firehouse-108" },
   { id: "home-craft", kind: "image", where: "Home › Sharing the craft", ratio: "native 2:3", priority: 1, brief: "A class in progress, Ray at the counter.", asset: "class-demo-m0040" },
