@@ -15,6 +15,8 @@ export type LeadContext = {
   attribution?: { first?: Touch; session?: Touch } | null;
   invite?: string | null;
   possibleSpam?: boolean;
+  /** Why it was flagged, for the office. A flagged inquiry is still delivered. */
+  spamReasons?: string[];
 };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -76,6 +78,7 @@ export function officeEmail(a: Partial<Answers>, ctx: LeadContext) {
     ...origin.map(([k, v]) => `${k}: ${v}`),
     "",
     `Consent to be contacted about this inquiry: given`,
+    ...(ctx.possibleSpam ? [`Flagged as possible spam (still delivered; check before discarding): ${(ctx.spamReasons ?? []).join("; ") || "automated signals"}`] : []),
     `Reference: ${ctx.ref}`,
     `Received: ${when}`,
   ].join("\n");
@@ -111,6 +114,7 @@ ${row("Email", email || "Not provided (reply by phone)", !!email)}
 <tr><td style="padding:8px 28px 24px;">
 <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#7a6e60;margin-top:12px;">Where it came from</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${origin.map(([k, v]) => row(k, v)).join("")}</table>
+${ctx.possibleSpam ? `<p style="font-size:13px;color:#8a3b2e;margin:18px 0 0;">Flagged as possible spam, but delivered so nothing is lost: ${esc((ctx.spamReasons ?? []).join("; ") || "automated signals")}. Check it before discarding.</p>` : ""}
 <p style="font-size:12px;color:#7a6e60;margin:18px 0 0;">The visitor agreed to be contacted about this inquiry. Reference ${esc(ctx.ref)}. Sent from the website form${email ? "; replying to this email reaches the visitor" : ""}.</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -195,6 +199,7 @@ export function leadRecord(a: Partial<Answers>, ctx: LeadContext, submissionId: 
     firstLanding: first?.landing ?? null,
     invite: ctx.invite ?? null,
     possibleSpam: !!ctx.possibleSpam,
+    spamReasons: (ctx.spamReasons ?? []).join("; ") || null,
     consent: true,
   };
 }

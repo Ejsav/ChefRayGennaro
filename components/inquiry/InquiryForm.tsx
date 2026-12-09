@@ -54,10 +54,12 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
   const statusRef = useRef<HTMLHeadingElement>(null);
   const honeypot = useRef<HTMLInputElement>(null);
   const submission = useRef("");
+  const shownAt = useRef(0);
   const collab = isCollab(answers.service);
 
   // Arrival: URL prefill (experiences, menus, places, press, invitations).
   useEffect(() => {
+    shownAt.current = Date.now();
     const q = new URLSearchParams(location.search);
     const pre = prefillFromParams(q);
     let last: string | null = null;
@@ -132,7 +134,9 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
       track("inquiry_direct_compose", { placement, service: answers.service ?? null });
       return;
     }
-    if (honeypot.current?.value) { setStatus("sent"); setResult({ ref: "", acknowledged: false }); return; }
+    // Every inquiry goes to the server, whatever the hidden anti-spam field holds.
+    // (Until 2026-12-09 a filled field showed "sent" here without sending: browsers'
+    // autofill filled it, and real inquiries were lost. The server decides now.)
     setStatus("sending");
     track("inquiry_submit", { placement, service: answers.service ?? null });
     // One id per request: a retry after a dropped connection is recognised as
@@ -142,7 +146,7 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
       const res = await fetch("/api/inquire", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...answers, invite: invite?.token, attribution: getAttribution(), submissionId: submission.current, company: "" }),
+        body: JSON.stringify({ ...answers, invite: invite?.token, attribution: getAttribution(), submissionId: submission.current, hp: honeypot.current?.value ?? "", elapsedMs: shownAt.current ? Math.min(Date.now() - shownAt.current, 864e5) : undefined }),
       });
       const body = (await res.json().catch(() => ({ ok: false }))) as { ok: boolean; ref?: string; status?: string; acknowledged?: boolean; errors?: Record<string, string> };
       if (res.status === 422 && body.errors) {
@@ -285,9 +289,12 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
           </Consent>
         </div>
       )}
+      {/* Anti-spam field for scripts that fill every input. Its name, id and label
+          must not resemble anything browsers or password managers autofill
+          (never "company", "name", "email", "phone", "address", "url" or "website"). */}
       <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor={`${placement}-company`}>Company</label>
-        <input ref={honeypot} id={`${placement}-company`} name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`${placement}-hp-field`}>Leave this field empty</label>
+        <input ref={honeypot} id={`${placement}-hp-field`} name="hp_field" type="text" tabIndex={-1} autoComplete="off" data-1p-ignore="" data-lpignore="true" data-bwignore="" data-form-type="other" defaultValue="" />
       </div>
 
       <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">

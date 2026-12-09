@@ -34,11 +34,32 @@ export async function POST(req: Request) {
 
   const data = parsed.data;
   const ref = reference("RG");
-  if (data.company) return NextResponse.json({ ok: true, ref, status: "delivered", acknowledged: false }); // honeypot: accept quietly
+
+  // Spam signals. A filled hidden field alone never discards an inquiry: until
+  // 2026-12-09 the field was named "company", browsers' autofill filled it, and
+  // real inquiries were silently dropped. Now a filled field only flags the
+  // inquiry for the office. Only a filled field together with a submission
+  // faster than any person can complete the form (a script) is set aside, and
+  // that is logged, never silent.
+  const hidden = (data.hp || data.company || "").trim();
+  const instant = data.elapsedMs !== undefined && data.elapsedMs < 2500;
+  if (hidden && instant) {
+    console.warn(`[leads] ${ref}: set aside as automated (hidden field filled, submitted in ${data.elapsedMs} ms); not delivered`);
+    return NextResponse.json({ ok: true, ref, status: "delivered", acknowledged: false });
+  }
+  const spamReasons = [
+    ...(hidden ? ["the hidden anti-spam field was filled (a bot, or rarely a browser extension)"] : []),
+    ...(looksLikeSpam(data.details, data.location, data.organization, data.budget) ? ["more than three links in the text"] : []),
+  ];
 
   const submissionId = data.submissionId || ref;
+  // One line per stage, no personal data: reference, form, service, whether an email was given, flags.
+  console.info(`[leads] ${ref}: received form=${data.placement ?? "unknown"} service=${data.service} email=${data.email?.trim() ? "yes" : "no"}${spamReasons.length ? ` flagged=${hidden ? "hidden-field" : ""}${hidden && spamReasons.length > 1 ? "," : ""}${spamReasons.length > (hidden ? 1 : 0) ? "links" : ""}` : ""}`);
   const again = remembered(submissionId);
-  if (again) return NextResponse.json({ ...(again as object), duplicate: true });
+  if (again) {
+    console.info(`[leads] ${ref}: duplicate of ${(again as { ref?: string }).ref ?? "an earlier request"}; not delivered again`);
+    return NextResponse.json({ ...(again as object), duplicate: true });
+  }
 
   // Two identical requests arriving together share one delivery; each gets its own response.
   const outcome = await once(submissionId, async (): Promise<{ status: number; body: Record<string, unknown> }> => {
@@ -48,8 +69,9 @@ export async function POST(req: Request) {
       receivedAt: new Date(),
       attribution: data.attribution,
       invite: invite?.ok ? invite.payload.n : data.invite ? `token present but ${invite?.reason}` : null,
-      // Link-stuffed free text is flagged for the office, never dropped.
-      possibleSpam: looksLikeSpam(data.details, data.location, data.organization, data.budget),
+      // Flagged for the office, never dropped.
+      possibleSpam: spamReasons.length > 0,
+      spamReasons,
     };
     const mail = officeEmail(data, ctx);
     const email = data.email?.trim() || undefined;
@@ -65,6 +87,7 @@ export async function POST(req: Request) {
       ack: email ? { to: email, ...ackEmail(data, ref) } : undefined,
     });
 
+    console.info(`[leads] ${ref}: outcome ${result.status} channels=${result.channels.join(",") || "none"}${result.failed.length ? ` failed=${result.failed.join(",")}` : ""} acknowledged=${result.acknowledged}`);
     if (!result.ok) {
       return {
         status: 503,

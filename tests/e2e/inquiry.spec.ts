@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { expect, test, type Locator, type Page } from "./fixtures";
+import { chromium, directImages, expect, test, type Locator, type Page } from "./fixtures";
 import { parsePhone } from "../../lib/phone";
 import { parseRecipients, parseSender } from "../../lib/recipients";
 
@@ -30,6 +30,105 @@ const capture = (page: Page) => {
   page.on("request", (r) => { if (r.url().endsWith("/api/inquire") && r.method() === "POST") posted.push(r.postDataJSON()); });
   return posted;
 };
+
+// ── Incident of 2026-12-09: real browsers, real autofill ─────────────
+// The hidden anti-spam field was named "company". Chrome's address autofill
+// (and Safari's, and password managers) filled it, and the form then showed
+// "Inquiry sent" without sending anything. These tests drive Chrome's own
+// autofill engine through the DevTools protocol, so the regression is caught
+// the way a visitor would meet it.
+
+for (const [path, placement] of [["/", "home"], ["/inquire", "page"]] as const) {
+  test(`Chrome autofill with a saved company fills only visible fields, and the ${placement} form really sends`, async ({}, info) => {
+    test.skip(info.project.name !== "desktop", "one browser engine run is enough");
+    // Chrome's autofill engine lives in the full browser, not the headless shell.
+    // AutofillShowTypePredictions makes it publish how it classified each field.
+    const browser = await chromium.launch({
+      ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : { channel: "chromium" }),
+      args: ["--enable-features=AutofillShowTypePredictions", "--show-autofill-type-predictions"],
+    });
+    try {
+      const context = await browser.newContext({ baseURL: info.project.use.baseURL, reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
+      await directImages(context);
+      const page = await context.newPage();
+      const posted = capture(page);
+      await page.goto(path, { waitUntil: "networkidle" });
+      const f = formOf(page, placement);
+      await f.getByLabel("Full Name").focus();
+      const predicted = (name: string) => f.locator(`[name=${name}]`).getAttribute("autofill-prediction");
+      // Chrome's own classification. The hidden field must be nothing it would ever fill
+      // (it was COMPANY_NAME when the field was called "company").
+      await expect.poll(() => predicted("name")).toBe("NAME_FULL");
+      expect(await predicted("phone")).toMatch(/^PHONE_/);
+      expect(await predicted("email")).toBe("EMAIL_ADDRESS");
+      expect(await predicted("hp_field")).toBe("UNKNOWN_TYPE");
+
+      // Where the browser supports it, let Chrome fill the form from a saved
+      // address that includes a company, exactly as a visitor picking a suggestion would.
+      const cdp = await context.newCDPSession(page);
+      await cdp.send("Autofill.enable").catch(() => {});
+      const { root } = await cdp.send("DOM.getDocument", { depth: 0 });
+      const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: `form[data-placement="${placement}"] input[name=name]` });
+      const { node } = await cdp.send("DOM.describeNode", { nodeId });
+      const filled = new Promise<{ filledFields: { name: string; value: string }[] }>((r) => cdp.on("Autofill.addressFormFilled", r));
+      const triggered = await cdp.send("Autofill.trigger", {
+        fieldId: node.backendNodeId,
+        address: { fields: [
+          { name: "NAME_FULL", value: "Jordan Lee" }, { name: "COMPANY_NAME", value: "Lee Events LLC" }, { name: "PHONE_HOME_WHOLE_NUMBER", value: "2035552368" },
+          { name: "EMAIL_ADDRESS", value: "jordan@example.com" }, { name: "ADDRESS_HOME_CITY", value: "Guilford" }, { name: "ADDRESS_HOME_LINE1", value: "1 Main St" },
+        ] },
+      } as never).then(() => true, () => false); // older Chromium (as pinned in CI) fills only cards over the protocol
+      if (triggered) {
+        const event = await filled;
+        expect(event.filledFields.filter((x) => x.value && !["name", "phone", "email", "location"].includes(x.name))).toEqual([]);
+      } else {
+        info.annotations.push({ type: "note", description: "This Chromium cannot fill addresses over the protocol; classification checked, visible fields filled by hand." });
+        await f.getByLabel("Full Name").fill("Jordan Lee");
+        await f.getByLabel("Phone Number").fill("2035552368");
+        await f.getByLabel("Email Address").fill("jordan@example.com");
+        await f.getByLabel("Event Location").fill("Guilford");
+      }
+      await expect(f.locator("input[name=hp_field]")).toHaveValue("");
+      await expect(f.getByLabel("Phone Number")).toHaveValue("2035552368");
+      await f.getByLabel("Type of Experience").selectOption("dinner");
+      await f.getByText("Chef Ray may contact me by phone, text or email about this inquiry.").click();
+      await submit(f);
+      await expect(page.getByTestId("inquiry-sent")).toContainText(/RG-[A-Z0-9]{6}/);
+      expect(posted).toHaveLength(1);
+      expect(posted[0]).toMatchObject({ name: "Jordan Lee", phone: "2035552368", email: "jordan@example.com", location: "Guilford", hp: "", placement });
+      expect(posted[0]!.elapsedMs).toBeGreaterThan(0);
+    } finally {
+      await browser.close();
+    }
+  });
+}
+
+test("a hidden field filled by an extension still sends the inquiry: the browser never decides it is spam", async ({ page }) => {
+  const posted = capture(page);
+  await page.goto("/inquire", { waitUntil: "networkidle" });
+  const f = formOf(page, "page");
+  await fillRequired(f);
+  await f.locator("input[name=hp_field]").evaluate((el: HTMLInputElement) => { el.value = "Filled by an extension"; });
+  await submit(f);
+  await expect(page.getByTestId("inquiry-sent")).toContainText(/RG-[A-Z0-9]{6}/);
+  expect(posted).toHaveLength(1);
+  expect(posted[0]).toMatchObject({ hp: "Filled by an extension", name: "Jordan Lee" });
+});
+
+test("a second inquiry after a refresh is a new inquiry, not a duplicate of the first", async ({ page }) => {
+  const posted = capture(page);
+  for (const name of ["Jordan Lee", "Alex Morgan"]) {
+    await page.goto("/inquire", { waitUntil: "networkidle" });
+    const f = formOf(page, "page");
+    await fillRequired(f, { name });
+    await submit(f);
+    await expect(page.getByTestId("inquiry-sent")).toContainText(/RG-[A-Z0-9]{6}/);
+  }
+  expect(posted.map((p) => p.name)).toEqual(["Jordan Lee", "Alex Morgan"]);
+  expect(posted[0]!.submissionId).not.toBe(posted[1]!.submissionId);
+  // Nothing typed is kept on the device between visits.
+  expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toMatch(/Jordan|Alex|555/);
+});
 
 // ── The forms in the browser ──────────────────────────────────────────
 
@@ -487,5 +586,34 @@ test.describe("delivery", () => {
     expect(again).toMatchObject({ ref: ja.ref, duplicate: true });
     expect(since(n).filter((h) => h.path === "/emails")).toHaveLength(1);
     expect(since(n).filter((h) => h.path === "/hook")).toHaveLength(1);
+  });
+  test("a filled hidden field never loses an inquiry: it is delivered, flagged and explained", async () => {
+    for (const [field, id] of [["hp", "t-hp"], ["company", "t-legacy-company"]] as const) {
+      const n = hits.length;
+      const res = await send({ name: "Pat Quinn", submissionId: id, [field]: "Quinn Catering LLC", elapsedMs: 41_000 });
+      expect(await res.json()).toMatchObject({ ok: true, status: "delivered" });
+      const mail = since(n).find((h) => h.path === "/emails")!.body;
+      expect(mail.subject).toMatch(/^\[Possible spam\] New quote request: Private dinner · Pat Quinn · RG-/);
+      expect(mail.text).toContain("Flagged as possible spam (still delivered; check before discarding): the hidden anti-spam field was filled");
+      expect(since(n).find((h) => h.path === "/hook")!.body).toMatchObject({ possibleSpam: true, name: "Pat Quinn" });
+    }
+  });
+
+  test("only a filled hidden field submitted faster than a person could is set aside, and that is logged", async () => {
+    const n = hits.length;
+    const res = await send({ name: "Bot Bot", submissionId: "t-bot", hp: "x", elapsedMs: 300 });
+    const body = await res.json();
+    expect(body.ok).toBe(true);
+    expect(since(n)).toHaveLength(0);
+    await expect.poll(() => log, { timeout: 5_000 }).toContain(`[leads] ${body.ref}: set aside as automated (hidden field filled, submitted in 300 ms); not delivered`);
+  });
+
+  test("every stage is logged with the reference and no personal details", async () => {
+    const res = await send({ name: "Morgan Hale", email: "morgan@example.com", submissionId: "t-log", location: "Madison" });
+    const { ref } = await res.json();
+    await expect.poll(() => log, { timeout: 5_000 }).toContain(`[leads] ${ref}: outcome delivered channels=email,webhook acknowledged=true`);
+    const lines = log.split("\n").filter((l) => l.includes(ref));
+    expect(lines.join("\n")).toContain(`[leads] ${ref}: received form=home service=dinner email=yes`);
+    expect(lines.join("\n")).not.toMatch(/Morgan|Hale|morgan@|Madison|555|2368/);
   });
 });
