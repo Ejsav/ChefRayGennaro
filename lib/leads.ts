@@ -102,18 +102,19 @@ class Retryable extends Error {}
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** One attempt, then one more after a short pause for a timeout, a 429 or a 5xx. Same idempotency key both times. */
-async function withRetry(label: string, attempt: () => Promise<void>) {
+async function withRetry<T>(label: string, attempt: () => Promise<T>): Promise<T> {
   try {
-    await attempt();
+    return await attempt();
   } catch (err) {
     if (!(err instanceof Retryable)) throw err;
     console.warn(`[leads] ${label}: ${err.message}; retrying once`);
     await pause(700);
-    await attempt();
+    return attempt();
   }
 }
 
-async function post(url: string, init: RequestInit, label: string) {
+/** Resolves with the provider's message id when it returns one (Resend does). */
+async function post(url: string, init: RequestInit, label: string): Promise<string | undefined> {
   let res: Response;
   try {
     res = await fetch(url, { ...init, signal: AbortSignal.timeout(8_000) });
@@ -126,6 +127,8 @@ async function post(url: string, init: RequestInit, label: string) {
     const detail = (await res.text().catch(() => "")).slice(0, 300);
     throw new Error(`${label} ${res.status}: ${detail}`);
   }
+  const data = (await res.json().catch(() => null)) as { id?: unknown } | null;
+  return typeof data?.id === "string" ? data.id.slice(0, 80) : undefined;
 }
 
 function sendEmail(body: Record<string, unknown>, idempotencyKey: string) {
@@ -163,7 +166,7 @@ export async function deliver(lead: Lead): Promise<Delivery> {
     return { ok: true, status: "logged", channels: ["log"], failed: [], acknowledged: false };
   }
 
-  const tasks: [string, Promise<void>][] = [];
+  const tasks: [string, Promise<unknown>][] = [];
   if (email) {
     tasks.push([
       "email",
@@ -178,7 +181,10 @@ export async function deliver(lead: Lead): Promise<Delivery> {
           tags: [{ name: "type", value: "lead" }],
         },
         `lead-${lead.submissionId}`,
-      ),
+      ).then((id) => {
+        // Evidence for the owners without personal data: the provider's id (look it up in Resend → Emails) and a count.
+        console.info(`[leads] ${lead.ref}: email accepted by Resend${id ? ` (id ${id})` : ""} for ${e.to.length} recipient${e.to.length === 1 ? "" : "s"}`);
+      }),
     ]);
   }
   if (e.hook) tasks.push(["webhook", sendWebhook(lead)]);
@@ -203,11 +209,12 @@ export async function deliver(lead: Lead): Promise<Delivery> {
   let acknowledged = false;
   if (lead.ack && email) {
     try {
-      await sendEmail(
+      const id = await sendEmail(
         { from: e.from, to: [lead.ack.to], reply_to: e.to.map(addressOf), subject: clean(lead.ack.subject), text: lead.ack.text, html: lead.ack.html, tags: [{ name: "type", value: "acknowledgment" }] },
         `ack-${lead.submissionId}`,
       );
       acknowledged = true;
+      console.info(`[leads] ${lead.ref}: acknowledgment accepted by Resend${id ? ` (id ${id})` : ""}`);
     } catch (err) {
       console.error(`[leads] ${lead.ref}: acknowledgment failed: ${(err as Error)?.message ?? err}`);
     }
