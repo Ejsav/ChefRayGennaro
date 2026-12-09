@@ -109,7 +109,7 @@ export default function PressPage() {
       </section>
 
       <InquiryClose
-        close={{ lines: ["Writing about", "Ray's cooking?"], body: "Tell us the outlet, the angle and your deadline, and Ray will follow up.", primary: { href: "/inquire?intent=media", label: "Send a press request" } }}
+        close={{ lines: ["Writing about", "Chef Ray?"], body: "Share your outlet, the angle and your deadline, and Chef Ray will follow up.", primary: { href: "/inquire?intent=media", label: "Send a Media Inquiry" } }}
         track="cta:press-close"
       />
     </>

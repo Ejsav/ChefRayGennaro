@@ -20,7 +20,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^
 export default function QuestionsPage() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Questions", path: "/questions" }]} />
+      <Breadcrumbs items={[{ name: "FAQs", path: "/questions" }]} />
       {/* FAQ structured data only once Ray has confirmed the policies. */}
       {site.prelaunch ? null : <FaqJsonLd faqs={faqGroups.flatMap((g) => g.faqs)} />}
       <PageIntro

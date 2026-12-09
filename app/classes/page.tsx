@@ -37,11 +37,11 @@ export default function ClassesPage() {
   const portrait = slotImage(page.private.slot) ? page.private.slot : undefined;
   return (
     <>
-      <Breadcrumbs items={[{ name: "Classes & Demonstrations", path: "/classes" }]} />
+      <Breadcrumbs items={[{ name: "Classes", path: "/classes" }]} />
       <PageIntro id="classes-title" eyebrow={page.eyebrow} lines={page.lines} lead={<p>{page.lead}</p>}>
         <nav aria-label="On this page" className="mt-14 border-t border-line pt-6 md:mt-20">
           <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-3">
-            {[["#consiglios", "Demonstrations at Consiglio's"], ["#kitchen-company", "Hands-on classes"], ["#private-lesson", "A class of your own"]].map(([href, label]) => (
+            {[["#consiglios", "Demonstrations at Consiglio's"], ["#kitchen-company", "Hands-on classes"], ["#private-lesson", "Private lessons"]].map(([href, label]) => (
               <li key={href}><a href={href} className="link-underline pb-0.5 font-display text-[1.2rem] text-fg/85 hover:text-fg">{label}</a></li>
             ))}
           </ol>
@@ -70,7 +70,7 @@ export default function ClassesPage() {
                 <p className="mt-5 max-w-[34rem]" data-testid="no-upcoming-classes">{page.noUpcoming}</p>
               )}
               <p className="mt-5 text-sm text-fg-muted">{page.consiglios.datesNote}</p>
-              <div className="mt-8"><OutLink href={page.consiglios.cta.href}>{page.consiglios.cta.label}</OutLink></div>
+              <div className="mt-8"><OutLink href={page.consiglios.cta.href} track="out:class-registration">{page.consiglios.cta.label}</OutLink></div>
             </div>
           </div>
           <div className="md:col-span-5 md:col-start-8">

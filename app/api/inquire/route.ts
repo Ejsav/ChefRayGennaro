@@ -6,7 +6,7 @@ import { deliver, looksLikeSpam, originLines, reference, remember, remembered } 
 import { clientIp, limited } from "@/lib/rate-limit";
 import { site } from "@/lib/site";
 
-// The request for an evening. Every request is validated against the same
+// The inquiry. Every request is validated against the same
 // rules the conversation uses, given a reference, and delivered to the office
 // (lib/leads.ts). The visitor is told it arrived only once a channel that a
 // person reads has accepted it.
@@ -59,14 +59,14 @@ export async function POST(req: Request) {
     data: { name: data.name, email: data.email, phone: data.phone || null, summary: summarize(data), answers: { ...data, attribution: undefined, company: undefined } },
     ack: {
       to: data.email,
-      subject: `Your inquiry is in · ${ref}`,
-      text: [`Dear ${first},`, "", "Thank you for telling us about your gathering.", "", `“${summarize(data)}”`, "", `Keep this reference number for your records: ${ref}.`, "", "Submitting an inquiry does not confirm availability or a booking. We'll respond using the details you provided.", "", site.publicName].join("\n"),
+      subject: `Your inquiry to ${site.publicName} · ${ref}`,
+      text: [`Hi ${first},`, "", "Thank you for your inquiry. Here's what you sent:", "", `“${summarize(data)}”`, "", `Your reference number is ${ref}.`, "", "Chef Ray will reply using the details you provided. Submitting an inquiry does not confirm a booking or require payment; Chef Ray can discuss menu ideas, availability and pricing with you before anything is confirmed.", "", site.publicName].join("\n"),
     },
   });
 
   if (!result.ok) {
     return NextResponse.json(
-      { ok: false, error: "Your inquiry wasn't confirmed. Please try again. We haven't made any booking or held your date." },
+      { ok: false, error: "Your inquiry wasn't sent. Please try again, or message Chef Ray directly. No booking was made and no date is held." },
       { status: 503 },
     );
   }

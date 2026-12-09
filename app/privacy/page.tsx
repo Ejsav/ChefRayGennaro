@@ -68,7 +68,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
         <p>
           This site sets no cookies. Visits are counted in aggregate with Vercel Web Analytics and page speed is measured with Vercel Speed Insights{plausible ? ", and with Plausible Analytics" : ""}; these tools use no advertising identifiers or cross-site tracking, and nothing you type into a form is sent to them.
         </p>
-        <p>Your browser keeps an unfinished inquiry on your device for up to fourteen days, and the page you first arrived on for thirty days. That information leaves your device only if you send an inquiry. Clearing this site&rsquo;s data in your browser removes it.</p>
+        <p>Your browser keeps the event details of an unfinished inquiry (the kind of experience, date, town, guest estimate and budget option) on your device for up to seven days, so you can pick up where you left off. Your name, contact details, dietary notes and other free text are never saved this way. The page you first arrived on is kept for thirty days. This information leaves your device only if you send an inquiry. Clearing this site&rsquo;s data in your browser removes it.</p>
         <Pending>re-audit analytics and storage against the production deployment.</Pending>
       </>
     ),

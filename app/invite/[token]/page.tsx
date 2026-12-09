@@ -25,7 +25,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
           <HeritageMark className="mx-auto h-14 w-14" />
           <h1 className="text-h1 mx-auto mt-10 max-w-[18ch]">This invitation is no longer <span className="italic text-accent">available.</span></h1>
           <p className="text-lead mx-auto mt-8 max-w-md">The link may have expired or been replaced. You can still begin with a regular inquiry.</p>
-          <div className="mt-12"><Cta href="/inquire">Plan an evening</Cta></div>
+          <div className="mt-12"><Cta href="/inquire">Request a Quote</Cta></div>
         </div>
       </section>
     );
@@ -49,7 +49,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
           <p className="hero-fade text-lead mx-auto mt-10 max-w-lg" style={d(900)}>{note}</p>
         ) : null}
         <div className="hero-fade mt-12" style={d(1200)}>
-          <Cta href={href} track="cta:invite-begin">Tell us about the gathering</Cta>
+          <Cta href={href} track="cta:invite-begin">Start Your Inquiry</Cta>
         </div>
       </div>
     </section>

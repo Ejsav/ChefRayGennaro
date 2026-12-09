@@ -71,9 +71,9 @@ export const site = {
     florida: false,
   },
   /** The announcement line above the navigation (copy deck, global). */
-  announcement: "Based in Connecticut · Available by arrangement",
+  announcement: "Private chef in Connecticut · Rooted in New Haven",
   description:
-    "Discover intimate private dining, custom menus and chef-led gatherings with Chef Ray Gennaro, rooted in New Haven's Italian-American food tradition.",
+    "Private dinners, celebrations, catering and cooking classes in Connecticut with Chef Ray Gennaro, rooted in New Haven's Italian-American restaurant kitchens.",
   // The optional music behind the Sound button (components/system/Ambience).
   // Off until a visitor asks; streamed only then.
   // CONFIRM: the licence for this recording covers use on a commercial site.
@@ -93,49 +93,49 @@ export const builder = {
   url: process.env.NEXT_PUBLIC_BUILDER_URL || "https://ericjokl.com",
 } as const;
 
-// Copy deck, global: header navigation in this order.
-// Grouped navigation (directive of 2026-12-08, section 16): the header keeps
-// the paths people come for; the footer carries the rest.
+// Navigation (copy and conversion pass, 2026-12-09): the header carries the
+// paths a host comes for and one action; the mobile menu and the footer keep
+// Press, Community, service areas and FAQs discoverable. Labels match in
+// every place they appear.
 export const nav = [
   { href: "/experiences", label: "Experiences" },
-  { href: "/classes", label: "Classes" },
   { href: "/menus", label: "Menus" },
+  { href: "/chef", label: "Meet the Chef" },
   { href: "/gallery", label: "Portfolio" },
-  { href: "/chef", label: "Meet Ray" },
-  { href: "/press", label: "Press" },
-  { href: "/inquire", label: "Inquire" },
+  { href: "/classes", label: "Classes" },
+  { href: "/inquire", label: "Request a Quote" },
 ] as const;
 
 /** The smaller second row of the mobile menu. */
 export const secondaryNav = [
+  { href: "/press", label: "Press" },
   { href: "/community", label: "Community" },
   { href: "/private-chef", label: "Where We Cook" },
-  { href: "/questions", label: "Questions" },
+  { href: "/questions", label: "FAQs" },
 ] as const;
 
-/** The header and mobile action button. */
-export const primaryAction = { href: "/inquire", label: "Plan an evening" } as const;
+/** The one primary action, in the header, the mobile bar and every close. */
+export const primaryAction = { href: "/inquire", label: "Request a Quote" } as const;
 
-// Copy deck, global: footer columns.
 export const footerNav = {
   explore: [
     { href: "/experiences", label: "Experiences" },
-    { href: "/classes", label: "Classes & Demonstrations" },
-    { href: "/menus", label: "Menus & Dishes" },
-    { href: "/gallery", label: "From Ray's Kitchen" },
+    { href: "/menus", label: "Menus" },
+    { href: "/classes", label: "Classes" },
+    { href: "/gallery", label: "Portfolio" },
     { href: "/private-chef", label: "Where We Cook" },
-    { href: "/questions", label: "Questions" },
+    { href: "/questions", label: "FAQs" },
   ],
   ray: [
-    { href: "/chef", label: "Meet Ray" },
-    { href: "/chef#timeline", label: "Career" },
-    { href: "/press", label: "Press & Media" },
+    { href: "/chef", label: "Meet the Chef" },
+    { href: "/chef#timeline", label: "Culinary Career" },
+    { href: "/press", label: "Press" },
     { href: "/community", label: "Community" },
   ],
   begin: [
-    { href: "/inquire", label: "Plan an Evening" },
-    { href: "/inquire?experience=catering", label: "Catering & Trays" },
-    { href: "/inquire?intent=media", label: "Press Requests" },
+    { href: "/inquire", label: "Request a Quote" },
+    { href: "/inquire?experience=catering&from=/", label: "Catering & Trays" },
+    { href: "/inquire?intent=media", label: "Press Inquiries" },
   ],
 } as const;
 

@@ -118,8 +118,9 @@ test("security headers are sent", async ({ request }) => {
 test("unknown pages answer 404 with a way back", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
-  await expect(page.locator("h1")).toContainText("This table isn’t set.");
-  await expect(page.getByRole("link", { name: "Return home" })).toBeVisible();
+  await expect(page.locator("h1")).toContainText("Page not found.");
+  await expect(page.getByRole("link", { name: "Return Home" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Request a Quote" }).first()).toBeVisible();
 });
 
 // Conditional places (copy deck: Ray has not confirmed these service areas)
@@ -136,12 +137,17 @@ test("unconfirmed places are not published, and old addresses redirect", async (
   expect(await page.locator('a[href*="new-york"], a[href*="hamptons"], a[href*="florida"], a[href*="private-islands"]').count()).toBe(0);
 });
 
-// The home page follows the homepage directive's order (2026-12-08).
+// The home page follows the homepage directive's order (2026-12-08), with
+// the copy of the conversion pass (2026-12-09).
 test("the home page follows the copy deck", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("A table worth");
+  await expect(page.locator("h1")).toContainText("Exceptional dining.");
+  await expect(page.locator("h1")).toContainText("In your own home.");
+  const hero = page.locator("#hero-title").locator("xpath=ancestor::section[1]");
+  await expect(hero).toContainText("Johnson & Wales");
+  await expect(hero.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", /^\/inquire/);
   const h2 = await page.locator("main h2").allTextContents();
-  const order = ["The Jordan of cooking", "Make the occasion", "Italian roots.", "The craft behind", "A lifetime", "Cooking for those", "More than", "In print", "The rooms", "Tell Ray what"];
+  const order = ["The Jordan of cooking", "Private dining,", "Italian roots,", "The craft behind", "A lifetime", "Cooking for those", "Learn from", "In the press", "A closer look at", "Ready to plan"];
   const at = order.map((t) => h2.findIndex((h) => h.replace(/\s+/g, " ").includes(t)));
   expect(at.every((i) => i >= 0), JSON.stringify(h2)).toBe(true);
   expect([...at].sort((a, b) => a - b)).toEqual(at);
@@ -170,9 +176,10 @@ test("the home page features the Hartford Courant clipping", async ({ page }) =>
   const feature = page.locator("#courant");
   await expect(feature.locator("h2")).toHaveText("The Jordan of cooking");
   await expect(feature).toContainText("By Pam McLoughlin · December 14, 2025");
-  await expect(feature).toContainText("The headline's comparison is the newspaper's.");
-  await expect(feature.getByRole("link", { name: "Discover Chef Ray's story" })).toHaveAttribute("href", "/chef");
-  await expect(feature.getByRole("link", { name: "Explore press and media" })).toHaveAttribute("href", "/press");
+  await expect(feature).toContainText("In the Hartford Courant");
+  await expect(feature).not.toContainText("The headline's comparison");
+  await expect(feature.getByRole("link", { name: "Meet Chef Ray" })).toHaveAttribute("href", "/chef");
+  await expect(feature.getByRole("link", { name: "View Press Coverage" })).toHaveAttribute("href", "/press");
   const clip = feature.locator('button img[src*="press-courant-jordan"], button img[srcset*="press-courant-jordan"]').first();
   await clip.scrollIntoViewIfNeeded();
   await expect.poll(() => clip.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -194,5 +201,5 @@ test("the home page shows the cuisine spread and the CT Food & Fire Project", as
   for (const course of ["Secondi", "Pesce", "Primi", "Antipasti", "Dolci", "Per la festa"]) await expect(cuisine).toContainText(course);
   const fire = page.locator("section", { has: page.locator("#fire-title") });
   await expect(fire.locator('img[src*="fire-crew-m0046"], img[srcset*="fire-crew-m0046"]')).toHaveCount(1);
-  await expect(fire.getByRole("link", { name: "Discover the CT Food & Fire Project" })).toHaveAttribute("href", "/community");
+  await expect(fire.getByRole("link", { name: "Explore the Project" })).toHaveAttribute("href", "/community");
 });

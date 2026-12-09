@@ -7,21 +7,21 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "From Ray\u2019s kitchen | Chef Ray Gennaro",
-  description: "A closer look at the food, the craft and the experiences behind Chef Ray Gennaro's work: plates, a dish from start to finish, his cooking classes and Ray himself.",
+  title: "Portfolio | Chef Ray Gennaro, Private Chef in Connecticut",
+  description: "Photographs of Chef Ray Gennaro's food, kitchens, private events and cooking classes in Connecticut.",
   alternates: { canonical: "/gallery" },
-  openGraph: { title: "From Ray\u2019s kitchen | Chef Ray Gennaro", url: "/gallery" },
+  openGraph: { title: "Portfolio | Chef Ray Gennaro, Private Chef in Connecticut", url: "/gallery" },
 });
 
 export default function GalleryPage() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "From Ray\u2019s kitchen", path: "/gallery" }]} />
+      <Breadcrumbs items={[{ name: "Portfolio", path: "/gallery" }]} />
       <PageIntro
         id="gallery-page-title"
         eyebrow="Portfolio"
-        lines={["From Ray\u2019s", "kitchen."]}
-        lead={<p>A closer look at the food, the craft and the experiences behind Chef Ray&rsquo;s work. Select any photograph to see it large.</p>}
+        lines={["Food, kitchens", "and events."]}
+        lead={<p>A closer look at Chef Ray&rsquo;s work: plated dishes, catering, his kitchens and his classes. Select any photograph to enlarge it.</p>}
       />
       <section aria-label="Photographs" className="tone-dark section pt-0">
         <div className="container-x">
@@ -29,11 +29,8 @@ export default function GalleryPage() {
             eager={3}
             note={
               <p className="text-sm text-fg-muted">
-                <span className="text-eyebrow block">About these photographs</span>
-                <span className="mt-3 block">
-                  Authentic photography of {site.shortName} and his food, never generated or
-                  retouched beyond light and crop. Guests appear only from behind or not at all.
-                </span>
+                <span className="text-eyebrow block">Photography</span>
+                <span className="mt-3 block">Stealth Paradyse Studios and {site.publicName}.</span>
               </p>
             }
           />

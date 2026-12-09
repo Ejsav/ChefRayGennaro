@@ -32,42 +32,42 @@ const all: Place[] = [
     slug: "connecticut",
     name: "Connecticut",
     seo: {
-      title: "Private Chef in Connecticut | Ray Gennaro",
+      title: "Private Chef in Connecticut | Chef Ray Gennaro, New Haven",
       description:
-        "Private dinners, gatherings and culinary instruction with New Haven-rooted chef Ray Gennaro in Connecticut. Discuss a custom experience.",
+        "Hire Chef Ray Gennaro, a New Haven-rooted private chef, for dinners, celebrations, cooking lessons and catering in your Connecticut home. Request a quote.",
     },
-    eyebrow: "Connecticut · Private chef",
-    lines: ["Home is a good", "place to gather."],
-    deck: "Private dining with the warmth of an Italian-American kitchen, right where you live.",
+    eyebrow: "Private chef · Connecticut",
+    lines: ["A private chef", "in Connecticut."],
+    deck: "Private dinners, celebrations, cooking lessons and catering in your own home, from a chef raised in New Haven's Italian-American restaurant kitchens.",
     sections: [
       {
-        heading: "Connecticut is where Ray's story begins.",
+        heading: "Rooted in New Haven.",
         body: [
-          "The food traditions of New Haven are part of Ray's cooking. So is the experience of restaurant service and the pleasure of feeding people in a room where everyone knows each other.",
-          "A private dinner can turn a familiar space into the setting for a memorable night. The plan begins with the guests, the food and the way you want the evening to unfold.",
+          "Chef Ray grew up in his family's Italian-American restaurant kitchens in New Haven, cooked in restaurants across Connecticut and now runs his own private dining business, Chef Ray's Gourmet.",
+          "A private dinner turns your own home into the setting. Planning starts with your guests, the food and how you want the evening to feel.",
         ],
       },
       {
-        heading: "The evening, made for your space.",
+        heading: "Planned around your home.",
         body: [
-          "Homes are different. Kitchens are different. That's why we discuss equipment, service needs, dietary considerations and timing before confirming the plan.",
+          "Every home and kitchen is different, so equipment, service, dietary needs and timing are discussed with you before anything is confirmed.",
         ],
       },
       {
-        heading: "A reason to set the table.",
+        heading: "Popular occasions.",
         body: [],
-        labels: ["Dinner with friends", "Family celebrations", "A hands-on cooking experience"],
+        labels: ["Dinner with friends", "Birthdays and anniversaries", "Family celebrations", "Private cooking lessons", "Catering and trays"],
       },
       {
-        heading: "Start in Connecticut.",
-        body: ["Tell us where you'll gather, when you're thinking, and how many people are coming. We'll take it from there."],
+        heading: "Getting started.",
+        body: ["Tell Chef Ray the town, the date or a flexible window and an estimated guest count. He'll follow up to discuss the menu, availability and pricing."],
       },
     ],
-    cta: "Plan a Connecticut evening",
+    cta: "Request a Quote",
     faqs: [
-      { q: "Can I ask about an event outside New Haven?", a: "Yes. Ray is based in Connecticut. Share the town and venue, and we can review availability and the practical details." },
-      { q: "Can the menu accommodate dietary needs?", a: "Include all known allergies and preferences in your request. Menu possibilities are discussed individually before an engagement is confirmed." },
-      { q: "Is there a set price?", a: "Every proposal depends on the menu, number of guests, service needs, travel and setting. We discuss costs before you make a commitment." },
+      { q: "Do you cook outside New Haven?", a: "Yes. Chef Ray is based in Connecticut. Share your town and venue, and he'll confirm availability and the practical details." },
+      { q: "Can the menu accommodate dietary needs?", a: "Include every allergy and preference in your inquiry. What can be safely accommodated is discussed with you before the menu is agreed." },
+      { q: "How much does a private chef cost in Connecticut?", a: "Pricing depends on your menu, guest count, location and service requirements. Share a few details about your event so Chef Ray can prepare a personalized proposal." },
     ],
     inquiry: "dinner",
     plate: { tone: "ember", label: "In the open air", alt: "Chef Ray Gennaro outdoors in daylight.", slot: "place-connecticut" },
@@ -232,26 +232,26 @@ export const places = all.filter((p) => !p.conditional || site.confirmed[p.condi
 
 export const placesIndex = {
   seo: {
-    title: "Private Chef in Connecticut & Travel by Request | Chef Ray Gennaro",
+    title: "Where Chef Ray Cooks: Connecticut & Beyond | Chef Ray Gennaro",
     description:
-      "Chef Ray Gennaro is based in Connecticut and considers private dining and culinary experiences in other settings by arrangement.",
+      "Chef Ray Gennaro is a private chef based in Connecticut. Requests for other locations and unusual settings are considered individually.",
   },
-  eyebrow: "Place matters",
-  lines: ["The right table can be", "almost anywhere."] as [string, string],
+  eyebrow: "Where we cook",
+  lines: ["Based in Connecticut.", "Open to the right setting."] as [string, string],
   intro:
-    "Connecticut is home. If your occasion is somewhere else, tell us where and what you have in mind. Location, timing and facilities are part of the conversation before an engagement is confirmed.",
+    "Chef Ray cooks in homes across Connecticut. If your event is somewhere else, share the location and what you have in mind; travel, timing and facilities are discussed before anything is confirmed.",
   tiles: [
     {
       title: "Connecticut",
-      description: "From New Haven to the shoreline and beyond, home is where this story began.",
-      link: "Private chef in Connecticut",
+      description: "Private dinners, celebrations, lessons and catering across the state, from New Haven to the shoreline.",
+      link: "Private Chef in Connecticut",
       href: "/private-chef/connecticut",
       show: true,
     },
     {
       title: "A special destination",
-      description: "An estate, a waterfront home or a place with a story of its own. Share the details and we'll explore the possibilities.",
-      link: "Ask about a destination",
+      description: "An estate, a waterfront home or somewhere with a story of its own. Share the details, and Chef Ray will let you know what's possible.",
+      link: "Ask About a Destination",
       href: "/inquire?experience=destination",
       show: true,
     },
@@ -264,8 +264,8 @@ export const placesIndex = {
     },
   ].filter((t) => t.show),
   close: {
-    lines: ["Wherever the table is,", "the details matter."] as [string, string],
-    body: "The location is only the beginning. Tell us about the company, the occasion and the kind of meal you want to share.",
-    cta: "Ask about your location",
+    lines: ["Ready to plan", "your event?"] as [string, string],
+    body: "Share the location, the occasion and an estimated guest count, and Chef Ray will follow up.",
+    cta: "Request a Quote",
   },
 } as const;

@@ -27,7 +27,7 @@ function portrait(): string | null {
 
 export default async function OG() {
   const [first = "", ...rest] = site.name.split(" ");
-  const fonts = await ogFonts(first, `Chef ${rest.join(" ")} A table worth gathering around.`);
+  const fonts = await ogFonts(first, `Chef ${rest.join(" ")} Private dining in Connecticut.`);
   const face = portrait();
 
   return new ImageResponse(
@@ -59,7 +59,7 @@ export default async function OG() {
             {first}&nbsp;<span style={{ fontStyle: "italic" }}>{rest.join(" ")}</span>
           </div>
           <div style={{ marginTop: 34, fontSize: 30, color: "rgba(237,229,214,0.82)", fontStyle: "italic" }}>
-            A table worth gathering around.
+            Private dining in Connecticut.
           </div>
         </div>
       </div>

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.publicName,
-    title: "Chef Ray Gennaro | A table worth gathering around.",
+    title: "Chef Ray Gennaro | Private Chef in Connecticut",
     description: site.description,
     url: "/",
     locale: "en_US",

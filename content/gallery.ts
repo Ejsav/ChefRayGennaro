@@ -1,7 +1,7 @@
 import type { PlateTone } from "@/components/ui/Plate";
 import { slotImage } from "@/lib/media";
 
-// The portfolio: "From Ray's kitchen". Real photographs of Chef Ray's work,
+// The portfolio. Real photographs of Chef Ray's work,
 // grouped honestly by what they show and where they come from. They are not
 // one evening and never say so: the dishes and the teaching come from two
 // cooking classes, the finished-dish sequence from a studio session, and the
@@ -45,18 +45,18 @@ const shot = (slot: string, label: string, caption: string, tone: PlateTone = "s
 export const collections: Collection[] = [
   {
     id: "plates",
-    title: "From the kitchen",
-    note: "Plates from Ray's cooking classes, photographed as they were served.",
+    title: "Plated dishes",
+    note: "Dishes from Chef Ray's cooking classes, as they were served.",
     shots: [
-      shot("gallery-01", "Fried golden", "A rice ball fried golden and set on tomato sauce, with grated cheese and basil.", "linen", 5 / 4),
+      shot("gallery-01", "Fried rice ball", "A rice ball fried golden and set on tomato sauce, with grated cheese and basil.", "linen", 5 / 4),
       shot("gallery-02", "Linguine and shrimp", "Linguine with shrimp, served in a white bowl on white linen.", "linen"),
-      shot("gallery-03", "By hand", "Toasted bread with herbs, arranged by hand at the counter.", "linen", 4 / 5),
+      shot("gallery-03", "Toasts with herbs", "Toasted bread with herbs, arranged by hand at the counter.", "linen", 4 / 5),
     ],
   },
   {
     id: "sequence",
     title: "One dish, up close",
-    note: "Meatballs in tomato sauce, photographed in a studio session: the topping, the basil, the oil and the finished skillet.",
+    note: "Meatballs in tomato sauce, from the topping and basil to the finished skillet.",
     sequence: true,
     shots: [
       shot("gallery-04", "The topping", "A white topping piped by hand over the meatballs."),
@@ -67,8 +67,8 @@ export const collections: Collection[] = [
   },
   {
     id: "teaching",
-    title: "At the stove and the counter",
-    note: "Teaching at two cooking classes, and serving outdoors under a tent.",
+    title: "Classes and events",
+    note: "Teaching at two cooking classes, and serving guests outdoors under a tent.",
     shots: [
       shot("gallery-08", "Mid-class", "Reaching across the stove mid-class, with every pan going.", "ember", 4 / 5),
       shot("gallery-09", "Talking it through", "Tongs in hand, explaining to the room as he cooks.", "ember", 4 / 5),
@@ -79,8 +79,8 @@ export const collections: Collection[] = [
   },
   {
     id: "ray",
-    title: "Away from the stove",
-    note: "Chef Ray himself, in the studio and on a day outdoors.",
+    title: "Chef Ray",
+    note: "Portraits in the studio and outdoors.",
     shots: [
       shot("gallery-13", "Chef Ray", "Chef Ray Gennaro, in the studio."),
       shot("gallery-14", "In the doorway", "Laughing in an open doorway, in daylight.", "ember", 4 / 5),
@@ -94,9 +94,9 @@ export const collections: Collection[] = [
     // photograph at a time and stays hidden while empty. Screenshot-sized:
     // the enlarged view never shows them larger than their own pixels.
     id: "shared",
-    title: "Shared by Ray",
+    title: "From Chef Ray's kitchen",
     maxWidth: 1180,
-    note: "Plates and moments Ray has posted from his own work, shown no larger than he posted them.",
+    note: "Dishes and moments from Chef Ray's recent work.",
     shots: [
       shot("gallery-17", "On ice", "Lobster, oysters and shrimp on ice, with lemon and cups of red sauce.", "tide", 706 / 884),
       shot("gallery-18", "Lobster and pasta", "A lobster tail and shrimp over ribbons of pasta.", "linen", 705 / 742),

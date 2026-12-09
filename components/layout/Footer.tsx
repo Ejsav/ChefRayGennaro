@@ -14,7 +14,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <HeritageMark className="h-14 w-14" />
             <p className="mt-8 max-w-sm font-display text-[1.5rem] italic leading-snug text-fg/90">
-              A good evening starts with good company. The rest begins in the kitchen.
+              Private dining, celebrations and cooking classes in Connecticut, rooted in New Haven&apos;s Italian-American kitchens.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
@@ -34,21 +34,21 @@ export function Footer() {
                 ))}
               </ul>
             </nav>
-            <nav aria-label="Begin">
-              <p className="text-eyebrow">Begin</p>
+            <nav aria-label="Get in touch">
+              <p className="text-eyebrow">Get in touch</p>
               <ul className="mt-5 space-y-1">
                 {footerNav.begin.map((item) => (
                   <li key={item.label}><Link href={item.href} className={link}>{item.label}</Link></li>
                 ))}
                 {site.email ? (
-                  <li><a href={`mailto:${site.email}`} className={`${link} break-all`}>{site.email}</a></li>
+                  <li><a href={`mailto:${site.email}`} data-track="contact:email" className={`${link} break-all`}>{site.email}</a></li>
                 ) : null}
                 {site.social.instagram ? (
-                  <li><a href={`https://www.instagram.com/${site.social.instagram}/`} className={link} rel="me noopener" target="_blank">Instagram</a></li>
+                  <li><a href={`https://www.instagram.com/${site.social.instagram}/`} className={link} rel="me noopener" target="_blank" data-track="contact:instagram">Instagram @{site.social.instagram}</a></li>
                 ) : null}
               </ul>
               <p className="text-eyebrow mt-10">Based in</p>
-              <p className="mt-4 text-fg/85">Connecticut.<br />Travel considered by arrangement.</p>
+              <p className="mt-4 text-fg/85">Connecticut, with roots in New Haven.<br />Events elsewhere considered individually.</p>
             </nav>
           </div>
         </div>

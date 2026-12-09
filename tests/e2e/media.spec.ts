@@ -58,7 +58,7 @@ test.describe("photographs, as rendered", () => {
     const video = section.locator("video");
     await expect(video).toHaveCount(1);
     expect(await video.evaluate((v) => (v as HTMLVideoElement).muted)).toBe(true);
-    await expect(section.getByRole("button", { name: /Pause: Ray at the stove/ })).toBeVisible();
+    await expect(section.getByRole("button", { name: /Pause: Chef Ray at the stove/ })).toBeVisible();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.locator("main section").filter({ hasText: "The craft behind" }).locator("video")).toHaveCount(0);

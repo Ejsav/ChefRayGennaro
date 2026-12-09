@@ -246,11 +246,11 @@ export const pagePlans: PagePlan[] = [
     // matches galleryPicks in content/media.ts.
     page: "/gallery",
     sections: [
-      { section: "From the kitchen", slots: ["gallery-01", "gallery-02", "gallery-03"] },
+      { section: "Plated dishes", slots: ["gallery-01", "gallery-02", "gallery-03"] },
       { section: "One dish, up close", slots: ["gallery-04", "gallery-05", "gallery-06", "gallery-07"], sequence: true },
-      { section: "At the stove and the counter", slots: ["gallery-08", "gallery-09", "gallery-10", "gallery-11", "gallery-12"] },
-      { section: "Away from the stove", slots: ["gallery-13", "gallery-14", "gallery-15", "gallery-16"] },
-      { section: "Shared by Ray", slots: ["gallery-17", "gallery-18", "gallery-19", "gallery-20", "gallery-21", "gallery-22", "gallery-23", "gallery-24"] },
+      { section: "Classes and events", slots: ["gallery-08", "gallery-09", "gallery-10", "gallery-11", "gallery-12"] },
+      { section: "Chef Ray", slots: ["gallery-13", "gallery-14", "gallery-15", "gallery-16"] },
+      { section: "From Chef Ray's kitchen", slots: ["gallery-17", "gallery-18", "gallery-19", "gallery-20", "gallery-21", "gallery-22", "gallery-23", "gallery-24"] },
     ],
   },
   {

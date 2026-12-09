@@ -13,7 +13,7 @@ test("a signed invitation opens, keeps the name out of the page metadata, and is
   await expect(page.getByText("For June.")).toBeVisible();
   expect(await page.title()).not.toContain("Whitman");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.getByRole("link", { name: /Tell us about the gathering/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Start Your Inquiry/ })).toBeVisible();
 });
 
 test("expired and tampered invitations close politely", async ({ page }) => {
@@ -22,5 +22,5 @@ test("expired and tampered invitations close politely", async ({ page }) => {
   const t = token({ n: "Someone", x: Date.now() + 864e5 });
   await page.goto(`/invite/${t.slice(0, -2)}xx`);
   await expect(page.locator("h1")).toContainText("no longer available");
-  await expect(page.getByRole("link", { name: /Plan an evening/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Request a Quote/ }).first()).toBeVisible();
 });

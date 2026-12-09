@@ -1,6 +1,5 @@
-// Sample menus, verbatim from the approved copy deck
-// (docs/ray-master/01_WEBSITE_BLUEPRINT/01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md,
-// "03. MENUS"). They are illustrative examples, not historical menus and not
+// Sample menus, first written from the approved copy deck (docs/ray-master,
+// "03. MENUS"); page copy revised 2026-12-09. They are illustrative examples, not historical menus and not
 // current offerings: every dish is to be confirmed with Ray before it is
 // treated as one. The permanent disclaimer sits directly beneath them.
 //
@@ -82,21 +81,21 @@ export const menus: Menu[] = [
 
 export const menusPage = {
   seo: {
-    title: "Sample Menus | Chef Ray Gennaro",
+    title: "Sample Private Dining Menus | Chef Ray Gennaro, Connecticut",
     description:
-      "Explore illustrative Italian-American private dining menus and seasonal food ideas from Chef Ray Gennaro. Every proposal is discussed individually.",
+      "Sample Italian-American private dining menus from Chef Ray Gennaro in Connecticut. Each menu is tailored to your occasion; request one like it.",
   },
-  eyebrow: "The kitchen",
-  lines: ["The food is where the", "story gets interesting."] as [string, string],
+  eyebrow: "Sample menus",
+  lines: ["Menus inspired by tradition,", "created for you."] as [string, string],
   intro:
-    "A menu should sound like the night you want to have. These examples show different directions a gathering might take. They are not fixed packages or records of previous events.",
-  selector: "Explore a menu",
-  cta: "Start with this style of menu",
+    "Explore a selection of menus inspired by Chef Ray's Italian-American heritage, seasonal ingredients and years of professional culinary experience. Each private dining menu is tailored to your occasion and preferences.",
+  selector: "Choose a sample menu",
+  cta: "Request a Menu Like This",
   disclaimer:
-    "Sample concepts for inspiration only. Dishes, ingredients, service and availability are discussed with Chef Ray before a proposal is agreed. Menus may change with season, sourcing, allergies and preferences.",
+    "Sample menus for inspiration. Your menu is created with Chef Ray for your occasion, the season and your guests, including any allergies or dietary needs.",
   close: {
-    lines: ["You don't have to", "know the menu yet."] as [string, string],
-    body: "Tell us the occasion, the people and a few dishes you love. That's more than enough to begin.",
-    cta: "Plan your menu",
+    lines: ["You don't need", "the menu yet."] as [string, string],
+    body: "Tell Chef Ray the occasion, your guests and a few dishes you love. That's enough to start.",
+    cta: "Request a Quote",
   },
 } as const;

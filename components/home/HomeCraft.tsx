@@ -38,7 +38,7 @@ export function HomeCraft() {
             ))}
           </dl>
 
-          <a href={sources.consiglios.url} rel="noopener" target="_blank" className="group mt-10 flex items-center gap-5 bg-bg-elevated p-4 pr-6 transition-colors hover:bg-[rgb(var(--fg)/0.08)]" data-track="out:home-consiglios" data-reveal>
+          <a href={sources.consiglios.url} rel="noopener" target="_blank" className="group mt-10 flex items-center gap-5 bg-bg-elevated p-4 pr-6 transition-colors hover:bg-[rgb(var(--fg)/0.08)]" data-track="out:class-registration" data-reveal>
             {venue ? (
               <Image src={venue.src} alt={venue.alt} width={venue.width ?? 700} height={venue.height ?? 700} sizes="96px" className="h-20 w-20 shrink-0 object-cover sm:h-24 sm:w-24" />
             ) : null}

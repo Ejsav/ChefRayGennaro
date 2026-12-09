@@ -52,7 +52,7 @@ export function AlsoByArrangement() {
         {photo ? (
           // A screenshot crop (544 px wide): never shown larger than that.
           <div className="w-full max-w-[440px] md:col-span-4 md:col-start-9 md:self-center">
-            <Plate tone="ember" slot={photo} alt="" label="Trays, as Ray posted them" sizes="(min-width: 768px) 440px, 100vw" />
+            <Plate tone="ember" slot={photo} alt="" label="Catering trays" sizes="(min-width: 768px) 440px, 100vw" />
           </div>
         ) : null}
       </div>
