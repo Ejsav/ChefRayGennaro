@@ -1,59 +1,87 @@
-// Questions, verbatim from the approved copy deck
-// (docs/ray-master/01_WEBSITE_BLUEPRINT/01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md,
-// "12. QUESTIONS"). No price, deposit, cancellation, staffing or notice
-// figure is published until Ray approves one in writing.
+// Frequently asked questions. Rewritten in the copy and conversion pass of
+// 2026-12-09. No price, minimum, deposit, fee, cancellation term, staffing
+// level or notice period is published: none has been approved by Ray. Answers
+// say what the proposal settles rather than promising inclusions.
 
-export const faqGroups: { title: string; faqs: { q: string; a: string }[] }[] = [
+export type Faq = { id: string; q: string; a: string };
+
+export const faqGroups: { title: string; faqs: Faq[] }[] = [
   {
-    title: "Planning",
+    title: "Booking and pricing",
     faqs: [
-      { q: "How do I begin?", a: "Send an inquiry with the date, location, occasion and approximate number of guests. Include anything else you already know. We will review the details and discuss the next steps." },
-      { q: "How far ahead should I reach out?", a: "As early as you can, especially for holidays, larger occasions or unusual settings. If your date is close, you're still welcome to ask." },
-      { q: "Is there a minimum or maximum number of guests?", a: "Tell us how many people you're inviting. The right format, staffing and availability are determined for each request." },
-      { q: "Is there a minimum price?", a: "Pricing is not presented as a fixed package on this website. The proposed cost depends on your menu, setting, number of guests and services required. You can share a budget in your inquiry to help guide the conversation." },
-      { q: "When is a date confirmed?", a: "A date is not confirmed just by submitting an inquiry. Availability, pricing and terms are agreed directly before any reservation is finalized." },
+      { id: "cost", q: "How much does a private chef experience cost?", a: "Pricing depends on your menu, guest count, location and service requirements. Share a few details about your event so Chef Ray can prepare a personalized proposal." },
+      { id: "book", q: "How do I book?", a: "Start with the inquiry form. Tell Chef Ray what kind of experience you have in mind, the date or a flexible window, the town and an estimated guest count. He'll follow up to talk through the menu, availability and pricing." },
+      { id: "confirmed", q: "When is my date confirmed?", a: "Not when you submit an inquiry. Your date is confirmed only once you've agreed the menu, pricing and terms directly with Chef Ray." },
+      { id: "lead-time", q: "How far in advance should I reach out?", a: "As early as you can, especially for holidays and larger events. If your date is close, it's still worth asking." },
+      { id: "included", q: "What's included?", a: "It depends on the event. Your proposal sets out what Chef Ray will provide, from the menu and cooking to service, equipment and cleanup, so you know exactly what's included before you book." },
+      { id: "guests", q: "Is there a minimum or maximum number of guests?", a: "Tell us how many guests you're expecting. The right format and availability are worked out for each event." },
     ],
   },
   {
-    title: "Food and service",
+    title: "Menus and food",
     faqs: [
-      { q: "Can we choose what to eat?", a: "Absolutely. Tell us the dishes you love, things you'd rather avoid and the overall feeling you want. The menu conversation starts there." },
-      { q: "Can you accommodate food allergies?", a: "Please disclose every allergy and dietary requirement before the menu is agreed. We will discuss what can be safely accommodated for the specific setting. Cross-contact and kitchen limitations must be evaluated individually." },
-      { q: "Are the sample menus fixed?", a: "No. They are examples to help spark ideas. They are not a promise that particular dishes, ingredients or courses will always be available." },
-      { q: "Will serving staff and equipment be included?", a: "That depends on the event. The proposal should identify the chef's responsibilities, the service team if needed, equipment, rentals and any additional charges." },
-      { q: "Do we need a professional kitchen?", a: "Not always, but the facilities matter. Share what the kitchen is like and we can discuss what may be possible." },
-      { q: "What happens with setup and cleanup?", a: "Setup and cleanup responsibilities are clarified in the proposal so you know what is included before booking." },
+      { id: "menu", q: "Can I personalize the menu?", a: "Yes. Every private dining menu is created for the occasion. Tell Chef Ray the dishes you love, anything you'd rather avoid and the kind of evening you have in mind." },
+      { id: "sample-menus", q: "Are the sample menus fixed?", a: "No. They're examples to spark ideas, not a set list. You can ask for a menu like one of them, and it will be adapted to your event." },
+      { id: "dietary", q: "Can you accommodate allergies and dietary needs?", a: "Please share every allergy and dietary requirement before the menu is agreed. Chef Ray will discuss what can be safely accommodated in your setting. The risk of cross-contact and the limits of each kitchen are assessed individually, so no menu can be guaranteed free of an allergen until that conversation has happened." },
     ],
   },
   {
-    title: "Travel and occasions",
+    title: "At your home",
     faqs: [
-      { q: "Where is Chef Ray based?", a: "Connecticut, with roots in New Haven. Travel outside Connecticut is considered individually and subject to availability." },
-      { q: "Can I inquire about a yacht, island or destination?", a: "Yes. Please include the location, access and kitchen details. An inquiry is not a guarantee that a setting can be accommodated." },
-      { q: "Does Ray offer cooking lessons?", a: "Ray has led Italian cooking classes and demonstrations. Private lessons and new sessions are subject to format and date availability." },
-      { q: "Do you work with event planners?", a: "Planners and hosts can both submit inquiries. Please tell us who is coordinating the event and the best way to reach them." },
+      { id: "kitchen", q: "What do I need in my kitchen?", a: "A working kitchen is usually enough, but the details matter. Describe your kitchen in the inquiry and Chef Ray will let you know what's needed." },
+      { id: "equipment", q: "Will Chef Ray bring equipment?", a: "Equipment is discussed for each event and listed in your proposal, along with any rentals." },
+      { id: "cleanup", q: "Who handles cleanup?", a: "Cleanup is agreed in your proposal, so you know what's included before you book." },
+      { id: "area", q: "Where does Chef Ray cook?", a: "Chef Ray is based in Connecticut, with roots in New Haven. Events outside Connecticut are considered individually." },
+    ],
+  },
+  {
+    title: "Catering, classes and gifts",
+    faqs: [
+      { id: "catering", q: "Do you offer catering?", a: "Yes. Chef Ray's Gourmet offers catering and trays for homes, holidays and offices. Tell Chef Ray the date, the number of people and what you'd like, and he'll follow up with options." },
+      { id: "classes", q: "Does Chef Ray teach cooking classes?", a: "Yes. Chef Ray leads Italian cooking demonstrations at Consiglio's in New Haven, which Consiglio's books directly, and offers private lessons in your own kitchen by arrangement." },
+      { id: "gift", q: "Can I give an experience as a gift?", a: "Yes. Tell Chef Ray who it's for and what you have in mind, a dinner or a lesson, and he'll arrange the details with you." },
+      { id: "planners", q: "Do you work with event planners and venues?", a: "Yes. Planners and venues can use the same inquiry. Let us know who is coordinating the event and the best way to reach them." },
     ],
   },
   {
     title: "Privacy",
     faqs: [
-      { q: "Will you publish images from my event?", a: "Please tell us if privacy is important to your event. Photography, social sharing and publicity terms should be discussed and agreed in writing before the engagement." },
-      { q: "Can I ask a question without submitting a full plan?", a: "Yes. Share what you know and use the notes field for anything you're unsure about." },
+      { id: "photos", q: "Will photos from my event be published?", a: "Not without your agreement. If privacy matters for your event, say so, and photography and social sharing will be agreed with you in writing." },
+      { id: "question-only", q: "Can I ask a question without a full plan?", a: "Of course. Share what you know and use the notes field for anything you're unsure about." },
     ],
   },
 ];
 
+const byId = new Map(faqGroups.flatMap((g) => g.faqs).map((f) => [f.id, f]));
+/** A short set of questions to place next to a call to action. */
+export const faqSubset = (...ids: string[]) => ids.map((id) => byId.get(id)).filter((f): f is Faq => !!f);
+
+/** The pricing model, in one paragraph, wherever pricing comes up. */
+export const pricingNote =
+  "Pricing depends on your menu, guest count, location and service requirements. Share a few details about your event so Chef Ray can prepare a personalized proposal.";
+
+/** How an inquiry becomes an event. Only practices the site already states. */
+export const howItWorks = {
+  eyebrow: "How it works",
+  heading: "Three steps to your event.",
+  steps: [
+    { title: "Tell us about your occasion", body: "Share the kind of experience, the date or a flexible window, the town and an estimated guest count." },
+    { title: "Create your menu", body: "Chef Ray talks with you about the menu, your guests' preferences and any dietary needs." },
+    { title: "Finalize your experience", body: "You receive a proposal with the menu, pricing and details. Your date is confirmed only once you've agreed to it." },
+  ],
+} as const;
+
 export const questionsPage = {
   seo: {
-    title: "Private Chef Questions | Chef Ray Gennaro",
-    description: "Answers about requesting private dining, menus, locations, dietary needs and events with Chef Ray Gennaro.",
+    title: "Private Chef FAQs: Pricing, Menus & Booking | Chef Ray Gennaro",
+    description: "Answers to common questions about booking Chef Ray Gennaro in Connecticut: pricing, menus, dietary needs, kitchens, catering, classes and gifts.",
   },
-  eyebrow: "Before you begin",
-  lines: ["A few things you", "might want to know."] as [string, string],
-  intro: "Every gathering is different. Here's how to get a conversation started.",
+  eyebrow: "FAQs",
+  lines: ["Frequently asked", "questions."] as [string, string],
+  intro: "Pricing, menus, dietary needs and what happens after you inquire. If your question isn't here, ask it in your inquiry.",
   close: {
-    lines: ["Ready to talk", "about yours?"] as [string, string],
-    body: "No perfect plan required. Just a good starting point.",
-    cta: "Send an inquiry",
+    lines: ["Ready to plan", "your event?"] as [string, string],
+    body: "You don't need every detail. A date, a town and a guest estimate are enough to start.",
+    cta: "Request a Quote",
   },
 } as const;

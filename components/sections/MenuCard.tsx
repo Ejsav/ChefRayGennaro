@@ -103,7 +103,7 @@ export function MenuCard({ menus }: { menus: Menu[] }) {
         </div>
         <p className="mx-auto mt-8 max-w-[34rem] text-center text-sm leading-relaxed text-fg-muted">{menusPage.disclaimer}</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-          <Cta href={`/inquire?menu=${menu.slug}`} track="cta:menu-begin">{menusPage.cta}</Cta>
+          <Cta href={`/inquire?menu=${menu.slug}`} track="cta:menu-request">{menusPage.cta}</Cta>
         </div>
       </div>
     </div>

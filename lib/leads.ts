@@ -40,6 +40,22 @@ const env = () => ({
   hookSecret: process.env.LEADS_WEBHOOK_SECRET,
 });
 
+/** True when at least one channel a person reads is configured. */
+export function deliveryConfigured() {
+  const e = env();
+  return !!(e.key && e.to && e.from) || !!e.hook;
+}
+
+/**
+ * Whether the form may submit. Locally and in CI an unconfigured lead is
+ * logged (development); on a production deployment without a channel the form
+ * instead prepares a message for the visitor to send directly, so nobody
+ * spends time on a request that cannot reach Ray.
+ */
+export function deliveryReady() {
+  return deliveryConfigured() || process.env.VERCEL_ENV !== "production";
+}
+
 /** A short, unguessable reference such as RG-7K2QXM. */
 export function reference(prefix: string) {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { primaryAction } from "@/lib/site";
 
 // Phones get the next step where the thumb already is. It arrives once the
 // opening has been seen, rests in the safe area above the home indicator, and
@@ -34,8 +35,8 @@ export function MobileBar() {
       )}
     >
       <div className="pointer-events-auto flex h-14 w-full max-w-md items-stretch border border-[rgb(var(--brass)/0.55)] bg-[rgba(17,12,9,0.86)] text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[rgb(var(--ivory))] backdrop-blur-xl">
-        <Link href="/inquire" tabIndex={tab} data-track="cta:mobile-bar" className="flex min-w-0 flex-1 items-center justify-between gap-3 px-5 transition-transform active:scale-[0.98]">
-          <span>Plan an evening</span>
+        <Link href={primaryAction.href} tabIndex={tab} data-track="cta:mobile-bar" className="flex min-w-0 flex-1 items-center justify-between gap-3 px-5 transition-transform active:scale-[0.98]">
+          <span>{primaryAction.label}</span>
           <Arrow />
         </Link>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { experiences, experiencesPage } from "@/content/experiences";
 import { PageIntro } from "@/components/sections/PageIntro";
+import { HowItWorks } from "@/components/sections/HowItWorks";
 import { InquiryClose } from "@/components/sections/InquiryClose";
 import { Plate } from "@/components/ui/Plate";
 import { Cta } from "@/components/ui/Cta";
@@ -76,11 +77,11 @@ export default function ExperiencesPage() {
 
                 <dl className="mt-12 grid max-w-[34rem] gap-8 border-t border-line pt-8 sm:grid-cols-2" data-reveal>
                   <div>
-                    <dt className="text-eyebrow">Who it suits</dt>
+                    <dt className="text-eyebrow">Who it&apos;s for</dt>
                     <dd className="mt-3 text-fg-muted">{exp.forWhom}</dd>
                   </div>
                   <div>
-                    <dt className="text-eyebrow">How it begins</dt>
+                    <dt className="text-eyebrow">How planning begins</dt>
                     <dd className="mt-3 text-fg-muted">{exp.begins}</dd>
                   </div>
                 </dl>
@@ -98,7 +99,7 @@ export default function ExperiencesPage() {
                 </div>
 
                 <div className="mt-12" data-reveal>
-                  <Cta href={`/inquire?experience=${exp.slug}`} variant="quiet" track={`cta:experience-${exp.slug}`}>{exp.cta}</Cta>
+                  <Cta href={`/inquire?experience=${exp.slug}`} track={`cta:experience-${exp.slug}`}>{exp.cta}</Cta>
                 </div>
               </div>
             </div>
@@ -109,6 +110,7 @@ export default function ExperiencesPage() {
       <Teaching />
       <AlsoByArrangement />
 
+      <HowItWorks track="cta:experiences-how" />
       <InquiryClose close={{ lines: page.end.lines, body: page.end.body, primary: { href: "/inquire", label: page.end.cta } }} track="cta:experiences-end" />
     </>
   );

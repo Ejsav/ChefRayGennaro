@@ -512,7 +512,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro cooking in a home kitchen: bruschetta, a skillet, a finished plate. |
 | Authenticity | Ray's own footage; edits: crop and resize only. Credit: Ray's own footage (as posted on Instagram); published silent. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `film-kitchen-as3dd-poster`
 
@@ -530,7 +530,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro in a black T-shirt and black gloves, at work in a home kitchen. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Frame from the same clip (0.3 s). |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `ig-private-table-b004-03`
 
@@ -836,7 +836,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Hartford Courant clipping headlined “The Jordan of cooking”, with the subhead “Chef Ray makes house calls, never leaves a mess”, by Pam McLoughlin. The photograph shows Chef Ray Gennaro in a black cap and gloves spooning sauce over a row of plated salads on a wooden island in a home kitchen. |
 | Authenticity | Authentic photograph; edits: re-encoded only; never cropped. Credit: Hartford Courant, 14 December 2025 (photograph credited “Courtesy”). |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded. Selected by Eric for the homepage as the exact clipping to show. The article and its layout are the Hartford Courant's; it is shown whole, attributed, and linked to the publisher.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded. Selected by Eric for the homepage as the exact clipping to show. The article and its layout are the Hartford Courant's; it is shown whole, attributed, and linked to the publisher.) |
 
 ### `ig-lobster-tails-b007-01`
 
@@ -854,7 +854,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Stuffed lobster tails with a browned crumb topping, lemon slices and chopped herbs, arranged in a metal tray. |
 | Authenticity | Authentic photograph; edits: crop and resize only. Credit: Chef Ray Gennaro (posted on @chefraygennaro). |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `dish-entree-m0174`
 
@@ -872,7 +872,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | A plated entrée: a dark-glazed roast stacked over sautéed greens in a pool of sauce, topped with pea shoots, on a grey stoneware plate. |
 | Authenticity | Authentic photograph; edits: resized only; the © Stealth Paradyse notice is kept. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `dish-fish-m0161`
 
@@ -890,7 +890,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | A seared fish fillet over greens in a golden broth with olives and roasted tomatoes, topped with micro herbs, in a white square bowl. |
 | Authenticity | Authentic photograph; edits: resized only; the © Stealth Paradyse notice is kept. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `dish-spaghetti-m0179`
 
@@ -908,7 +908,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Olive oil poured in a thin stream over a bowl of spaghetti with toasted crumbs, on a dark wooden table. |
 | Authenticity | Authentic photograph; edits: resized only; the © Stealth Paradyse notice is kept. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `dish-croquettes-m0191`
 
@@ -926,7 +926,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Golden fried croquettes arranged around a salad garnish with a tomato rose, on a white platter on a marble counter. |
 | Authenticity | Authentic photograph; edits: resized only; the © Stealth Paradyse notice is kept. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `fire-crew-m0046`
 
@@ -944,7 +944,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro with three firefighters in front of a New Haven fire engine, holding a stack of foil trays. |
 | Authenticity | Authentic photograph; edits: resized only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `class-demo-m0040`
 
@@ -962,7 +962,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro cooking at an induction counter during a class, pans in front of him and a guest watching in the foreground. |
 | Authenticity | Authentic photograph; edits: resized only. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `service-kitchen-m0136`
 
@@ -980,7 +980,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro in a black apron and gloves passing a plated course across a stainless commercial kitchen. |
 | Authenticity | Authentic photograph; edits: resized only; the © Stealth Paradyse notice is kept. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `event-room-m0138`
 
@@ -998,7 +998,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | A full banquet room of guests at round tables, mid-meal. |
 | Authenticity | Authentic photograph; edits: resized only; the © Stealth Paradyse notice is kept. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ### `buffet-m0141`
 
@@ -1016,7 +1016,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Treatment | photo |
 | Alt text | Chef Ray Gennaro, smiling, setting out a long buffet of salads and trays in a bright function room. |
 | Authenticity | Authentic photograph; edits: resized only; the © Stealth Paradyse notice is kept. Credit: Stealth Paradyse Studios. |
-| Rights · approval | licensed · approved (Eric Jokl, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
+| Rights · approval | licensed · approved (Eric, creative director, 2026-12-08 (homepage directive, section 04): full permission and authority to use the photography and visual materials supplied for Chef Ray Gennaro's website, including watermarked photographer exports, newspaper imagery, frames with recognizable guests and supplied video footage. Watermarks and credits are kept; music is excluded.) |
 
 ## Registered, not placed
 

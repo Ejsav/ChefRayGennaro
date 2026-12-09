@@ -28,7 +28,7 @@ export function NamedDishes() {
         </div>
         {photo ? (
           <div className="w-full max-w-[460px] md:col-span-4 md:col-start-9 md:self-center">
-            <Plate tone="ember" slot={photo} alt="" ratio="aspect-square" label="Sausage and peppers, as Ray posted it" sizes="(min-width: 768px) 460px, 100vw" />
+            <Plate tone="ember" slot={photo} alt="" ratio="aspect-square" label="Sausage and peppers" sizes="(min-width: 768px) 460px, 100vw" />
           </div>
         ) : null}
       </div>

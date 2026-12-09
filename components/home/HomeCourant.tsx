@@ -42,7 +42,8 @@ export function HomeCourant() {
             <footer className="mt-3 text-[0.7rem] uppercase tracking-[0.2em] text-fg-muted">{courant.quoteBy}</footer>
           </blockquote>
 
-          <ul className="mt-10 grid gap-x-8 border-t border-[rgb(var(--fg)/0.16)] sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2" data-reveal>
+          <p className="text-eyebrow mt-10" data-reveal>{courant.detailsNote}</p>
+          <ul className="mt-4 grid gap-x-8 border-t border-[rgb(var(--fg)/0.16)] sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2" data-reveal>
             {courant.details.map((d) => (
               <li key={d} className="flex items-baseline gap-3 border-b border-[rgb(var(--fg)/0.16)] py-3.5">
                 <span aria-hidden className="h-1 w-1 shrink-0 translate-y-[-0.2em] rounded-full bg-accent" />
@@ -50,7 +51,6 @@ export function HomeCourant() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-fg-muted" data-reveal>{courant.detailsNote} {courant.headlineNote}</p>
 
           <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6" data-reveal>
             <Cta href={courant.primary.href} track="cta:home-courant-story">{courant.primary.label}</Cta>

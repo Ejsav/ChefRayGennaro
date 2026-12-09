@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { captureAttribution } from "@/lib/attribution";
@@ -12,6 +13,14 @@ import { track } from "@/lib/analytics";
 const onVercel = !!process.env.NEXT_PUBLIC_VERCEL_ENV;
 const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 export function Telemetry() {
+  const pathname = usePathname();
+  // The last page seen before the inquiry: travels with the lead as its
+  // source page (a path only, never a query string).
+  useEffect(() => {
+    if (pathname && !pathname.startsWith("/inquire")) {
+      try { sessionStorage.setItem("rg:last-page", pathname); } catch {}
+    }
+  }, [pathname]);
   useEffect(() => {
     captureAttribution();
     const onClick = (e: MouseEvent) => {

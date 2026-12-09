@@ -22,7 +22,7 @@ export const metadata: Metadata = pageMeta({
 export default function ChefPage() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Meet Ray", path: "/chef" }]} />
+      <Breadcrumbs items={[{ name: "Meet the Chef", path: "/chef" }]} />
       <PageIntro id="chef-page-title" eyebrow={page.eyebrow} lines={page.lines} lead={<p>{page.deck}</p>}>
         <div className="mt-12 md:mt-14 md:grid md:grid-cols-12">
           <div className="md:col-span-6 md:col-start-7">

@@ -19,15 +19,15 @@ export type Chapter = {
 
 export const chefPage = {
   seo: {
-    title: "Meet Chef Ray Gennaro | New Haven Roots",
+    title: "Meet Chef Ray Gennaro | Private Chef from New Haven, CT",
     description:
-      "Meet Chef Ray Gennaro, a Connecticut chef shaped by New Haven's Italian-American kitchens, restaurant cooking, private dining and teaching.",
+      "Chef Ray Gennaro grew up in his family's Italian-American restaurant kitchens in New Haven, trained at Johnson & Wales and now cooks private dinners, catering and classes across Connecticut.",
   },
-  eyebrow: "The chef",
-  lines: ["Good food has always", "been personal to Ray."] as [string, string],
-  deck: "Long before private dining, there was the family kitchen. Before the big nights, there were long days on the line.",
-  cta: "Plan an evening with Ray",
-  timeline: { eyebrow: "Career", heading: "From the family line to his own table.", note: "Dates are as broad as the sources allow. Each line names where it comes from." },
+  eyebrow: "Meet the chef",
+  lines: ["Chef Ray", "Gennaro."] as [string, string],
+  deck: "Raised in his family's Italian-American restaurant kitchens in New Haven, trained at Johnson & Wales and shaped by years in Connecticut restaurants, Chef Ray now brings that experience to private dinners, celebrations and classes.",
+  cta: "Request a Quote",
+  timeline: { eyebrow: "Culinary career", heading: "Explore his culinary career.", note: "Each entry links to its sources." },
 } as const;
 
 export const chapters: Chapter[] = [
@@ -37,9 +37,8 @@ export const chapters: Chapter[] = [
     kicker: "Where it started",
     heading: "Raised around the table.",
     body: [
-      "Ray grew up in his father's restaurant kitchens around New Haven. Chef Gennaro, born in Amalfi, owned and cooked in restaurants of his own, among them Gennaro's Ristorante D'Amalfi, Amalfi Grille, Christina's Cafe and Ristorante Amalfi.",
-      "Ray was on the line at Gennaro's from a young age, learning early that cooking is both a craft and a way of taking care of people.",
-      "A family meal was never just what appeared on the plate. It was the work behind it, the stories around it and the feeling that there was always room for one more.",
+      "Chef Ray Gennaro grew up in his family's restaurant kitchens around New Haven. His father, Chef Gennaro, was born in Amalfi and owned and cooked in restaurants of his own, among them Gennaro's Ristorante D'Amalfi, Amalfi Grille, Christina's Cafe and Ristorante Amalfi.",
+      "Ray worked the line at Gennaro's from a young age. It's where he learned that cooking is a craft, and a way of looking after people.",
     ],
     caption: "New Haven roots",
     plate: { slot: "chapter-roots", tone: "ember", alt: "An archival photograph lettered Gennaro's Ristorante d'Amalfi: a chef in whites and a tall toque behind a table of seafood and roasted dishes." },
@@ -50,9 +49,9 @@ export const chapters: Chapter[] = [
     kicker: "The kitchen",
     heading: "The lessons of the line.",
     body: [
-      "He trained in culinary arts at Johnson & Wales University, then came home to run Christina's Cafe, which his father passed to him after college.",
-      "Kitchens across Connecticut followed, including the Waverly Inn in Chester, La Foresta in Killingworth and Consiglio's in New Haven. More recently News 12 visited Michelina's on State Street, where Ray's menu ranged across American, Spanish and Italian cooking.",
-      "Professional kitchens bring their own kind of education: speed, patience, preparation, the discipline of making something right again and again. Those years shaped a style that values flavor without forgetting the people being fed.",
+      "He studied culinary arts at Johnson & Wales University, then came home to run Christina's Cafe, which his father passed to him after college.",
+      "Restaurant kitchens across Connecticut followed, including the Waverly Inn in Chester, La Foresta in Killingworth and Consiglio's in New Haven. More recently, News 12 featured his menu at Michelina's on State Street, which ranged across American, Spanish and Italian cooking.",
+      "Those years taught him speed, preparation and consistency, and shaped a style that puts flavor first without forgetting the people at the table.",
     ],
     caption: "The craft",
     plate: { slot: "chapter-kitchen", tone: "smoke", alt: "Chef Ray Gennaro at the stove during a class, pans going, seen from the side." },
@@ -60,14 +59,13 @@ export const chapters: Chapter[] = [
   {
     id: "the-private-table",
     numeral: "III",
-    kicker: "The private table",
-    heading: "A different kind of service.",
+    kicker: "Private dining",
+    heading: "Cooking in his clients' homes.",
     body: [
-      "Cooking for someone in their own space changes the conversation. You learn what they enjoy, what they are celebrating and what will make the evening feel natural to them.",
-      "After years cooking privately for clients around the country, Ray now does it through his own business, Chef Ray's Gourmet. When the Hartford Courant followed his house calls in December 2025, it found him bringing his own equipment, cooking for groups of up to twenty and leaving the kitchen clean.",
-      "The setting can change from one engagement to the next, but the intention stays the same: cook with care and make the gathering matter.",
+      "After years cooking privately for clients around the country, Ray founded Chef Ray's Gourmet, his private dining and catering business in Connecticut.",
+      "Cooking in someone's home means learning what they enjoy, what they're celebrating and how they want the evening to feel. The Hartford Courant's December 2025 feature on his house calls described him bringing his own equipment, cooking for groups of up to twenty and leaving the kitchen clean.",
     ],
-    caption: "Dining by arrangement",
+    caption: "Private dining",
     plate: { slot: "chapter-private", tone: "tide", alt: "Chef Ray Gennaro spooning green sauce onto a row of plated courses in a bright home kitchen." },
   },
   {
@@ -76,8 +74,8 @@ export const chapters: Chapter[] = [
     kicker: "The teacher",
     heading: "Some things are better shared.",
     body: [
-      "Ray also teaches: Italian cooking demonstrations at Consiglio's in New Haven, each a four-course dinner with a recipe booklet to take home, and hands-on classes at The Kitchen Company in North Haven. It is the kind of practical kitchen knowledge you can take home and use again.",
-      "The point isn't to make cooking complicated. It's to understand why the small things make a difference.",
+      "Ray also teaches. He leads Italian cooking demonstrations at Consiglio's in New Haven, each with a four-course dinner and a recipe booklet to take home, and has taught hands-on classes at The Kitchen Company in North Haven.",
+      "His aim is practical: to show why the small things make a difference, so guests can cook the dish again at home.",
     ],
     caption: "At the stove",
     plate: { slot: "chapter-teacher", tone: "linen", alt: "Chef Ray Gennaro facing a cooking class from behind the counter, a knife in his hand." },
@@ -88,8 +86,8 @@ export const chapters: Chapter[] = [
     kicker: "Today",
     heading: "Still cooking for the people at the table.",
     body: [
-      "Whether it's a small dinner or a gathering with more to celebrate, Ray brings the same attention to the food and the people enjoying it.",
-      "Beyond the private table he caters and delivers trays across Connecticut. Since 2020 he has cooked for the state's fire departments through the CT Food & Fire Project, and he has mentored young cooks through the Share Your Skills program.",
+      "Today Chef Ray cooks private dinners and celebrations, and offers catering and trays across Connecticut.",
+      "Since 2020 he has cooked for the state's fire departments through the CT Food & Fire Project, and he has mentored young cooks through the Share Your Skills program. His work has been featured in the Hartford Courant and the New Haven Register, and on News 12 and WTNH.",
     ],
     caption: "Today",
     plate: { slot: "chapter-today", tone: "ember", alt: "Chef Ray Gennaro outside a firehouse." },

@@ -2,55 +2,62 @@ import { menus } from "@/content/menus";
 import { places } from "@/content/places";
 
 // ─────────────────────────────────────────────────────────────────────────
-// The inquiry's vocabulary, verbatim from the approved copy deck
-// (docs/ray-master/01_WEBSITE_BLUEPRINT/01_FINAL_WORD_FOR_WORD_WEBSITE_COPY.md,
-// "13. INQUIRE"). Shared by the conversational client (questions, options,
-// review) and the API route (validation, the email to the office).
+// The inquiry's vocabulary, shared by the three-stage client (questions,
+// options, summary) and the API route (validation, the email to the office).
+// Revised in the copy and conversion pass of 2026-12-09.
 // ─────────────────────────────────────────────────────────────────────────
 
 type Opt<T extends string = string> = { id: T; label: string; hint?: string };
 
-// 1. First, who's reaching out?
+// Who is writing. Hosting is assumed; the visitor can say otherwise in the
+// optional details. A collaboration (press, community, partners, education)
+// takes its own short path.
 export const roles = [
   { id: "host", label: "I'm hosting" },
-  { id: "someone", label: "I'm planning for someone else" },
+  { id: "someone", label: "I'm planning it for someone else" },
   { id: "planner", label: "I'm a planner or venue" },
-  { id: "collaboration", label: "I'm asking about a collaboration" },
+  { id: "collaboration", label: "Press, community or a collaboration" },
 ] as const satisfies readonly Opt[];
 
-// 2. What are you thinking about?
+// The experience. Labels are what a host would call it.
 export const forms = [
-  { id: "dinner", label: "A private dinner" },
-  { id: "celebration", label: "A celebration" },
-  { id: "lesson", label: "Cooking with Ray" },
-  { id: "destination", label: "A destination or unusual setting" },
+  { id: "dinner", label: "Private dinner" },
+  { id: "celebration", label: "Celebration or special occasion" },
+  { id: "lesson", label: "Private cooking lesson" },
   { id: "catering", label: "Catering or trays" },
-  { id: "gift", label: "An evening given as a gift" },
+  { id: "gift", label: "A gift experience" },
+  { id: "destination", label: "Destination or unusual setting" },
   { id: "other", label: "Something else" },
 ] as const satisfies readonly Opt[];
 
-// 4. Do you have a date in mind?
 export const dateOptions = [
-  { id: "exact", label: "Exact date" },
-  { id: "flexible", label: "Flexible dates" },
+  { id: "exact", label: "I have a date" },
+  { id: "flexible", label: "My dates are flexible" },
   { id: "exploring", label: "Just exploring" },
 ] as const satisfies readonly Opt[];
 
-// 8. Is there a budget range you'd like us to keep in mind?
 export const budgetOptions = [
-  { id: "range", label: "I have a range" },
+  { id: "range", label: "I have a range in mind" },
   { id: "guidance", label: "I'd like guidance" },
   { id: "private", label: "Prefer not to say" },
 ] as const satisfies readonly Opt[];
 
 export const isCollab = (a: Partial<Answers>) => a.role === "collaboration";
 
-// Field messages, verbatim from the deck's form controls.
+// Field messages: each says what is missing and how to fix it.
 export const messages = {
   required: "Please complete this field.",
-  email: "Enter a valid email address.",
-  date: "Select a future date, or choose flexible dates.",
-  consent: "Please complete this field.",
+  role: "Choose who is reaching out.",
+  form: "Choose the kind of experience you have in mind.",
+  location: "Enter the town or area where the event will take place.",
+  dateMode: "Choose one: a date, flexible dates or just exploring.",
+  date: "Choose a date that hasn't passed, or select flexible dates.",
+  guests: "Enter an estimated number of guests.",
+  name: "Enter your name.",
+  email: "Enter a valid email address, such as name@example.com.",
+  consent: "Please confirm that Chef Ray may contact you about this inquiry.",
+  organisation: "Enter the organization or project name.",
+  project: "Briefly describe what you have in mind.",
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -79,6 +86,10 @@ export type Answers = {
   organisation?: string;
   project?: string;
   proposedDates?: string;
+  /** the sample menu the visitor came from (a slug in content/menus.ts) */
+  menu?: string;
+  /** the page the visitor pressed "Request a Quote" on */
+  sourcePage?: string;
   consent: boolean;
 };
 export type AnswerKey = keyof Answers;
@@ -109,21 +120,24 @@ export function summarize(a: Partial<Answers>): string {
   const lead = {
     dinner: "A private dinner",
     celebration: "A celebration",
-    lesson: "Cooking with Ray",
+    lesson: "A private cooking lesson",
     destination: "A destination or unusual setting",
     catering: "Catering or trays",
-    gift: "An evening given as a gift",
-    other: "A gathering",
+    gift: "A gift experience",
+    other: "An event",
   }[a.form ?? "other"];
   const where = a.location?.trim() ? ` in ${a.location.trim()}` : "";
   const when =
     a.dateMode === "exact" && a.date ? `on ${formatDate(a.date)}` :
-    a.dateMode === "flexible" ? "dates flexible" :
+    a.dateMode === "flexible" ? "flexible dates" :
     a.dateMode === "exploring" ? "just exploring" : "";
-  const guests = a.guests?.trim() ? `for ${a.guests.trim()}` : "";
+  const g = a.guests?.trim();
+  const guests = g ? `for ${g}${/^\d+$/.test(g) ? (g === "1" ? " guest" : " guests") : ""}` : "";
   const tail = [when, guests].filter(Boolean);
   return `${lead}${where}${tail.length ? `, ${tail.join(", ")}` : ""}.`;
 }
+
+export const menuTitle = (slug?: string) => (slug ? menus.find((m) => m.slug === slug)?.title : undefined);
 
 /** Human-readable rows for the review screen and the office email. */
 export function details(a: Partial<Answers>): { key: AnswerKey; label: string; value: string }[] {
@@ -137,12 +151,13 @@ export function details(a: Partial<Answers>): { key: AnswerKey; label: string; v
         { key: "location", label: "Location", value: a.location },
       ]
     : [
-        { key: "role", label: "Reaching out", value: label(roles, a.role) },
-        { key: "form", label: "Thinking about", value: label(forms, a.form) },
-        { key: "location", label: "Where", value: a.location },
+        { key: "form", label: "Experience", value: label(forms, a.form) },
+        { key: "menu", label: "Sample menu", value: menuTitle(a.menu) },
         { key: "dateMode", label: "Date", value: a.dateMode === "exact" ? formatDate(a.date) : label(dateOptions, a.dateMode) },
+        { key: "location", label: "Location", value: a.location },
         { key: "guests", label: "Guests", value: a.guests },
-        { key: "occasion", label: "The occasion", value: a.occasion },
+        { key: "role", label: "Planning for", value: a.role && a.role !== "host" ? label(roles, a.role) : undefined },
+        { key: "occasion", label: "Occasion", value: a.occasion },
         { key: "dietary", label: "Food and dietary needs", value: a.dietary },
         { key: "budget", label: "Budget", value: a.budget === "range" && a.budgetRange?.trim() ? `${label(budgetOptions, a.budget)}: ${a.budgetRange.trim()}` : label(budgetOptions, a.budget) },
       ];
@@ -151,7 +166,7 @@ export function details(a: Partial<Answers>): { key: AnswerKey; label: string; v
     { key: "email", label: "Email", value: a.email },
     { key: "phone", label: "Phone", value: a.phone },
   );
-  if (!collab) rows.push({ key: "notes", label: "Anything else", value: a.notes });
+  if (!collab) rows.push({ key: "notes", label: "Notes", value: a.notes });
   return rows.filter((r): r is { key: AnswerKey; label: string; value: string } => !!r.value && r.value.trim() !== "");
 }
 
@@ -166,6 +181,7 @@ export function officeEmail(a: Partial<Answers>, ref: string, origin: string[] =
       ...details(a).map((r) => `${r.label}: ${r.value}`),
       "",
       `Consent to be contacted about this inquiry: ${a.consent ? "given" : "not given"}`,
+      ...(a.sourcePage ? [`Sent from: ${a.sourcePage}`] : []),
       "",
       "— Origin —",
       ...(origin.length ? origin : ["No attribution captured"]),
@@ -173,6 +189,20 @@ export function officeEmail(a: Partial<Answers>, ref: string, origin: string[] =
       `Reference: ${ref}`,
     ].join("\n"),
   };
+}
+
+/** The inquiry as a message the visitor can send Chef Ray directly. */
+export function directMessage(a: Partial<Answers>) {
+  const rows = details(a).filter((r) => !["name", "email", "phone"].includes(r.key));
+  const contact = [a.email?.trim(), a.phone?.trim()].filter(Boolean).join(" · ");
+  return [
+    `Hi Chef Ray, I'd like to ask about an event.`,
+    "",
+    summarize(a),
+    ...rows.map((r) => `${r.label}: ${r.value}`),
+    "",
+    a.name?.trim() ? `${a.name.trim()}${contact ? ` (${contact})` : ""}` : contact,
+  ].filter((l, i, arr) => !(l === "" && arr[i - 1] === "")).join("\n").trim();
 }
 
 // Arrivals from experience, menu and place pages: pre-set the answers the
@@ -204,6 +234,7 @@ const collaborationByIntent: Record<string, string> = {
   media: "A press or media request",
   "media-kit": "A request for the media kit",
   community: "A meal for a fire department or community group",
+  education: "A school, culinary program or mentoring request",
   collaboration: "A collaboration",
 };
 
@@ -213,6 +244,8 @@ export function prefillFromParams(q: URLSearchParams): Partial<Answers> {
   if (intent && collaborationByIntent[intent]) {
     out.role = "collaboration";
     out.project = collaborationByIntent[intent];
+    const from = q.get("from");
+    if (from && /^\/[a-z0-9\-/#]*$/i.test(from) && from.length < 120) out.sourcePage = from;
     return out;
   }
   const exp = q.get("experience") ?? q.get("form");
@@ -220,11 +253,13 @@ export function prefillFromParams(q: URLSearchParams): Partial<Answers> {
   const menu = q.get("menu");
   const sample = menu ? menus.find((m) => m.slug === menu) : undefined;
   if (sample) {
-    out.occasion = `Something in the spirit of the sample menu “${sample.title}”.`;
+    out.menu = sample.slug;
     out.form ??= "dinner";
   }
   const place = q.get("location");
   const p = place ? places.find((x) => x.slug === place) : undefined;
   if (p) out.location = p.name;
+  const from = q.get("from");
+  if (from && /^\/[a-z0-9\-/#]*$/i.test(from) && from.length < 120) out.sourcePage = from;
   return out;
 }

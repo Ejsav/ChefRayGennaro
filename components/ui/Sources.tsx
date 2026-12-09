@@ -23,9 +23,9 @@ export function Sources({ ids, className }: { ids: SourceId[]; className?: strin
 }
 
 /** An external link styled like the quiet call to action. */
-export function OutLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+export function OutLink({ href, children, className, track }: { href: string; children: React.ReactNode; className?: string; track?: string }) {
   return (
-    <a href={href} rel="noopener" target="_blank" className={cn("group inline-flex items-center gap-3 text-[0.74rem] font-medium uppercase tracking-[0.26em] text-fg", className)}>
+    <a href={href} rel="noopener" target="_blank" data-track={track} className={cn("group inline-flex items-center gap-3 text-[0.74rem] font-medium uppercase tracking-[0.26em] text-fg", className)}>
       <span className="link-underline pb-1">{children}</span>
       <span aria-hidden className="transition-transform duration-700 ease-out-expo group-hover:translate-x-1">↗</span>
       <span className="sr-only">(opens in a new tab)</span>
