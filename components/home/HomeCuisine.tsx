@@ -5,11 +5,11 @@ import { Shot, Title } from "@/components/home/Shot";
 import { home } from "@/content/home";
 import { classesPage } from "@/content/research";
 
-// Home › The cuisine. Six courses, six photographs, each at its own
-// proportions in a staggered editorial spread: one plated main course leads,
-// seafood, pasta, antipasti and dessert follow, and one tray (the only
-// lobster on the page) shows food made for a crowd. Captions name the
-// course; the alt text describes the photograph.
+// Home › The cuisine. Six photographs, each at its own proportions in a
+// staggered editorial spread: one plated main course leads; seafood, pasta,
+// arancini and dessert follow; the stuffed lobster tails (the only lobster on
+// the page) close it. Captions name the course or, where it is established,
+// the dish; the alt text describes the photograph.
 type FrameSlot = keyof typeof home.cuisine.frames;
 
 export function HomeCuisine() {

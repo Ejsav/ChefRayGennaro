@@ -60,13 +60,17 @@ export const home = {
     lines: ["Italian roots,", "cooked for your table."] as [string, string],
     // Sources: obituary/register (the family restaurants); his menus and class menus (consiglios).
     body: "Chef Ray learned to cook in his family's Italian-American restaurants, and his menus still start there: antipasti to share, pasta, seafood, a main course and dessert. Every private menu is created for your event.",
+    // Course names stay Italian where the exact dish is not established; the
+    // note says only what the photograph shows. Two dishes are named outright
+    // (identified by Eric, 2026-12-09): the arancini and the stuffed lobster tails.
+    // No filling, cut, species or sauce is named that no source establishes.
     frames: {
-      "home-cuisine-lead": { course: "Secondi", note: "The main course" },
-      "home-cuisine-sea": { course: "Pesce", note: "From the sea" },
-      "home-cuisine-pasta": { course: "Primi", note: "Pasta" },
-      "home-cuisine-antipasti": { course: "Antipasti", note: "To begin, to share" },
-      "home-cuisine-dolci": { course: "Dolci", note: "To finish" },
-      "home-cuisine-trays": { course: "Per la festa", note: "By the tray, for a crowd" },
+      "home-cuisine-lead": { course: "Secondi", note: "Glazed, over sautéed greens" },
+      "home-cuisine-sea": { course: "Pesce", note: "Seared fillet, golden broth" },
+      "home-cuisine-pasta": { course: "Primi", note: "Spaghetti, olive oil, toasted crumbs" },
+      "home-cuisine-antipasti": { course: "Arancini", note: "Golden Italian rice balls" },
+      "home-cuisine-dolci": { course: "Dolci", note: "Strawberries and cream" },
+      "home-cuisine-trays": { course: "Stuffed Lobster Tails", note: "Golden crumb stuffing, lemon and herbs" },
     },
     classMenuLabel: "On his class menus at Consiglio's",
     credit: "Photography: Stealth Paradyse Studios and Chef Ray Gennaro",
@@ -94,7 +98,8 @@ export const home = {
       { term: "The kitchens", text: "Christina's Cafe, which his father passed to him, then the Waverly Inn in Chester, La Foresta in Killingworth and Consiglio's in New Haven." },
       { term: "His own business", text: "Private cooking for clients around the country, and today Chef Ray's Gourmet: private dinners, celebrations, catering and trays." },
     ],
-    printNote: "Gennaro's Ristorante D'Amalfi, New Haven",
+    // Names who is pictured (Ray himself, not his father); never a venue.
+    printNote: "Chef Ray Gennaro",
     primary: { href: "/chef", label: "Meet Chef Ray" },
     secondary: { href: "/chef#timeline", label: "Explore His Culinary Career" },
   },
@@ -140,7 +145,7 @@ export const home = {
     intro: "A function room set for a buffet, a commercial kitchen in full service, a banquet hall and a client's own counter.",
     captions: {
       "home-work-kitchen": "From the pass",
-      "home-work-room": "A banquet room, set for service",
+      "home-work-room": "A banquet room, mid-meal",
       "home-work-buffet": "A buffet, laid out",
       "home-work-table": "Courses, plated in a home kitchen",
     },

@@ -250,3 +250,29 @@ Eric confirmed receiving an earlier test email in his inbox on 2026-12-09.
 **Email authentication.** Audited from the Vercel DNS zone: organizational DMARC `p=none` with reports to the domain's own mailbox already covers the sending subdomain; DKIM and return path align. No DNS record was changed.
 
 **Regression coverage** (`tests/e2e/`): real autofill on each form (protocol fill where the browser supports it, Chrome's field classification everywhere); an extension-filled hidden field still delivers; a second inquiry after refresh; flagged delivery for the hidden field and the legacy `company`; bot set-aside; stage logs carry no personal data; two recipients, de-duplication, invalid entry skipped; acknowledgment only with an email; provider failure, retry, webhook backup, partial delivery; duplicate submission; every channel refused → saved and pending; storage down + refused → 503 and `[leads:undelivered]`; storage down + email up → delivered; stored record shape and test flag; outage → cron 401 → recovery delivers once with the same keys → retry is a duplicate; "saved" copy; test lead not counted; legacy redirect keeps path and query; legacy inquiry passes through; legacy API 404; official host untouched. Suite: 183 passed, 18 skipped (desktop, tablet, phone).
+
+## 17. Photography, culinary accuracy and homepage refinement (directive of 2026-12-09)
+
+**Boat photograph (Experience IV, Destinations & Unusual Settings).** `ig-boat-b003-04` replaces `ray-outdoors-124` (which stays in the portfolio). Source: Ray's own Instagram post of 2024-07-19 (date and the Branford, Connecticut location tag are shown in the repeat screenshot B004-10), crop `RG-B003-04__chef-waterfront-portrait.png` from the research collection (Drive `1cOrBIlty3Br19cKgEXoRQIYAtGf4qJC7`, sha256 `2d46e3a6…`, ingested as M0275). Only a 400×498 screenshot crop exists; no camera original is on file in any collection, so it is sharp at card size and soft on high-density screens. Re-encoded only; the crop is the source's own. Copy implies no paid service on board: the post's "on land or at sea" offer is history (§1 of the directive).
+
+**Culinary labels (homepage cuisine).** `dish-croquettes-m0191` is now **Arancini** ("Golden Italian rice balls") and `ig-lobster-tails-b007-01` **Stuffed Lobster Tails** ("Golden crumb stuffing, lemon and herbs"), both identified by Eric (2026-12-09). No filling, cheese, sauce, origin or stuffing is named beyond what the photographs show. Secondi, Pesce, Primi and Dolci keep course names with notes limited to what is visible; no meat, species or sauce is named. No "signature", "specialty" or "favorite" label anywhere.
+
+**A lifetime in the kitchen.** The homepage photograph is now Ray himself, `ig-stone-oven-b003-03`: bare-headed in his chef's jacket before a stone oven. Chosen over the Paradyse headshots (`ray-portrait-2601492`, `ray-portrait-260146`), which share the hero's shoot and composition (dark kitchen, cap, jacket) and fail the duplication rule, and over `ray-laughing-100` (cap again, no kitchen). Trade-off: 605×639, so it is set small, as the section always was. Caption: "Chef Ray Gennaro"; the restaurant caption is gone from the homepage.
+
+**Father's photograph (/chef I).** `ig-heritage-b005-01` stays on /chef, captioned beneath the print so its lettering stays clear: "Chef Ray's father, Chef Gennaro Aurioso, at Gennaro's Ristorante D'Amalfi in New Haven." Identification: Eric, 2026-12-09. Name as the obituary gives it ("Gennaro A. Aurioso"); restaurant name and city as the New Haven Register gives them (`content/research.ts`). No date is given or implied.
+
+**Photographic audit.** Every displayed photograph on every page (49 distinct, 12 pages) was opened and compared with its caption, alt text, registry entry and section:
+
+| Page › place | Photograph | Discrepancy | Correction |
+|---|---|---|---|
+| Home and /experiences › The Private Table | `ig-private-table-b004-03` | Caption "Linguine and shrimp" over Ray finishing bowls of soup at a set table (the caption belonged to the earlier photograph) | "Finishing at the table"; content alt matched to the photograph |
+| /gallery › Plated dishes | `dish-linguine-115` | "Linguine": the strands read round, the shape is not established | "Pasta and shrimp"; alt "Long pasta with seared shrimp…" |
+| Home › Selected work | `event-room-m0138` | "A banquet room, set for service" over a room mid-meal | "A banquet room, mid-meal" |
+| /chef › Some things are better shared | `class-knife-106` | Caption "At the stove"; Ray faces the class from behind a counter | "Facing the class" |
+| Home › The cuisine | `dish-croquettes-m0191`, `ig-lobster-tails-b007-01` | "Antipasti", "Per la festa": generic | Arancini; Stuffed Lobster Tails |
+| Home › Experience IV | `ray-outdoors-124` | Not the boat photograph | `ig-boat-b003-04` |
+| Home › A lifetime in the kitchen | `ig-heritage-b005-01` | Archival print of Ray's father in the section about Ray | `ig-stone-oven-b003-03`; print captioned on /chef |
+
+Checked and consistent: the hero, the Courant clipping, the four experience cards, the cuisine spread, the film poster, Food & Fire, classes, iHeartRadio, selected work, sample-menu photographs (meatballs as the "Sunday" menu's own secondo; sausage and peppers), the portfolio (fried burrata as Ray named it; octopus, seafood platter, lobster with pasta, short pasta, strawberry desserts as seen), /classes, /community and /private-chef/connecticut.
+
+**Unverified identities kept general:** the Secondi meat, the Pesce species, the pasta shape in `dish-linguine-115`, the filling of the arancini, the stuffing of the lobster tails, the cheese in the meatball topping, the soup at the private table, and the stone-oven venue and date.

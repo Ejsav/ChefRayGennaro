@@ -41,8 +41,8 @@ Registered assets are in `content/media.ts` with `rights: "licensed"`, `approval
 | B002-10 | Ray finishing strawberry desserts (video still) | supporting | 5 Jul | Not placed: same dessert family as B001-10; product packaging in frame. |
 | B003-01 | Whole lobster, plated | supporting | 29 Apr | Not placed: soft; lobster family represented. |
 | B003-02 | Pan-fried polenta (label in source) | reference-only | 20 Apr | Not placed: heavy compression. |
-| B003-03 | Ray before a stone oven | supporting | 15 Apr | Not placed: collage fragment; venue and date unknown. |
-| B003-04 | Ray seated by the water | reference-only | — | Not placed: 400 px; proves no onboard service. |
+| B003-03 | Ray before a stone oven | supporting | 15 Apr | **Registered** `ig-stone-oven-b003-03` → /classes and, since 2026-12-09, Home › A lifetime in the kitchen (Ray himself, distinct from the capped studio hero). Venue and date unknown: never captioned as a place. |
+| B003-04 | Ray seated aboard a boat, open water behind | supporting | 2024-07-19 (per B004-10, location tag Branford, CT) | **Registered** `ig-boat-b003-04` (Eric, 2026-12-09) → Home › Experience IV, Destinations & Unusual Settings. 400×498, screenshot resolution; no original on file. Proves no paid onboard service; the post's "on land or at sea" offer is history. |
 | B003-05 | Ray at a demonstration table (Consiglio's, per caption) | preferred-supporting | 19 Feb | **Registered** `ig-class-consiglios-b003-05` → proposed for Where Ray teaches (`venues`). |
 | B003-06 | Kitchen Company class flyer | reference-only | 2 Mar | Evidence only: identifiable attendees; historical price (R-26). |
 | B003-07 | Rigatoni in orange sauce | supporting | 13 Jan | Held for catering; not registered. |
@@ -59,7 +59,7 @@ Registered assets are in `content/media.ts` with `rights: "licensed"`, `approval
 | B004-07 | Ray behind plated salads; a man from behind | preferred | 2025-09-16 | **Registered** `ig-salads-b004-07` → Shared by Ray. |
 | B004-08 | Olive oil bottle (joint post) | reference-only | — | Evidence only: branded; implies no sponsorship. |
 | B004-09 | Golden round bites in a bowl | supporting | 2025-09-14 | Not placed: dish unidentified. |
-| B005-01 | Archival print, Gennaro's Ristorante d'Amalfi | preferred-archival | 2025-08-10 | **Registered** `ig-heritage-b005-01` → proposed for /chef I (`heritage`). Never captioned as a person or year. |
+| B005-01 | Archival print, Gennaro's Ristorante d'Amalfi | preferred-archival | 2025-08-10 (post) | **Registered** `ig-heritage-b005-01` → /chef I. Eric identified the subject as Ray's father, Chef Gennaro Aurioso (2026-12-09; name as the obituary gives it); captioned beneath the print, never dated. Off the homepage since 2026-12-09. |
 | B005-02 | Ray's biography text | reference-only | 2025-08-10 | Evidence only (R-01, R-02, R-06, R-08, R-23). |
 | B005-04 | Diced tomato and vegetables, rose garnish | supporting | 2025-08-09 | Not placed: tight, modest detail. |
 | B005-05 | Golden entrée with tomatoes and herbs | supporting | 2025-07-27 | Not placed: protein unconfirmed. |

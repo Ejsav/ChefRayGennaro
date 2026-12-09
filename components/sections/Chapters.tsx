@@ -3,8 +3,9 @@ import { chapters } from "@/content/chef";
 import { cn } from "@/lib/utils";
 
 // The chef's story in five chapters, read top to bottom. A contents rail
-// opens the sequence; each chapter pairs a current photograph of Ray's work
-// (captioned, never presented as archival) with the deck's words.
+// opens the sequence; each chapter pairs a photograph with the deck's words:
+// the first, the archival print of Ray's father, captioned beneath it; the
+// rest, current frames of Ray's work.
 export function Chapters() {
   return (
     <>
@@ -28,6 +29,7 @@ export function Chapters() {
             <div className="container-x grid items-center gap-12 md:grid-cols-12 md:gap-10">
               <div className={cn("md:col-span-5", flip && "md:order-2 md:col-start-8")}>
                 <Plate tone={c.plate.tone} slot={c.plate.slot} alt={c.plate.alt} label={c.caption} sizes="(min-width: 768px) 40vw, 100vw" />
+                {c.printCaption ? <p className="mt-4 max-w-[30rem] text-[0.7rem] uppercase leading-relaxed tracking-[0.18em] text-fg-muted" data-testid="print-caption">{c.printCaption}</p> : null}
               </div>
               <div className={cn("md:col-span-6", flip ? "md:order-1 md:col-start-1" : "md:col-start-7")}>
                 <p className="flex items-center gap-4" data-reveal>

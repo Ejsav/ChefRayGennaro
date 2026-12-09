@@ -17,14 +17,14 @@ None.
 | Experiences | `exp-private-table` | `ig-private-table-b004-03` | B004-03 `RG-B004-03__chef-finishing-courses-set-dining-table.png` | ig-dining-table | — | Ray's post (B004-03), 2025-11-30 (post) |
 | Experiences | `exp-occasion` | `tent-day-113` | P165 `Paradyse - 260113CR_Website.jpg` | tent-service | — | Outdoor event, 2026-07-11 |
 | Experiences | `exp-kitchen-lessons` | `class-gathered-134` | P186 `Paradyse - 260134CR_Website.jpg` | class-jun-room | — | Cooking class, 2026-06-05 |
-| Experiences | `exp-island-water` | `ray-outdoors-124` | P176 `Paradyse - 260124CR_Website.jpg` | outdoor-lawn | — | A day outdoors, 2026-08-30 |
+| Experiences | `exp-island-water` | `ig-boat-b003-04` | B003-04 `RG-B003-04__chef-waterfront-portrait.png` | ig-boat | — | Ray's post (B003-04; the same post in B004-10), 2024-07-19 (post; location tag Branford, Connecticut, per B004-10) |
 | The cuisine | `home-cuisine-lead` | `dish-entree-m0174` | M0174 `StealthParadyse_Chef Ray x Consiglio's 27.jpg` | sp-entree | roast-entree | Plated courses (Stealth Paradyse session), 2026-04-22 |
 | The cuisine | `home-cuisine-sea` | `dish-fish-m0161` | M0161 `StealthParadyse_Chef Ray x Consiglio's 14.jpg` | sp-fish | fish-broth | Plated courses (Stealth Paradyse session), 2026-04-22 |
 | The cuisine | `home-cuisine-pasta` | `dish-spaghetti-m0179` | M0179 `StealthParadyse_Chef Ray x Flavors of Sicily 5.jpg` | sp-spaghetti | spaghetti-crumbs | Pasta (Stealth Paradyse session), 2026-04-18 |
-| The cuisine | `home-cuisine-antipasti` | `dish-croquettes-m0191` | M0191 `StealthParadyse_Chef Ray x Kitchen Company 4.jpg` | sp-croquettes | croquettes | Antipasti (Stealth Paradyse session), 2026-04-24 |
+| The cuisine | `home-cuisine-antipasti` | `dish-croquettes-m0191` | M0191 `StealthParadyse_Chef Ray x Kitchen Company 4.jpg` | sp-arancini-platter | arancini | Antipasti (Stealth Paradyse session), 2026-04-24 |
 | The cuisine | `home-cuisine-dolci` | `ig-strawberry-b001-10` | B001-10 `RG-B001-10__strawberry-cream-desserts-stemmed-glasses.png` | ig-strawberry-dessert | strawberry-dessert | Ray's post (B001-10), post of 29 November, year not shown (date from its duplicate screenshot B002-01) |
 | The cuisine | `home-cuisine-trays` | `ig-lobster-tails-b007-01` | B007-01 `RG-B007-01__stuffed-lobster-tails-lemon-tray-preferred.png` | ig-lobster-tray | lobster-tails | Ray's post (B007-01), post date not recorded (B007 registry) |
-| The chef behind the experience | `home-heritage` | `ig-heritage-b005-01` | B005-01 `RG-B005-01__heritage-chef-portrait-gennaros-ristorante-damalfi.png` | ig-heritage-print | — | Ray's post (B005-01), 2025-08-10 (post) |
+| The chef behind the experience | `home-heritage` | `ig-stone-oven-b003-03` | B003-03 `RG-B003-03__chef-portrait-stone-oven.png` | ig-stone-oven | — | Ray's post (B003-03), post of 15 April, year not shown |
 | Beyond the kitchen | `home-fire-crew` | `fire-crew-m0046` | P163 `Paradyse - 260111CR_Website.jpg` | outdoor-group | — | A day outdoors, 2026-08-30 |
 | Beyond the kitchen | `home-fire-portrait` | `ray-firehouse-108` | P160 `Paradyse - 260108CR_Website.jpg` | outdoor-interview | — | A day outdoors, 2026-08-30 |
 | Sharing the craft | `home-craft` | `class-demo-m0040` | P157 `Paradyse - 260105CR_Website.jpg` | class-sep-stove | — | Cooking class, 2026-09-25 |
@@ -49,30 +49,30 @@ None.
 
 | Section | Slot | Asset | Original | Subject group | Dish family | Shoot |
 |---|---|---|---|---|---|---|
-| From the kitchen | `gallery-01` | `dish-rice-ball-129` | P181 `Paradyse - 260129CR_Website.jpg` | arancini | arancini | Cooking class, 2026-06-05 |
-| From the kitchen | `gallery-02` | `dish-linguine-115` | P167 `Paradyse - 260115CR_Website.jpg` | shrimp-linguine | shrimp-linguine | Cooking class, 2026-09-25 |
-| From the kitchen | `gallery-03` | `prep-bread-102` | P154 `Paradyse - 260102CR_Website.jpg` | crostini | crostini | Cooking class, 2026-09-25 |
+| Plated dishes | `gallery-01` | `dish-rice-ball-129` | P181 `Paradyse - 260129CR_Website.jpg` | arancini | arancini | Cooking class, 2026-06-05 |
+| Plated dishes | `gallery-02` | `dish-linguine-115` | P167 `Paradyse - 260115CR_Website.jpg` | shrimp-linguine | shrimp-linguine | Cooking class, 2026-09-25 |
+| Plated dishes | `gallery-03` | `prep-bread-102` | P154 `Paradyse - 260102CR_Website.jpg` | crostini | crostini | Cooking class, 2026-09-25 |
 | One dish, up close | `gallery-04` | `ray-piping-1499` | P211 `Paradyse - 2601499CR-ActionShot_Website.jpg` | meatball-studio | meatballs | Studio session, 2026-11-08 |
 | One dish, up close | `gallery-05` | `ray-hands-1501` | P213 `Paradyse - 2601501CR-ActionShot_Website.jpg` | meatball-studio | meatballs | Studio session, 2026-11-08 |
 | One dish, up close | `gallery-06` | `ray-oil-1504` | P216 `Paradyse - 2601504CR-ActionShot_Website.jpg` | meatball-studio | meatballs | Studio session, 2026-11-08 |
 | One dish, up close | `gallery-07` | `dish-skillet-1493` | P204 `Paradyse - 2601493CR-ActionShot_Website.jpg` | meatball-studio | meatballs | Studio session, 2026-11-08 |
-| At the stove and the counter | `gallery-08` | `class-reach-107` | P159 `Paradyse - 260107CR_Website.jpg` | class-sep-reach | — | Cooking class, 2026-09-25 |
-| At the stove and the counter | `gallery-09` | `class-counter-126` | P178 `Paradyse - 260126CR_Website.jpg` | class-sep-counter | — | Cooking class, 2026-09-25 |
-| At the stove and the counter | `gallery-10` | `class-knife-106` | P158 `Paradyse - 260106CR_Website.jpg` | class-sep-teaching | — | Cooking class, 2026-09-25 |
-| At the stove and the counter | `gallery-11` | `class-gathered-134` | P186 `Paradyse - 260134CR_Website.jpg` | class-jun-room | — | Cooking class, 2026-06-05 |
-| At the stove and the counter | `gallery-12` | `tent-day-113` | P165 `Paradyse - 260113CR_Website.jpg` | tent-service | — | Outdoor event, 2026-07-11 |
-| Away from the stove | `gallery-13` | `ray-portrait-260146` | P197 `Paradyse - 260146CR-Headshot_Website.jpg` | studio-portrait | — | Studio session, 2026-11-08 |
-| Away from the stove | `gallery-14` | `ray-laughing-100` | P152 `Paradyse - 260100CR_Website.jpg` | outdoor-doorway | — | A day outdoors, 2026-08-30 |
-| Away from the stove | `gallery-15` | `ray-interview-110` | P162 `Paradyse - 260110CR_Website.jpg` | outdoor-interview | — | A day outdoors, 2026-08-30 |
-| Away from the stove | `gallery-16` | `ray-outdoors-124` | P176 `Paradyse - 260124CR_Website.jpg` | outdoor-lawn | — | A day outdoors, 2026-08-30 |
-| Shared by Ray | `gallery-17` | `ig-seafood-platter-b003-08` | B003-08 `RG-B003-08__seafood-platter-lobster-oysters-lemon.png` | ig-seafood-platter | seafood-platter | Ray's post (B003-08), post of 15 January, year not shown |
-| Shared by Ray | `gallery-18` | `ig-lobster-pasta-b005-09` | B005-09 `RG-B005-09__lobster-tail-shrimp-wide-pasta.png` | ig-lobster-pasta | lobster-pasta | Ray's post (B005-09), 2025-05-11 (post) |
-| Shared by Ray | `gallery-19` | `ig-pasta-overhead-b002-06` | B002-06 `RG-B002-06__overhead-short-pasta-red-sauce-basil.png` | ig-pasta-overhead | pasta-red-sauce | Ray's post (B002-06), post of 8 November, year not shown |
-| Shared by Ray | `gallery-20` | `ig-burrata-b006-04` | B006-04 `RG-B006-04__fried-burrata-tomato-sauce-basil.png` | ig-burrata | burrata | Ray's post (B006-04), 2024-08-18 (post) |
-| Shared by Ray | `gallery-21` | `ig-strawberry-b001-10` | B001-10 `RG-B001-10__strawberry-cream-desserts-stemmed-glasses.png` | ig-strawberry-dessert | strawberry-dessert | Ray's post (B001-10), post of 29 November, year not shown (date from its duplicate screenshot B002-01) |
-| Shared by Ray | `gallery-22` | `ig-octopus-b004-04` | B004-04 `RG-B004-04__plated-octopus-vegetables-garnish.png` | ig-octopus | octopus | Ray's post (B004-04), 2025-11-04 (post) |
-| Shared by Ray | `gallery-23` | `ig-bowls-b005-08` | B005-08 `RG-B005-08__chef-finishing-multiple-bowls-kitchen.png` | ig-bowls | — | Ray's post (B005-08), 2025-05-21 (post) |
-| Shared by Ray | `gallery-24` | `ig-salads-b004-07` | B004-07 `RG-B004-07__chef-with-plated-salads-kitchen.png` | ig-salads | — | Ray's post (B004-07), 2025-09-16 (post) |
+| Classes and events | `gallery-08` | `class-reach-107` | P159 `Paradyse - 260107CR_Website.jpg` | class-sep-reach | — | Cooking class, 2026-09-25 |
+| Classes and events | `gallery-09` | `class-counter-126` | P178 `Paradyse - 260126CR_Website.jpg` | class-sep-counter | — | Cooking class, 2026-09-25 |
+| Classes and events | `gallery-10` | `class-knife-106` | P158 `Paradyse - 260106CR_Website.jpg` | class-sep-teaching | — | Cooking class, 2026-09-25 |
+| Classes and events | `gallery-11` | `class-gathered-134` | P186 `Paradyse - 260134CR_Website.jpg` | class-jun-room | — | Cooking class, 2026-06-05 |
+| Classes and events | `gallery-12` | `tent-day-113` | P165 `Paradyse - 260113CR_Website.jpg` | tent-service | — | Outdoor event, 2026-07-11 |
+| Chef Ray | `gallery-13` | `ray-portrait-260146` | P197 `Paradyse - 260146CR-Headshot_Website.jpg` | studio-portrait | — | Studio session, 2026-11-08 |
+| Chef Ray | `gallery-14` | `ray-laughing-100` | P152 `Paradyse - 260100CR_Website.jpg` | outdoor-doorway | — | A day outdoors, 2026-08-30 |
+| Chef Ray | `gallery-15` | `ray-interview-110` | P162 `Paradyse - 260110CR_Website.jpg` | outdoor-interview | — | A day outdoors, 2026-08-30 |
+| Chef Ray | `gallery-16` | `ray-outdoors-124` | P176 `Paradyse - 260124CR_Website.jpg` | outdoor-lawn | — | A day outdoors, 2026-08-30 |
+| From Chef Ray's kitchen | `gallery-17` | `ig-seafood-platter-b003-08` | B003-08 `RG-B003-08__seafood-platter-lobster-oysters-lemon.png` | ig-seafood-platter | seafood-platter | Ray's post (B003-08), post of 15 January, year not shown |
+| From Chef Ray's kitchen | `gallery-18` | `ig-lobster-pasta-b005-09` | B005-09 `RG-B005-09__lobster-tail-shrimp-wide-pasta.png` | ig-lobster-pasta | lobster-pasta | Ray's post (B005-09), 2025-05-11 (post) |
+| From Chef Ray's kitchen | `gallery-19` | `ig-pasta-overhead-b002-06` | B002-06 `RG-B002-06__overhead-short-pasta-red-sauce-basil.png` | ig-pasta-overhead | pasta-red-sauce | Ray's post (B002-06), post of 8 November, year not shown |
+| From Chef Ray's kitchen | `gallery-20` | `ig-burrata-b006-04` | B006-04 `RG-B006-04__fried-burrata-tomato-sauce-basil.png` | ig-burrata | burrata | Ray's post (B006-04), 2024-08-18 (post) |
+| From Chef Ray's kitchen | `gallery-21` | `ig-strawberry-b001-10` | B001-10 `RG-B001-10__strawberry-cream-desserts-stemmed-glasses.png` | ig-strawberry-dessert | strawberry-dessert | Ray's post (B001-10), post of 29 November, year not shown (date from its duplicate screenshot B002-01) |
+| From Chef Ray's kitchen | `gallery-22` | `ig-octopus-b004-04` | B004-04 `RG-B004-04__plated-octopus-vegetables-garnish.png` | ig-octopus | octopus | Ray's post (B004-04), 2025-11-04 (post) |
+| From Chef Ray's kitchen | `gallery-23` | `ig-bowls-b005-08` | B005-08 `RG-B005-08__chef-finishing-multiple-bowls-kitchen.png` | ig-bowls | — | Ray's post (B005-08), 2025-05-21 (post) |
+| From Chef Ray's kitchen | `gallery-24` | `ig-salads-b004-07` | B004-07 `RG-B004-07__chef-with-plated-salads-kitchen.png` | ig-salads | — | Ray's post (B004-07), 2025-09-16 (post) |
 
 ## /chef
 

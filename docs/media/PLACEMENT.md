@@ -1,5 +1,7 @@
 # Placement matrix
 
+> **Historical snapshot (2026-12-08).** Placements have moved since (research photographs, the homepage cuisine spread, and the photography directive of 2026-12-09). The current record is `docs/media/REGISTRY.md` (`npm run media:registry`) and `docs/media/DUPLICATION.md` (`npm run media:dupes -- --write`); `content/media.ts` is the source of truth.
+
 Every photograph on the site, where it sits and why it may sit there. Generated 2026-12-08 from `content/media.ts`, `content/media-semantics.ts` and `content/media.generated.json`; the minimum-resolution column was measured in a browser (Playwright, the largest rendered box across 1440 px at 2×, 1920 px at 1×, 768 px at 2× and 430 px at 3×, with `object-fit: cover` taken into account).
 
 Desktop and phone crops of one original count as one photograph. `Focal` is the object-position used inside a cover box (per cent); `Crop` is the derivative crop from the original, as fractions.

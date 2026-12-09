@@ -198,8 +198,32 @@ test("the home page shows the cuisine spread and the CT Food & Fire Project", as
   await page.addStyleTag({ content: ".defer-render{content-visibility:visible!important}" });
   const cuisine = page.locator("section", { has: page.locator("#cuisine-title") });
   await expect(cuisine.locator("figure img")).toHaveCount(6);
-  for (const course of ["Secondi", "Pesce", "Primi", "Antipasti", "Dolci", "Per la festa"]) await expect(cuisine).toContainText(course);
+  for (const course of ["Secondi", "Pesce", "Primi", "Arancini", "Dolci", "Stuffed Lobster Tails"]) await expect(cuisine).toContainText(course);
+  // Dish identities confirmed by Eric (2026-12-09): the labels and the alt text agree with the photographs.
+  await expect(cuisine.locator('img[alt*="arancini"]')).toHaveCount(1);
+  await expect(cuisine.locator('img[alt*="tuffed lobster tails"]')).toHaveCount(1);
+  for (const stale of ["Per la festa", "By the tray", "croquettes"]) await expect(cuisine).not.toContainText(stale);
   const fire = page.locator("section", { has: page.locator("#fire-title") });
   await expect(fire.locator('img[src*="fire-crew-m0046"], img[srcset*="fire-crew-m0046"]')).toHaveCount(1);
   await expect(fire.getByRole("link", { name: "Explore the Project" })).toHaveAttribute("href", "/community");
+});
+
+// Eric's photography directive (2026-12-09): the boat photograph heads the
+// destinations card, Ray himself stands beside the story of his career, and
+// his father's archival print is captioned by name on /chef, beneath the print.
+test("the boat, the career portrait and the father's print are where they belong", async ({ page }) => {
+  const shows = (scope: import("@playwright/test").Locator, id: string) => scope.locator(`img[src*="${id}"], img[srcset*="${id}"]`);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.addStyleTag({ content: ".defer-render{content-visibility:visible!important}" });
+  const offer = page.locator('section[aria-labelledby="offer-title"]');
+  await expect(shows(offer, "ig-boat-b003-04")).toHaveCount(1);
+  await expect(shows(offer, "ray-outdoors-124")).toHaveCount(0);
+  const story = page.locator("section", { has: page.locator("#story-title") });
+  await expect(shows(story, "ig-stone-oven-b003-03")).toHaveCount(1);
+  await expect(shows(story, "ig-heritage-b005-01")).toHaveCount(0);
+  await expect(story).not.toContainText("Gennaro's Ristorante D'Amalfi, New Haven");
+  await page.goto("/chef", { waitUntil: "networkidle" });
+  const roots = page.locator("#where-it-started");
+  await expect(shows(roots, "ig-heritage-b005-01")).toHaveCount(1);
+  await expect(roots.getByTestId("print-caption")).toHaveText("Chef Ray's father, Chef Gennaro Aurioso, at Gennaro's Ristorante D'Amalfi in New Haven.");
 });

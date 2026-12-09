@@ -49,7 +49,7 @@ export const collections: Collection[] = [
     note: "Dishes from Chef Ray's cooking classes, as they were served.",
     shots: [
       shot("gallery-01", "Fried rice ball", "A rice ball fried golden and set on tomato sauce, with grated cheese and basil.", "linen", 5 / 4),
-      shot("gallery-02", "Linguine and shrimp", "Linguine with shrimp, served in a white bowl on white linen.", "linen"),
+      shot("gallery-02", "Pasta and shrimp", "Long pasta with shrimp, served in a white bowl on white linen.", "linen"),
       shot("gallery-03", "Toasts with herbs", "Toasted bread with herbs, arranged by hand at the counter.", "linen", 4 / 5),
     ],
   },

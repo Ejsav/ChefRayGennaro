@@ -66,7 +66,7 @@ const all: Experience[] = [
     ],
     cta: "Plan a Private Dinner",
     inquiry: "dinner",
-    plate: { label: "Linguine and shrimp", tone: "linen", slot: "exp-private-table", alt: "Linguine with shrimp in a white bowl on a white tablecloth." },
+    plate: { label: "Finishing at the table", tone: "linen", slot: "exp-private-table", alt: "Chef Ray Gennaro finishing bowls of soup at a set dining table in a home." },
   },
   {
     slug: "celebrations",
@@ -152,7 +152,7 @@ const all: Experience[] = [
     cta: "Ask About a Destination",
     inquiry: "destination",
     conditional: "travel",
-    plate: { label: "Somewhere different", tone: "tide", slot: "exp-island-water", alt: "Chef Ray Gennaro speaking outdoors against tall evergreens." },
+    plate: { label: "Somewhere different", tone: "tide", slot: "exp-island-water", alt: "Chef Ray Gennaro, smiling, seated aboard a boat with open water behind him." },
   },
 ];
 
