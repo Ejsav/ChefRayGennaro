@@ -301,7 +301,7 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
 
       <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
         <PrimaryButton busy={status === "sending"}>
-          {direct ? "Prepare My Message" : status === "sending" ? "Sending…" : "Request My Quote"}
+          {direct ? "Prepare My Message" : status === "sending" ? "Sending…" : "Send My Inquiry"}
         </PrimaryButton>
         <p className="text-[0.72rem] uppercase leading-relaxed tracking-[0.18em] text-fg-muted" data-testid="trust-line">
           {direct ? "Nothing is submitted or charged from this page." : "No payment or booking commitment required."}
