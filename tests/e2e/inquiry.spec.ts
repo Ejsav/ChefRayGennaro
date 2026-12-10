@@ -162,16 +162,16 @@ test("a second inquiry after a refresh is a new inquiry, not a duplicate of the 
 test("@devices the home page takes an inquiry with a phone number and no email", async ({ page }) => {
   const posted = capture(page);
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator("#hero").getByRole("link", { name: "Request a Quote" }).click();
+  await page.locator("#hero").getByRole("link", { name: "Plan Your Event" }).click();
   await expect(page).toHaveURL(/#request-a-quote$/);
   const f = formOf(page, "home");
   await expect(f).toBeInViewport();
-  await expect(page.locator("#quote-title")).toContainText("Let's plan your");
+  await expect(page.locator("#quote-title")).toContainText("Tell Chef Ray what you're planning");
   await expect(f.getByTestId("trust-line")).toHaveText("No payment or booking commitment required.");
   await fillRequired(f);
   await submit(f);
   const done = page.getByTestId("inquiry-sent");
-  await expect(done).toContainText("Thank you for your inquiry.");
+  await expect(done).toContainText("Thank you for your inquiry");
   await expect(done).toContainText(`will contact you at ${PHONE} to discuss your event`);
   await expect(done).toContainText(/RG-[A-Z0-9]{6}/);
   await expect(done).not.toContainText("A copy is on its way");
@@ -192,20 +192,20 @@ test("the home page takes an inquiry with phone, email and every optional detail
   await f.getByLabel("Estimated Budget").fill("Around $2,000");
   await f.getByLabel("Additional Details").fill("Our parents' fortieth anniversary. One guest is vegetarian.");
   await submit(f);
-  await expect(page.getByTestId("inquiry-sent")).toContainText("Thank you for your inquiry.");
+  await expect(page.getByTestId("inquiry-sent")).toContainText("Thank you for your inquiry");
   expect(posted[0]).toMatchObject({ email: "jordan@example.com", date: "2031-06-14", guests: "18", location: "Guilford", budget: "Around $2,000", placement: "home" });
 });
 
-test("@devices the Request a Quote page submits with only the required fields and a flexible date", async ({ page }) => {
+test("@devices the Plan Your Event page submits with only the required fields and a flexible date", async ({ page }) => {
   const posted = capture(page);
   await page.goto("/menus", { waitUntil: "networkidle" });
   await page.goto("/inquire");
-  await expect(page.locator("h1")).toContainText("your next occasion.");
+  await expect(page.locator("h1")).toHaveText("Let's plan your next occasion");
   const f = formOf(page, "page");
   await expect(f.getByText("Leave blank if your date is flexible.")).toBeVisible();
   await fillRequired(f, { service: "catering" });
   await submit(f);
-  await expect(page.getByTestId("inquiry-sent")).toContainText("Thank you for your inquiry.");
+  await expect(page.getByTestId("inquiry-sent")).toContainText("Thank you for your inquiry");
   expect(posted[0]).toMatchObject({ service: "catering", placement: "page", sourcePage: "/menus" });
   expect(posted[0]!.date ?? "").toBe("");
 });
@@ -281,6 +281,11 @@ test("@devices service, menu, place and press links pre-fill the form, and the c
   await expect(f.getByLabel("Event Location")).toHaveValue("Connecticut");
   await page.goto("/inquire?experience=gift");
   await expect(f.getByLabel("Type of Experience")).toHaveValue("gift");
+  // The flagship services (2026-12-10) arrive pre-selected from their pages.
+  for (const [q, v] of [["service=wedding", "wedding"], ["service=destination", "destination"], ["experience=private-events", "event"], ["experience=celebrations", "celebration"]] as const) {
+    await page.goto(`/inquire?${q}`);
+    await expect(f.getByLabel("Type of Experience"), q).toHaveValue(v);
+  }
 
   await page.goto("/inquire?menu=sunday-new-haven");
   await expect(f.getByLabel("Type of Experience")).toHaveValue("dinner");
@@ -346,7 +351,7 @@ test("a failed delivery says so and offers the direct route; a retry is counted 
   await fillRequired(f, { service: "" });
   await submit(f);
   const alert = page.getByTestId("inquiry-failed");
-  await expect(alert).toContainText("Your inquiry wasn't sent.");
+  await expect(alert).toContainText("Your inquiry wasn't sent");
   await expect(alert).not.toContainText("Thank you");
   await expect(page.getByTestId("direct-contact").getByRole("link", { name: /Message @chefraygennaro/ })).toHaveAttribute("href", /ig\.me\/m\/chefraygennaro/);
   await expect(page.getByLabel("Your message")).toHaveValue(/A private dinner in Connecticut\./);
@@ -426,13 +431,13 @@ test("on phones the sticky bar leads to the home form and steps aside while it i
   const bar = page.locator("#mobile-bar");
   await page.evaluate(() => window.scrollTo(0, innerHeight * 1.5));
   await expect(bar).toHaveAttribute("aria-hidden", "false");
-  await expect(bar.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", "#request-a-quote");
+  await expect(bar.getByRole("link", { name: "Plan Your Event" })).toHaveAttribute("href", "#request-a-quote");
   await page.locator("#request-a-quote form").scrollIntoViewIfNeeded();
   await expect(bar).toHaveAttribute("aria-hidden", "true");
   // The menu keeps the primary action too.
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.getByRole("button", { name: "Open menu" }).click();
-  await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Request a Quote" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Plan Your Event" })).toBeVisible();
 });
 
 test("a typical inquiry takes well under a minute at an ordinary typing pace", async ({ page }, info) => {

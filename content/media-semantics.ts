@@ -222,23 +222,25 @@ export const pagePlans: PagePlan[] = [
     page: "/",
     sections: [
       { section: "Hero", slots: ["hero"] },
+      { section: "Experiences", slots: ["exp-private-table", "exp-occasion", "exp-island-water", "exp-private-events"] },
       { section: "As featured in the Hartford Courant", slots: ["home-courant"] },
-      { section: "Experiences", slots: ["exp-private-table", "exp-occasion", "exp-kitchen-lessons", "exp-island-water"] },
       { section: "The cuisine", slots: ["home-cuisine-lead", "home-cuisine-sea", "home-cuisine-pasta", "home-cuisine-antipasti", "home-cuisine-dolci", "home-cuisine-trays"] },
       // At the stove: the film (no photograph slot while it plays).
       { section: "The chef behind the experience", slots: ["home-heritage"] },
-      { section: "Beyond the kitchen", slots: ["home-fire-crew", "home-fire-portrait"] },
-      { section: "Sharing the craft", slots: ["home-craft", "home-craft-venue"] },
-      { section: "On air and in print", slots: ["home-onair"] },
       { section: "Selected work", slots: ["home-work-buffet", "home-work-kitchen", "home-work-room", "home-work-table"] },
+      { section: "On air and in print", slots: ["home-onair"] },
+      { section: "Sharing the craft", slots: ["home-craft", "home-craft-venue"] },
+      { section: "Beyond the kitchen", slots: ["home-fire-crew", "home-fire-portrait"] },
     ],
   },
   {
     page: "/experiences",
     sections: [
-      { section: "The Private Table", slots: ["exp-private-table"] },
-      { section: "Celebrations & Gatherings", slots: ["exp-occasion"] },
-      { section: "Cooking With Ray", slots: ["exp-kitchen-lessons"] },
+      { section: "Private Dining", slots: ["exp-private-table"] },
+      { section: "Weddings & Celebrations", slots: ["exp-occasion"] },
+      { section: "Destination Dining", slots: ["exp-island-water"] },
+      { section: "Private Events", slots: ["exp-private-events"] },
+      { section: "Cooking Lessons", slots: ["exp-kitchen-lessons"] },
       { section: "Where Ray teaches", slots: ["teach-venue-experiences"] },
       { section: "Also by arrangement", slots: ["catering-tray"] },
     ],
@@ -281,6 +283,21 @@ export const pagePlans: PagePlan[] = [
     ],
   },
   { page: "/press", sections: [{ section: "On air", slots: ["press-studio"] }] },
+  {
+    page: "/weddings",
+    sections: [
+      { section: "Opening", slots: ["weddings-lead"] },
+      { section: "The menu", slots: ["weddings-table"] },
+      { section: "Larger gatherings", slots: ["weddings-room"] },
+    ],
+  },
+  {
+    page: "/destination-dining",
+    sections: [
+      { section: "Opening", slots: ["destination-lead"] },
+      { section: "The menu", slots: ["destination-sea"] },
+    ],
+  },
   {
     page: "/classes",
     sections: [

@@ -81,14 +81,14 @@ export function Header() {
         )}
       >
         <PreviewNotice />
-        <div className="container-x flex h-[var(--nav-h)] items-center justify-between text-[rgb(var(--ivory))]">
+        <div className="container-x flex h-[var(--nav-h)] items-center justify-between gap-8 text-[rgb(var(--ivory))]">
           <Link href="/" aria-label="Chef Ray Gennaro, home" className="flex items-center">
             <span aria-hidden className="whitespace-nowrap font-display text-[1.2rem] tracking-[0.02em] transition-opacity duration-500 hover:opacity-80 sm:text-[1.3rem]">
               {site.publicName}
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex 2xl:gap-8">
+          <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex 2xl:gap-8">
             {/* The wordmark is the way home on desktop; the phone menu keeps "Home". */}
             {nav.filter((i) => i.href !== "/inquire").map((item) => (
               <Link
@@ -96,7 +96,7 @@ export function Header() {
                 href={item.href}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
                 className={cn(
-                  "link-underline whitespace-nowrap pb-1 text-[0.7rem] font-medium uppercase tracking-[0.24em] transition-opacity duration-500 2xl:tracking-[0.28em]",
+                  "link-underline whitespace-nowrap pb-1 text-[0.7rem] font-medium uppercase tracking-[0.18em] transition-opacity duration-500 2xl:tracking-[0.28em]",
                   isCurrent(item.href) ? "opacity-100" : "opacity-70 hover:opacity-100",
                 )}
               >
@@ -108,7 +108,7 @@ export function Header() {
               href={action.href}
               data-magnetic="0.18"
               data-track={action.track}
-              className="whitespace-nowrap border border-[rgba(190,156,104,0.6)] px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] 2xl:tracking-[0.28em] transition-colors duration-700 ease-out-expo hover:border-[rgb(var(--brass))] hover:bg-[rgb(var(--brass))] hover:text-[rgb(var(--ink))]"
+              className="whitespace-nowrap border border-[rgba(190,156,104,0.6)] px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.18em] 2xl:tracking-[0.28em] transition-colors duration-700 ease-out-expo hover:border-[rgb(var(--brass))] hover:bg-[rgb(var(--brass))] hover:text-[rgb(var(--ink))]"
             >
               {action.label}
             </Link>

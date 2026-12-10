@@ -101,12 +101,12 @@ export const sources = {
     id: "obituary", outlet: "New Haven Register (Legacy.com); North Haven Funeral Home", date: "2013", kind: "record",
     title: "Gennaro Aurioso, obituary",
     url: "https://www.legacy.com/us/obituaries/nhregister/name/gennaro-aurioso-obituary?id=17875183",
-    read: "The funeral home's notice read through a search index on 2026-12-08; the Legacy page could not be opened. Used only for his restaurants and birthplace.",
+    read: "The funeral home's notice read through a search index on 2026-12-08; the Legacy page could not be opened. Used only for his restaurants, his birthplace and the name of his son, Raymond Aurioso.",
   },
   stateRecord: {
     id: "stateRecord", outlet: "Connecticut Secretary of the State", date: "2021-05-24", kind: "record",
     title: "Business registration: CHEF RAY GENNARO LLC",
-    read: "As recorded in the research report of 2026-12-06 (docs/ray-master/04_RESEARCH_AND_APPROVAL).",
+    read: "As recorded in the research report of 2026-12-06 (docs/ray-master/04_RESEARCH_AND_APPROVAL), which names Raymond Gennaro Aurioso as the company's principal. Used for the company name, its 2021 formation and his full name.",
   },
   rayPosts: {
     id: "rayPosts", outlet: "Ray's Instagram, @chefraygennaro", kind: "first-party",
@@ -135,7 +135,7 @@ export const timeline: { when: string; what: string; sources: SourceId[] }[] = [
 /** /chef › In print and on air. */
 export const record = {
   eyebrow: "In print and on air",
-  heading: "Chef Ray in the press.",
+  heading: "Chef Ray in the press",
   items: [
     {
       kind: "In print",
@@ -163,14 +163,14 @@ export type Coverage = { source: SourceId; kind: string; summary: string };
 
 export const pressPage = {
   seo: {
-    title: "Press & Media | Chef Ray Gennaro, Connecticut Chef",
+    title: "Press & Media | Chef Ray Gennaro, Private Chef in New Haven, Connecticut",
     description: "Chef Ray Gennaro in the Hartford Courant, the New Haven Register, News 12, WTNH and on iHeartRadio, with a fact sheet for editors and media inquiries.",
   },
   eyebrow: "Press & media",
-  lines: ["In the press", "and on air."] as [string, string],
+  lines: ["In the press", "and on air"] as [string, string],
   lead: "Newspaper features, television, radio and a published recipe. Each item links to the original.",
   coverage: [
-    { source: "courant", kind: "Feature", summary: "Chef Ray's in-home dinners: he brings his own equipment, cooks for groups of up to twenty and leaves the kitchen clean. The feature also covers his classes and his meals for firefighters." },
+    { source: "courant", kind: "Feature", summary: "Chef Ray's in-home dinners, for which he brings his own equipment, cooks for groups of up to twenty and leaves the kitchen clean. The feature also covers his classes and his meals for firefighters." },
     { source: "news12", kind: "Television", summary: "Michelina's Apizza & Ristorante on State Street, New Haven, and Chef Ray's menu there, which ranges across American, Spanish and Italian cooking." },
     { source: "register", kind: "Feature", summary: "Chef Ray's path from his father's kitchens to restaurants across Connecticut, and his 2021 private-island dining concept. The price in the headline was for that concept, not a current rate." },
     { source: "patch", kind: "News", summary: "A summary of the Register's report." },
@@ -185,14 +185,15 @@ export const pressPage = {
   recipe: { source: "edible" as SourceId, summary: "Chef Ray's smoked burrata, wrapped in prosciutto and basil, fried golden and served over marinara with pesto and Parmesan." },
   kit: {
     eyebrow: "For editors and producers",
-    heading: "Media fact sheet.",
+    heading: "Media fact sheet",
     short:
-      "Chef Ray Gennaro is a Connecticut chef who grew up in his father's restaurant kitchens around New Haven. He cooks private dinners and celebrations in clients' homes through Chef Ray's Gourmet, teaches cooking demonstrations and classes in New Haven County, and cooks for the state's fire departments through the CT Food & Fire Project.",
+      "Chef Ray Gennaro (Raymond Gennaro Aurioso) is a Connecticut chef who grew up in his father's restaurant kitchens around New Haven. He cooks private dinners, celebrations and events through Chef Ray's Gourmet, teaches cooking demonstrations and classes in New Haven County, and cooks for the state's fire departments through the CT Food & Fire Project.",
     facts: [
-      ["Based in", "Connecticut"],
-      ["Business", "Chef Ray's Gourmet: private dinners, celebrations, catering and trays"],
+      ["Full name", "Raymond Gennaro Aurioso"],
+      ["Based in", "New Haven, Connecticut"],
+      ["Business", "Chef Ray's Gourmet (Chef Ray Gennaro LLC), private dining, celebrations, catering and trays"],
       ["Training", "Johnson & Wales University, culinary arts"],
-      ["Teaches", "Consiglio's, New Haven; The Kitchen Company, North Haven"],
+      ["Teaches", "Consiglio's, New Haven, and The Kitchen Company, North Haven"],
       ["Community", "CT Food & Fire Project, since 2020"],
       ["Published recipe", "Fumo Burrata Fritta, Edible Nutmeg"],
     ] as [string, string][],
@@ -211,12 +212,12 @@ export const classesPage = {
     description: "Italian cooking demonstrations with Chef Ray Gennaro at Consiglio's in New Haven, hands-on classes in North Haven, and private lessons in your own kitchen.",
   },
   eyebrow: "Classes & demonstrations",
-  lines: ["Cooking classes", "with Chef Ray."] as [string, string],
+  lines: ["Cooking classes", "with Chef Ray"] as [string, string],
   lead: "Join an Italian cooking demonstration in New Haven, or book a private lesson in your own kitchen. Chef Ray teaches the way he cooks, explaining the reason behind every step.",
   consiglios: {
     eyebrow: "At Consiglio's, New Haven",
-    heading: "An evening of Italian cooking at Consiglio's.",
-    body: "Chef Ray leads Italian cooking demonstrations at Consiglio's on Wooster Street. Each evening includes a four-course dinner, the cooking demonstration and a recipe booklet to take home. Consiglio's lists tickets at $85 per person; registration is through Consiglio's.",
+    heading: "An evening of Italian cooking at Consiglio's",
+    body: "Chef Ray leads Italian cooking demonstrations at Consiglio's on Wooster Street. Each evening includes a four-course dinner, the cooking demonstration and a recipe booklet to take home. Consiglio's lists tickets at $85 per person, and registration is through Consiglio's.",
     datesHeading: "Upcoming dates",
     datesNote: "Dates as listed by Consiglio's. Seats and times are confirmed by Consiglio's when you register.",
     cta: { href: sources.consiglios.url, label: "Register with Consiglio's" },
@@ -246,14 +247,14 @@ export const classesPage = {
   menu: ["Lobster bisque", "Penne alla vodka", "Tuscan shrimp", "Chicken Marsala", "Broccoli rabe", "Shrimp Provençal", "Tiramisu", "Crème brûlée"],
   kitchenCompany: {
     eyebrow: "At The Kitchen Company, North Haven",
-    heading: "Hands-on classes.",
+    heading: "Hands-on classes",
     body: "Chef Ray has taught hands-on classes at The Kitchen Company in North Haven, where guests cook alongside him. Ask about the next one.",
     cta: { href: "/inquire?experience=cooking-with-ray", label: "Ask About the Next Class" },
   },
   private: {
     eyebrow: "A class of your own",
-    heading: "Your kitchen, your people.",
-    body: "A private lesson at home for friends, family or a team: a menu chosen together, cooked together, then enjoyed together. Tell Chef Ray who's coming and what you'd like to learn.",
+    heading: "A lesson in your own kitchen",
+    body: "A private lesson at home for friends, family or a team, with a menu you choose together, cook together and then sit down to share. Tell Chef Ray who's coming and what you'd like to learn.",
     cta: { href: "/inquire?experience=cooking-with-ray", label: "Ask About a Private Lesson" },
     slot: "classes-portrait",
   },
@@ -262,7 +263,7 @@ export const classesPage = {
 /** /experiences › Where Ray teaches: a pointer to /classes. */
 export const teaching = {
   eyebrow: "Public classes",
-  heading: "Classes in New Haven County.",
+  heading: "Classes in New Haven County",
   body: "Chef Ray leads cooking demonstrations at Consiglio's in New Haven and has taught hands-on classes at The Kitchen Company in North Haven. Public classes are booked through the venue.",
   slot: "teach-venue-experiences",
   cta: { href: "/classes", label: "Explore Cooking Classes" },
@@ -276,11 +277,11 @@ export const communityPage = {
     description: "Since 2020, Chef Ray Gennaro has cooked dinners for Connecticut fire departments through the CT Food & Fire Project, and mentored young cooks in New Haven.",
   },
   eyebrow: "Community",
-  lines: ["Cooking for", "those who serve."] as [string, string],
+  lines: ["Cooking for", "those who serve"] as [string, string],
   lead: "Some of Chef Ray's most meaningful meals go to firehouses across Connecticut and to young cooks learning the trade.",
   fire: {
     eyebrow: "The CT Food & Fire Project",
-    heading: "A proper dinner for the crew on shift.",
+    heading: "A proper dinner for the crew on shift",
     body: [
       "Chef Ray started the CT Food & Fire Project in 2020 to cook for Connecticut's fire departments. He has told The Chronicle that one donation can feed the whole crew on shift, however many are there, and that his goal is to reach every fire department in Connecticut.",
       "His deliveries have included dinners for the Willimantic fire department and a three-course meal for New Haven's Hill Station, covered by The Chronicle and WTNH.",
@@ -291,7 +292,7 @@ export const communityPage = {
   },
   mentoring: {
     eyebrow: "Culinary mentorship",
-    heading: "Passing the craft on.",
+    heading: "Passing the craft on",
     body: "Chef Ray has mentored young cooks through the Share Your Skills mentoring program, in sessions at Michelina's on State Street in New Haven.",
     sources: ["rayPosts"] as SourceId[],
   },
@@ -301,10 +302,10 @@ export const communityPage = {
 
 export const alsoByArrangement = {
   eyebrow: "Catering & more",
-  heading: "Catering, gifts and group events.",
+  heading: "Catering, gifts and group demonstrations",
   lead: "Each of these is arranged individually through the inquiry. Nothing is sold or booked instantly on this site.",
   items: [
-    { name: "Catering and trays", body: "Family-style trays for holidays, homes and offices across Connecticut. Tell Chef Ray the date, the number of people and what you'd like; he'll follow up with options.", href: "/inquire?experience=catering", label: "Request a Catering Quote" },
+    { name: "Catering and trays", body: "Family-style trays for holidays, homes and offices across Connecticut. Tell Chef Ray the date, the number of people and what you'd like, and he'll follow up with options.", href: "/inquire?experience=catering", label: "Request a Catering Quote" },
     { name: "Demonstrations for groups", body: "A cooking demonstration for a workplace, a club or a celebration, with dinner to follow.", href: "/inquire?experience=cooking-with-ray", label: "Ask About a Demonstration" },
     { name: "A gift experience", body: "Give someone a dinner or a lesson with Chef Ray. Tell him who it's for, and he'll arrange it with you.", href: "/inquire?experience=gift", label: "Ask About a Gift" },
     { name: "Food truck", body: "Food truck service has been part of Chef Ray's offerings. Ask whether it suits your event.", href: "/inquire?experience=catering", label: "Ask About the Food Truck" },
@@ -315,9 +316,9 @@ export const alsoByArrangement = {
 // ── /menus › Dishes Ray has named ────────────────────────────────────────
 
 export const namedDishes = {
-  eyebrow: "Signature dishes",
-  heading: "A taste of Chef Ray's cooking.",
-  note: "Dishes from Chef Ray's kitchen and his class menus. They show his range; your menu is created for your event.",
+  eyebrow: "From Chef Ray's kitchen",
+  heading: "Dishes Chef Ray has cooked and taught",
+  note: "Dishes from Chef Ray's kitchen and his class menus. They show his range, and your own menu is written for your event.",
   groups: [
     { title: "From his kitchen", dishes: ["Fried burrata", "Clams casino", "Pan-fried polenta", "Seafood risotto", "Loaded shells", "Sausage and peppers", "Chicken Parmesan", "Stuffed lobster"] },
     { title: "From his classes", dishes: classesPage.menu },

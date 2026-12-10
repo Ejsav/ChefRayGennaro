@@ -10,10 +10,10 @@ export default function NotFound() {
       <div className="container-x pb-20 pt-[calc(var(--header-h)+4rem)]">
         <p className="text-eyebrow">Not found</p>
         <h1 id="nf-title" className="mt-8 font-display text-[clamp(3rem,9vw,8.5rem)] leading-[0.95] tracking-[-0.012em]">
-          Page <span className="italic text-accent">not found.</span>
+          Page <span className="italic text-accent">not found</span>
         </h1>
         <p className="text-lead mt-8 max-w-lg text-fg-muted">The page you&rsquo;re looking for may have moved. Try the home page, or start an inquiry.</p>
-        <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6"><Cta href="/">Return Home</Cta><Cta href="/inquire" variant="quiet">Request a Quote</Cta></div>
+        <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6"><Cta href="/">Return Home</Cta><Cta href="/inquire" variant="quiet">Plan Your Event</Cta></div>
       </div>
     </section>
   );

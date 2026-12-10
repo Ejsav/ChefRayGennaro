@@ -5,18 +5,17 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Arrow, Cta } from "@/components/ui/Cta";
 import { home } from "@/content/home";
 
-// Home › Ways to book Ray: four photographs, four lines, four links.
-// A card whose experience is still CONDITIONAL in the deck links to Where We
-// Cook instead of a block that is not yet published.
+// Home › Experiences: the four reasons people hire Chef Ray, each with a
+// photograph, a line and a link to its page or its block on /experiences.
 export function ExperiencesPreview() {
   return (
-    <section aria-labelledby="offer-title" className="tone-dark section relative">
+    <section aria-labelledby="offer-title" className="tone-walnut section relative">
       <div className="container-x">
         <div className="grid gap-y-10 md:grid-cols-12">
           <div className="md:col-span-7">
             <Eyebrow>{home.experiences.eyebrow}</Eyebrow>
             <h2 id="offer-title" className="text-h1 mt-10" data-reveal-group>
-              <span className="line-mask"><span>{home.experiences.lines[0]}</span></span>
+              <span className="line-mask"><span>{home.experiences.lines[0]}</span></span>{" "}
               <span className="line-mask" style={{ "--reveal-delay": "110ms" } as React.CSSProperties}>
                 <span className="italic text-accent">{home.experiences.lines[1]}</span>
               </span>
@@ -47,7 +46,7 @@ export function ExperiencesPreview() {
         </ul>
 
         <div className="mt-16 flex flex-wrap items-center gap-x-10 gap-y-6" data-reveal>
-          <Cta href="#request-a-quote" track="cta:home-quote-experiences">Request a Quote</Cta>
+          <Cta href="#request-a-quote" track="cta:home-quote-experiences">Plan Your Event</Cta>
           <Cta href={home.experiences.catering.href} variant="quiet" service={home.experiences.catering.service} track="cta:home-quote-catering">{home.experiences.catering.label}</Cta>
           <Cta href={home.experiences.cta.href} variant="quiet" track="cta:home-experiences">{home.experiences.cta.label}</Cta>
         </div>

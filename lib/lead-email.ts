@@ -26,7 +26,7 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 export const receivedLabel = (d: Date) =>
   `${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", dateStyle: "full", timeStyle: "short" }).format(d)} ET`;
 
-const placementLabel = (p?: Answers["placement"]) => (p === "home" ? "Homepage form" : p === "page" ? "Request a Quote page" : "Not recorded");
+const placementLabel = (p?: Answers["placement"]) => (p === "home" ? "Homepage form" : p === "page" ? "Plan Your Event page" : "Not recorded");
 
 /** Where the lead came from, as label/value pairs. Only what the browser legitimately reported. */
 export function originRows(a: Partial<Answers>, ctx: LeadContext): [string, string][] {

@@ -14,11 +14,13 @@ type Opt<T extends string = string> = { id: T; label: string };
 /** What the visitor would like. Event services first, then requests that are not an event. */
 export const services = [
   { id: "dinner", label: "Private dinner" },
+  { id: "wedding", label: "Wedding or wedding weekend" },
   { id: "celebration", label: "Celebration or special occasion" },
+  { id: "event", label: "Private event or retreat" },
+  { id: "destination", label: "Destination dining or travel" },
   { id: "catering", label: "Catering or trays" },
   { id: "lesson", label: "Cooking lesson or class" },
   { id: "gift", label: "Gift experience" },
-  { id: "destination", label: "Destination or unusual setting" },
   { id: "other", label: "Something else" },
   { id: "media", label: "Press or media" },
   { id: "community", label: "Community, school or nonprofit" },
@@ -107,11 +109,13 @@ export function summarize(a: Partial<Answers>): string {
   }
   const lead = ({
     dinner: "A private dinner",
+    wedding: "A wedding or wedding weekend",
     celebration: "A celebration",
+    event: "A private event or retreat",
     catering: "Catering or trays",
     lesson: "A cooking lesson or class",
     gift: "A gift experience",
-    destination: "A destination or unusual setting",
+    destination: "Destination dining",
     other: "An event",
   } as Partial<Record<ServiceId, string>>)[a.service ?? "other"] ?? "An event";
   const where = a.location?.trim() ? ` in ${a.location.trim()}` : "";
@@ -154,7 +158,7 @@ export function directMessage(a: Partial<Answers>) {
   const extra = rows(a).filter((r) => r.provided && !["name", "phone", "email", "service"].includes(r.key));
   const contact = [phone.ok ? phoneLabel(phone) : a.phone?.trim(), a.email?.trim()].filter(Boolean).join(" · ");
   return [
-    "Hi Chef Ray, I'd like to request a quote.",
+    "Hi Chef Ray, I'd like to plan an event with you.",
     "",
     summarize(a),
     ...extra.filter((r) => !["date", "guests", "location"].includes(r.key) || isCollab(a.service)).map((r) => `${r.label}: ${r.value}`),
@@ -176,6 +180,9 @@ const serviceAliases: Record<string, ServiceId> = {
   celebrations: "celebration",
   "cooking-with-ray": "lesson",
   "beyond-the-usual-table": "destination",
+  "private-events": "event",
+  weddings: "wedding",
+  "destination-dining": "destination",
   classes: "lesson",
   class: "lesson",
   "gift-certificate": "gift",

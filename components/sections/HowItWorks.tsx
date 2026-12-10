@@ -7,7 +7,7 @@ import { faqSubset, howItWorks, pricingNote } from "@/content/faq";
 // placed just before a page's close so the next step is never a guess.
 export function HowItWorks({
   faqs = ["cost", "dietary", "lead-time"],
-  cta = { href: "/inquire", label: "Request a Quote" },
+  cta = { href: "/inquire", label: "Plan Your Event" },
   track = "cta:how-it-works",
 }: {
   faqs?: string[];

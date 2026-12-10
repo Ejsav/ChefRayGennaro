@@ -28,7 +28,7 @@ test.describe("publication", () => {
 
   test("research-process wording never reaches visitors", async ({ page }) => {
     const banned = ["as ray posted", "as ray shared", "as he posted", "as the courant reported", "dates his associate", "dishes ray has named", "from ray's own posts", "each summary keeps", "the headline's comparison", "plan an evening", "elevate", "culinary journey", "unforgettable", "more than just a meal", "thoughtfully curated"];
-    for (const path of ["/", "/experiences", "/menus", "/chef", "/gallery", "/press", "/classes", "/community", "/private-chef", "/private-chef/connecticut", "/questions", "/inquire"]) {
+    for (const path of ["/", "/experiences", "/weddings", "/destination-dining", "/menus", "/chef", "/gallery", "/press", "/classes", "/community", "/private-chef", "/private-chef/connecticut", "/questions", "/inquire"]) {
       await page.goto(path, { waitUntil: "networkidle" });
       const text = (await page.locator("body").innerText()).replace(/\s+/g, " ").toLowerCase();
       for (const phrase of banned) expect(text, `${path} contains "${phrase}"`).not.toContain(phrase);
@@ -37,13 +37,15 @@ test.describe("publication", () => {
 
   test("the documented record is visible, with its sources", async ({ page }) => {
     const expectations: Record<string, string[]> = {
-      "/chef": ["Gennaro's Ristorante D'Amalfi", "Johnson & Wales", "Christina's Cafe", "Waverly Inn", "Chef Ray's Gourmet", "CT Food & Fire Project", "In print and on air", "Explore his culinary career"],
-      "/press": ["Hartford Courant", "News 12", "New Haven Register", "Edible Nutmeg", "Media fact sheet"],
+      "/chef": ["Gennaro's Ristorante D'Amalfi", "Johnson & Wales", "Christina's Cafe", "Waverly Inn", "Chef Ray's Gourmet", "CT Food & Fire Project", "In print and on air", "A culinary career, year by year", "Raymond Gennaro Aurioso"],
+      "/press": ["Hartford Courant", "News 12", "New Haven Register", "Edible Nutmeg", "Media fact sheet", "Raymond Gennaro Aurioso"],
       "/classes": ["Consiglio's", "The Kitchen Company", "Private lessons", "Register with Consiglio's"],
       "/community": ["CT Food & Fire Project", "Share Your Skills", "Get Involved"],
       "/experiences": ["Public classes", "Catering and trays", "A gift experience", "How it works"],
-      "/menus": ["A taste of Chef Ray's cooking", "Fumo Burrata Fritta", "Request a Menu Like This"],
+      "/menus": ["Dishes Chef Ray has cooked and taught", "Fumo Burrata Fritta", "Request a Menu Like This"],
       "/gallery": ["From Chef Ray's kitchen"],
+      "/weddings": ["Rehearsal dinners", "Discuss Your Wedding", "honestly"],
+      "/destination-dining": ["New Haven Register", "around the country", "history rather than a standing offer", "Discuss a Destination"],
     };
     for (const [path, phrases] of Object.entries(expectations)) {
       await page.goto(path, { waitUntil: "networkidle" });

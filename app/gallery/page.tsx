@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Portfolio | Chef Ray Gennaro, Private Chef in Connecticut",
-  description: "Photographs of Chef Ray Gennaro's food, kitchens, private events and cooking classes in Connecticut.",
+  description: "Photographs of Chef Ray Gennaro's food, private events, celebrations and cooking classes, from plated courses to service for a crowd.",
   alternates: { canonical: "/gallery" },
   openGraph: { title: "Portfolio | Chef Ray Gennaro, Private Chef in Connecticut", url: "/gallery" },
 });
@@ -20,8 +20,8 @@ export default function GalleryPage() {
       <PageIntro
         id="gallery-page-title"
         eyebrow="Portfolio"
-        lines={["Food, kitchens", "and events."]}
-        lead={<p>A closer look at Chef Ray&rsquo;s work: plated dishes, catering, his kitchens and his classes. Select any photograph to enlarge it.</p>}
+        lines={["The food, the kitchens", "and the occasions"]}
+        lead={<p>A closer look at Chef Ray&rsquo;s work, from plated dishes and service for a crowd to his kitchens and his classes. Select any photograph to enlarge it.</p>}
       />
       <section aria-label="Photographs" className="tone-dark section pt-0">
         <div className="container-x">

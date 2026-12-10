@@ -13,23 +13,23 @@ import { HomeInquiry } from "@/components/sections/HomeInquiry";
 // Rebuilt daily so the next class date (HomeCraft) never shows a past evening.
 export const revalidate = 86400;
 
-// The home page (homepage directive of 2026-12-08): the hero, the Courant
-// feature, the ways to book, the cuisine, the film, the chef's story, the
-// CT Food & Fire Project, teaching, recognition, selected work, and the
-// inquiry form itself (lead generation directive of 2026-12-09).
+// The home page, commercial before biographical (flagship directive of
+// 2026-12-10): the hero, the four experiences, the Courant feature as proof,
+// the cuisine, the film, the chef's story, selected work, recognition,
+// teaching, the CT Food & Fire Project, and the inquiry form itself.
 export default function Home() {
   return (
     <>
       <Hero />
-      <HomeCourant />
       <ExperiencesPreview />
+      <HomeCourant />
       <HomeCuisine />
       <ChefInMotion />
       <HomeStory />
-      <HomeFire />
-      <HomeCraft />
-      <HomeRecognition />
       <HomeWork />
+      <HomeRecognition />
+      <HomeCraft />
+      <HomeFire />
       <HomeInquiry />
     </>
   );

@@ -70,8 +70,8 @@ export function Hero() {
           <span>{hero.eyebrow}</span>
         </p>
 
-        <h1 id="hero-title" className="hero-depth mt-8 max-w-[14ch] font-display text-[clamp(3.1rem,9vw,8.75rem)] leading-[0.94] tracking-[-0.015em] [text-wrap:balance] md:mt-10">
-          <span className="hero-rise line-mask"><span style={d(350)}>{hero.lines[0]}</span></span>
+        <h1 id="hero-title" className="hero-depth mt-8 max-w-[17ch] font-display text-[clamp(2.7rem,6.6vw,6.75rem)] leading-[0.98] tracking-[-0.015em] [text-wrap:balance] md:mt-10">
+          <span className="hero-rise line-mask [text-wrap:balance]"><span style={d(350)}>{hero.lines[0]}</span></span>{" "}
           <span className="hero-rise line-mask"><span style={d(480)} className="italic text-accent">{hero.lines[1]}</span></span>
         </h1>
 
@@ -82,6 +82,7 @@ export function Hero() {
             <Cta href={hero.secondary.href} variant="quiet" track="cta:hero-experiences">{hero.secondary.label}</Cta>
           </div>
         </div>
+        <p className="hero-fade mt-8 text-[0.66rem] uppercase tracking-[0.24em] text-fg-muted md:mt-10" style={d(900)}>{hero.base}</p>
 
         <div className="mt-12 md:mt-16">
           <div aria-hidden className="hero-draw h-px bg-line" style={d(700)} />

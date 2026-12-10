@@ -8,11 +8,11 @@ import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Request a Quote: Private Chef in Connecticut | Chef Ray Gennaro",
+  title: "Plan Your Event with Chef Ray Gennaro | Private Chef Inquiry",
   description:
-    "Request a quote from Chef Ray Gennaro for a private dinner, celebration, cooking lesson or catering in Connecticut. Name, phone and the kind of experience are all it takes; no payment or booking commitment.",
+    "Plan a private dinner, wedding, celebration, private event or destination occasion with Chef Ray Gennaro. Your name, phone number and the kind of event are all it takes, with no payment or commitment.",
   alternates: { canonical: "/inquire" },
-  openGraph: { title: "Request a Quote | Chef Ray Gennaro", url: "/inquire" },
+  openGraph: { title: "Plan Your Event | Chef Ray Gennaro", url: "/inquire" },
 });
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -25,20 +25,20 @@ export default function InquirePage() {
   const ig = site.social.instagram;
   return (
     <section aria-labelledby="inquire-title" className="tone-dark grain relative isolate min-h-[100svh] overflow-hidden">
-      <Breadcrumbs items={[{ name: "Request a Quote", path: "/inquire" }]} />
+      <Breadcrumbs items={[{ name: "Plan Your Event", path: "/inquire" }]} />
       <div aria-hidden className="hero-lights candle absolute left-[-30%] top-[-20%] -z-10 h-[90%] w-[90%] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(205,140,70,0.16),transparent_70%)]" />
       <div className="container-x grid gap-14 pb-28 pt-[calc(var(--header-h)+clamp(2.5rem,6vw,5.5rem))] lg:grid-cols-12 lg:gap-x-10 lg:gap-y-16">
         <div className="lg:col-span-4">
           <p className="hero-fade text-eyebrow flex items-center gap-4" style={d(150)}>
             <span aria-hidden className="hero-draw inline-block h-px w-10 bg-accent" style={d(100)} />
-            Request a Quote
+            Plan Your Event
           </p>
           <h1 id="inquire-title" className="mt-8 font-display text-[clamp(2.3rem,4vw,3.6rem)] leading-[1.04] tracking-[-0.02em]">
-            <span className="hero-rise line-mask"><span style={d(220)}>Let&apos;s plan</span></span>
-            <span className="hero-rise line-mask"><span style={d(340)} className="italic text-accent">your next occasion.</span></span>
+            <span className="hero-rise line-mask"><span style={d(220)}>Let&apos;s plan</span></span>{" "}
+            <span className="hero-rise line-mask"><span style={d(340)} className="italic text-accent">your next occasion</span></span>
           </h1>
           <p className="hero-fade mt-7 max-w-sm text-fg-muted" style={d(650)}>
-            Tell us a little about your event, and Chef Ray can help create an experience that&apos;s right for you. Menu ideas, availability and pricing are discussed with you before anything is confirmed.
+            Tell Chef Ray about your occasion, whether it&apos;s a dinner at home, a wedding weekend or a gathering somewhere farther away. He&apos;ll follow up personally, and menu, availability and pricing are discussed with you before anything is confirmed.
           </p>
           {ig && ready ? (
             <p className="hero-fade mt-6 max-w-sm text-sm text-fg-muted" style={d(760)}>

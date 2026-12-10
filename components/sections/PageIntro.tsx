@@ -19,8 +19,8 @@ export function PageIntro({ eyebrow, lines, lead, id, children }: Props) {
           <span aria-hidden className="hero-draw inline-block h-px w-10 bg-accent" style={d(100)} />
           {eyebrow}
         </p>
-        <h1 id={id} className="mt-10 max-w-[13ch] font-display text-[clamp(3rem,9.5vw,9rem)] leading-[0.92] tracking-[-0.012em] [text-wrap:balance]">
-          <span className="hero-rise line-mask"><span style={d(250)}>{lines[0]}</span></span>
+        <h1 id={id} className="mt-10 max-w-[16ch] font-display text-[clamp(2.6rem,7vw,6.75rem)] leading-[0.96] tracking-[-0.012em] [text-wrap:balance]">
+          <span className="hero-rise line-mask"><span style={d(250)}>{lines[0]}</span></span>{" "}
           <span className="hero-rise line-mask"><span style={d(380)} className="italic text-accent">{lines[1]}</span></span>
         </h1>
         <div className="mt-12 grid md:mt-14 md:grid-cols-12">

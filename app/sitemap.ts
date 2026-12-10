@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", 1),
     page("/experiences", 0.9),
+    page("/weddings", 0.9),
+    page("/destination-dining", 0.9),
     page("/menus", 0.8),
     page("/chef", 0.8, "yearly"),
     page("/gallery", 0.7),

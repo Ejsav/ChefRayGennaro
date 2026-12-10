@@ -5,7 +5,7 @@ import { home } from "@/content/home";
 import { deliveryReady } from "@/lib/leads";
 import { site } from "@/lib/site";
 
-// Home › Request a Quote: the inquiry itself, on the page. The hero, the
+// Home › Plan your event: the inquiry itself, on the page. The hero, the
 // Courant feature and the service sections all link here (#request-a-quote);
 // a link that names a service pre-selects it. Same form, validation and
 // delivery as /inquire. On desktop the heading and trust lines sit beside
@@ -21,7 +21,7 @@ export function HomeInquiry() {
         <div className="lg:col-span-5">
           <Eyebrow>{quote.eyebrow}</Eyebrow>
           <h2 id="quote-title" className="text-h1 mt-10 max-w-[13ch]" data-reveal-group>
-            <span className="line-mask"><span>{quote.lines[0]}</span></span>
+            <span className="line-mask"><span>{quote.lines[0]}</span></span>{" "}
             <span className="line-mask" style={{ "--reveal-delay": "110ms" } as React.CSSProperties}><span className="italic text-accent">{quote.lines[1]}</span></span>
           </h2>
           <p className="text-lead mt-8 max-w-md">{quote.body}</p>

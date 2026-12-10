@@ -30,7 +30,7 @@ export default function ExperiencesPage() {
         lead={<><p>{page.intro}</p><p className="mt-5 text-fg-muted">{page.intro2}</p></>}
       >
         <nav aria-label="Experiences on this page" className="mt-14 border-t border-line pt-6 md:mt-20">
-          <ol className={cn("grid gap-x-8 gap-y-3 sm:grid-cols-2", experiences.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+          <ol className={cn("grid gap-x-8 gap-y-3 sm:grid-cols-2", experiences.length > 4 ? "lg:grid-cols-5" : experiences.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
             {experiences.map((e) => (
               <li key={e.slug}>
                 <a href={`#${e.slug}`} className="group flex items-baseline gap-3 py-1">
@@ -98,8 +98,9 @@ export default function ExperiencesPage() {
                   </ul>
                 </div>
 
-                <div className="mt-12" data-reveal>
+                <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6" data-reveal>
                   <Cta href={`/inquire?experience=${exp.slug}`} track={`cta:experience-${exp.slug}`}>{exp.cta}</Cta>
+                  {exp.page ? <Cta href={exp.page.href} variant="quiet" track={`cta:experience-page-${exp.slug}`}>{exp.page.label}</Cta> : null}
                 </div>
               </div>
             </div>

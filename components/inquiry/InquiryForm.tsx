@@ -178,7 +178,7 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
     return (
       <div role="status" data-testid="inquiry-sent" data-placement={placement}>
         <p className="text-eyebrow flex items-center gap-4"><span aria-hidden className="h-px w-10 bg-accent" />{result?.saved ? "Inquiry received" : "Inquiry sent"}</p>
-        <h3 ref={statusRef} tabIndex={-1} className="text-h2 mt-6 max-w-[18ch]">Thank you for <span className="italic text-accent">your inquiry.</span></h3>
+        <h3 ref={statusRef} tabIndex={-1} className="text-h2 mt-6 max-w-[18ch]">Thank you for <span className="italic text-accent">your inquiry</span></h3>
         <p className="text-lead mt-6 max-w-lg">
           {result?.saved ? "Your inquiry is saved, and Chef Ray will contact you" : <>Your details have been sent to Chef Ray, who will contact you</>}{phone.ok ? <> at <span className="whitespace-nowrap text-fg">{phoneLabel(phone)}</span></> : null} to discuss your event.
         </p>
@@ -199,7 +199,7 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
     return (
       <div role="status" data-testid="inquiry-composed" data-placement={placement}>
         <p className="text-eyebrow flex items-center gap-4"><span aria-hidden className="h-px w-10 bg-accent" />Your message is ready</p>
-        <h3 ref={statusRef} tabIndex={-1} className="text-h2 mt-6 max-w-[18ch]">Send it to <span className="italic text-accent">Chef Ray.</span></h3>
+        <h3 ref={statusRef} tabIndex={-1} className="text-h2 mt-6 max-w-[18ch]">Send it to <span className="italic text-accent">Chef Ray</span></h3>
         <p className="text-lead mt-6 max-w-lg">
           {copied ? "Your message has been copied. " : ""}Paste it into a direct message on Instagram and send it. Nothing has been submitted yet.
         </p>
@@ -212,7 +212,7 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
   if (status === "failed") {
     return (
       <div role="alert" data-testid="inquiry-failed" data-placement={placement}>
-        <h3 ref={statusRef} tabIndex={-1} className="text-h2 max-w-[18ch]">Your inquiry <span className="italic text-accent">wasn&apos;t sent.</span></h3>
+        <h3 ref={statusRef} tabIndex={-1} className="text-h2 max-w-[18ch]">Your inquiry <span className="italic text-accent">wasn&apos;t sent</span></h3>
         <p className="text-lead mt-6 max-w-lg">Please try again, or send the same details to Chef Ray directly. No booking was made and no date is held.</p>
         <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
           <PrimaryButton type="button" onClick={() => void submit()}>Try Again</PrimaryButton>

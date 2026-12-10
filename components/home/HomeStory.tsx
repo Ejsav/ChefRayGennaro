@@ -12,7 +12,7 @@ import { home } from "@/content/home";
 export function HomeStory() {
   const { story } = home;
   return (
-    <section aria-labelledby="story-title" className="tone-dark section relative">
+    <section aria-labelledby="story-title" className="tone-linen section relative">
       <div className="container-x grid gap-y-14 md:grid-cols-12 md:gap-x-10 lg:gap-x-16">
         <div className="md:col-span-5 lg:col-span-4">
           <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">

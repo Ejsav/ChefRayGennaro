@@ -55,7 +55,7 @@ export function Shot({
 export function Title({ id, lines, className }: { id: string; lines: readonly [string, string]; className?: string }) {
   return (
     <h2 id={id} className={cn("text-h1", className)} data-reveal-group>
-      <span className="line-mask"><span>{lines[0]}</span></span>
+      <span className="line-mask"><span>{lines[0]}</span></span>{" "}
       <span className="line-mask" style={{ "--reveal-delay": "110ms" } as React.CSSProperties}>
         <span className="italic text-accent">{lines[1]}</span>
       </span>

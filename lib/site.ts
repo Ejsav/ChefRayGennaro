@@ -3,13 +3,16 @@
 // placeholder carried over from the template and must be confirmed by Ray
 // before launch. The full list lives in docs/FACTS_PENDING.md.
 
-// The canonical origin. Explicit env wins; on Vercel we fall back to the
-// project's live production address so canonical URLs, the sitemap and
-// structured data never point at a domain that isn't serving the site yet.
+// The canonical origin. The official address is www.chefraygennaro.com
+// (attached to the `chef-ray-gennaro` project; the apex redirects to it).
+// Explicit env wins; a production build on Vercel always uses the official
+// address, so canonical URLs, the sitemap, structured data and llms.txt never
+// name the vercel.app host or the redirecting apex.
+export const officialOrigin = "https://www.chefraygennaro.com";
 const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const origin =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000");
+  (process.env.VERCEL_ENV === "production" ? officialOrigin : vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000");
 
 /**
  * A local review build (`NEXT_PUBLIC_REVIEW=1 npm run build`), for Eric and
@@ -45,6 +48,16 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
   /** The public name, used on first mention (copy deck: "Chef Ray Gennaro"). */
   publicName: "Chef Ray Gennaro",
+  /**
+   * His full legal name: the principal of CHEF RAY GENNARO LLC in the
+   * Connecticut Secretary of the State's records (stateRecord), and the son
+   * named in his father's obituary (obituary). Used in the biography and in
+   * structured data; the public brand stays "Chef Ray Gennaro".
+   */
+  legalName: "Raymond Gennaro Aurioso",
+  /** The registered business (stateRecord) and the trading name of his private dining and catering (rayPosts). */
+  company: "Chef Ray Gennaro LLC",
+  brand: "Chef Ray's Gourmet",
   // Home base, from the approved copy deck (docs/ray-master). Anything beyond
   // Connecticut is "considered by arrangement" until Ray confirms it.
   region: "Connecticut",
@@ -70,10 +83,10 @@ export const site = {
     /** Florida as a service area */
     florida: false,
   },
-  /** The announcement line above the navigation (copy deck, global). */
-  announcement: "Private chef in Connecticut · Rooted in New Haven",
+  /** The home-base line (mobile menu, footer): where he is based, and that travel is discussed. */
+  announcement: "Based in New Haven, Connecticut · Destination inquiries welcome",
   description:
-    "Private dinners, celebrations, catering and cooking classes in Connecticut with Chef Ray Gennaro, rooted in New Haven's Italian-American restaurant kitchens.",
+    "Chef Ray Gennaro is a private chef raised in his family's Italian-American restaurant kitchens in New Haven. Private dining, weddings and celebrations, private events and destination dining, with menus written for each occasion.",
   // The optional music behind the Sound button (components/system/Ambience).
   // Off until a visitor asks; streamed only then.
   // CONFIRM: the licence for this recording covers use on a commercial site.
@@ -93,47 +106,51 @@ export const builder = {
   url: process.env.NEXT_PUBLIC_BUILDER_URL || "https://ericjokl.com",
 } as const;
 
-// Navigation (copy and conversion pass, 2026-12-09): the header carries the
-// paths a host comes for and one action; the mobile menu and the footer keep
-// Press, Community, service areas and FAQs discoverable. Labels match in
-// every place they appear.
+// Navigation (flagship directive of 2026-12-10): the header names the reasons
+// people hire Chef Ray, then the food, the work and the man, and one action.
+// Classes, press, community, service area and FAQs stay one step away in the
+// mobile menu's second row and the footer. Labels match wherever they appear.
 export const nav = [
   { href: "/experiences", label: "Experiences" },
+  { href: "/weddings", label: "Weddings" },
+  { href: "/destination-dining", label: "Destination Dining" },
   { href: "/menus", label: "Menus" },
-  { href: "/chef", label: "Meet the Chef" },
   { href: "/gallery", label: "Portfolio" },
-  { href: "/classes", label: "Classes" },
-  { href: "/inquire", label: "Request a Quote" },
+  { href: "/chef", label: "Meet the Chef" },
+  { href: "/inquire", label: "Plan Your Event" },
 ] as const;
 
 /** The smaller second row of the mobile menu. */
 export const secondaryNav = [
+  { href: "/classes", label: "Cooking Classes" },
   { href: "/press", label: "Press" },
   { href: "/community", label: "Community" },
-  { href: "/private-chef", label: "Where We Cook" },
+  { href: "/private-chef", label: "Service Area" },
   { href: "/questions", label: "FAQs" },
 ] as const;
 
 /** The one primary action, in the header, the mobile bar and every close. */
-export const primaryAction = { href: "/inquire", label: "Request a Quote" } as const;
+export const primaryAction = { href: "/inquire", label: "Plan Your Event" } as const;
 
 export const footerNav = {
   explore: [
-    { href: "/experiences", label: "Experiences" },
-    { href: "/menus", label: "Menus" },
-    { href: "/classes", label: "Classes" },
-    { href: "/gallery", label: "Portfolio" },
-    { href: "/private-chef", label: "Where We Cook" },
-    { href: "/questions", label: "FAQs" },
+    { href: "/experiences", label: "Private Dining" },
+    { href: "/weddings", label: "Weddings & Celebrations" },
+    { href: "/destination-dining", label: "Destination Dining" },
+    { href: "/experiences#private-events", label: "Private Events" },
+    { href: "/classes", label: "Cooking Classes" },
+    { href: "/menus", label: "Sample Menus" },
   ],
   ray: [
     { href: "/chef", label: "Meet the Chef" },
-    { href: "/chef#timeline", label: "Culinary Career" },
+    { href: "/gallery", label: "Portfolio" },
     { href: "/press", label: "Press" },
     { href: "/community", label: "Community" },
+    { href: "/private-chef", label: "Service Area" },
+    { href: "/questions", label: "FAQs" },
   ],
   begin: [
-    { href: "/inquire", label: "Request a Quote" },
+    { href: "/inquire", label: "Plan Your Event" },
     { href: "/inquire?experience=catering&from=/", label: "Catering & Trays" },
     { href: "/inquire?intent=media", label: "Press Inquiries" },
   ],

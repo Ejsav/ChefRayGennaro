@@ -14,7 +14,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <HeritageMark className="h-14 w-14" />
             <p className="mt-8 max-w-sm font-display text-[1.5rem] italic leading-snug text-fg/90">
-              Private dining, celebrations and cooking classes in Connecticut, rooted in New Haven&apos;s Italian-American kitchens.
+              Private dining, weddings, celebrations and destination dining from a chef raised in New Haven&apos;s Italian-American kitchens.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
@@ -48,7 +48,7 @@ export function Footer() {
                 ) : null}
               </ul>
               <p className="text-eyebrow mt-10">Based in</p>
-              <p className="mt-4 text-fg/85">Connecticut, with roots in New Haven.<br />Events elsewhere considered individually.</p>
+              <p className="mt-4 text-fg/85">New Haven, Connecticut.<br />Destination inquiries welcome.</p>
             </nav>
           </div>
         </div>
@@ -61,7 +61,7 @@ export function Footer() {
       </div>
 
       <div className="container-x relative flex flex-col gap-3 border-t border-line py-7 text-[0.7rem] uppercase tracking-[0.22em] text-fg-muted sm:flex-row sm:items-center sm:justify-between">
-        <span>© {year} {site.publicName}. All rights reserved.</span>
+        <span>© {year} {site.company}. All rights reserved.</span>
         <span className="flex flex-wrap items-center gap-x-6 gap-y-1">
           <Link href="/privacy" className="link-underline inline-block py-1 hover:text-fg">Privacy</Link>
           <Link href="/terms" className="link-underline inline-block py-1 hover:text-fg">Terms</Link>

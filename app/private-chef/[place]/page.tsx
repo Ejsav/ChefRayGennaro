@@ -92,7 +92,7 @@ export default async function PlacePage({ params }: Props) {
         <div className="container-x grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <Eyebrow>FAQs</Eyebrow>
-            <h2 id="place-faq" className="text-h2 mt-8">{p.name}<span className="italic text-accent">, answered.</span></h2>
+            <h2 id="place-faq" className="text-h2 mt-8">Questions about <span className="italic text-accent">{p.name}</span></h2>
             <p className="mt-6 text-fg-muted"><Link href="/questions" className="link-underline inline-block py-1">All FAQs</Link></p>
           </div>
           <Faq faqs={p.faqs} className="md:col-span-7 md:col-start-6" />

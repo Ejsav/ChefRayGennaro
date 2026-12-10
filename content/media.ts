@@ -753,7 +753,19 @@ export const slots: MediaSlot[] = [
 
   // The four experiences (home cards and /experiences)
   { id: "exp-private-table", kind: "image", where: "Experience I: the private table", ratio: "4:5", priority: 1, brief: "A refined, finished course at a set table: what hosting a private dinner looks like. Distinct from Celebrations.", asset: "ig-private-table-b004-03", fallback: "dish-linguine-115" },
-  { id: "exp-island-water", kind: "image", where: "Experience IV: Destinations & Unusual Settings (home card READY; the full /experiences block is CONDITIONAL on travel)", ratio: "4:5", priority: 2, brief: "Ray aboard a boat, open water behind him: a setting beyond the dining room, without implying a paid engagement on board or travel not yet confirmed.", asset: "ig-boat-b003-04" },
+  { id: "exp-island-water", kind: "image", where: "Destination Dining (home card and /experiences)", ratio: "4:5", priority: 2, brief: "Ray aboard a boat, open water behind him: a setting beyond the dining room, without implying a paid engagement on board or travel not yet confirmed.", asset: "ig-boat-b003-04" },
+  { id: "exp-private-events", kind: "image", where: "Private Events (home card and /experiences)", ratio: "4:5", priority: 1, brief: "Ray setting out food for a full function room: hospitality at scale, with no claim about whose event it was.", asset: "buffet-m0141" },
+
+  // /weddings (flagship directive, 2026-12-10). No wedding photograph exists:
+  // these show celebrations, a room in full service and food for a table, and
+  // no caption calls any of them a wedding.
+  { id: "weddings-lead", kind: "image", where: "/weddings › opening", ratio: "4:5", priority: 1, brief: "Service for a crowd outdoors, under a tent. Never captioned as a wedding.", asset: "tent-day-113" },
+  { id: "weddings-room", kind: "image", where: "/weddings › larger gatherings", ratio: "4:5", priority: 2, brief: "A full room mid-meal. Never captioned as a wedding or a named venue.", asset: "event-room-m0138" },
+  { id: "weddings-table", kind: "image", where: "/weddings › the menu", ratio: "4:5", priority: 2, brief: "Food made to share at a celebration table.", asset: "ig-seafood-platter-b003-08" },
+
+  // /destination-dining (flagship directive, 2026-12-10)
+  { id: "destination-lead", kind: "image", where: "/destination-dining › opening", ratio: "4:5", priority: 1, brief: "Ray aboard a boat, open water behind him. Never presented as a paid engagement on board.", asset: "ig-boat-b003-04" },
+  { id: "destination-sea", kind: "image", where: "/destination-dining › the menu", ratio: "4:5", priority: 2, brief: "Seafood from Ray's kitchen, as he posted it.", asset: "ig-lobster-pasta-b005-09" },
   { id: "exp-kitchen-lessons", kind: "image", where: "Experience III: cooking classes", ratio: "4:5", priority: 1, brief: "A class in progress, participants at the counter, seen from behind: the strongest class frame belongs here.", asset: "class-gathered-134" },
   { id: "exp-occasion", kind: "image", where: "Experience II: Celebrations & Gatherings", ratio: "4:5", priority: 1, brief: "A gathering being hosted: service for a crowd, outdoors. Never a cooking-class frame; guests unidentifiable.", asset: "tent-day-113" },
 
@@ -829,6 +841,6 @@ export const slots: MediaSlot[] = [
   { id: "home-onair", kind: "image", where: "Home › On air and in print", ratio: "1:1, small", priority: 2, brief: "The radio studio visit.", asset: "ig-iheart-b003-10" },
   { id: "home-work-kitchen", kind: "image", where: "Home › Selected work", ratio: "native", priority: 2, brief: "A working kitchen.", asset: "service-kitchen-m0136" },
   { id: "home-work-room", kind: "image", where: "Home › Selected work", ratio: "native", priority: 2, brief: "The room.", asset: "event-room-m0138" },
-  { id: "home-work-buffet", kind: "image", where: "Home › Selected work", ratio: "native", priority: 2, brief: "A buffet.", asset: "buffet-m0141" },
+  { id: "home-work-buffet", kind: "image", where: "Home › Selected work", ratio: "native", priority: 2, brief: "Food plated for a table of guests (the buffet frame now heads the Private Events card).", asset: "ig-salads-b004-07" },
   { id: "home-work-table", kind: "image", where: "Home › Selected work", ratio: "native, small", priority: 2, brief: "Plating several courses in a home kitchen.", asset: "ig-plating-home-b002-09" },
 ];

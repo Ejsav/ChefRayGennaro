@@ -414,7 +414,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | – |
 | Derivative | `public/media/tent-day-113.ed8fbdc4.jpg`, 1600×2400 |
 | Shoot | – |
-| Placed | Experience II: Celebrations & Gatherings (`exp-occasion`); Portfolio 12 (/gallery) (`gallery-12`) |
+| Placed | /weddings › opening (`weddings-lead`); Experience II: Celebrations & Gatherings (`exp-occasion`); Portfolio 12 (/gallery) (`gallery-12`) |
 | Why | Experience II: Celebrations & Gatherings; Portfolio 12 (/gallery) |
 | Quality | – |
 | Crop | whole frame |
@@ -630,7 +630,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | RG-B003-08 |
 | Derivative | `public/media/ig-seafood-platter-b003-08.42a9d2b7.jpg`, 706×884 |
 | Shoot | Instagram post |
-| Placed | Portfolio 17 (/gallery) (`gallery-17`) |
+| Placed | /weddings › the menu (`weddings-table`); Portfolio 17 (/gallery) (`gallery-17`) |
 | Why | Portfolio › Shared by Ray |
 | Quality | B003-08 · 706×884 · post January 15 (year not shown) · abundant and varied. B006-02 is the same platter from another angle: never both. |
 | Crop | whole frame |
@@ -648,7 +648,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | RG-B005-09 |
 | Derivative | `public/media/ig-lobster-pasta-b005-09.06534799.jpg`, 705×742 |
 | Shoot | Instagram post |
-| Placed | Portfolio 18 (/gallery) (`gallery-18`) |
+| Placed | /destination-dining › the menu (`destination-sea`); Portfolio 18 (/gallery) (`gallery-18`) |
 | Why | Portfolio › Shared by Ray |
 | Quality | B005-09 · 705×742 · post 2025-05-11 · pasta and sauce unnamed by Ray. |
 | Crop | whole frame |
@@ -756,7 +756,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | RG-B004-07 |
 | Derivative | `public/media/ig-salads-b004-07.2d5ede49.jpg`, 709×708 |
 | Shoot | Instagram post |
-| Placed | Portfolio 24 (/gallery) (`gallery-24`) |
+| Placed | Portfolio 24 (/gallery) (`gallery-24`); Home › Selected work (`home-work-buffet`) |
 | Why | Portfolio › Shared by Ray |
 | Quality | B004-07 · 709×708 · post 2025-09-16 · daylight; the man in the background is seen from behind only. Lens flare; low native resolution. |
 | Crop | whole frame |
@@ -828,7 +828,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | RG-B003-04 |
 | Derivative | `public/media/ig-boat-b003-04.c0473573.jpg`, 400×498 |
 | Shoot | Instagram post, 2024-07-19 (date and location tag shown in B004-10) |
-| Placed | Experience IV: Destinations & Unusual Settings (home card READY; the full /experiences block is CONDITIONAL on travel) (`exp-island-water`) |
+| Placed | Destination Dining (home card and /experiences) (`exp-island-water`); /destination-dining › opening (`destination-lead`) |
 | Why | The authentic photograph Eric described: Ray on a boat, the ocean behind him |
 | Quality | Screenshot resolution: sharp enough at card size (about 345–490 CSS px), soft on high-density screens. No original on file. |
 | Crop | whole frame |
@@ -1008,7 +1008,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | StealthParadyse_ Chef Ray 03.21.2026 11 |
 | Derivative | `public/media/event-room-m0138.484d4eef.jpg`, 1600×2400 |
 | Shoot | Stealth Paradyse watermarked export |
-| Placed | Home › Selected work (`home-work-room`) |
+| Placed | /weddings › larger gatherings (`weddings-room`); Home › Selected work (`home-work-room`) |
 | Why | The other side of the pass: the guests. |
 | Quality | Sharp, controlled light; full frame kept |
 | Crop | whole frame |
@@ -1026,7 +1026,7 @@ Every derivative is a single master (long edge at most 2400 px, never enlarged);
 | Audit code | StealthParadyse_ Chef Ray x Abdou Toure 5 |
 | Derivative | `public/media/buffet-m0141.24c8508c.jpg`, 2400×1600 |
 | Shoot | Stealth Paradyse watermarked export |
-| Placed | Home › Selected work (`home-work-buffet`) |
+| Placed | Private Events (home card and /experiences) (`exp-private-events`) |
 | Why | Catering at scale, Ray in the frame. |
 | Quality | Sharp, controlled light; full frame kept |
 | Crop | whole frame |
