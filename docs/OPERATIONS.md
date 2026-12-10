@@ -105,6 +105,10 @@ All hostnames are defined in `lib/domains.ts`; the canonical origin for pages is
 
 Canonical tags, the sitemap, `robots.txt`, structured data and email links all derive from `site.url`: `NEXT_PUBLIC_SITE_URL` when set, otherwise the project's own production address (`VERCEL_PROJECT_PRODUCTION_URL`). The form posts to the same origin (`/api/inquire`), so it works on every attached domain without CORS.
 
+### Search engine verification
+
+- **Bing Webmaster Tools:** `public/BingSiteAuth.xml`, served at `https://www.chefraygennaro.com/BingSiteAuth.xml`, exactly as Bing supplied it (2026-12-10). Keep it unchanged and in place: Bing re-checks it and withdraws verification if it disappears. A Playwright test guards it. The file only proves ownership. It holds no credential.
+
 ### Adding a custom domain (when Eric chooses one)
 
 1. Vercel → `chef-ray-gennaro` → Settings → **Domains** → Add `example.com` and `www.example.com`; make the apex (or `www`) primary and let Vercel redirect the other to it.

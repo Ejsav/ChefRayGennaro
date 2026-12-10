@@ -265,3 +265,12 @@ test("the weddings and destination pages publish Service structured data", async
     expect(JSON.stringify(blocks)).not.toMatch(/aggregateRating|"review"/);
   }
 });
+
+// Bing Webmaster Tools ownership file (supplied by Eric, 2026-12-10). It must
+// stay at the site root, unchanged, or Bing withdraws verification.
+test("the Bing site verification file is served from the root", async ({ request }) => {
+  const res = await request.get("/BingSiteAuth.xml");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("xml");
+  expect(await res.text()).toContain("<user>E77A647125D39EF4B67B774ECB6614CF</user>");
+});
