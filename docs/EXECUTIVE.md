@@ -276,3 +276,39 @@ Eric confirmed receiving an earlier test email in his inbox on 2026-12-09.
 Checked and consistent: the hero, the Courant clipping, the four experience cards, the cuisine spread, the film poster, Food & Fire, classes, iHeartRadio, selected work, sample-menu photographs (meatballs as the "Sunday" menu's own secondo; sausage and peppers), the portfolio (fried burrata as Ray named it; octopus, seafood platter, lobster with pasta, short pasta, strawberry desserts as seen), /classes, /community and /private-chef/connecticut.
 
 **Unverified identities kept general:** the Secondi meat, the Pesce species, the pasta shape in `dish-linguine-115`, the filling of the arancini, the stuffing of the lobster tails, the cheese in the meatball topping, the soup at the private table, and the stone-oven venue and date.
+
+## 18. Flagship positioning and commercial architecture (directive of 2026-12-10)
+
+**Hero.** "Exceptional dining. In your own home." is replaced. Directions considered:
+
+| Direction | Verdict |
+|---|---|
+| Private dining for the occasions that matter most | **Chosen.** Names the business in two words, signals caliber without a luxury adjective, and covers a dinner at home, a wedding weekend and a destination without limiting him to residences or to Connecticut. Reads as one sentence on a phone. |
+| A private chef for the occasions that matter most | Close second. "Private chef" is already in the eyebrow, so the heading can carry the service instead. |
+| Italian-rooted private dining, wherever your table is | Strong on cuisine, weaker on occasion and scale. Cuisine moved to its own section heading. |
+| Private dining and celebrations, wherever you gather | Accurate but list-like. |
+| From a dinner for eight to a wedding weekend | Used for the Experiences heading, where it sets the range. |
+
+Supporting line (customer-first): "Menus written around your guests and cooked wherever you gather, from an intimate dinner at home to a wedding weekend, an estate celebration or a table by the water." Eyebrow: Private chef · Weddings & celebrations · Destination dining. Base line: Based in New Haven, Connecticut · Destination inquiries welcome. In the first screen a visitor sees who he is, what the business does, its register, that unusual inquiries are welcome and the one action (Plan Your Event).
+
+**Primary conversion.** "Request a Quote" becomes **Plan Your Event** sitewide (header, hero, mobile bar, closes, 404, invite, inquiry page), with contextual variants on service pages (Discuss Your Wedding, Discuss a Destination, Plan a Private Dinner, Plan a Celebration, Plan a Private Event). "Quote" framed a transaction; "Plan" frames the conversation the inquiry actually starts and suits planners and assistants. The form, its anchor (`#request-a-quote`), its fields, validation, consent, spam and duplicate protection, delivery, storage and recovery are unchanged.
+
+**Homepage order (commercial before biographical).** Hero · Experiences (four cards: Private Dining, Weddings & Celebrations, Destination Dining, Private Events) · Hartford Courant feature as proof · Cuisine · Film · A lifetime in the kitchen · Selected work · In print and on air · Learn to cook · CT Food & Fire · Inquiry form. Section tones rebalanced for the new order.
+
+**Architecture.** Navigation: Experiences, Weddings, Destination Dining, Menus, Portfolio, Meet the Chef, Plan Your Event. Secondary (menu and footer): Cooking Classes, Press, Community, Service Area, FAQs. New pages: `/weddings`, `/destination-dining` (shared `ServiceLanding`, copy in `content/services.ts`, Service JSON-LD). The "Destinations & Unusual Settings" category is renamed **Destination Dining**; "Where we cook" becomes **Service Area**.
+
+**Weddings.** Written as an invitation: rehearsal and welcome dinners, intimate weddings and wedding-weekend meals fit his established celebration work; a larger wedding is discussed openly ("he'll tell you honestly whether, and how, he can help"). No staff, rentals, venues or capacity claimed. No photograph is captioned as a wedding.
+
+**Destination dining.** The boat photograph (`ig-boat-b003-04`) leads. The Register's report (cooked privately for clients around the country; the 2021 private-island concept off Long Island) is attributed and told as "history rather than a standing offer". The 2024 "on land or at sea" post is quoted as his own words, with no promise about a particular boat. `site.confirmed.*` stays false; conditional place pages stay unpublished.
+
+**Intermediaries.** Destination and weddings pages, and the FAQ, invite assistants, house and estate managers, family offices, concierges, planners and charter representatives to inquire directly. No client, celebrity or confidentiality claim is made.
+
+**Geography.** New Haven, Connecticut as home base; service across Connecticut; destination inquiries welcome and considered individually. No other region is named as a service area.
+
+**Identity.** Full name **Raymond Gennaro Aurioso** (Connecticut Secretary of the State record naming him principal of CHEF RAY GENNARO LLC, formed 2021-05-24; his father's obituary naming Raymond Aurioso as son) appears on /chef, the press fact sheet, structured data (`alternateName`, `givenName`, `familyName`) and llms.txt. The brand stays Chef Ray Gennaro. The footer and terms name Chef Ray Gennaro LLC.
+
+**Editorial.** Every page was rewritten to one rule set: headings are single phrases without terminal periods; no em dashes, no colons or semicolons in body copy, no generic luxury adjectives ("Signature dishes" became "From Chef Ray's kitchen"); third person for his history, second person for the customer, no "we" for a team (the legal pages keep "we" for the LLC). Two-line headings read as one sentence to assistive technology (`{" "}` between the lines).
+
+**Search and AI discovery.** Sitemap adds the two new pages. JSON-LD: Person (full name), ProfessionalService (legalName, brand, foundingDate), WebSite, and Service on each new page; no ratings, reviews, prices or addresses. `/llms.txt` and `/llms-full.txt` (llmstxt.org) are generated from the same content modules the pages render, on the official domain, with no recipients, leads or instructions to the reader.
+
+**Limitations.** Weddings at scale, current travel, on-board service and island engagements remain unconfirmed and are presented only as subjects to discuss. Testimonials remain labelled Sample. Ray has not reviewed the new pages; his corrections take precedence.

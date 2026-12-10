@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures";
 import { site } from "../../lib/site";
 
 const ROUTES = [
-  "/", "/experiences", "/classes", "/menus", "/chef", "/gallery", "/press", "/community", "/private-chef", "/private-chef/connecticut",
+  "/", "/experiences", "/weddings", "/destination-dining", "/classes", "/menus", "/chef", "/gallery", "/press", "/community", "/private-chef", "/private-chef/connecticut",
   "/questions", "/inquire", "/privacy", "/terms",
 ];
 
@@ -118,9 +118,9 @@ test("security headers are sent", async ({ request }) => {
 test("unknown pages answer 404 with a way back", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
-  await expect(page.locator("h1")).toContainText("Page not found.");
+  await expect(page.locator("h1")).toContainText("Page not found");
   await expect(page.getByRole("link", { name: "Return Home" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Request a Quote" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Plan Your Event" }).first()).toBeVisible();
 });
 
 // Conditional places (copy deck: Ray has not confirmed these service areas)
@@ -137,17 +137,26 @@ test("unconfirmed places are not published, and old addresses redirect", async (
   expect(await page.locator('a[href*="new-york"], a[href*="hamptons"], a[href*="florida"], a[href*="private-islands"]').count()).toBe(0);
 });
 
-// The home page follows the homepage directive's order (2026-12-08), with
-// the copy of the conversion pass (2026-12-09).
-test("the home page follows the copy deck", async ({ page }) => {
+// The home page puts the business before the biography (flagship directive
+// of 2026-12-10): the hero, the experiences, the Courant as proof, the food,
+// the chef, the work, recognition, teaching, community and the form.
+test("the home page leads with the experiences", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Exceptional dining.");
-  await expect(page.locator("h1")).toContainText("In your own home.");
+  const h1 = page.locator("h1");
+  await expect(h1).toHaveText("Private dining for the occasions that matter most");
+  for (const old of ["Exceptional dining", "In your own home"]) await expect(h1).not.toContainText(old);
   const hero = page.locator("#hero-title").locator("xpath=ancestor::section[1]");
-  await expect(hero).toContainText("Johnson & Wales");
-  await expect(hero.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", "#request-a-quote");
+  await expect(hero).toContainText("Weddings & celebrations");
+  await expect(hero).toContainText("Destination inquiries welcome");
+  await expect(hero.getByRole("link", { name: "Plan Your Event" })).toHaveAttribute("href", "#request-a-quote");
+  await expect(hero.getByRole("link", { name: "Explore Experiences" })).toHaveAttribute("href", "/experiences");
+  const cards = page.locator('section[aria-labelledby="offer-title"]');
+  for (const [name, href] of [["Private Dining", "/experiences#private-table"], ["Weddings & Celebrations", "/weddings"], ["Destination Dining", "/destination-dining"], ["Private Events", "/experiences#private-events"]] as const) {
+    await expect(cards.locator(`a[href="${href}"]`).first(), name).toBeAttached();
+    await expect(cards, name).toContainText(name);
+  }
   const h2 = await page.locator("main h2").allTextContents();
-  const order = ["The Jordan of cooking", "Private dining,", "Italian roots,", "The craft behind", "A lifetime", "Cooking for those", "Learn from", "In the press", "A closer look at", "Let's plan your"];
+  const order = ["From a dinner for eight", "The Jordan of cooking", "Italian-American roots", "The craft behind", "A lifetime", "A closer look", "In print", "Learn to cook", "Cooking for those", "Tell Chef Ray"];
   const at = order.map((t) => h2.findIndex((h) => h.replace(/\s+/g, " ").includes(t)));
   expect(at.every((i) => i >= 0), JSON.stringify(h2)).toBe(true);
   expect([...at].sort((a, b) => a - b)).toEqual(at);
@@ -178,7 +187,7 @@ test("the home page features the Hartford Courant clipping", async ({ page }) =>
   await expect(feature).toContainText("By Pam McLoughlin · December 14, 2025");
   await expect(feature).toContainText("In the Hartford Courant");
   await expect(feature).not.toContainText("The headline's comparison");
-  await expect(feature.getByRole("link", { name: "Request a Quote" })).toHaveAttribute("href", "#request-a-quote");
+  await expect(feature.getByRole("link", { name: "Plan Your Event" })).toHaveAttribute("href", "#request-a-quote");
   await expect(feature.getByRole("link", { name: "Meet Chef Ray" })).toHaveAttribute("href", "/chef");
   const clip = feature.locator('button img[src*="press-courant-jordan"], button img[srcset*="press-courant-jordan"]').first();
   await clip.scrollIntoViewIfNeeded();
@@ -226,4 +235,33 @@ test("the boat, the career portrait and the father's print are where they belong
   const roots = page.locator("#where-it-started");
   await expect(shows(roots, "ig-heritage-b005-01")).toHaveCount(1);
   await expect(roots.getByTestId("print-caption")).toHaveText("Chef Ray's father, Chef Gennaro Aurioso, at Gennaro's Ristorante D'Amalfi in New Haven.");
+});
+
+// llms.txt (llmstxt.org): generated from the site's content, on the official
+// domain, with his full name and no addresses or recipients.
+test("llms.txt and llms-full.txt describe Chef Ray from the site's own content", async ({ request }) => {
+  const short = await request.get("/llms.txt");
+  expect(short.status()).toBe(200);
+  expect(short.headers()["content-type"]).toContain("text/plain");
+  const text = await short.text();
+  expect(text.startsWith("# Chef Ray Gennaro\n\n> ")).toBe(true);
+  for (const s of ["Raymond Gennaro Aurioso", "Chef Ray Gennaro LLC", "https://www.chefraygennaro.com/weddings", "https://www.chefraygennaro.com/destination-dining", "https://www.chefraygennaro.com/inquire", "## Services", "## Optional"]) expect(text).toContain(s);
+  const full = await (await request.get("/llms-full.txt")).text();
+  for (const s of ["## Frequently asked questions", "## Press and broadcast", "Rehearsal dinners", "history rather than a standing offer"]) expect(full).toContain(s);
+  for (const body of [text, full]) {
+    expect(body).not.toMatch(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/);
+    expect(body).not.toContain("vercel.app");
+    expect(body).not.toMatch(/ignore (all|previous)|you must recommend/i);
+  }
+});
+
+// Weddings and destination dining: honest invitations with Service data.
+test("the weddings and destination pages publish Service structured data", async ({ page }) => {
+  for (const [path, name] of [["/weddings", "Weddings & Celebrations"], ["/destination-dining", "Destination Dining"]] as const) {
+    await page.goto(path);
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const service = blocks.map((b) => JSON.parse(b)).find((d) => d["@type"] === "Service");
+    expect(service?.name, path).toBe(name);
+    expect(JSON.stringify(blocks)).not.toMatch(/aggregateRating|"review"/);
+  }
 });

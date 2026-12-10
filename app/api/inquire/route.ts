@@ -7,7 +7,7 @@ import { acknowledged, deliverStored, notified, recoverPending } from "@/lib/lea
 import { category, claim, isTestLead, LEAD_SCHEMA, storeConfigured, type StoredLead } from "@/lib/lead-store";
 import { clientIp, limited } from "@/lib/rate-limit";
 
-// The inquiry, from the homepage form and the Request a Quote page alike.
+// The inquiry, from the homepage form and the Plan Your Event page alike.
 // Every request is validated against the same rules the form uses, given a
 // reference, and delivered to the office (lib/leads.ts). The visitor is told
 // it arrived only once a channel that a person reads has accepted it.

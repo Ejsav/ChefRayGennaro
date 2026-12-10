@@ -18,8 +18,8 @@ const contact = site.email ? <a href={`mailto:${site.email}`} className="link-un
 const sections: { h: string; body: React.ReactNode }[] = [
   {
     h: "Who these terms are between",
-    // CONFIRM: the legal name of Chef Ray's business, once known.
-    body: <p>This website is offered by the office of Chef {site.name} (&ldquo;we&rdquo;). &ldquo;You&rdquo; means anyone using it.</p>,
+    // The company as registered with the Connecticut Secretary of the State (content/research.ts, stateRecord).
+    body: <p>This website is offered by {site.company} (&ldquo;we&rdquo;), the business of Chef {site.name}. &ldquo;You&rdquo; means anyone using it.</p>,
   },
   {
     h: "A request is not a booking",
@@ -61,7 +61,7 @@ export default function TermsPage() {
           <header className="md:col-span-4">
             <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
               <p className="text-eyebrow">Updated {UPDATED}</p>
-              <h1 id="terms-title" className="text-h1 mt-6">Terms, <span className="italic text-accent">plainly.</span></h1>
+              <h1 id="terms-title" className="text-h1 mt-6">Terms, <span className="italic text-accent">in plain English</span></h1>
               <p className="mt-6 text-fg-muted">For this website and the requests sent through it. Short on purpose.</p>
             </div>
           </header>

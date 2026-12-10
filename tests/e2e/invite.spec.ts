@@ -22,5 +22,5 @@ test("expired and tampered invitations close politely", async ({ page }) => {
   const t = token({ n: "Someone", x: Date.now() + 864e5 });
   await page.goto(`/invite/${t.slice(0, -2)}xx`);
   await expect(page.locator("h1")).toContainText("no longer available");
-  await expect(page.getByRole("link", { name: /Request a Quote/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Plan Your Event/ }).first()).toBeVisible();
 });

@@ -18,7 +18,7 @@ export function HomeCuisine() {
     <Shot slot={slot} sizes={sizes} className={className} caption={cuisine.frames[slot].course} note={cuisine.frames[slot].note} />
   );
   return (
-    <section aria-labelledby="cuisine-title" className="tone-linen section relative">
+    <section aria-labelledby="cuisine-title" className="tone-dark section relative">
       <div className="container-x">
         <div className="grid gap-y-8 md:grid-cols-12 md:gap-x-10">
           <div className="md:col-span-7">

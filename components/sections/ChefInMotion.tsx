@@ -34,7 +34,7 @@ export function ChefInMotion() {
         <div className="md:col-span-6 md:col-start-7">
           <Eyebrow>{motion.eyebrow}</Eyebrow>
           <h2 id="motion-title" className="text-h1 mt-10" data-reveal-group>
-            <span className="line-mask"><span>{motion.lines[0]}</span></span>
+            <span className="line-mask"><span>{motion.lines[0]}</span></span>{" "}
             <span className="line-mask" style={{ "--reveal-delay": "110ms" } as React.CSSProperties}>
               <span className="italic text-accent">{motion.lines[1]}</span>
             </span>

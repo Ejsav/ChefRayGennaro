@@ -109,7 +109,7 @@ export default function PrivacyPage() {
           <header className="md:col-span-4">
             <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
               <p className="text-eyebrow">Privacy</p>
-              <h1 id="privacy-title" className="text-h1 mt-6">Your details <span className="italic text-accent">are yours.</span></h1>
+              <h1 id="privacy-title" className="text-h1 mt-6">Your details <span className="italic text-accent">stay yours</span></h1>
               <p className="mt-6 text-fg-muted">If you contact us about a gathering, we use the information you provide to understand the request and respond. We do not publish your contact details.</p>
             </div>
           </header>

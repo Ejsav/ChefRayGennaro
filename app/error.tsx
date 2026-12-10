@@ -16,7 +16,7 @@ export default function PageError({ error, reset }: { error: Error & { digest?: 
       <div className="container-x pb-20 pt-[calc(var(--header-h)+4rem)]">
         <p className="text-eyebrow">Something went wrong</p>
         <h1 id="err-title" className="mt-8 font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] tracking-[-0.012em]">
-          The kitchen <span className="italic text-accent">dropped a plate.</span>
+          The kitchen <span className="italic text-accent">dropped a plate</span>
         </h1>
         <p className="text-lead mt-8 max-w-lg text-fg-muted">This page could not be shown. Try again, or go back to the home page.</p>
         <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6">

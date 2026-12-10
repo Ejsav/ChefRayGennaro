@@ -55,7 +55,7 @@ export default function PressPage() {
 
       <section aria-labelledby="coverage-title" className="section tone-dark border-t border-line">
         <div className="container-x">
-          <h2 id="coverage-title" className="text-h1 max-w-[16ch]" data-reveal>In print and on screen.</h2>
+          <h2 id="coverage-title" className="text-h1 max-w-[16ch]" data-reveal>In print and on screen</h2>
           <ul className="mt-12">{page.coverage.map((c) => <Item key={c.source} c={c} />)}</ul>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function PressPage() {
       <section aria-labelledby="air-title" className="section tone-linen">
         <div className="container-x grid gap-14 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-8">
-            <h2 id="air-title" className="text-h1 max-w-[16ch]" data-reveal>On air.</h2>
+            <h2 id="air-title" className="text-h1 max-w-[16ch]" data-reveal>On air</h2>
             <ul className="mt-12">{page.onAir.map((c) => <Item key={c.source} c={c} />)}</ul>
           </div>
           {studio ? (
@@ -81,7 +81,7 @@ export default function PressPage() {
             <p className="text-eyebrow" data-reveal>Published recipe · {recipe.outlet}</p>
           </div>
           <div className="md:col-span-8">
-            <h2 id="recipe-title" className="text-h1 max-w-[16ch]" data-reveal>{recipe.title}.</h2>
+            <h2 id="recipe-title" className="text-h1 max-w-[16ch]" data-reveal>{recipe.title}</h2>
             <p className="text-lead mt-8 max-w-[36rem]" data-reveal>{page.recipe.summary}</p>
             <div className="mt-10" data-reveal><OutLink href={recipe.url}>Read the recipe</OutLink></div>
           </div>

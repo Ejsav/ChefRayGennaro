@@ -83,19 +83,19 @@ export const menusPage = {
   seo: {
     title: "Sample Private Dining Menus | Chef Ray Gennaro, Connecticut",
     description:
-      "Sample Italian-American private dining menus from Chef Ray Gennaro in Connecticut. Each menu is tailored to your occasion; request one like it.",
+      "Sample Italian-American menus from private chef Ray Gennaro, from a New Haven Sunday table to an evening by the water. Each one is a starting point for a menu written for your occasion.",
   },
   eyebrow: "Sample menus",
-  lines: ["Menus inspired by tradition,", "created for you."] as [string, string],
+  lines: ["Menus rooted in tradition", "and written for you"] as [string, string],
   intro:
-    "Explore a selection of menus inspired by Chef Ray's Italian-American heritage, seasonal ingredients and years of professional culinary experience. Each private dining menu is tailored to your occasion and preferences.",
+    "These sample menus show how Chef Ray cooks, from a New Haven Sunday table to a summer evening by the water. Each one is a starting point. Your menu is written for your occasion, your guests and the season.",
   selector: "Choose a sample menu",
   cta: "Request a Menu Like This",
   disclaimer:
     "Sample menus for inspiration. Your menu is created with Chef Ray for your occasion, the season and your guests, including any allergies or dietary needs.",
   close: {
-    lines: ["You don't need", "the menu yet."] as [string, string],
+    lines: ["You don't need", "a menu to begin"] as [string, string],
     body: "Tell Chef Ray the occasion, your guests and a few dishes you love. That's enough to start.",
-    cta: "Request a Quote",
+    cta: "Plan Your Event",
   },
 } as const;
