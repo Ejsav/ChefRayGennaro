@@ -27,7 +27,7 @@ async function fillRequired(f: Locator, o: { name?: string; phone?: string; serv
   if (o.service !== "") await f.getByLabel("Type of Experience").selectOption(o.service ?? "dinner");
   if (o.consent !== false) await f.getByText("Chef Ray may contact me by phone, text or email about this inquiry.").click();
 }
-const submit = (f: Locator) => f.getByRole("button", { name: "Request My Quote" }).click();
+const submit = (f: Locator) => f.getByRole("button", { name: "Send My Inquiry" }).click();
 const capture = (page: Page) => {
   const posted: Record<string, unknown>[] = [];
   page.on("request", (r) => { if (r.url().endsWith("/api/inquire") && r.method() === "POST") posted.push(r.postDataJSON()); });
@@ -332,7 +332,7 @@ test("a double press sends one request", async ({ page }) => {
   await page.goto("/inquire");
   const f = formOf(page, "page");
   await fillRequired(f);
-  await f.getByRole("button", { name: "Request My Quote" }).dblclick();
+  await f.getByRole("button", { name: "Send My Inquiry" }).dblclick();
   await expect(page.getByTestId("inquiry-sent")).toContainText("RG-DUP001");
   expect(calls).toBe(1);
 });
