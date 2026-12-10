@@ -35,7 +35,7 @@ export const serviceLabel = (s?: string) => services.find((x) => x.id === s)?.la
 // Field messages: each says what is missing and how to fix it.
 export const messages = {
   name: "Enter your full name.",
-  phone: "Enter a valid phone number, such as (203) 555-0123.",
+  phone: "Enter a valid phone number, including the area code.",
   email: "Enter a valid email address, such as name@example.com, or leave it blank.",
   service: "Choose the type of experience.",
   date: "Choose a date that hasn't passed, or leave it blank if you're flexible.",

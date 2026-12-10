@@ -215,7 +215,7 @@ test("required fields are named; an invalid phone number is refused inline and o
   const f = formOf(page, "page");
   await submit(f);
   await expect(f.getByText("Enter your full name.")).toBeVisible();
-  await expect(f.getByText("Enter a valid phone number, such as (203) 555-0123.")).toBeVisible();
+  await expect(f.getByText("Enter a valid phone number, including the area code.")).toBeVisible();
   await expect(f.getByText("Choose the type of experience.")).toBeVisible();
   await expect(f.getByText("Please confirm that Chef Ray may contact you about this inquiry.")).toBeVisible();
   await expect(f.getByText(/Enter a valid email/)).toHaveCount(0); // email is optional
@@ -233,7 +233,7 @@ test("required fields are named; an invalid phone number is refused inline and o
   for (const phone of ["12345", "555-0100", "(203) 555-0142", "call me", "000-000-0000", "+1 (911) 555-2368"]) {
     const res = await request.post("/api/inquire", { data: { name: "Jordan Lee", phone, service: "dinner", consent: true } });
     expect(res.status(), phone).toBe(422);
-    expect((await res.json()).errors.phone).toBe("Enter a valid phone number, such as (203) 555-0123.");
+    expect((await res.json()).errors.phone).toBe("Enter a valid phone number, including the area code.");
   }
   const noConsent = await request.post("/api/inquire", { data: { name: "Jordan Lee", phone: PHONE, service: "dinner" } });
   expect((await noConsent.json()).errors.consent).toBe("Please confirm that Chef Ray may contact you about this inquiry.");
