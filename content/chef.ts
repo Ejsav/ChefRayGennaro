@@ -25,7 +25,7 @@ export const chefPage = {
   seo: {
     title: "Meet Chef Ray Gennaro | Private Chef from New Haven, Connecticut",
     description:
-      "Chef Ray Gennaro (Raymond Gennaro Aurioso) grew up in his family's Italian-American restaurant kitchens in New Haven, trained at Johnson & Wales and now cooks private dinners, celebrations and events.",
+      "Chef Ray Gennaro (Raymond Gennaro Aurioso) grew up in his family's Italian-American restaurant kitchens in New Haven, trained at Johnson & Wales and runs Chef Ray's Gourmet.",
   },
   eyebrow: "Meet the chef",
   lines: ["Chef Ray", "Gennaro"] as [string, string],

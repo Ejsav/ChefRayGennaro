@@ -8,6 +8,8 @@ import { OutLink, Sources } from "@/components/ui/Sources";
 import { classesPage } from "@/content/research";
 import { slotImage } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
+import { classEventNodes, graph } from "@/lib/structured-data";
 
 const page = classesPage;
 
@@ -38,6 +40,9 @@ export default function ClassesPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Classes", path: "/classes" }]} />
+      {site.prelaunch || !upcoming.length ? null : (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph(classEventNodes(upcoming))) }} />
+      )}
       <PageIntro id="classes-title" eyebrow={page.eyebrow} lines={page.lines} lead={<p>{page.lead}</p>}>
         <nav aria-label="On this page" className="mt-14 border-t border-line pt-6 md:mt-20">
           <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-3">

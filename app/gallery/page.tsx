@@ -7,10 +7,10 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Portfolio | Chef Ray Gennaro, Private Chef in Connecticut",
+  title: "Portfolio: Food, Events & Classes | Chef Ray Gennaro",
   description: "Photographs of Chef Ray Gennaro's food, private events, celebrations and cooking classes, from plated courses to service for a crowd.",
   alternates: { canonical: "/gallery" },
-  openGraph: { title: "Portfolio | Chef Ray Gennaro, Private Chef in Connecticut", url: "/gallery" },
+  openGraph: { title: "Portfolio: Food, Events & Classes | Chef Ray Gennaro", url: "/gallery" },
 });
 
 export default function GalleryPage() {

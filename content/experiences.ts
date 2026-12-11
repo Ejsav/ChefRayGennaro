@@ -198,7 +198,7 @@ export function experienceHref(e: Experience): string {
 
 export const experiencesPage = {
   seo: {
-    title: "Private Dining, Weddings, Events & Destination Dining | Chef Ray Gennaro",
+    title: "Private Dining at Home, Weddings & Events | Chef Ray Gennaro",
     description:
       "Private dinners, weddings and celebrations, private events, destination dining and cooking lessons with Chef Ray Gennaro. Every menu is written for the occasion.",
   },

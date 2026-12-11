@@ -1,0 +1,17 @@
+{
+  "observed": "2026-12-11",
+  "source": "Ahrefs public Domain Rating (free endpoint, dr3), through the Ahrefs connector",
+  "license": "http://ahrefs.com/legal/domain-rating-license",
+  "note": "Domain Rating is Ahrefs' 0-100 logarithmic measure of a backlink profile. It does not decide the Google local pack. Other Ahrefs and Semrush data were unavailable on 2026-12-11: Ahrefs answered 'Insufficient plan' (Free plan) and Semrush reported no API units.",
+  "domain_rating": {
+    "chefraygennaro.com": 0.0,
+    "chefraysgourmet.com": 0.5,
+    "takeachef.com": 66.0,
+    "cozymeal.com": 71.0,
+    "yhangry.com": 70.0,
+    "thumbtack.com": 90.0,
+    "ediblecommunities.com": 78.0,
+    "consigliosrestaurant.com": 10.0,
+    "solwd.net": 2.6
+  }
+}

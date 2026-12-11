@@ -2,6 +2,8 @@
 
 This is the master record for how search engines, answer engines and AI assistants discover chefraygennaro.com: the rules, the architecture, the evidence and the work that is still open. It consolidates the 40 deliverables of the discovery directive of 2026-12-11. The other files in this folder are its appendices.
 
+**The growth plan** (the target of 1,000 organic visitors a month, the channels that can reach it, the order of work and the weekly measurement loop) is `GROWTH.md`.
+
 **Scope of the change.** This work changes the backend and the discovery infrastructure only. The visible design is unchanged: all 34 before/after screenshots (17 routes, desktop and phone) are pixel-identical (§12). It adds one visible component, authentic Google reviews, and that stays off until Ray's verified Business Profile and a restricted key exist (§8).
 
 **What it does not do.** It does not deploy to production, change DNS, change the Business Profile, change the Vercel configuration or firewall, add a paid service, or change model-training crawler permissions. Each of those needs Eric's go-ahead (§16).
@@ -23,6 +25,8 @@ This is the master record for how search engines, answer engines and AI assistan
    - They never become testimonials, quotes or markup.
 8. **Never fabricate search data.** That covers volume, difficulty, CPC, ranking position, conversion probability and demand. Where a figure was not measured, say "unavailable".
 9. **Analytics events never carry personal data.** Names, emails, phone numbers, event details and free text stay out. Channel, first channel and the landing *path* (with the query string stripped) are the only discovery fields sent.
+10. **Every FAQ answer has a stable `id`.** It is the answer's anchor (`/questions#cost`) and its `url` in FAQPage data. Never rename an id: links and answer engines cite it.
+11. **Search Console impressions are not search volume.** `npm run seo:gsc -- --write-keywords` fills the `gsc_*` columns of `keywords.csv` and never `monthly_volume`.
 
 ---
 
@@ -184,7 +188,8 @@ One `@graph` per page, with stable `@id`s (`lib/structured-data.ts`):
 | `WebSite` | `/#website` | Name, publisher, language. |
 | Page node | `<url>#webpage` | `ProfilePage` (/chef, main entity Ray), `ContactPage` (/inquire), `CollectionPage` (/press, /gallery), otherwise `WebPage`. `dateModified` comes from `lib/routes.ts`. |
 | `BreadcrumbList` | `<url>#breadcrumb` | Every page below the home page. |
-| `FAQPage` | — | Pages with question blocks. |
+| `FAQPage` | — | /questions (each Question with the `url` of its answer), the Connecticut page, /weddings and /destination-dining. |
+| `Event` | `/classes#class-<date>` | Each upcoming Consiglio's demonstration (`classEventNodes`): Consiglio's as organizer, Ray as performer, the venue by locality only, no price. A schedule page is not eligible for Google's event experience; the data serves engines and assistants that read it. |
 
 Absent on purpose:
 - `Review` and `AggregateRating`: self-serving review markup is against Google's policy.
@@ -289,7 +294,7 @@ Limits: many AI apps and in-app browsers send no referrer, so some assistant tra
 - **Search Console:** a DNS TXT record (a domain property) needs Eric's go-ahead for the DNS change. The alternative is a URL-prefix property with an HTML-file verification that can be committed.
 - **Bing:** its verification file is already live (§13). Import from Search Console once verified.
 
-No API adapter was built: there are no credentials, and adding them is out of scope. Once verified, the monthly review in `docs/OPERATIONS.md` reads the reports directly.
+`npm run seo:gsc` (`scripts/seo/gsc.mjs`) reads the Search Console API with read-only access: totals against the previous window, queries by keyword cluster, striking-distance and unclicked page-one queries, pages, sitemaps and URL Inspection. The weekly `search-performance.yml` workflow runs it once the `GSC_SERVICE_ACCOUNT_JSON` secret exists. Setup: `GROWTH.md` §5.
 
 ---
 
@@ -300,6 +305,9 @@ No API adapter was built: there are no credentials, and adding them is out of sc
 | `npm run seo:audit` (`scripts/seo/audit.mjs`) | Plain-HTTP crawl of the sitemap, as a crawler sees it. **Critical checks:** robots and the 15 tokens, sitemap format, origin, duplicates, lastmod validity, 200 status with no noindex, canonical equals loc, title, description, one h1, `lang`, JSON-LD parses, no staging hosts in public data, internal links resolve, a real 404, `llms.txt` links resolve. **Advisories:** lengths, og:image, thin pages, alt text, redirects, shared descriptions, identical lastmods. Exit 1 on critical. `--base http://localhost:3000` for a local build; `--json <file>` for the inventory. |
 | `npm run seo:lastmod` (`scripts/seo/lastmod.mjs`) | Reports routes whose `updated` date differs from their sources' last commit date (exit 1). `--write` fixes them. |
 | `npm run seo:indexnow` (`scripts/seo/indexnow.mjs`) | `--changed <base> <head>`, `--urls`, `--all`, `--dry-run`. Checks the key file is live and each URL answers 200 before submitting to `api.indexnow.org`. |
+| `npm run seo:gsc` (`scripts/seo/gsc.mjs`, rules in `gsc-lib.mjs`) | What Google measured: clicks, impressions, clusters, striking distance, index status. Read-only; exits 0 with a notice when not connected. `--inspect`, `--out <file>`, `--write-keywords`. |
+| `.github/workflows/search-performance.yml` | Every Monday and on demand: `seo:audit` against production (a critical defect fails the run, and GitHub emails Eric), then `seo:gsc --inspect`. Reports in the run summary and a 90-day artifact. |
+| `tests/e2e/growth.spec.ts` (CI) | The report's rules offline; titles of 70 characters or fewer; FAQ anchors and their FAQPage urls; class Event data with no street address or price; verification meta only when configured. |
 | `.github/workflows/indexnow.yml` | Runs on a successful production deployment status, plus a manual dispatch. Read-only repository permission; no secrets. |
 | `tests/e2e/discovery.spec.ts` (CI) | Sitemap equals the registry; robots; per-route indexability, canonical, og and JSON-LD; the entity graph; the 404 has no canonical; the IndexNow key; the reviews adapter's off, fallback, error and timeout states and normalization; channel classification. |
 | `tests/e2e/domains.spec.ts` (CI) | vercel.app → www, 308 with path and query kept; `/api` not redirected. |
@@ -310,7 +318,7 @@ No API adapter was built: there are no credentials, and adding them is out of sc
 - the GEO run, monthly;
 - the inquiry channel mix, monthly.
 
-A scheduled CI audit was not added. It would fail on a transient network error and page no one. Add it once someone owns the alert.
+The weekly `search-performance.yml` run is the scheduled audit. Eric owns its alert: GitHub emails whoever last edited the schedule when a run fails.
 
 ---
 

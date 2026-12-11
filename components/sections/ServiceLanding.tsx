@@ -7,6 +7,7 @@ import { Cta } from "@/components/ui/Cta";
 import { Faq } from "@/components/ui/Faq";
 import { Sources } from "@/components/ui/Sources";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +33,8 @@ export function ServiceLanding({ page, track }: { page: Landing; track: string }
     <>
       <Breadcrumbs items={[{ name: "Experiences", path: "/experiences" }, { name: page.name, path: page.path }]} />
       {service ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} /> : null}
+      {/* The page's own questions, stated for answer engines (rehearsal dinners, travel, planners). */}
+      {service ? <FaqJsonLd faqs={page.faqs} /> : null}
 
       <PageIntro
         id={`${track}-title`}
