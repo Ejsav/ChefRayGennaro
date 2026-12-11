@@ -208,7 +208,7 @@ export type ClassDate = { date: string; venue: "Consiglio's"; note?: string };
 
 export const classesPage = {
   seo: {
-    title: "Italian Cooking Classes & Demonstrations, New Haven | Chef Ray Gennaro",
+    title: "Italian Cooking Classes in New Haven | Chef Ray Gennaro",
     description: "Italian cooking demonstrations with Chef Ray Gennaro at Consiglio's in New Haven, hands-on classes in North Haven, and private lessons in your own kitchen.",
   },
   eyebrow: "Classes & demonstrations",

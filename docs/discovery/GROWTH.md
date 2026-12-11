@@ -67,7 +67,7 @@ Ordered by expected leverage. No row carries a traffic figure, because none has 
 | `/destination-dining` | Title cut from about 85 to 64 characters. FAQPage data added. | Destination |
 | `/private-chef/connecticut` | "Italian-American Private Chef in Connecticut" | Core, Italian-American |
 | `/menus` | "Sample Italian-American Private Dining Menus" | Italian-American |
-| `/classes` | "Italian Cooking Classes & Demonstrations, New Haven". Upcoming Consiglio's dates are now `Event` data, with the venue by locality only and no price. | Classes |
+| `/classes` | "Italian Cooking Classes in New Haven". Upcoming Consiglio's dates are now `Event` data, with the venue by locality only and no price. | Classes |
 | `/experiences` | "Private Dining at Home, Weddings & Events" (was 72 characters) | Core |
 | `/gallery` | "Portfolio: Food, Events & Classes" no longer competes for "Private Chef in Connecticut" | Cannibalization fix |
 | `/press` | "Press: Hartford Courant, News 12 & More" | Branded |
