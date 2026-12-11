@@ -1,0 +1,874 @@
+[
+  {
+    "id": "google-search",
+    "name": "Google Search (incl. Discover, Images, Video)",
+    "operator": "Google",
+    "discovery_infrastructure": "Google's own crawl and index, built by Googlebot. The same index feeds AI Overviews and AI Mode and grounds Gemini.",
+    "crawlers": [
+      {
+        "token": "Googlebot",
+        "user_agent_hint": "Googlebot/2.1 (Smartphone and Desktop variants share the token)",
+        "purpose": "search indexing",
+        "respects_robots": true
+      },
+      {
+        "token": "Googlebot-Image",
+        "user_agent_hint": "Googlebot-Image/1.0",
+        "purpose": "search indexing (Google Images, Discover, image/logo/favicon features)",
+        "respects_robots": true
+      },
+      {
+        "token": "Googlebot-Video",
+        "user_agent_hint": "Googlebot-Video/1.0",
+        "purpose": "search indexing (video features)",
+        "respects_robots": true
+      },
+      {
+        "token": "Storebot-Google",
+        "user_agent_hint": "Storebot-Google",
+        "purpose": "shopping surfaces",
+        "respects_robots": true
+      },
+      {
+        "token": "GoogleOther (also GoogleOther-Image, GoogleOther-Video)",
+        "user_agent_hint": "GoogleOther",
+        "purpose": "generic crawling by Google product teams, research; rules addressed to it affect no specific product",
+        "respects_robots": true
+      },
+      {
+        "token": "Google-InspectionTool",
+        "user_agent_hint": "Google-InspectionTool/1.0 (otherwise mimics Googlebot)",
+        "purpose": "Search testing tools: URL Inspection, Rich Results Test; no effect on Search ranking or inclusion",
+        "respects_robots": true
+      }
+    ],
+    "robots_txt_tokens": [
+      "Googlebot",
+      "Googlebot-Image",
+      "Googlebot-Video",
+      "Storebot-Google",
+      "GoogleOther",
+      "GoogleOther-Image",
+      "GoogleOther-Video",
+      "Google-InspectionTool"
+    ],
+    "respects_robots_txt": "Yes for common crawlers ('always obey robots.txt rules when crawling automatically'). Supported fields: user-agent, allow, disallow, sitemap; other fields (crawl-delay, host) are not supported.",
+    "verification": "Reverse DNS to googlebot.com, google.com or googleusercontent.com, then forward DNS back to the same IP; or match IP against Google's published JSON ranges (googlebot.json for common crawlers, special-crawlers.json, user-triggered-fetchers.json, user-triggered-fetchers-google.json).",
+    "webmaster_tools": "Google Search Console (Performance, Page indexing, Sitemaps, URL Inspection, Crawl stats, rich-result reports).",
+    "submission": "XML sitemap via Search Console or the Sitemap line in robots.txt. The sitemaps ping endpoint was retired (2023). No IndexNow support. Indexing API limited to JobPosting and BroadcastEvent-in-VideoObject pages.",
+    "structured_data": "JSON-LD preferred. Rich results only for documented types. FAQ rich results restricted to government/health sites in Aug 2023 and reported deprecated for all sites from 7 May 2026 (secondary reports of Google's documentation notice). HowTo rich results removed 2023.",
+    "ai_retrieval_behaviour": "See google-ai-features.",
+    "analytics": "Search Console Performance report (AI Overviews and AI Mode traffic is included in Web search totals; no separate AI breakdown documented).",
+    "limitations": "Sitemap priority and changefreq ignored; lastmod used only if consistently and verifiably accurate.",
+    "shared_dependencies": [
+      "AI Overviews",
+      "AI Mode",
+      "Gemini grounding",
+      "Apple Applebot falls back to Googlebot rules",
+      "Brave crawler follows Googlebot rules"
+    ],
+    "recommendations": [
+      {
+        "text": "Keep Googlebot, Googlebot-Image and Googlebot-Video allowed (current wildcard Allow does this).",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "Verify the domain property in Search Console and submit /sitemap.xml.",
+        "classification": "Established best practice"
+      },
+      {
+        "text": "Emit a real per-page lastmod (date the content changed), not the build time for every URL; Google uses lastmod only when it is consistently and verifiably accurate.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "priority and changefreq are ignored; harmless but carry no value.",
+        "classification": "Unsupported or obsolete"
+      },
+      {
+        "text": "Do not rely on the robots.txt Host line; Google ignores unsupported fields (harmless).",
+        "classification": "Unsupported or obsolete"
+      },
+      {
+        "text": "Do not use the Indexing API for this site (not eligible content).",
+        "classification": "Unsupported or obsolete"
+      }
+    ],
+    "official_docs": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+      "https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt",
+      "https://developers.google.com/search/blog/2019/07/a-note-on-unsupported-rules-in-robotstxt",
+      "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping",
+      "https://developers.google.com/search/apis/indexing-api/v3/using-api",
+      "https://developers.google.com/search/blog/2023/08/howto-faq-changes",
+      "https://developers.google.com/search/docs/appearance/structured-data/faqpage"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "google-ai-features",
+    "name": "Google AI Overviews and AI Mode",
+    "operator": "Google",
+    "discovery_infrastructure": "Google Search index (Googlebot). No separate crawler.",
+    "crawlers": [],
+    "robots_txt_tokens": [
+      "Googlebot (controls eligibility)"
+    ],
+    "respects_robots_txt": "Inherits Googlebot. Google-Extended does NOT control AI Overviews or AI Mode.",
+    "verification": "As Googlebot.",
+    "webmaster_tools": "Google Search Console.",
+    "submission": "None beyond normal Search indexing.",
+    "structured_data": "No special schema required; Google's AI-features guide says no additional technical requirements exist.",
+    "ai_retrieval_behaviour": "To appear as a supporting link a page must be indexed and eligible to show in Search with a snippet. nosnippet prevents use as a direct input to AI Overviews and AI Mode; data-nosnippet excludes marked passages; max-snippet limits how much may be used; noindex removes the page entirely.",
+    "analytics": "Counted within Search Console Web search performance; not separable (per Google's AI-features guide).",
+    "limitations": "Google reported testing an additional generative-AI control for some UK site owners (blog.google); not available generally as of verification.",
+    "shared_dependencies": [
+      "Google Search index"
+    ],
+    "recommendations": [
+      {
+        "text": "Do not add nosnippet, max-snippet or data-nosnippet unless a passage must be kept out of snippets and AI answers; they reduce eligibility.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "No llms.txt, special AI schema, content 'chunking' or AI rewriting is needed for AI Overviews/AI Mode.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://developers.google.com/search/docs/appearance/ai-features",
+      "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+      "https://blog.google/products-and-platforms/products/search/new-controls-website-owners/"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "google-extended-gemini",
+    "name": "Gemini (apps and API) and Google-Extended",
+    "operator": "Google",
+    "discovery_infrastructure": "Gemini grounding uses Google Search. Google-Extended is a robots.txt control token, not a crawler; fetching is done with existing Google user agents.",
+    "crawlers": [
+      {
+        "token": "Google-Extended",
+        "user_agent_hint": "none (control token only)",
+        "purpose": "training of future Gemini models and grounding in Gemini Apps and Vertex AI / Gemini API grounding",
+        "respects_robots": true
+      }
+    ],
+    "robots_txt_tokens": [
+      "Google-Extended"
+    ],
+    "respects_robots_txt": "Yes (it exists only as a robots.txt token).",
+    "verification": "Not applicable (no distinct requests).",
+    "webmaster_tools": "None specific.",
+    "submission": "None.",
+    "structured_data": "Not documented for Gemini.",
+    "ai_retrieval_behaviour": "Firebase AI Logic / Gemini API grounding documentation states grounding does not use pages that disallow Google-Extended. Google states Google-Extended has no effect on inclusion or ranking in Google Search.",
+    "analytics": "None documented.",
+    "limitations": "Blocking Google-Extended is a training AND grounding opt-out together: it removes the site from Gemini grounding/citations, not only from training.",
+    "shared_dependencies": [
+      "Google Search index"
+    ],
+    "recommendations": [
+      {
+        "text": "Currently allowed by the wildcard rule. Whether to disallow is the owner's decision; disallowing would also remove the site from Gemini app/API grounding citations. No change recommended here.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://developers.google.com/crawling/docs/google-extended",
+      "https://firebase.google.com/docs/ai-logic/grounding-google-search",
+      "https://ai.google.dev/gemini-api/docs/google-search"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "google-business-profile",
+    "name": "Google Business Profile and Google Maps",
+    "operator": "Google",
+    "discovery_infrastructure": "Owner-managed business listing; shown in Maps, the local pack and knowledge panels. Not crawler-driven.",
+    "crawlers": [],
+    "robots_txt_tokens": [],
+    "respects_robots_txt": "Not applicable.",
+    "verification": "Google's business verification flow.",
+    "webmaster_tools": "Business Profile manager.",
+    "submission": "Create/claim the profile.",
+    "structured_data": "Not required; the profile is the source.",
+    "ai_retrieval_behaviour": "Not documented in the sources reviewed.",
+    "analytics": "Business Profile performance insights.",
+    "limitations": "A business that serves customers at their location and has no storefront must hide its address (service-area business); up to 20 service areas; overall area should be within about two hours' drive of the base.",
+    "shared_dependencies": [
+      "Bing Places can import from Google Business Profile"
+    ],
+    "recommendations": [
+      {
+        "text": "If Ray has or claims a profile, configure it as a service-area business with hidden address, consistent with the name/area on the site; only Ray or Eric can create or claim it.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://support.google.com/business/answer/3038177",
+      "https://support.google.com/business/answer/9157481",
+      "https://support.google.com/business/answer/10514137"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "bing",
+    "name": "Microsoft Bing",
+    "operator": "Microsoft",
+    "discovery_infrastructure": "Bing's own index, built by Bingbot.",
+    "crawlers": [
+      {
+        "token": "bingbot",
+        "user_agent_hint": "bingbot/2.0",
+        "purpose": "search indexing (also feeds Copilot and Bing AI answers)",
+        "respects_robots": true
+      },
+      {
+        "token": "AdIdxBot",
+        "user_agent_hint": "adidxbot",
+        "purpose": "Microsoft Advertising landing-page checks",
+        "respects_robots": true
+      },
+      {
+        "token": "BingPreview / MicrosoftPreview",
+        "user_agent_hint": "BingPreview, MicrosoftPreview",
+        "purpose": "page snapshots/previews",
+        "respects_robots": "unconfirmed (official page not read)"
+      }
+    ],
+    "robots_txt_tokens": [
+      "bingbot",
+      "msnbot (legacy)",
+      "adidxbot"
+    ],
+    "respects_robots_txt": "Yes for bingbot.",
+    "verification": "Reverse DNS to *.search.msn.com plus forward confirm; Bing's Verify Bingbot tool; published ranges at bing.com/toolbox/bingbot.json.",
+    "webmaster_tools": "Bing Webmaster Tools (site already carries BingSiteAuth.xml). Includes an AI Performance report (public preview since Feb 2026; expanded June 2026) showing Copilot/Bing AI citations, cited pages and grounding queries, without clicks.",
+    "submission": "Sitemaps in BWT, URL Submission, IndexNow.",
+    "structured_data": "Supports schema.org JSON-LD (details not re-verified on this date).",
+    "ai_retrieval_behaviour": "Bing announced (30 Oct 2026) new AI preferences: an AI Training preference (robots.txt or page level) and a page-level AI Grounding preference (Allow default / DisallowExtended / Disallow). Honoured from 1 Feb 2027; NoArchive/NoCache stop being read as AI signals after 1 Mar 2027; temporary grounding preferences in BWT from 15 Dec 2026 only for sites using NoArchive/NoCache. No site-wide robots.txt grounding preference.",
+    "analytics": "BWT search performance; AI Performance (citations, not clicks).",
+    "limitations": "Bing states changefreq and priority are ignored; asks for accurate lastmod and warns against stamping sitemap generation time.",
+    "shared_dependencies": [
+      "Microsoft Copilot",
+      "Yahoo (Bing-powered since 2009 agreement)",
+      "DuckDuckGo (most traditional links)",
+      "IndexNow sharing"
+    ],
+    "recommendations": [
+      {
+        "text": "Keep bingbot allowed; submit the sitemap in Bing Webmaster Tools.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "Use accurate per-page lastmod rather than build time.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "No action needed on the 2027 AI preferences: the site uses no NoArchive/NoCache, so grounding defaults to Allow.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "Watch the AI Performance report for Copilot citations.",
+        "classification": "Established best practice"
+      }
+    ],
+    "official_docs": [
+      "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "https://www.bing.com/toolbox/verify-bingbot",
+      "https://www.bing.com/toolbox/bingbot.json",
+      "https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d",
+      "https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview",
+      "https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare",
+      "https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search",
+      "https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "bing-places",
+    "name": "Bing Places for Business",
+    "operator": "Microsoft",
+    "discovery_infrastructure": "Owner-managed listing for Bing Maps/local results; relaunched October 2025 at bing.com/forbusiness.",
+    "crawlers": [],
+    "robots_txt_tokens": [],
+    "respects_robots_txt": "Not applicable.",
+    "verification": "Bing Places verification flow.",
+    "webmaster_tools": "Bing Places dashboard.",
+    "submission": "Create listing or import from Google Business Profile (import then keeps a connection).",
+    "structured_data": "Not applicable.",
+    "ai_retrieval_behaviour": "Not documented in the sources reviewed.",
+    "analytics": "Not verified.",
+    "limitations": "Service-area address hiding: documented only in third-party guides in this review (unconfirmed).",
+    "shared_dependencies": [
+      "Google Business Profile (import source)"
+    ],
+    "recommendations": [
+      {
+        "text": "Once a Google Business Profile exists, import it into Bing Places.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://blogs.bing.com/search/October-2025/Introducing-the-New-Bing-Places-for-Business-Built-for-Business-Owners,-Powered-by-Research",
+      "https://help.ads.microsoft.com/apex/index/3/en/56855"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "microsoft-copilot",
+    "name": "Microsoft Copilot (consumer and Microsoft 365 Copilot Chat)",
+    "operator": "Microsoft",
+    "discovery_infrastructure": "Bing index: Copilot sends generated queries to the Bing search service and grounds answers in the results.",
+    "crawlers": [],
+    "robots_txt_tokens": [
+      "bingbot (eligibility via Bing index)"
+    ],
+    "respects_robots_txt": "Inherits Bing.",
+    "verification": "As Bing.",
+    "webmaster_tools": "Bing Webmaster Tools (AI Performance report).",
+    "submission": "As Bing.",
+    "structured_data": "Not documented for Copilot specifically.",
+    "ai_retrieval_behaviour": "Grounded by Bing search; controls are Bing's AI preferences (see bing).",
+    "analytics": "BWT AI Performance (citations).",
+    "limitations": "No separate crawler token.",
+    "shared_dependencies": [
+      "Bing index"
+    ],
+    "recommendations": [
+      {
+        "text": "Treat Bing indexing as the prerequisite for Copilot visibility.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://learn.microsoft.com/copilot/microsoft-365/manage-public-web-access",
+      "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-ai-public-websites"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "yahoo",
+    "name": "Yahoo Search",
+    "operator": "Yahoo",
+    "discovery_infrastructure": "Algorithmic results powered by Bing under the 2009 Microsoft–Yahoo agreement. Current arrangement not re-verified from a Yahoo page on this date.",
+    "crawlers": [],
+    "robots_txt_tokens": [
+      "(none needed; Slurp is historical)"
+    ],
+    "respects_robots_txt": "Not applicable (no own crawl documented in this review).",
+    "verification": "Not applicable.",
+    "webmaster_tools": "None; use Bing Webmaster Tools.",
+    "submission": "Via Bing.",
+    "structured_data": "Not documented.",
+    "ai_retrieval_behaviour": "Not documented.",
+    "analytics": "None.",
+    "limitations": "Evidence is the 2009 announcement; treat present-day details as unconfirmed.",
+    "shared_dependencies": [
+      "Bing index"
+    ],
+    "recommendations": [
+      {
+        "text": "No Yahoo-specific work; Bing coverage covers it.",
+        "classification": "Established best practice"
+      }
+    ],
+    "official_docs": [
+      "https://news.microsoft.com/2009/07/29/microsoft-yahoo-change-search-landscape/"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "duckduckgo",
+    "name": "DuckDuckGo (search and DuckAssist)",
+    "operator": "DuckDuckGo",
+    "discovery_infrastructure": "Most traditional links and images sourced largely from Bing; own crawler DuckDuckBot and other indexes; DuckAssistBot fetches for AI-assisted answers.",
+    "crawlers": [
+      {
+        "token": "DuckDuckBot",
+        "user_agent_hint": "DuckDuckBot",
+        "purpose": "search improvement",
+        "respects_robots": true
+      },
+      {
+        "token": "DuckAssistBot",
+        "user_agent_hint": "DuckAssistBot",
+        "purpose": "AI search retrieval (real time); DuckDuckGo states data is not used to train AI models",
+        "respects_robots": true
+      }
+    ],
+    "robots_txt_tokens": [
+      "DuckDuckBot",
+      "DuckAssistBot"
+    ],
+    "respects_robots_txt": "Yes (DuckDuckBot 'respects WWW::RobotRules'; DuckAssistBot honours opt-outs).",
+    "verification": "Published IP address list on the DuckDuckBot help page.",
+    "webmaster_tools": "None; removal requests for Bing-sourced links go to Bing.",
+    "submission": "Via Bing.",
+    "structured_data": "Not documented.",
+    "ai_retrieval_behaviour": "DuckAssist answers cite sources.",
+    "analytics": "None.",
+    "limitations": "Visibility depends mostly on Bing.",
+    "shared_dependencies": [
+      "Bing index"
+    ],
+    "recommendations": [
+      {
+        "text": "Keep DuckDuckBot and DuckAssistBot allowed (wildcard does this).",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot",
+      "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot",
+      "https://duckduckgo.com/duckduckgo-help-pages/results/sources"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "brave-search",
+    "name": "Brave Search",
+    "operator": "Brave",
+    "discovery_infrastructure": "Own independent index (Brave claims over 30 billion pages); also fed by opt-in browser Web Discovery Project data (secondary). Index is licensed via the Brave Search API to third parties, including AI products (secondary).",
+    "crawlers": [
+      {
+        "token": "none (does not advertise a distinct user agent)",
+        "user_agent_hint": "browser-like; 'Bravebot' tokens in bot directories are unverified",
+        "purpose": "search indexing",
+        "respects_robots": "follows the rules that apply to Googlebot"
+      }
+    ],
+    "robots_txt_tokens": [
+      "Googlebot (Brave follows Googlebot's rules)"
+    ],
+    "respects_robots_txt": "Brave states it crawls only what Googlebot may crawl; a Brave-specific robots group is not possible.",
+    "verification": "Not documented (no distinct UA).",
+    "webmaster_tools": "None documented.",
+    "submission": "None documented.",
+    "structured_data": "Not documented.",
+    "ai_retrieval_behaviour": "Brave's AI answers use its own index (not re-verified).",
+    "analytics": "None.",
+    "limitations": "Cannot be targeted separately in robots.txt; removal needs noindex (secondary).",
+    "shared_dependencies": [
+      "Googlebot robots rules (policy dependency, not index)"
+    ],
+    "recommendations": [
+      {
+        "text": "Nothing to configure; allowing Googlebot allows Brave.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://search.brave.com/help/brave-search-crawler"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI (ChatGPT search, ChatGPT agents, model training)",
+    "operator": "OpenAI",
+    "discovery_infrastructure": "OAI-SearchBot builds what ChatGPT search can surface; ChatGPT search also 'partners with other search providers' (OpenAI does not name them in the help article); ChatGPT-User fetches on user request.",
+    "crawlers": [
+      {
+        "token": "OAI-SearchBot",
+        "user_agent_hint": "OAI-SearchBot",
+        "purpose": "AI search retrieval (ChatGPT search results); opted-out sites can still appear as navigational links",
+        "respects_robots": true
+      },
+      {
+        "token": "GPTBot",
+        "user_agent_hint": "GPTBot",
+        "purpose": "training",
+        "respects_robots": true
+      },
+      {
+        "token": "ChatGPT-User",
+        "user_agent_hint": "ChatGPT-User",
+        "purpose": "user-initiated fetch; not used to decide Search inclusion",
+        "respects_robots": "may not apply (OpenAI: because user-initiated, robots.txt rules may not apply)"
+      },
+      {
+        "token": "OAI-AdsBot",
+        "user_agent_hint": "OAI-AdsBot",
+        "purpose": "ads landing-page checks (listed in 2026 docs per secondary reports)",
+        "respects_robots": "unconfirmed"
+      }
+    ],
+    "robots_txt_tokens": [
+      "OAI-SearchBot",
+      "GPTBot",
+      "ChatGPT-User"
+    ],
+    "respects_robots_txt": "OAI-SearchBot and GPTBot yes; ChatGPT-User not guaranteed. robots.txt changes take about 24 hours to affect search.",
+    "verification": "Published IP JSON: openai.com/searchbot.json, openai.com/gptbot.json, openai.com/chatgpt-user.json.",
+    "webmaster_tools": "None.",
+    "submission": "None documented.",
+    "structured_data": "Not documented.",
+    "ai_retrieval_behaviour": "Answers may include inline citations and a Sources panel.",
+    "analytics": "None from OpenAI; referral traffic visible in site analytics.",
+    "limitations": "Docs moved from platform.openai.com to developers.openai.com.",
+    "shared_dependencies": [
+      "Unnamed third-party search providers"
+    ],
+    "recommendations": [
+      {
+        "text": "Keep OAI-SearchBot and ChatGPT-User allowed.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "GPTBot is allowed today; blocking it is independent of search eligibility. Owner's decision; no change recommended.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://developers.openai.com/api/docs/bots",
+      "https://help.openai.com/en/articles/9237897-chatgpt-search"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic (Claude)",
+    "operator": "Anthropic",
+    "discovery_infrastructure": "Own crawlers; Claude-SearchBot indexes for Claude search; Claude-User fetches on user request.",
+    "crawlers": [
+      {
+        "token": "ClaudeBot",
+        "user_agent_hint": "ClaudeBot",
+        "purpose": "training",
+        "respects_robots": true
+      },
+      {
+        "token": "Claude-SearchBot",
+        "user_agent_hint": "Claude-SearchBot",
+        "purpose": "AI search retrieval/indexing",
+        "respects_robots": true
+      },
+      {
+        "token": "Claude-User",
+        "user_agent_hint": "Claude-User",
+        "purpose": "user-initiated fetch",
+        "respects_robots": true
+      }
+    ],
+    "robots_txt_tokens": [
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User"
+    ],
+    "respects_robots_txt": "Anthropic states its bots honour robots.txt including Crawl-delay; Claude-User is presented as controllable by site owners.",
+    "verification": "No IP ranges published; Anthropic says its bots use public cloud IPs and IP blocking is unreliable.",
+    "webmaster_tools": "None.",
+    "submission": "None.",
+    "structured_data": "Not documented.",
+    "ai_retrieval_behaviour": "Blocking Claude-User or Claude-SearchBot may reduce visibility in Claude's search answers.",
+    "analytics": "None.",
+    "limitations": "No published verification method.",
+    "shared_dependencies": [
+      "Not documented whether Claude search uses a third-party index"
+    ],
+    "recommendations": [
+      {
+        "text": "Keep Claude-SearchBot and Claude-User allowed.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "ClaudeBot (training) is allowed today; owner's decision; no change recommended.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "operator": "Perplexity",
+    "discovery_infrastructure": "Own crawler PerplexityBot; Perplexity-User fetches on user request.",
+    "crawlers": [
+      {
+        "token": "PerplexityBot",
+        "user_agent_hint": "PerplexityBot",
+        "purpose": "AI search retrieval/indexing; Perplexity says it does not build foundation models",
+        "respects_robots": true
+      },
+      {
+        "token": "Perplexity-User",
+        "user_agent_hint": "Perplexity-User",
+        "purpose": "user-initiated fetch",
+        "respects_robots": "generally ignores robots.txt (Perplexity docs)"
+      }
+    ],
+    "robots_txt_tokens": [
+      "PerplexityBot",
+      "Perplexity-User"
+    ],
+    "respects_robots_txt": "PerplexityBot yes per docs; disputed by Cloudflare's 2025 report of undeclared crawling.",
+    "verification": "Published IP JSON: perplexity.com/perplexitybot.json, perplexity.com/perplexity-user.json.",
+    "webmaster_tools": "None.",
+    "submission": "None.",
+    "structured_data": "Not documented.",
+    "ai_retrieval_behaviour": "Answers cite sources.",
+    "analytics": "None.",
+    "limitations": "Compliance disputed by a third party.",
+    "shared_dependencies": [
+      "Not documented"
+    ],
+    "recommendations": [
+      {
+        "text": "Keep PerplexityBot and Perplexity-User allowed.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://docs.perplexity.ai/guides/bots"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "apple",
+    "name": "Apple (Siri, Spotlight, Safari suggestions; Apple Intelligence training; Apple Maps)",
+    "operator": "Apple",
+    "discovery_infrastructure": "Applebot crawls for Apple search features; Applebot-Extended is a training control token; Apple Maps listings come from Apple Business Connect.",
+    "crawlers": [
+      {
+        "token": "Applebot",
+        "user_agent_hint": "Applebot",
+        "purpose": "search indexing (Siri, Spotlight, Safari)",
+        "respects_robots": true
+      },
+      {
+        "token": "Applebot-Extended",
+        "user_agent_hint": "none (control token; does not crawl)",
+        "purpose": "training of Apple foundation models",
+        "respects_robots": true
+      }
+    ],
+    "robots_txt_tokens": [
+      "Applebot",
+      "Applebot-Extended"
+    ],
+    "respects_robots_txt": "Yes. If robots.txt does not mention Applebot but does mention Googlebot, Applebot follows the Googlebot rules.",
+    "verification": "Reverse DNS documented by Apple since 2024 (details not re-read on this date).",
+    "webmaster_tools": "None for web; Apple Business Connect for place cards.",
+    "submission": "None for web.",
+    "structured_data": "Not documented.",
+    "ai_retrieval_behaviour": "Not documented beyond training opt-out.",
+    "analytics": "Business Connect insights (not re-verified).",
+    "limitations": "Blocking Applebot-Extended does not stop Applebot.",
+    "shared_dependencies": [
+      "Googlebot robots rules as fallback"
+    ],
+    "recommendations": [
+      {
+        "text": "Keep Applebot allowed.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "Applebot-Extended is allowed today; owner's decision; no change recommended.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "Claim an Apple Business Connect place card if Ray wants Apple Maps/Siri presence.",
+        "classification": "Established best practice"
+      }
+    ],
+    "official_docs": [
+      "https://support.apple.com/en-us/119829",
+      "https://www.apple.com/newsroom/2023/01/introducing-apple-business-connect/",
+      "https://businessconnect.apple.com/"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "common-crawl",
+    "name": "Common Crawl",
+    "operator": "Common Crawl Foundation",
+    "discovery_infrastructure": "Open web archive widely reused for research and AI training datasets.",
+    "crawlers": [
+      {
+        "token": "CCBot",
+        "user_agent_hint": "CCBot/2.0",
+        "purpose": "open dataset (commonly used for training)",
+        "respects_robots": true
+      }
+    ],
+    "robots_txt_tokens": [
+      "CCBot"
+    ],
+    "respects_robots_txt": "Yes, including Crawl-delay.",
+    "verification": "Dedicated IP ranges with reverse DNS; ranges at index.commoncrawl.org/ccbot.json.",
+    "webmaster_tools": "None.",
+    "submission": "None.",
+    "structured_data": "Not applicable.",
+    "ai_retrieval_behaviour": "Not a retrieval service.",
+    "analytics": "None.",
+    "limitations": "Blocking affects future crawls only.",
+    "shared_dependencies": [
+      "Downstream datasets"
+    ],
+    "recommendations": [
+      {
+        "text": "Allowed today; owner's decision; no change recommended.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://commoncrawl.org/ccbot",
+      "https://commoncrawl.org/faq"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "meta",
+    "name": "Meta",
+    "operator": "Meta",
+    "discovery_infrastructure": "Own crawlers for AI training/indexing, link previews and user-requested fetches.",
+    "crawlers": [
+      {
+        "token": "meta-externalagent",
+        "user_agent_hint": "meta-externalagent/1.1",
+        "purpose": "training and content indexing for AI",
+        "respects_robots": true
+      },
+      {
+        "token": "meta-externalfetcher",
+        "user_agent_hint": "meta-externalfetcher/1.1",
+        "purpose": "user-initiated fetch",
+        "respects_robots": "may bypass"
+      },
+      {
+        "token": "facebookexternalhit",
+        "user_agent_hint": "facebookexternalhit/1.1",
+        "purpose": "link previews (Open Graph)",
+        "respects_robots": "may bypass for security/integrity checks"
+      }
+    ],
+    "robots_txt_tokens": [
+      "meta-externalagent",
+      "meta-externalfetcher",
+      "facebookexternalhit"
+    ],
+    "respects_robots_txt": "meta-externalagent yes; robots.txt changes may take up to 24 hours.",
+    "verification": "Not re-verified on this date.",
+    "webmaster_tools": "Sharing Debugger (link previews).",
+    "submission": "None.",
+    "structured_data": "Open Graph for previews.",
+    "ai_retrieval_behaviour": "Not documented in the sources reviewed.",
+    "analytics": "None.",
+    "limitations": "Official page not read directly.",
+    "shared_dependencies": [],
+    "recommendations": [
+      {
+        "text": "Keep facebookexternalhit allowed (link previews when the site is shared).",
+        "classification": "Established best practice"
+      },
+      {
+        "text": "meta-externalagent is allowed today; owner's decision; no change recommended.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "indexnow",
+    "name": "IndexNow protocol",
+    "operator": "Microsoft, Yandex and participating engines",
+    "discovery_infrastructure": "Push notification of changed URLs; submissions are shared among participating engines.",
+    "crawlers": [],
+    "robots_txt_tokens": [],
+    "respects_robots_txt": "Not applicable (notification only; engines still crawl normally).",
+    "verification": "Key file: UTF-8 text file named <key>.txt at the site root containing the key (or keyLocation, which limits scope to that path).",
+    "webmaster_tools": "Bing Webmaster Tools shows IndexNow submissions.",
+    "submission": "GET or POST to https://api.indexnow.org/indexnow (or an engine's endpoint); up to 10,000 URLs per POST; 422 on invalid/over-limit requests.",
+    "structured_data": "Not applicable.",
+    "ai_retrieval_behaviour": "Not applicable.",
+    "analytics": "BWT IndexNow insights.",
+    "limitations": "Participants confirmed in official/announcement sources: Microsoft Bing, Yandex (sharing since Jan 2022), Naver, Seznam; Yep reported by secondary sources. Google does not use IndexNow (it said in 2021 it would test it; no adoption announced).",
+    "shared_dependencies": [
+      "Bing",
+      "Yandex",
+      "Naver",
+      "Seznam"
+    ],
+    "recommendations": [
+      {
+        "text": "Optional: ping IndexNow on deploy for changed URLs to speed up Bing/Copilot/DuckDuckGo/Yahoo freshness; no effect on Google.",
+        "classification": "Officially documented requirement"
+      }
+    ],
+    "official_docs": [
+      "https://www.indexnow.org/documentation",
+      "https://www.indexnow.org/faq",
+      "https://www.bing.com/indexnow/getstarted",
+      "https://blogs.bing.com/webmaster/january-2022/IndexNow-Announcing-Sharing-of-Submitted-URLs"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel (hosting layer)",
+    "operator": "Vercel",
+    "discovery_infrastructure": "Not a discovery platform; its firewall and headers decide whether crawlers reach the site.",
+    "crawlers": [],
+    "robots_txt_tokens": [],
+    "respects_robots_txt": "Not applicable.",
+    "verification": "Vercel maintains its own verified-bot list.",
+    "webmaster_tools": "Firewall dashboard / `vercel firewall bot-management`.",
+    "submission": "Not applicable.",
+    "structured_data": "Not applicable.",
+    "ai_retrieval_behaviour": "AI Bots managed ruleset (categories AI Crawlers and AI Assistants) is inactive by default (dashboard 'Allow'). Bot Protection managed ruleset must be turned on; when on, verified bots such as search-engine crawlers are allowed.",
+    "analytics": "Firewall traffic views.",
+    "limitations": "Preview deployments from non-production branches get X-Robots-Tag: noindex by default; NOT when a custom domain is assigned to a non-production branch. When a new production deployment is promoted, the previous production deployment's URL gets noindex. The app itself adds no noindex on Vercel previews (site.prelaunch is true only for the local review build) and relies on this platform header plus canonical URLs.",
+    "shared_dependencies": [],
+    "recommendations": [
+      {
+        "text": "Keep the AI Bots ruleset off/Allow for both categories if the owner wants AI search visibility.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "Never assign a custom domain to a non-production branch without adding X-Robots-Tag: noindex for that host.",
+        "classification": "Officially documented requirement"
+      },
+      {
+        "text": "After any firewall change, confirm Googlebot/Bingbot fetches in Search Console URL Inspection and BWT.",
+        "classification": "Established best practice"
+      }
+    ],
+    "official_docs": [
+      "https://vercel.com/kb/guide/are-vercel-preview-deployment-indexed-by-search-engines",
+      "https://vercel.com/docs/headers/response-headers",
+      "https://vercel.com/docs/vercel-firewall/vercel-waf/managed-rulesets",
+      "https://vercel.com/docs/bot-management",
+      "https://vercel.com/kb/guide/how-to-utilize-vercels-bot-management-features",
+      "https://vercel.com/docs/cli/firewall"
+    ],
+    "verified_on": "2026-12-11",
+    "evidence_method": "Located via web search excerpts of the official pages listed (direct fetch of vendor hosts was blocked in the research session); Vercel via Vercel's documentation search. See docs/discovery/PLATFORMS.md, 'Method'."
+  }
+]

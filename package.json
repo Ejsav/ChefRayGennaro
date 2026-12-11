@@ -19,7 +19,10 @@
     "media:shrink": "node --no-warnings scripts/media/shrink.mjs",
     "media:registry": "node --no-warnings scripts/media/registry.mjs",
     "media:dupes": "node --no-warnings scripts/media/dupes.mjs",
-    "leads:export": "node scripts/leads-export.mjs"
+    "leads:export": "node scripts/leads-export.mjs",
+    "seo:audit": "node --no-warnings scripts/seo/audit.mjs",
+    "seo:lastmod": "node --no-warnings scripts/seo/lastmod.mjs",
+    "seo:indexnow": "node --no-warnings scripts/seo/indexnow.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

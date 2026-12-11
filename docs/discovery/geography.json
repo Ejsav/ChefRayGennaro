@@ -1,0 +1,345 @@
+{
+  "collected": "2026-12-11",
+  "method": "Status from repository sources only (lib/site.ts, content/places.ts, content/research.ts, docs/EXECUTIVE.md). Competition notes are dated observations of WebSearch (US) results, not rankings; local packs and AI answers could not be observed with this tool. No search-volume data was available.",
+  "status_definitions": {
+    "confirmed_service_area": "Named as served in lib/site.ts (Connecticut) or the stated home base (New Haven).",
+    "within_confirmed_state": "Inside Connecticut and therefore covered by 'cooks across Connecticut', with no town-level claim beyond that.",
+    "requires_owner_confirmation": "Inside Connecticut, but any dedicated targeting would imply emphasis or experience that no source documents. Ray (via Eric) must confirm before copy names it.",
+    "destination_inquiry_only": "Outside Connecticut, or a setting governed by a site.confirmed switch that is false. Inquiry only; never presented as a service area.",
+    "unsuitable": "Not a market to pursue at all. None assigned; every out-of-state market can still arrive as an inquiry."
+  },
+  "page_policy": "No town or county landing pages. One state page (/private-chef/connecticut) plus /destination-dining. A new place page needs (1) Ray's confirmation, (2) at least two sourced facts specific to that place, and (3) evidence the Connecticut page cannot serve the query.",
+  "markets": [
+    {
+      "name": "Connecticut (statewide)",
+      "type": "region",
+      "status": "confirmed_service_area",
+      "evidence": [
+        "lib/site.ts (serviceArea: ['Connecticut'], region 'Connecticut', announcement 'Based in New Haven, Connecticut')",
+        "content/places.ts (connecticut is the only unconditional place)",
+        "content/faq.ts id 'area': 'cooks across Connecticut'"
+      ],
+      "documented_activity": "Statewide work is described generally; specific documented places are New Haven, North Haven, Willimantic (Food & Fire deliveries), Chester and Killingworth (past restaurant kitchens), and Hartford (iHeartRadio studio visit).",
+      "observed_competition": "2026-12-11: 'private chef connecticut' returned Take a Chef, Cozymeal, Thumbtack, Bark, GigSalad, Yhangry, ChefMaison, Airbnb Services and The Bash. No independent chef's own site was observed. 'best private chefs in connecticut' returned no editorial ranking.",
+      "existing_page": "/private-chef/connecticut",
+      "distinct_page_justification": "Already exists and is justified: it is the canonical answer to the state-level hire query.",
+      "recommendation": "Make /private-chef/connecticut the single target for state-level and New Haven queries. Strengthen it with sourced specifics (New Haven roots, Consiglio's, the Courant feature) instead of creating town pages."
+    },
+    {
+      "name": "New Haven",
+      "type": "town",
+      "status": "confirmed_service_area",
+      "evidence": [
+        "lib/site.ts announcement and description (home base)",
+        "content/research.ts timeline (Gennaro's Ristorante D'Amalfi, Christina's Cafe, Consiglio's, Michelina's; sources register, news12, consiglios)",
+        "content/research.ts communityPage (Hill Station, wtnh)"
+      ],
+      "documented_activity": "Home base; family restaurants; Consiglio's demonstrations on Wooster Street; Michelina's menu on State Street; Hill Station dinner; Share Your Skills mentoring.",
+      "observed_competition": "2026-12-11: 'private chef new haven ct' returned Thumbtack (three category pages), Take a Chef, Cozymeal, Airbnb Services on many country domains, Care.com and Let's Batch. 'best italian chef new haven private dinner' returned the same marketplaces and a restaurant review. chefraygennaro.com was not observed for any New Haven query.",
+      "existing_page": "none dedicated; covered by /private-chef/connecticut (title includes 'New Haven'), /chef and /press",
+      "distinct_page_justification": "New Haven is the one place with enough genuinely distinct, sourced material for its own page, but most of that material is already on /chef and /private-chef/connecticut. A separate page would split the home-base signal across two URLs.",
+      "recommendation": "No new page for now. Add an 'Around New Haven' passage to /private-chef/connecticut and keep 'New Haven' in its title and H1 support copy. Revisit only if Search Console shows New Haven queries landing on the wrong page."
+    },
+    {
+      "name": "New Haven County",
+      "type": "county",
+      "status": "within_confirmed_state",
+      "evidence": [
+        "lib/site.ts serviceArea (Connecticut)",
+        "content/research.ts pressPage.kit.short: 'teaches cooking demonstrations and classes in New Haven County'",
+        "content/research.ts teaching (Consiglio's, The Kitchen Company, North Haven)"
+      ],
+      "documented_activity": "Teaching in New Haven and North Haven; home base.",
+      "observed_competition": "Not searched as a county term. Town-level searches (Hamden, Branford, Guilford, Madison) returned Take a Chef town pages, Care.com, Yhangry, BBB and Chefs For Seniors.",
+      "existing_page": "none",
+      "distinct_page_justification": "No. Content would duplicate the Connecticut page.",
+      "recommendation": "Mention the county once on /private-chef/connecticut where it is sourced (classes). No page."
+    },
+    {
+      "name": "North Haven",
+      "type": "town",
+      "status": "within_confirmed_state",
+      "evidence": [
+        "content/research.ts classesPage.kitchenCompany and teaching (The Kitchen Company, North Haven; source courant)"
+      ],
+      "documented_activity": "Hands-on classes at The Kitchen Company.",
+      "observed_competition": "Not searched directly.",
+      "existing_page": "/classes (section)",
+      "distinct_page_justification": "No.",
+      "recommendation": "Keep on /classes. No page."
+    },
+    {
+      "name": "Hamden",
+      "type": "town",
+      "status": "within_confirmed_state",
+      "evidence": [
+        "lib/site.ts (serviceArea: ['Connecticut'], region 'Connecticut', announcement 'Based in New Haven, Connecticut')"
+      ],
+      "documented_activity": "None documented in the repository.",
+      "observed_competition": "2026-12-11: Care.com, Airbnb, Take a Chef chef profiles, Yhangry, Fash, Cozymeal New Haven, Thumbtack.",
+      "existing_page": "none",
+      "distinct_page_justification": "No. Nothing distinct to say beyond 'near New Haven'.",
+      "recommendation": "No page. Covered by the Connecticut page."
+    },
+    {
+      "name": "Branford, Guilford and Madison (central shoreline)",
+      "type": "region",
+      "status": "within_confirmed_state",
+      "evidence": [
+        "lib/site.ts (serviceArea: ['Connecticut'], region 'Connecticut', announcement 'Based in New Haven, Connecticut')",
+        "docs/EXECUTIVE.md §17: Ray's 2024-07-19 Instagram boat post carries a Branford, Connecticut location tag (a photograph location, not a service claim)"
+      ],
+      "documented_activity": "One location-tagged social post; no engagement documented.",
+      "observed_competition": "2026-12-11 (one combined query): Take a Chef Guilford and North Branford, Care.com town pages, BBB Madison, local caterers on MapQuest (Branford, Madison), Chefs For Seniors, Zola Guilford.",
+      "existing_page": "none",
+      "distinct_page_justification": "Not now. A shoreline page would need real shoreline engagements or a distinct offer (for example summer-house dinners) that Ray confirms.",
+      "recommendation": "Ask Ray whether shoreline summer houses are a meaningful share of his bookings. If yes, add a sourced shoreline passage to the Connecticut page first; consider a page only with distinct, documented content."
+    },
+    {
+      "name": "Old Saybrook and Essex",
+      "type": "region",
+      "status": "within_confirmed_state",
+      "evidence": [
+        "lib/site.ts (serviceArea: ['Connecticut'], region 'Connecticut', announcement 'Based in New Haven, Connecticut')"
+      ],
+      "documented_activity": "None documented; nearby Chester (Waverly Inn) is past restaurant work (register).",
+      "observed_competition": "2026-12-11: Take a Chef Old Saybrook, Care.com, Thumbtack, Zola, GigSalad.",
+      "existing_page": "none",
+      "distinct_page_justification": "No.",
+      "recommendation": "No page."
+    },
+    {
+      "name": "Middlesex County (Chester, Killingworth)",
+      "type": "county",
+      "status": "within_confirmed_state",
+      "evidence": [
+        "content/research.ts timeline: Waverly Inn in Chester, La Foresta in Killingworth (source register)"
+      ],
+      "documented_activity": "Past restaurant kitchens (history, not current private work).",
+      "observed_competition": "Not searched as a county term.",
+      "existing_page": "none",
+      "distinct_page_justification": "No. Restaurant history is not a service-area claim.",
+      "recommendation": "No page. Note: Edible Nutmeg's contributor bio places the Waverly Inn in Cheshire; the site says Chester. Resolve with Ray before either is repeated elsewhere."
+    },
+    {
+      "name": "Fairfield County",
+      "type": "county",
+      "status": "requires_owner_confirmation",
+      "evidence": [
+        "lib/site.ts (serviceArea: ['Connecticut'], region 'Connecticut', announcement 'Based in New Haven, Connecticut') covers it legally as part of the state",
+        "No repository source documents work in Fairfield County"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Take a Chef Fairfield County; Care.com; several Airbnb Services listings; Chefs For Seniors; Yhangry pages for same-named counties in other states. Town searches (Greenwich, Westport, Darien, New Canaan, Stamford, Fairfield) returned the same marketplaces plus household-staffing job posts and Crain's Currency editorial. Many Airbnb and Cozymeal listings are NYC-based chefs who travel in.",
+      "existing_page": "none",
+      "distinct_page_justification": "Not justified today. Commercially it is the highest-value Connecticut market (assessment, medium confidence), but the site has nothing Fairfield-specific and true to say. A page would be a near-duplicate of the Connecticut page with town names swapped in.",
+      "recommendation": "Status 'requires owner confirmation' is about emphasis, not legality: Ray already serves 'across Connecticut'. Ask Ray (via Eric) whether he wants Fairfield County work and has past engagements there he will let the site describe. Until then, no page and no town lists."
+    },
+    {
+      "name": "Greenwich",
+      "type": "town",
+      "status": "requires_owner_confirmation",
+      "evidence": [
+        "As Fairfield County"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Take a Chef Greenwich, Airbnb (many domains), Care.com, Thumbtack, Yhangry, household-staffing job posts, Crain's Currency.",
+      "existing_page": "none",
+      "distinct_page_justification": "No.",
+      "recommendation": "No page."
+    },
+    {
+      "name": "Westport",
+      "type": "town",
+      "status": "requires_owner_confirmation",
+      "evidence": [
+        "As Fairfield County"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Cozymeal, Take a Chef, Care.com, Airbnb, Yhangry, GigSalad, job posts, a 2013 CTbites article.",
+      "existing_page": "none",
+      "distinct_page_justification": "No.",
+      "recommendation": "No page."
+    },
+    {
+      "name": "Darien and New Canaan",
+      "type": "region",
+      "status": "requires_owner_confirmation",
+      "evidence": [
+        "As Fairfield County"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Cozymeal Darien and themed experience pages, Take a Chef Darien and New Canaan, Airbnb, Care.com.",
+      "existing_page": "none",
+      "distinct_page_justification": "No.",
+      "recommendation": "No page."
+    },
+    {
+      "name": "Stamford",
+      "type": "town",
+      "status": "requires_owner_confirmation",
+      "evidence": [
+        "As Fairfield County"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Thumbtack, Airbnb, Take a Chef, Care.com, Superpages, Yhangry, job posts.",
+      "existing_page": "none",
+      "distinct_page_justification": "No.",
+      "recommendation": "No page."
+    },
+    {
+      "name": "Fairfield (town)",
+      "type": "town",
+      "status": "requires_owner_confirmation",
+      "evidence": [
+        "As Fairfield County"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Airbnb (many domains), Take a Chef Fairfield County, Care.com, Yhangry, Chefs For Seniors.",
+      "existing_page": "none",
+      "distinct_page_justification": "No.",
+      "recommendation": "No page."
+    },
+    {
+      "name": "Litchfield County",
+      "type": "county",
+      "status": "requires_owner_confirmation",
+      "evidence": [
+        "lib/site.ts (serviceArea: ['Connecticut'], region 'Connecticut', announcement 'Based in New Haven, Connecticut') covers it as part of the state",
+        "No repository source documents work there"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Care.com, Take a Chef Litchfield County and Torrington, estate-staffing job boards (seasonal private chef roles), Moffly Media, Thumbtack, BBB Kent.",
+      "existing_page": "none",
+      "distinct_page_justification": "No. A weekend-house angle could be distinct only if Ray confirms real work there.",
+      "recommendation": "Ask Ray. No page until confirmed and documented."
+    },
+    {
+      "name": "Hartford County",
+      "type": "county",
+      "status": "within_confirmed_state",
+      "evidence": [
+        "lib/site.ts (serviceArea: ['Connecticut'], region 'Connecticut', announcement 'Based in New Haven, Connecticut')",
+        "content/research.ts record (iHeartRadio studio in Hartford, a media visit, not a service)"
+      ],
+      "documented_activity": "None as a service area.",
+      "observed_competition": "Cozymeal Hartford appears for most statewide queries; Take a Chef has a Hartford County page.",
+      "existing_page": "none",
+      "distinct_page_justification": "No.",
+      "recommendation": "No page."
+    },
+    {
+      "name": "Willimantic (Windham County)",
+      "type": "town",
+      "status": "within_confirmed_state",
+      "evidence": [
+        "content/research.ts communityPage (deliveries to Willimantic fire department; source chronicle)"
+      ],
+      "documented_activity": "Community deliveries, not paid service.",
+      "observed_competition": "Not searched.",
+      "existing_page": "/community (mention)",
+      "distinct_page_justification": "No.",
+      "recommendation": "No page; never present community work as a service area."
+    },
+    {
+      "name": "Westchester County, NY",
+      "type": "county",
+      "status": "destination_inquiry_only",
+      "evidence": [
+        "lib/site.ts (serviceArea: ['Connecticut'], region 'Connecticut', announcement 'Based in New Haven, Connecticut'): serviceArea is Connecticut only",
+        "No site.confirmed switch exists for Westchester; it is outside the confirmed state"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Take a Chef Westchester County, Cozymeal Westchester, Yhangry, Thumbtack (Bronxville), Cozymeal job posts, household-staffing posts, The Knot (Tarrytown).",
+      "existing_page": "none",
+      "distinct_page_justification": "No.",
+      "recommendation": "Do not target. Requests arrive through /destination-dining and /inquire."
+    },
+    {
+      "name": "New York City",
+      "type": "metro",
+      "status": "destination_inquiry_only",
+      "evidence": [
+        "lib/site.ts site.confirmed.newYorkCity = false",
+        "content/places.ts new-york-city is conditional and unpublished (404)"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "2026-12-11: Cozymeal NYC pages (several), Airbnb Services, Let's Batch, Thumbtack, The Knot. Saturated by NYC-based chefs.",
+      "existing_page": "/private-chef/new-york-city exists in code but is unpublished",
+      "distinct_page_justification": "Not while unconfirmed.",
+      "recommendation": "Keep unpublished. Flip only on Eric's word that Ray serves New York City today."
+    },
+    {
+      "name": "The Hamptons",
+      "type": "destination",
+      "status": "destination_inquiry_only",
+      "evidence": [
+        "lib/site.ts site.confirmed.hamptons = false",
+        "content/places.ts hamptons is conditional and unpublished"
+      ],
+      "documented_activity": "None documented. (The 2021 private-island concept was 'off Long Island' per the Register; it is history.)",
+      "observed_competition": "2026-12-11: Take a Chef (two pages), Cozymeal East Hampton and The Hamptons, Airbnb, Tock, Thumbtack, Dan's Papers, Cultured and Haute Living editorial, household-staffing posts, The Culinistas.",
+      "existing_page": "/private-chef/hamptons exists in code but is unpublished",
+      "distinct_page_justification": "Not while unconfirmed.",
+      "recommendation": "Keep unpublished."
+    },
+    {
+      "name": "Long Island and private islands",
+      "type": "destination",
+      "status": "destination_inquiry_only",
+      "evidence": [
+        "lib/site.ts site.confirmed.islands = false",
+        "content/research.ts register (2021 concept, historical)",
+        "content/places.ts private-islands unpublished"
+      ],
+      "documented_activity": "A 2021 private-island dining concept off Long Island (history).",
+      "observed_competition": "Not searched.",
+      "existing_page": "/private-chef/private-islands exists in code but is unpublished; history is on /press and /destination-dining",
+      "distinct_page_justification": "No.",
+      "recommendation": "Keep as attributed history only."
+    },
+    {
+      "name": "Florida",
+      "type": "destination",
+      "status": "destination_inquiry_only",
+      "evidence": [
+        "lib/site.ts site.confirmed.florida = false",
+        "content/places.ts florida unpublished"
+      ],
+      "documented_activity": "None documented.",
+      "observed_competition": "Not searched.",
+      "existing_page": "/private-chef/florida exists in code but is unpublished",
+      "distinct_page_justification": "No.",
+      "recommendation": "Keep unpublished."
+    },
+    {
+      "name": "On the water (yachts, waterfront)",
+      "type": "destination",
+      "status": "destination_inquiry_only",
+      "evidence": [
+        "lib/site.ts site.confirmed.water = false",
+        "content/places.ts yachts FAQ: the site does not claim previous yacht employment",
+        "content/services.ts destination FAQ quotes a 2024 'on land or at sea' post as history"
+      ],
+      "documented_activity": "A 2024 Instagram offer, quoted as his own words; no engagement documented.",
+      "observed_competition": "Not searched.",
+      "existing_page": "/private-chef/yachts exists in code but is unpublished",
+      "distinct_page_justification": "No.",
+      "recommendation": "Keep unpublished."
+    },
+    {
+      "name": "Other states (general travel)",
+      "type": "destination",
+      "status": "destination_inquiry_only",
+      "evidence": [
+        "lib/site.ts site.confirmed.travel = false",
+        "content/services.ts destinationDining (inquiry-only)"
+      ],
+      "documented_activity": "The Register reported he 'cooked privately for clients around the country' (history). The Courant (seen in a syndicated copy, not in content/research.ts) reportedly says he travels out of state but prefers the East Coast.",
+      "observed_competition": "Not searched.",
+      "existing_page": "/destination-dining",
+      "distinct_page_justification": "The existing page is the right and only home.",
+      "recommendation": "No further pages."
+    }
+  ]
+}

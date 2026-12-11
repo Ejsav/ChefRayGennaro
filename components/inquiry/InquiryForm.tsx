@@ -6,7 +6,7 @@ import {
   type AnswerKey, type Answers, type Placement,
 } from "@/lib/inquiry";
 import { parsePhone, phoneLabel } from "@/lib/phone";
-import { getAttribution } from "@/lib/attribution";
+import { classifyChannel, getAttribution, landingPath } from "@/lib/attribution";
 import { peekInviteName } from "@/lib/invite-public";
 import { track } from "@/lib/analytics";
 import { submissionId } from "@/lib/utils";
@@ -164,7 +164,9 @@ export function InquiryForm({ ready = true, placement }: { ready?: boolean; plac
       // Labelled tests ("TEST …" as the name) are never counted as conversions.
       if (!delivered.current && !/^\s*TEST\b/.test(answers.name ?? "")) {
         delivered.current = true; // one conversion per submission, however many retries
-        track("inquiry_delivered", { placement, service: answers.service ?? null, delivery: body.status ?? null, email_given: !!answers.email?.trim(), menu: !!answers.menu, invited: !!invite });
+        const { first, session } = getAttribution();
+        // Where the inquiry came from: channel names and a bare landing path only.
+        track("inquiry_delivered", { placement, service: answers.service ?? null, delivery: body.status ?? null, email_given: !!answers.email?.trim(), menu: !!answers.menu, invited: !!invite, channel: classifyChannel(session), first_channel: classifyChannel(first ?? session), landing: landingPath(session) ?? null });
       }
     } catch {
       setStatus("failed");

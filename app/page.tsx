@@ -8,7 +8,9 @@ import { HomeFire } from "@/components/home/HomeFire";
 import { HomeCraft } from "@/components/home/HomeCraft";
 import { HomeRecognition } from "@/components/home/HomeRecognition";
 import { HomeWork } from "@/components/home/HomeWork";
+import { HomeGoogleReviews } from "@/components/home/HomeGoogleReviews";
 import { HomeInquiry } from "@/components/sections/HomeInquiry";
+import { HomePageJsonLd } from "@/components/seo/Breadcrumbs";
 
 // Rebuilt daily so the next class date (HomeCraft) never shows a past evening.
 export const revalidate = 86400;
@@ -20,6 +22,7 @@ export const revalidate = 86400;
 export default function Home() {
   return (
     <>
+      <HomePageJsonLd />
       <Hero />
       <ExperiencesPreview />
       <HomeCourant />
@@ -28,6 +31,8 @@ export default function Home() {
       <HomeStory />
       <HomeWork />
       <HomeRecognition />
+      {/* Renders nothing until the Google Business Profile is configured. */}
+      <HomeGoogleReviews />
       <HomeCraft />
       <HomeFire />
       <HomeInquiry />

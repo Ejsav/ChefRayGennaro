@@ -7,8 +7,8 @@
 //
 // Adding a custom domain: docs/OPERATIONS.md → "Domains".
 
-/** The official production address (Vercel project `chef-ray-gennaro`). */
-export const OFFICIAL_ORIGIN = "https://chef-ray-gennaro.vercel.app";
+/** The official production address (Vercel project `chef-ray-gennaro`; the apex redirects to it). */
+export const OFFICIAL_ORIGIN = "https://www.chefraygennaro.com";
 
 /**
  * Retired addresses that deploy from this same repository. They answer every
@@ -23,10 +23,25 @@ export const LEGACY_HOSTS = new Set(
     .filter(Boolean),
 );
 
+/**
+ * Other addresses of this same production deployment. Vercel serves every
+ * production deployment on the project's own vercel.app host as well, which
+ * would make each page reachable at two addresses. Pages there answer with a
+ * permanent redirect to the official address; /api stays reachable on them
+ * (the legacy inquiry proxy and Vercel Cron call it). Extras: DUPLICATE_HOSTS.
+ */
+export const DUPLICATE_HOSTS = new Set(
+  ["chef-ray-gennaro.vercel.app", ...(process.env.DUPLICATE_HOSTS ?? "").split(",")]
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean),
+);
+
 const origin = (v: string | undefined) => (v || OFFICIAL_ORIGIN).replace(/\/$/, "");
 /** Where legacy hosts send visitors. The overrides exist only for the test suite. */
 export const legacyTarget = () => origin(process.env.LEGACY_REDIRECT_ORIGIN);
 /** Where legacy hosts pass inquiries (server-side). */
 export const legacyApiTarget = () => origin(process.env.LEGACY_API_ORIGIN || process.env.LEGACY_REDIRECT_ORIGIN);
 
-export const isLegacyHost = (host: string | null) => !!host && LEGACY_HOSTS.has((host.split(":")[0] ?? "").toLowerCase());
+const bare = (host: string | null) => (host?.split(":")[0] ?? "").toLowerCase();
+export const isLegacyHost = (host: string | null) => !!host && LEGACY_HOSTS.has(bare(host));
+export const isDuplicateHost = (host: string | null) => !!host && DUPLICATE_HOSTS.has(bare(host));

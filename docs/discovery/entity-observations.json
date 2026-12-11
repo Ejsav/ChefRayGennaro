@@ -1,0 +1,271 @@
+{
+  "subject": "Chef Ray Gennaro (Raymond Gennaro Aurioso); Chef Ray Gennaro LLC; trading as Chef Ray's Gourmet",
+  "official_website": "https://www.chefraygennaro.com/",
+  "observed_on": "2026-12-11",
+  "method": "Web search index (titles, URLs and summaries) on 2026-12-11; direct fetch only for www.chefraygennaro.com. 'indexed' means seen in search results, not opened. Personal phone numbers, emails and street addresses are deliberately omitted.",
+  "google_business_profile": {
+    "found": false,
+    "place_id": null,
+    "notes": "No Google Maps URL, g.page/maps.app.goo.gl link, CID or Place ID surfaced for 'Chef Ray Gennaro', 'Chef Ray's Gourmet' or 'Chef Ray Gennaro LLC'. Google Maps could not be queried directly from this session; existence remains undetermined."
+  },
+  "observations": [
+    {
+      "type": "listing",
+      "platform": "Official website",
+      "url": "https://www.chefraygennaro.com/",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": "https://www.chefraygennaro.com/",
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Fetched directly. Apex chefraygennaro.com answers 308 to www. Title 'Chef Ray Gennaro | Private Chef & Dining in Connecticut'. Links out to Instagram only."
+    },
+    {
+      "type": "listing",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/chefraygennaro/",
+      "name_used": "chefraygennaro",
+      "website_listed": null,
+      "consistent": null,
+      "observed_on": "2026-12-11",
+      "notes": "Profile not indexed or fetchable; bio link undetermined. Threads (which usually mirrors the Instagram bio) links to the old domain, so the owner should check it."
+    },
+    {
+      "type": "listing",
+      "platform": "Threads",
+      "url": "https://www.threads.com/@chefraygennaro",
+      "name_used": "Chef Ray Gennaro🌍🇮🇹",
+      "website_listed": "chefraysgourmet.com/project",
+      "consistent": false,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. Links the old domain. Bio offers private chef experience 'on land or at sea throughout the US' and party packages 'starting at $42 plus tax per person' in CT, which conflicts with the site's scope and no-published-prices rule. About 591-593 followers; a post dated 2026-04-25."
+    },
+    {
+      "type": "listing",
+      "platform": "Facebook (page A)",
+      "url": "https://www.facebook.com/Chef-Ray-Gennaro-1992763714331107/",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": "chefraysgourmet.com",
+      "consistent": false,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. About 7,500 likes. Describes home and office delivery throughout CT. Phone appears in index (not reproduced; consistency unchecked). Links old domain. One of two Facebook pages."
+    },
+    {
+      "type": "listing",
+      "platform": "Facebook (page B)",
+      "url": "https://www.facebook.com/p/Chef-Ray-Gennaro-100048855318188/",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": "chefraysgourmet.com",
+      "consistent": false,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. About 8,300 followers; 'Founder of the #ctfoodandfireproject'; 24-26 reviews ('100% recommend') across snapshots. Location listed as Monmouth County, New Jersey, which conflicts with Connecticut. Duplicate of page A."
+    },
+    {
+      "type": "listing",
+      "platform": "Yelp",
+      "url": "https://www.yelp.com/search?cflt=catering&find_loc=Wallingford%2C+CT+06492",
+      "name_used": "Chef Ray's Gourmet",
+      "website_listed": null,
+      "consistent": false,
+      "observed_on": "2026-12-11",
+      "notes": "Business page URL not surfaced; seen in Yelp search pages (caterers, personal chef, prepared meals, buffet catering). 5.0 from 1-2 reviews. 'Serving Wallingford and the Surrounding Area' (service-area style). City is Wallingford, not New Haven; name omits 'Chef Ray Gennaro'."
+    },
+    {
+      "type": "listing",
+      "platform": "MapQuest",
+      "url": "https://www.mapquest.com/us/connecticut/chef-rays-gourmet-543191486",
+      "name_used": "Chef Ray's Gourmet",
+      "website_listed": "chefraysgourmet.com",
+      "consistent": false,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. Wallingford, CT street address and phone listed (not reproduced). Placeholder 24-hour schedule. One 5.0 review (2024). Probably aggregator-fed."
+    },
+    {
+      "type": "listing",
+      "platform": "Old website",
+      "url": "https://www.chefraysgourmet.com/",
+      "name_used": "Chef Ray's Gourmet",
+      "website_listed": "https://www.chefraysgourmet.com/",
+      "consistent": false,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed with title 'Gourmet Meals & Catering in Your Home'; has a /project page. Live/redirect/parked status not checkable (host blocked from this session). The off-site ecosystem links here, not to the official site."
+    },
+    {
+      "type": "listing",
+      "platform": "Edible Nutmeg (contributor page)",
+      "url": "https://ediblenutmeg.ediblecommunities.com/author/chef-ray-gennaro/",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": null,
+      "consistent": false,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed; /chef-ray-gennaro is also indexed (used in JsonLd sameAs), so confirm which is canonical. Stale bio: Executive Chef and Culinary Director at La Foresta; 'Waverly Inn in Cheshire' (Register/Patch say Chester); 'North Miami Beach campus' of Johnson & Wales. Social icons belong to the magazine."
+    },
+    {
+      "type": "listing",
+      "platform": "Consiglio's Restaurant (class listings)",
+      "url": "https://www.consigliosrestaurant.com/cooking-classes",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": null,
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed dated pages 2022-2026, including Oct 8, Nov 5, Nov 12, Nov 19, Dec 3, Dec 10 and Dec 17, 2026. 2026-12-17 is upcoming and absent from classesPage.dates. No link to the official site seen."
+    },
+    {
+      "type": "listing",
+      "platform": "OpenTable (Michelina's on State)",
+      "url": "https://www.opentable.com/r/michelinas-new-haven",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": null,
+      "consistent": null,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. Describes the restaurant as established July 2020 by its owner and Chef Ray Gennaro; co-founder wording already excluded from the site (docs/EXECUTIVE.md)."
+    },
+    {
+      "type": "record",
+      "platform": "Business entity aggregator (city-data.com)",
+      "url": "https://www.city-data.com/business-entities/Wallingford-Center-CT-C.html",
+      "name_used": "CHEF RAY GENNARO LLC",
+      "website_listed": null,
+      "consistent": null,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. Lists the LLC among active entities with a Wallingford street address (not reproduced). The CT Secretary of the State record itself was not re-checked."
+    },
+    {
+      "type": "listing",
+      "platform": "GitHub (this repository)",
+      "url": "https://github.com/Ejsav/ChefRayGennaro",
+      "name_used": "ChefRayGennaro",
+      "website_listed": null,
+      "consistent": false,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed for 'Chef Ray Gennaro LLC'; index describes it as pre-launch (README.md 'Status: pre-launch'), contradicting the 2026-12-08 launch. Repo homepage field empty."
+    },
+    { "type": "listing", "platform": "LinkedIn", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not found. Only an unrelated 'Chef Ray' (San Francisco Bay Area)." },
+    { "type": "listing", "platform": "TikTok", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not found. @chef.rays and other 'Chef Ray' accounts are unrelated." },
+    { "type": "listing", "platform": "YouTube", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not found." },
+    { "type": "listing", "platform": "Linktree / link-in-bio", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not found." },
+    { "type": "listing", "platform": "Bing Places", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not determined; not queryable from this session." },
+    { "type": "listing", "platform": "Apple Maps / Business Connect", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not determined; not queryable from this session." },
+    { "type": "listing", "platform": "The Knot / WeddingWire / Zola", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not found. 'Ray's Catering' (Jewett City, CT) on WeddingWire is a different business." },
+    { "type": "listing", "platform": "Thumbtack", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not found." },
+    { "type": "listing", "platform": "Take a Chef", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not found; 'Chef Ray' profiles there are other people." },
+    { "type": "listing", "platform": "The Bash / Nextdoor / Better Business Bureau", "url": null, "name_used": null, "website_listed": null, "consistent": null, "observed_on": "2026-12-11", "notes": "Not found." },
+    {
+      "type": "press",
+      "platform": "Hartford Courant (via Yahoo)",
+      "url": "https://www.yahoo.com/lifestyle/articles/ct-chef-dubbed-michael-jordan-101500433.html",
+      "name_used": "Ray Gennaro Aurioso",
+      "website_listed": null,
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. research.ts id 'courant'. One search summary dates it 2025-12-12 vs 2025-12-14 in research.ts; unverified. courant.com original not surfaced. No link to official site."
+    },
+    {
+      "type": "press",
+      "platform": "New Haven Register",
+      "url": "https://www.nhregister.com/shoreline/article/At-1-000-per-person-this-CT-chef-will-cook-for-16373574.php",
+      "name_used": "Ray Gennaro",
+      "website_listed": null,
+      "consistent": null,
+      "observed_on": "2026-12-11",
+      "notes": "research.ts id 'register'. Original not re-confirmed in the index; Patch summary is indexed."
+    },
+    {
+      "type": "press",
+      "platform": "Patch, New Haven",
+      "url": "https://patch.com/connecticut/newhaven/new-haven-chef-starts-high-end-private-dining-service",
+      "name_used": "Ray Gennaro",
+      "website_listed": null,
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. research.ts id 'patch'. Says Waverly Inn in Chester."
+    },
+    {
+      "type": "press",
+      "platform": "News 12 Connecticut",
+      "url": "https://connecticut.news12.com/one-viral-instagram-post-helps-michelinas-apizza-ristorante-in-new-haven-take-off",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": null,
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed; mirror at bronx.news12.com/2025/03/20/... confirms 2025-03-20. research.ts id 'news12'."
+    },
+    {
+      "type": "press",
+      "platform": "WTNH News 8",
+      "url": "https://www.wtnh.com/news/connecticut/new-haven/connecticut-chef-donates-meals-to-fallen-firefighters-former-station/",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": null,
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. research.ts id 'wtnh'. Date not determined."
+    },
+    {
+      "type": "press",
+      "platform": "The Chronicle, Willimantic",
+      "url": "https://www.thechronicle.com/news/made-fresh-with-love-special-food-deliveries-to-fire-departments/article_fb973864-14fa-4fe1-9f29-a93370a30239.html",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": null,
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed. research.ts id 'chronicle'."
+    },
+    {
+      "type": "press",
+      "platform": "iHeart, The Vinnie Penn Project",
+      "url": "https://www.iheart.com/podcast/463-the-vinnie-penn-project-28222677/episode/lora-italiana-chef-ray-263080723/",
+      "name_used": "Chef Ray",
+      "website_listed": null,
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed; 2025-01-31, 14 min. Also IMDb Pro tt52288796. research.ts id 'vinniePenn'."
+    },
+    {
+      "type": "press",
+      "platform": "iHeart, Community Access",
+      "url": "https://www.iheart.com/podcast/1211-community-access-26936016/",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": null,
+      "consistent": null,
+      "observed_on": "2026-12-11",
+      "notes": "New detail, unverified: a search summary dates a Chef Ray Gennaro episode 2025-12-16 (CT Food & Fire Project; meals for first responders and hospitals). Exact episode URL not surfaced. research.ts id 'communityAccess' currently uses an Amazon Music URL."
+    },
+    {
+      "type": "press",
+      "platform": "Edible Nutmeg (recipe)",
+      "url": "https://ediblenutmeg.ediblecommunities.com/recipes/fumo-burrata-fritta",
+      "name_used": "Chef Ray Gennaro",
+      "website_listed": null,
+      "consistent": true,
+      "observed_on": "2026-12-11",
+      "notes": "Indexed; dated 2019-05-10, tied to Calabro Cheese's smoked burrata award. research.ts id 'edible' has no date."
+    },
+    {
+      "type": "press-lead",
+      "platform": "Apple Podcasts, The Vinnie Penn Project",
+      "url": "https://podcasts.apple.com/tw/podcast/a-tale-of-two-talk-show-hosts-one-chef/id1601884764?i=1000775782052&l=en-GB",
+      "name_used": null,
+      "website_listed": null,
+      "consistent": null,
+      "observed_on": "2026-12-11",
+      "notes": "'A Tale of Two Talk Show Hosts, One Chef' surfaced in a 'Chef Ray' search; nothing ties it to Ray. Lead only."
+    },
+    {
+      "type": "press-lead",
+      "platform": "Scraped/spun copy of an early local report",
+      "url": "https://kruakhunyahashland.com/food-and-hearth-project-delivers-connoisseur-eats.html",
+      "name_used": "Ray Gennaro",
+      "website_listed": null,
+      "consistent": null,
+      "observed_on": "2026-12-11",
+      "notes": "Garbled scraper copy (about 2020) of a report on Food & Fire deliveries (Plainville, North Haven, Wallingford). Do not cite or link; the original (possibly Record-Journal) not found."
+    }
+  ],
+  "entity_ambiguity": [
+    { "entity": "Gennaro A. Aurioso (Ray's late father, New Haven restaurateur)", "risk": "high", "notes": "Same surname, city and trade; 'Chef Gennaro' in older sources." },
+    { "entity": "Gennaro's Pizza, Howard Ave, New Haven", "risk": "medium", "notes": "Unrelated business sharing name and city." },
+    { "entity": "Gennaro Contaldo; NJ restaurants named Gennaro's / Chef Gennaro's Cucina", "risk": "medium", "notes": "Dominate generic 'Chef Gennaro' results; may reinforce the wrong NJ location." },
+    { "entity": "Ray's Catering (Groton / Plainfield / Jewett City, CT)", "risk": "medium", "notes": "Similar trading name in Connecticut; different business." },
+    { "entity": "Chef Ray's Kitchen (Laurel Springs, NJ)", "risk": "low", "notes": "Similar name; different business." },
+    { "entity": "Other 'Chef Ray's (Take a Chef, TikTok, LinkedIn, Tennessee)", "risk": "low", "notes": "Short-name collision only." }
+  ]
+}

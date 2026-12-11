@@ -1,0 +1,46 @@
+name: IndexNow
+
+# After each successful production deployment of chef-ray-gennaro, tell
+# IndexNow engines (Bing and others; not Google) which pages' content changed,
+# judged by the `updated` dates in lib/routes.ts. Unchanged deploys send nothing.
+# See scripts/seo/indexnow.mjs and docs/discovery/README.md.
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Comma-separated URLs on https://www.chefraygennaro.com, or 'all' (new site or domain change only)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production – chef-ray-gennaro')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit changed URLs
+        if: github.event_name == 'deployment_status'
+        run: node scripts/seo/indexnow.mjs --changed "${{ github.event.deployment.sha }}~1" "${{ github.event.deployment.sha }}"
+      - name: Submit requested URLs
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          if [ "$URLS" = "all" ]; then node scripts/seo/indexnow.mjs --all; else node scripts/seo/indexnow.mjs --urls "$URLS"; fi

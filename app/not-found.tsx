@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/ui/Cta";
 
-export const metadata: Metadata = { title: "Not found | Chef Ray Gennaro", robots: { index: false, follow: true } };
+// No canonical: a missing page has no address of its own (the layout's would point home).
+export const metadata: Metadata = { title: "Not found | Chef Ray Gennaro", robots: { index: false, follow: true }, alternates: { canonical: null } };
 
 // Copy deck, global: 404.
 export default function NotFound() {

@@ -55,3 +55,49 @@ export function originLines(a?: { first?: Maybe; session?: Maybe } | null) {
     t && `${label}: ${[t.source, t.medium, t.campaign].filter(Boolean).join(" / ") || "direct"} — landed on ${t.landing ?? "?"}${t.referrer ? ` from ${t.referrer}` : ""}${t.ts ? ` (${new Date(t.ts).toDateString()})` : ""}`;
   return [line("First touch", a?.first), line("This visit", a?.session)].filter(Boolean) as string[];
 }
+
+// ── Discovery channel ───────────────────────────────────────────────────────
+// Which kind of source a touch came from, so organic search, answer engines
+// and the Google Business Profile can be told apart in completed inquiries.
+// Derived only from the referrer's host and campaign tags; never personal.
+// For the Business Profile, tag its website link with utm_source=google,
+// utm_medium=organic, utm_campaign=gbp (docs/discovery/README.md).
+export type Channel = "organic_search" | "ai_assistant" | "local_listing" | "social" | "paid" | "email" | "referral" | "direct";
+
+const AI = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|bard\.google\.com|copilot\.microsoft\.com|claude\.ai|you\.com|meta\.ai|poe\.com|phind\.com|kagi\.com)$/;
+const SEARCH = /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com|yahoo\.com|search\.brave\.com|ecosia\.org|startpage\.com|yandex\.[a-z.]+|baidu\.com|qwant\.com)$/;
+const SOCIAL = /(^|\.)(instagram\.com|facebook\.com|fb\.com|threads\.net|threads\.com|tiktok\.com|linkedin\.com|lnkd\.in|t\.co|x\.com|twitter\.com|pinterest\.[a-z.]+|youtube\.com|youtu\.be|reddit\.com|nextdoor\.com)$/;
+
+const hostOf = (u?: string) => {
+  try { return u ? new URL(u).hostname.toLowerCase() : ""; } catch { return ""; }
+};
+
+export function classifyChannel(t?: Partial<Touch> | null): Channel {
+  if (!t) return "direct";
+  const medium = (t.medium ?? "").toLowerCase();
+  const source = (t.source ?? "").toLowerCase();
+  const campaign = (t.campaign ?? "").toLowerCase();
+  const host = hostOf(t.referrer);
+  if (/^(cpc|ppc|paid|paidsearch|paid_social|display)$/.test(medium)) return "paid";
+  if (/^(email|newsletter)$/.test(medium)) return "email";
+  if (AI.test(host) || AI.test(source)) return "ai_assistant";
+  if (campaign === "gbp" || source === "gbp" || /business[_ ]?profile|google[_ ]?maps/.test(`${source} ${campaign}`) || host === "maps.google.com") return "local_listing";
+  if (SEARCH.test(host) || medium === "organic") return "organic_search";
+  if (SOCIAL.test(host) || medium === "social" || SOCIAL.test(source) || /^(instagram|ig|facebook|fb|threads|tiktok)$/.test(source)) return "social";
+  if (host || source) return "referral";
+  return "direct";
+}
+
+export const channelLabel: Record<Channel, string> = {
+  organic_search: "Organic search",
+  ai_assistant: "AI assistant",
+  local_listing: "Google Business Profile",
+  social: "Social",
+  paid: "Paid",
+  email: "Email",
+  referral: "Referral",
+  direct: "Direct",
+};
+
+/** A landing page as a bare path: no query string, so nothing a link carried leaves the site. */
+export const landingPath = (t?: Partial<Touch> | null) => (t?.landing ? t.landing.split(/[?#]/)[0] || "/" : undefined);

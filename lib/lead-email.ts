@@ -1,6 +1,7 @@
 import { isCollab, rows, serviceLabel, summarize, type Answers } from "@/lib/inquiry";
 import { parsePhone, phoneLabel, telHref } from "@/lib/phone";
 import { site } from "@/lib/site";
+import { channelLabel, classifyChannel } from "@/lib/attribution";
 
 // The two emails an inquiry produces: the notice the office acts on, and the
 // acknowledgment a visitor receives when they gave an email address. Both are
@@ -35,6 +36,7 @@ export function originRows(a: Partial<Answers>, ctx: LeadContext): [string, stri
   const campaign = (t: Touch) => (t ? [t.source && `source: ${t.source}`, t.medium && `medium: ${t.medium}`, t.campaign && `campaign: ${t.campaign}`, t.content && `content: ${t.content}`, t.term && `term: ${t.term}`].filter(Boolean).join(" · ") : "");
   const out: [string, string][] = [
     ["Form", placementLabel(a.placement)],
+    ["Discovery channel", `${channelLabel[classifyChannel(visit)]} (this visit)${first && classifyChannel(first) !== classifyChannel(visit) ? ` · ${channelLabel[classifyChannel(first)]} (first visit)` : ""}`],
     ["Originating page", a.sourcePage || (a.placement === "home" ? "/" : "Not recorded")],
     ["Landing page (this visit)", visit?.landing || "Not recorded"],
     ["Referrer (this visit)", visit?.referrer || "None (direct or not shared)"],
@@ -174,6 +176,8 @@ export function leadRecord(a: Partial<Answers>, ctx: LeadContext, submissionId: 
     ref: ctx.ref,
     submissionId,
     receivedAt: ctx.receivedAt.toISOString(),
+    channel: classifyChannel(visit),
+    firstChannel: classifyChannel(first ?? visit),
     service: a.service ?? null,
     serviceLabel: serviceLabel(a.service) ?? null,
     summary: summarize(a),

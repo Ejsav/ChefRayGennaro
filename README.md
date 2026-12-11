@@ -4,13 +4,13 @@ The flagship website of Chef Ray Gennaro: private dinners, cooking classes and c
 
 This repository (`Ejsav/ChefRayGennaro`) began as a copy of the ChefEric template. The template is the technical starting point only; its persona, imagery and sales funnel have been removed (see `docs/AUDIT.md`).
 
-## Status: pre-launch
+## Status: live
 
-- `site.prelaunch` is `true` (`lib/site.ts`): every page is noindexed, the sitemap is empty, no structured data describes Ray or his business, and a quiet bar says the content awaits Chef Ray's approval.
-- The copy is inherited template material. Every factual claim is listed in `docs/FACTS_PENDING.md` until the approved copy deck replaces it.
-- No photograph is live yet. The professional originals are registered as candidates in `content/media.ts` and are derived with the media pipeline (`docs/MEDIA.md`).
-- The request for an evening is real: it is delivered to the office through `lib/leads.ts`, never silently.
-- No deployment configuration lives in the repository, and no Vercel project or domain has been set up for it yet.
+- Launched on 2026-12-08 at https://www.chefraygennaro.com (Vercel project `chef-ray-gennaro`; the apex and the project's vercel.app address redirect to it).
+- Every factual claim rests on a source in `content/research.ts` (register: `docs/EXECUTIVE.md`). Testimonials stay labelled *Sample* until real ones are approved.
+- Photography is Ray's licensed studio and event work, registered in `content/media.ts` (`docs/MEDIA.md`).
+- The inquiry is real: it is delivered to the office through `lib/leads.ts`, never silently.
+- Search and answer-engine discovery (sitemap, structured data, crawler policy, IndexNow, Google reviews, audits): `docs/discovery/README.md`.
 
 ## Run it
 
