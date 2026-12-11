@@ -274,3 +274,22 @@ test("the Bing site verification file is served from the root", async ({ request
   expect(res.headers()["content-type"]).toContain("xml");
   expect(await res.text()).toContain("<user>E77A647125D39EF4B67B774ECB6614CF</user>");
 });
+
+test("Vercel Web Analytics is mounted once, from the root layout, and only on Vercel", async ({ page }) => {
+  const { readFileSync, readdirSync, statSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const files = (dir: string): string[] =>
+    readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : /\.tsx?$/.test(f) ? [join(dir, f)] : []));
+  // Exactly one <Analytics /> in the codebase, inside Telemetry, which the
+  // root layout renders once: every page is tracked, none twice.
+  const mounts = [...files("app"), ...files("components")].filter((f) => /<Analytics\b/.test(readFileSync(f, "utf8")));
+  expect(mounts).toEqual([join("components", "system", "Telemetry.tsx")]);
+  expect(readFileSync("app/layout.tsx", "utf8").match(/<Telemetry \/>/g)).toHaveLength(1);
+  // The gate is the build-time VERCEL flag (NEXT_PUBLIC_VERCEL_ENV is not
+  // exposed in this project, which kept analytics off in production).
+  expect(readFileSync("components/system/Telemetry.tsx", "utf8")).toContain('process.env.NEXT_PUBLIC_ON_VERCEL === "1"');
+  // This build is not on Vercel, so no collector script is requested.
+  await page.goto("/");
+  await page.goto("/weddings");
+  expect(await page.locator('script[src*="/_vercel/"]').count()).toBe(0);
+});
