@@ -81,7 +81,7 @@ export const menus: Menu[] = [
 
 export const menusPage = {
   seo: {
-    title: "Sample Private Dining Menus | Chef Ray Gennaro, Connecticut",
+    title: "Sample Italian-American Private Dining Menus | Chef Ray Gennaro",
     description:
       "Sample Italian-American menus from private chef Ray Gennaro, from a New Haven Sunday table to an evening by the water. Each one is a starting point for a menu written for your occasion.",
   },

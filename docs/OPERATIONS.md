@@ -148,7 +148,7 @@ Vercel → `chef-ray-gennaro` → **Firewall → Rules → Add rule**: *If* Requ
 | Real-user Web Vitals | Vercel → Speed Insights |
 | Discovery health | `npm run seo:audit` (production, plain HTTP: sitemap, robots, canonicals, indexability, structured data, internal links, llms.txt). Run it after each release; it exits 1 on a critical finding. |
 | Where inquiries come from | The office email's *Discovery channel* row and the lead record's `channel` / `firstChannel`; the `inquiry_delivered` event's `channel`, `first_channel` and `landing` (path only) in Vercel Analytics |
-| Search performance | Google Search Console and Bing Webmaster Tools (Search Performance; Bing's AI Performance report covers Copilot citations), once verified |
+| Search performance | GitHub → Actions → **Search performance** (every Monday: the production audit, then the Search Console report and URL Inspection, in the run summary). Directly: Google Search Console and Bing Webmaster Tools (Bing's AI Performance report covers Copilot citations), once verified. Setup and the monthly loop: `docs/discovery/GROWTH.md` |
 | Uptime | An external monitor (Better Stack, UptimeRobot) on `/` and `/inquire`. Recommended; not configured from this repository. |
 
 Hobby keeps runtime logs for one hour, so the stored record, not the log, is the lasting account of each lead. Alerts on log lines (`[leads:undelivered]`, `failed`) need a log drain, which Hobby does not offer; the Resend dashboard and the stored records cover the gap.

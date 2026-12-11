@@ -34,6 +34,7 @@ The rules for everything crawlers read live in `docs/discovery/README.md`. The o
 - IndexNow (`scripts/seo/indexnow.mjs`, `.github/workflows/indexnow.yml`) submits only pages whose `updated` date changed, after each production deploy. Its key file in `public/` is public by design. Never use Google's Indexing API for these pages.
 - Google reviews (`lib/google-reviews.ts`) stay off until Ray's verified Business Profile and a restricted key exist (`docs/discovery/GOOGLE.md`). Show Google's reviews as Google returns them, and never turn them into testimonials or markup.
 - `npm run seo:audit` checks production over plain HTTP; `tests/e2e/discovery.spec.ts` checks the same invariants in CI.
+- Every FAQ answer keeps its `id`: it is the answer's anchor and its FAQPage `url`. `npm run seo:gsc` reads Search Console (read-only); its impressions go in the `gsc_*` columns of `keywords.csv`, never in `monthly_volume`. The growth plan and the weekly `search-performance.yml` loop are in `docs/discovery/GROWTH.md`.
 
 ## Where things live
 
