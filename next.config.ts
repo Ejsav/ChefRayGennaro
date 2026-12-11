@@ -59,7 +59,11 @@ if (process.env.NEXT_PUBLIC_REVIEW === "1" && (onVercel || process.env.CI)) {
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  env: { NEXT_PUBLIC_MEDIA: listMedia() },
+  // NEXT_PUBLIC_ON_VERCEL: whether this build runs on Vercel, inlined for the
+  // client (components/system/Telemetry.tsx). Derived from VERCEL, which every
+  // Vercel build sets, rather than NEXT_PUBLIC_VERCEL_ENV, which exists only
+  // when the project exposes system environment variables.
+  env: { NEXT_PUBLIC_MEDIA: listMedia(), NEXT_PUBLIC_ON_VERCEL: onVercel ? "1" : "" },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [],

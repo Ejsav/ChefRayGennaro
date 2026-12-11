@@ -8,9 +8,13 @@ import { track } from "@/lib/analytics";
 
 // Attribution on arrival, plus declarative click tracking: any element with
 // data-track="name" reports itself. Real-user Web Vitals via Speed Insights.
-// Vercel's collectors exist only on Vercel deployments; Plausible loads when
-// NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set. Elsewhere, events go to the dataLayer.
-const onVercel = !!process.env.NEXT_PUBLIC_VERCEL_ENV;
+// Vercel Web Analytics and Speed Insights: rendered once, here, from the root
+// layout, so every page is tracked (the Analytics component follows client-side
+// navigation itself). Their collectors exist only on Vercel deployments, so a
+// local or CI build renders neither (NEXT_PUBLIC_ON_VERCEL, next.config.ts).
+// Plausible loads when NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set. Elsewhere, events
+// go to the dataLayer.
+const onVercel = process.env.NEXT_PUBLIC_ON_VERCEL === "1";
 const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 export function Telemetry() {
   const pathname = usePathname();
