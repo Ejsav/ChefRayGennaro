@@ -54,3 +54,23 @@ test.describe("legacy address", () => {
     expect(res.location).toBeUndefined();
   });
 });
+
+// The project's own vercel.app address serves the same production deployment:
+// its pages redirect to the official address so each page has one address,
+// while /api stays reachable there (the legacy proxy and Vercel Cron).
+test.describe("duplicate production address", () => {
+  const DUPLICATE = "chef-ray-gennaro.vercel.app";
+
+  test("pages, robots.txt and the sitemap answer with a permanent redirect to the official address", async () => {
+    for (const path of ["/", "/chef?utm_source=x", "/robots.txt", "/sitemap.xml"]) {
+      const res = await send(path, { host: DUPLICATE });
+      expect(res.status, path).toBe(308);
+      expect(res.location, path).toBe(`https://official.example${path}`);
+    }
+  });
+
+  test("the API is not redirected", async () => {
+    const res = await send("/api/inquire", { host: DUPLICATE, method: "POST", body: "{}" });
+    expect(res.status).toBe(422);
+  });
+});

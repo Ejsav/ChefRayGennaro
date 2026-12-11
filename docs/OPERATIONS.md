@@ -100,13 +100,17 @@ All hostnames are defined in `lib/domains.ts`; the canonical origin for pages is
 
 | Host | Role |
 |---|---|
-| `chef-ray-gennaro.vercel.app` | Production (`chef-ray-gennaro`) |
+| `www.chefraygennaro.com` | Production and the canonical origin (`officialOrigin` in `lib/site.ts`, `OFFICIAL_ORIGIN` in `lib/domains.ts`) |
+| `chefraygennaro.com` | Answers **308** to `www` (Vercel domain redirect) |
+| `chef-ray-gennaro.vercel.app` | The same production deployment under Vercel's own name. Pages answer **308** to `www`, path and query kept (`DUPLICATE_HOSTS`, `middleware.ts`), so every page has one address. `/api/*` is not redirected: the retired project's inquiry pass-through and Vercel Cron call it. |
 | `chef-ray-gennaro-mixr.vercel.app` | Retired. Every page answers **308** to the same path and query on production. `POST /api/inquire` is passed through server-side to production, so an old open tab still delivers. Other `/api/*` routes answer 404. The project still deploys `main` to production (so the redirect stays current) but skips preview builds (`ignoreCommand` in `vercel.json`), keeping Hobby's single build slot free. Not deleted. |
 
-Canonical tags, the sitemap, `robots.txt`, structured data and email links all derive from `site.url`: `NEXT_PUBLIC_SITE_URL` when set, otherwise the project's own production address (`VERCEL_PROJECT_PRODUCTION_URL`). The form posts to the same origin (`/api/inquire`), so it works on every attached domain without CORS.
+Canonical tags, the sitemap, `robots.txt`, structured data and email links all derive from `site.url`: `NEXT_PUBLIC_SITE_URL` when set, otherwise `https://www.chefraygennaro.com` on a production build, otherwise the project's production address. Preview deployments sit behind Vercel Authentication and receive Vercel's `X-Robots-Tag: noindex`. The form posts to the same origin (`/api/inquire`), so it works on every attached domain without CORS.
 
 ### Search engine verification
 
+- **Google Search Console:** not yet verified from this repository. Add the Domain property for `chefraygennaro.com` (DNS TXT record, at Vercel DNS) and submit `https://www.chefraygennaro.com/sitemap.xml`. This needs Eric's go-ahead, because it is a DNS change.
+- **IndexNow:** the key file `public/<32 hex>.txt` is public by design. After each production deploy, `.github/workflows/indexnow.yml` submits only the pages whose `updated` date in `lib/routes.ts` changed. Run it by hand from Actions → IndexNow → *Run workflow* with a list of URLs, or with `all` once after a domain change. IndexNow reaches Bing and its partners. Google does not take part.
 - **Bing Webmaster Tools:** `public/BingSiteAuth.xml`, served at `https://www.chefraygennaro.com/BingSiteAuth.xml`, exactly as Bing supplied it (2026-12-10). Keep it unchanged and in place: Bing re-checks it and withdraws verification if it disappears. A Playwright test guards it. The file only proves ownership. It holds no credential.
 
 ### Adding a custom domain (when Eric chooses one)
@@ -142,6 +146,9 @@ Vercel → `chef-ray-gennaro` → **Firewall → Rules → Add rule**: *If* Requ
 | Recovery runs | `[leads] recovery: {…}` once a day |
 | Traffic and conversions | Vercel → Analytics → Events: `cta:*`, `inquiry_*` by `placement` (no personal data is ever sent; test leads excluded) |
 | Real-user Web Vitals | Vercel → Speed Insights |
+| Discovery health | `npm run seo:audit` (production, plain HTTP: sitemap, robots, canonicals, indexability, structured data, internal links, llms.txt). Run it after each release; it exits 1 on a critical finding. |
+| Where inquiries come from | The office email's *Discovery channel* row and the lead record's `channel` / `firstChannel`; the `inquiry_delivered` event's `channel`, `first_channel` and `landing` (path only) in Vercel Analytics |
+| Search performance | Google Search Console and Bing Webmaster Tools (Search Performance; Bing's AI Performance report covers Copilot citations), once verified |
 | Uptime | An external monitor (Better Stack, UptimeRobot) on `/` and `/inquire`. Recommended; not configured from this repository. |
 
 Hobby keeps runtime logs for one hour, so the stored record, not the log, is the lasting account of each lead. Alerts on log lines (`[leads:undelivered]`, `failed`) need a log drain, which Hobby does not offer; the Resend dashboard and the stored records cover the gap.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { site } from "@/lib/site";
@@ -6,11 +7,12 @@ import { site } from "@/lib/site";
 // Terms of use for this website, in plain language. A booked evening is
 // governed by its own written proposal; these terms cover the site itself.
 // CONFIRM: have counsel review before launch.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms | Chef Ray Gennaro",
   description: `Terms of use for the website of Chef ${site.name}: what a request is and is not, the content and photography on this site, and liability.`,
   alternates: { canonical: "/terms" },
-};
+  openGraph: { title: "Terms | Chef Ray Gennaro", url: "/terms" },
+});
 
 const UPDATED = "November 2026";
 const contact = site.email ? <a href={`mailto:${site.email}`} className="link-underline text-fg">{site.email}</a> : <Link href="/inquire" className="link-underline text-fg">the request form</Link>;

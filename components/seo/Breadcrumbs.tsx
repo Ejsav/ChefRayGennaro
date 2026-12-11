@@ -1,17 +1,17 @@
 import { site } from "@/lib/site";
+import { breadcrumbNode, graph, webPageNode } from "@/lib/structured-data";
 
-// BreadcrumbList structured data for interior pages (no visual output —
-// the header already orients the visitor).
+// Structured data for an interior page (no visual output; the header already
+// orients the visitor): its BreadcrumbList and, after launch, its own WebPage
+// node (type, place in the site, last content change). The last item is the page.
 export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Home", path: "/" }, ...items].map((it, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: it.name,
-      item: `${site.url}${it.path === "/" ? "" : it.path}`,
-    })),
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  const here = items[items.length - 1]!;
+  const nodes = [breadcrumbNode(here.path, items), ...(site.prelaunch ? [] : [webPageNode(here.path, here.name, true)])];
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph(nodes)) }} />;
+}
+
+/** The home page's own node (it has no breadcrumb trail). */
+export function HomePageJsonLd() {
+  if (site.prelaunch) return null;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph([webPageNode("/", site.publicName, false)])) }} />;
 }

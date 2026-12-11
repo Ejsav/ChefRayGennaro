@@ -10,6 +10,8 @@ import { InviteSeen } from "@/components/system/InviteSeen";
 export const metadata: Metadata = {
   title: "An invitation | Chef Ray Gennaro",
   robots: { index: false, follow: false, nocache: true },
+  // a private page has no canonical address (the layout's would point home)
+  alternates: { canonical: null },
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;

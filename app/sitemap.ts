@@ -1,35 +1,14 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { places } from "@/content/places";
+import { publicRoutes } from "@/lib/routes";
 
-// Before launch the sitemap is empty: nothing should be found in search until
-// Ray has approved the content (see lib/seo.ts). After launch it lists every page.
+// Every indexable page from the route registry (lib/routes.ts), each with the
+// date its own content last changed. No priority or changefreq: Google and
+// Bing ignore both. Empty in a preview build, where nothing is indexed (lib/seo.ts).
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const page = (path: string, priority: number, changeFrequency: "monthly" | "yearly" = "monthly") => ({
-    url: `${site.url}${path}`,
-    lastModified: now,
-    changeFrequency,
-    priority,
-  });
   if (site.prelaunch) return [];
-  return [
-    page("/", 1),
-    page("/experiences", 0.9),
-    page("/weddings", 0.9),
-    page("/destination-dining", 0.9),
-    page("/menus", 0.8),
-    page("/chef", 0.8, "yearly"),
-    page("/gallery", 0.7),
-    page("/classes", 0.8),
-    page("/press", 0.7),
-    page("/community", 0.6),
-    page("/private-chef", 0.8),
-    // only published places: conditional ones stay out until confirmed
-    ...places.map((p) => page(`/private-chef/${p.slug}`, 0.8)),
-    page("/questions", 0.7),
-    page("/inquire", 0.9, "yearly"),
-    page("/privacy", 0.2, "yearly"),
-    page("/terms", 0.2, "yearly"),
-  ];
+  return publicRoutes().map((r) => ({
+    url: `${site.url}${r.path === "/" ? "" : r.path}`,
+    lastModified: r.updated,
+  }));
 }
