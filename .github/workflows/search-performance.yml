@@ -1,0 +1,67 @@
+name: Search performance
+
+# Weekly, and on demand: is production still discoverable, and what did Google
+# measure? Read-only: it changes nothing on the site, in Search Console or in
+# the repository.
+#   1. scripts/seo/audit.mjs against production. A critical defect (a page that
+#      cannot be indexed, a wrong canonical, a crawler shut out) fails the run,
+#      and GitHub emails whoever last edited this schedule.
+#   2. scripts/seo/gsc.mjs: Search Console clicks, impressions, clusters,
+#      striking-distance queries and URL Inspection for every sitemap URL. It
+#      reports "not connected" and stays green until the GSC_SERVICE_ACCOUNT_JSON
+#      secret exists (docs/discovery/GROWTH.md §5).
+# Both reports appear in the run's summary and as a downloadable artifact.
+
+on:
+  schedule:
+    - cron: "17 13 * * 1" # Mondays, 13:17 UTC
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Window in days (Search Console keeps 16 months)"
+        required: false
+        default: "28"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-performance
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Discovery audit (production)
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/seo/audit.mjs --json audit.json | tee audit.txt
+      - name: Audit summary
+        if: always()
+        shell: bash
+        run: |
+          { echo "## Discovery audit (production)"; echo; echo '```'; tail -n 60 audit.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Search Console report
+        if: always()
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+          DAYS: ${{ inputs.days || '28' }}
+        run: node scripts/seo/gsc.mjs --days "$DAYS" --inspect --out gsc.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: search-performance
+          path: |
+            audit.json
+            audit.txt
+            gsc.json
+          if-no-files-found: ignore
+          retention-days: 90

@@ -22,7 +22,8 @@
     "leads:export": "node scripts/leads-export.mjs",
     "seo:audit": "node --no-warnings scripts/seo/audit.mjs",
     "seo:lastmod": "node --no-warnings scripts/seo/lastmod.mjs",
-    "seo:indexnow": "node --no-warnings scripts/seo/indexnow.mjs"
+    "seo:indexnow": "node --no-warnings scripts/seo/indexnow.mjs",
+    "seo:gsc": "node --no-warnings scripts/seo/gsc.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

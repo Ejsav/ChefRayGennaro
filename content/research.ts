@@ -163,7 +163,7 @@ export type Coverage = { source: SourceId; kind: string; summary: string };
 
 export const pressPage = {
   seo: {
-    title: "Press & Media | Chef Ray Gennaro, Private Chef in New Haven, Connecticut",
+    title: "Press: Hartford Courant, News 12 & More | Chef Ray Gennaro",
     description: "Chef Ray Gennaro in the Hartford Courant, the New Haven Register, News 12, WTNH and on iHeartRadio, with a fact sheet for editors and media inquiries.",
   },
   eyebrow: "Press & media",
@@ -208,7 +208,7 @@ export type ClassDate = { date: string; venue: "Consiglio's"; note?: string };
 
 export const classesPage = {
   seo: {
-    title: "Cooking Classes & Demonstrations in New Haven | Chef Ray Gennaro",
+    title: "Italian Cooking Classes in New Haven | Chef Ray Gennaro",
     description: "Italian cooking demonstrations with Chef Ray Gennaro at Consiglio's in New Haven, hands-on classes in North Haven, and private lessons in your own kitchen.",
   },
   eyebrow: "Classes & demonstrations",

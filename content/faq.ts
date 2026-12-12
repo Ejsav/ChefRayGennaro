@@ -37,8 +37,8 @@ export const faqGroups: { title: string; faqs: Faq[] }[] = [
     title: "At your home or venue",
     faqs: [
       { id: "kitchen", q: "What do I need in my kitchen?", a: "A working kitchen is usually enough, but the details matter. Describe your kitchen in the inquiry and Chef Ray will let you know what's needed." },
-      { id: "equipment", q: "Will Chef Ray bring equipment?", a: "Equipment is discussed for each event and listed in your proposal, along with any rentals." },
-      { id: "cleanup", q: "Who handles cleanup?", a: "Cleanup is agreed in your proposal, so you know what's included before you book." },
+      { id: "equipment", q: "Will Chef Ray bring equipment?", a: "The Hartford Courant reported in 2025 that Chef Ray brings his own equipment to the dinners he cooks in clients' homes. What your event needs, and any rentals, is listed in your proposal." },
+      { id: "cleanup", q: "Who handles cleanup?", a: "The Hartford Courant reported in 2025 that Chef Ray leaves the kitchen clean after an in-home dinner. What's included for your event is agreed in your proposal, so you know before you book." },
       { id: "area", q: "Where does Chef Ray cook?", a: "Chef Ray is based in New Haven and cooks across Connecticut. Destination inquiries are welcome, and each one is considered individually." },
     ],
   },
@@ -46,6 +46,8 @@ export const faqGroups: { title: string; faqs: Faq[] }[] = [
     title: "Catering, classes and gifts",
     faqs: [
       { id: "catering", q: "Does Chef Ray offer catering?", a: "Yes. Chef Ray's Gourmet offers catering and trays for homes, holidays and offices. Tell Chef Ray the date, the number of people and what you'd like, and he'll follow up with options." },
+      { id: "chef-or-catering", q: "Should I hire a private chef or a caterer?", a: "It depends on the occasion. A private chef cooks a menu written for your guests in your kitchen and serves it through the evening, which suits a seated dinner or a celebration at home. Catering prepares food to be delivered or set out, which suits a bigger gathering, an office or a holiday table. Chef Ray's Gourmet offers both, so describe the occasion and the guest count and Chef Ray will suggest the format that fits." },
+      { id: "holidays", q: "Can I book Chef Ray for a holiday?", a: "Holidays are among the first dates to fill, so ask as early as you can. Chef Ray's Gourmet offers catering and trays for holiday tables, and a holiday dinner at home is planned like any other occasion, subject to his availability." },
       { id: "classes", q: "Does Chef Ray teach cooking classes?", a: "Yes. Chef Ray leads Italian cooking demonstrations at Consiglio's in New Haven, which Consiglio's books directly, and offers private lessons in your own kitchen by arrangement." },
       { id: "gift", q: "Can I give an experience as a gift?", a: "Yes. Tell Chef Ray who it's for and what you have in mind, a dinner or a lesson, and he'll arrange the details with you." },
       { id: "planners", q: "Does Chef Ray work with planners, assistants and venues?", a: "Yes. Event and wedding planners, venue coordinators, personal assistants, house and estate managers and concierges can all use the same inquiry. Say who is coordinating the event and the best way to reach them." },

@@ -105,8 +105,10 @@ for (const e of entries) {
   row.canonical = attr(html, /<link rel="canonical" href="([^"]*)"/);
   const bare = (u) => (u ?? "").replace(/\/$/, "");
   if (bare(row.canonical) !== bare(e.loc)) fail(where, `canonical ${row.canonical} ≠ sitemap URL ${e.loc}`);
-  row.title = attr(html, /<title>([^<]*)<\/title>/);
-  row.description = attr(html, /<meta name="description" content="([^"]*)"/);
+  // Lengths are what a results page shows, so entities count as one character.
+  const decoded = (v) => v?.replace(/&(amp|lt|gt|quot|#x27|#39);/g, (_, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#x27": "'", "#39": "'" })[e]);
+  row.title = decoded(attr(html, /<title>([^<]*)<\/title>/));
+  row.description = decoded(attr(html, /<meta name="description" content="([^"]*)"/));
   if (!row.title) fail(where, "no <title>"); else { titles.set(row.title, [...(titles.get(row.title) ?? []), where]); if (row.title.length > 70) warn(where, `title ${row.title.length} characters (may be shortened in results)`); }
   if (!row.description) fail(where, "no meta description"); else { descs.set(row.description, [...(descs.get(row.description) ?? []), where]); if (row.description.length < 70 || row.description.length > 170) warn(where, `description ${row.description.length} characters`); }
   row.h1 = (html.match(/<h1[\s>]/g) || []).length;

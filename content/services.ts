@@ -41,7 +41,7 @@ export const weddings: ServiceLanding = {
   path: "/weddings",
   name: "Weddings & Celebrations",
   seo: {
-    title: "Weddings & Celebrations | Private Chef Ray Gennaro, Connecticut",
+    title: "Rehearsal Dinners & Weddings in Connecticut | Chef Ray Gennaro",
     description:
       "Rehearsal dinners, welcome dinners, intimate weddings and milestone celebrations cooked by Chef Ray Gennaro, a private chef raised in his family's New Haven restaurant kitchens.",
   },
@@ -113,6 +113,10 @@ export const weddings: ServiceLanding = {
   },
   faqs: [
     {
+      q: "Can Chef Ray cook our rehearsal dinner at home?",
+      a: "Yes. A rehearsal dinner or a welcome dinner at your home, or at the property where the wedding weekend takes place, suits the way Chef Ray works. Share the date, the setting and the guest count, and he'll follow up about the menu and the format.",
+    },
+    {
       q: "Does Chef Ray cater full weddings?",
       a: "It depends on the size, the setting and what the day needs. Rehearsal dinners, welcome dinners and intimate weddings suit the way he works. For a larger wedding, share the guest count and the venue and he'll tell you honestly whether, and how, he can help.",
     },
@@ -140,7 +144,7 @@ export const destinationDining: ServiceLanding = {
   path: "/destination-dining",
   name: "Destination Dining",
   seo: {
-    title: "Destination Dining | Private Chef for Waterfront Homes & Retreats | Chef Ray Gennaro",
+    title: "Destination Private Chef for Waterfront Homes | Chef Ray Gennaro",
     description:
       "A private chef for waterfront homes, vacation properties, retreats and distinctive settings. Chef Ray Gennaro is based in New Haven, Connecticut, and destination inquiries are welcome.",
   },

@@ -12,6 +12,7 @@ import { site } from "@/lib/site";
 import { mediaAsset } from "@/lib/media";
 import { experiences, experienceHref } from "@/content/experiences";
 import { entity, pressReferences } from "@/content/entity";
+import { sources } from "@/content/research";
 import { publicRoutes } from "@/lib/routes";
 
 type Node = Record<string, unknown>;
@@ -142,6 +143,35 @@ export function webPageNode(path: string, name: string, withBreadcrumb: boolean)
     ...(withBreadcrumb ? { breadcrumb: { "@id": ids.breadcrumb(path) } } : {}),
     ...(updated ? { dateModified: updated } : {}),
   };
+}
+
+/**
+ * Consiglio's demonstrations still to come, as Consiglio's lists them
+ * (classesPage.dates, filtered by the page against today's date). They state
+ * the schedule for engines and assistants that read it ("when is Chef Ray's
+ * next class?"). The venue is named with its locality only, under the rule
+ * against street addresses, and the page lists several dates; both keep these
+ * out of Google's event experience, which wants one event per page and a full
+ * address. No price: the listed price belongs to Consiglio's and may change.
+ */
+export function classEventNodes(dates: readonly { date: string }[]): Node[] {
+  return dates.map((d) => ({
+    "@type": "Event",
+    "@id": `${pageUrl("/classes")}#class-${d.date}`,
+    name: "Italian cooking demonstration with Chef Ray Gennaro at Consiglio's",
+    description: "A cooking demonstration and a four-course dinner, with a recipe booklet to take home. Registration is through Consiglio's.",
+    startDate: d.date,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: "Consiglio's Restaurant",
+      address: { "@type": "PostalAddress", addressLocality: "New Haven", addressRegion: "CT", addressCountry: "US" },
+    },
+    organizer: { "@type": "Organization", name: "Consiglio's Restaurant", url: sources.consiglios.url },
+    performer: { "@id": ids.chef },
+    url: sources.consiglios.url,
+  }));
 }
 
 export function breadcrumbNode(path: string, items: { name: string; path: string }[]): Node {

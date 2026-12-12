@@ -33,6 +33,10 @@ export const metadata: Metadata = {
   // Before launch nothing is indexed (see lib/seo.ts).
   robots: site.prelaunch ? { index: false, follow: true } : { index: true, follow: true },
   formatDetection: { telephone: false, email: false, address: false },
+  // Search Console ownership by meta tag (a URL-prefix property), the
+  // alternative to a DNS record. Set GOOGLE_SITE_VERIFICATION in Vercel to the
+  // token Search Console gives, then redeploy (docs/discovery/GROWTH.md §5).
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = {

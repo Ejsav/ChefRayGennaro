@@ -7,6 +7,7 @@ import { InquiryClose } from "@/components/sections/InquiryClose";
 import { Faq } from "@/components/ui/Faq";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { OpenFromHash } from "@/components/ui/OpenFromHash";
 
 export const metadata: Metadata = pageMeta({
   title: page.seo.title,
@@ -22,7 +23,8 @@ export default function QuestionsPage() {
     <>
       <Breadcrumbs items={[{ name: "FAQs", path: "/questions" }]} />
       {/* FAQ structured data only once Ray has confirmed the policies. */}
-      {site.prelaunch ? null : <FaqJsonLd faqs={faqGroups.flatMap((g) => g.faqs)} />}
+      {site.prelaunch ? null : <FaqJsonLd faqs={faqGroups.flatMap((g) => g.faqs)} path="/questions" />}
+      <OpenFromHash />
       <PageIntro
         id="questions-title"
         eyebrow={page.eyebrow}

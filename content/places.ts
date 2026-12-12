@@ -32,7 +32,7 @@ const all: Place[] = [
     slug: "connecticut",
     name: "Connecticut",
     seo: {
-      title: "Private Chef in Connecticut | Chef Ray Gennaro, New Haven",
+      title: "Italian-American Private Chef in Connecticut | Chef Ray Gennaro",
       description:
         "Chef Ray Gennaro is a private chef based in New Haven, Connecticut, cooking private dinners, celebrations, private events, lessons and catering across the state. Plan your event with him.",
     },
